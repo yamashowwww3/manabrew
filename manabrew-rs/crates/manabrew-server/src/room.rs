@@ -1,11 +1,14 @@
 use std::collections::HashMap;
+
+use manabrew_protocol::deck_dto::DeckCard;
 use std::time::Instant;
 
 use crate::chat::ChatHistory;
 use crate::error::ServerError;
 use crate::protocol::{
-    DraftConfig, EngineKind, GameFormat, PlayerDeckInfo, RematchInfo, RematchIntent, RoomInfo,
-    RoomPlayerInfo, RoomStatus, SealedConfig, TransportEndpoint, TransportMember,
+    DraftConfig, EngineKind, GameFormat, MatchGameRecord, MatchInfo, MatchScore, PlayerDeckInfo,
+    RematchInfo, RematchIntent, RoomInfo, RoomPlayerInfo, RoomStatus, SealedConfig,
+    TransportEndpoint, TransportMember,
 };
 use crate::replay::GameReplayCache;
 use manabrew_protocol::deck_dto::Deck;
@@ -71,6 +74,12 @@ pub struct Room {
     /// that is not a pod seat waiting to be filled, so it never reopens the table.
     pub game_started: bool,
     pub auto_start: bool,
+    pub best_of: Option<u8>,
+    pub match_state: Option<MatchInfo>,
+    /// Decks as registered when the match started, by username. Between
+    /// games a seat may only rearrange these cards between main deck and
+    /// sideboard.
+    pub match_registered_decks: HashMap<String, Deck>,
 }
 
 impl Room {
@@ -155,6 +164,9 @@ impl Room {
             table_bracket: None,
             game_started: false,
             auto_start: false,
+            best_of: None,
+            match_state: None,
+            match_registered_decks: HashMap::new(),
         }
     }
 
@@ -507,6 +519,129 @@ impl Room {
             .collect()
     }
 
+    /// Opens match scoring for a best-of room on its first launch. Later
+    /// launches in the same match keep the existing state untouched.
+    pub fn begin_match_if_configured(&mut self, player_order: &[String]) {
+        let Some(best_of) = self.best_of else {
+            return;
+        };
+        if self.match_state.is_some() || player_order.len() != 2 {
+            return;
+        }
+        self.match_registered_decks = self
+            .players
+            .iter()
+            .filter_map(|seat| {
+                seat.selected_deck
+                    .clone()
+                    .map(|deck| (seat.username.clone(), deck))
+            })
+            .collect();
+        self.match_state = Some(MatchInfo {
+            match_id: uuid::Uuid::new_v4().to_string(),
+            best_of,
+            game_number: 1,
+            scores: player_order
+                .iter()
+                .map(|username| MatchScore {
+                    username: username.clone(),
+                    wins: 0,
+                })
+                .collect(),
+            draws: 0,
+            winner: None,
+            play_draw_chooser: None,
+            games: Vec::new(),
+        });
+    }
+
+    /// Records one finished game. The caller (`finish_game_sync`) runs once
+    /// per game, and the game-number guard keeps a repeat call from scoring
+    /// the same game twice. `winner` is `None` for a draw.
+    pub fn record_match_game(&mut self, winner: Option<&str>) {
+        let Some(state) = &mut self.match_state else {
+            return;
+        };
+        if state.is_decided()
+            || state
+                .games
+                .iter()
+                .any(|game| game.game_number == state.game_number)
+        {
+            return;
+        }
+        match winner {
+            Some(username) => {
+                if let Some(score) = state
+                    .scores
+                    .iter_mut()
+                    .find(|score| score.username == username)
+                {
+                    score.wins = score.wins.saturating_add(1);
+                }
+                state.play_draw_chooser = state
+                    .scores
+                    .iter()
+                    .find(|score| score.username != username)
+                    .map(|score| score.username.clone());
+            }
+            None => {
+                state.draws = state.draws.saturating_add(1);
+            }
+        }
+        state.games.push(MatchGameRecord {
+            game_number: state.game_number,
+            winner: winner.map(str::to_string),
+            play_draw_chooser: state.play_draw_chooser.clone(),
+        });
+        let needed = state.wins_needed();
+        state.winner = state
+            .scores
+            .iter()
+            .find(|score| score.wins >= needed)
+            .map(|score| score.username.clone());
+        if state.winner.is_none() {
+            state.game_number = state.game_number.saturating_add(1);
+        }
+    }
+
+    pub fn match_decided(&self) -> bool {
+        self.match_state
+            .as_ref()
+            .is_some_and(|state| state.is_decided())
+    }
+
+    /// Ends match tracking when the room returns to the lobby.
+    pub fn clear_match(&mut self) {
+        self.match_state = None;
+        self.match_registered_decks.clear();
+    }
+
+    /// Whether a between-games deck change must be checked against the
+    /// registered match deck: a best-of match with at least one finished
+    /// game. The first game uses whatever deck was selected in the lobby.
+    pub fn sideboard_validation_active(&self) -> bool {
+        self.match_state
+            .as_ref()
+            .is_some_and(|state| !state.games.is_empty())
+    }
+
+    /// Validates that `deck` is a rearrangement of the seat's registered
+    /// match deck: the main-deck plus sideboard multiset, keyed by card
+    /// name, set code and collector number, must match exactly.
+    pub fn validate_sideboard_change(&self, username: &str, deck: &Deck) -> Result<(), String> {
+        let Some(registered) = self.match_registered_decks.get(username) else {
+            return Err("no registered match deck for this seat".to_string());
+        };
+        if deck_multiset(registered) != deck_multiset(deck) {
+            return Err(
+                "deck must contain exactly the registered main deck and sideboard cards"
+                    .to_string(),
+            );
+        }
+        Ok(())
+    }
+
     pub fn cancel_rematch(&mut self) {
         if let Some(rematch) = &mut self.rematch {
             rematch.cancelled = true;
@@ -580,8 +715,31 @@ impl Room {
             table_bracket: self.table_bracket,
             auto_start: self.auto_start,
             rematch: self.rematch.clone(),
+            match_info: self.match_state.clone(),
         }
     }
+}
+
+fn deck_multiset(deck: &Deck) -> HashMap<(&str, &str, &str), usize> {
+    fn count<'a>(
+        counts: &mut HashMap<(&'a str, &'a str, &'a str), usize>,
+        cards: &'a [DeckCard],
+    ) {
+        for card in cards {
+            let identity = &card.identity;
+            *counts
+                .entry((
+                    identity.name.as_str(),
+                    identity.set_code.as_str(),
+                    identity.card_number.as_str(),
+                ))
+                .or_insert(0) += 1;
+        }
+    }
+    let mut counts = HashMap::new();
+    count(&mut counts, &deck.cards);
+    count(&mut counts, &deck.sideboard);
+    counts
 }
 
 const MAX_DIRECT_ADDRS: usize = 16;
@@ -856,5 +1014,177 @@ mod tests {
         r.remove_player("a");
         assert!(!r.game_started, "an empty pool room starts clean");
         assert_eq!(r.matchmade_bracket, None);
+    }
+
+    fn bo3_room() -> Room {
+        let mut r = room(true);
+        r.best_of = Some(3);
+        r.begin_match_if_configured(&["alice".to_string(), "bob".to_string()]);
+        r
+    }
+
+    #[test]
+    fn bo3_scores_games_and_decides_at_two_wins() {
+        let mut r = bo3_room();
+        r.record_match_game(Some("alice"));
+        let state = r.match_state.as_ref().unwrap();
+        assert_eq!(state.scores[0].wins, 1);
+        assert_eq!(state.scores[1].wins, 0);
+        assert_eq!(state.game_number, 2);
+        assert_eq!(state.play_draw_chooser.as_deref(), Some("bob"));
+        assert!(!r.match_decided());
+
+        r.record_match_game(Some("bob"));
+        r.record_match_game(Some("alice"));
+        let state = r.match_state.as_ref().unwrap();
+        assert_eq!(state.winner.as_deref(), Some("alice"));
+        assert_eq!(state.games.len(), 3);
+        assert!(r.match_decided());
+        assert_eq!(r.to_room_info().match_info, r.match_state);
+    }
+
+    #[test]
+    fn bo3_draw_scores_nobody_and_keeps_the_chooser() {
+        let mut r = bo3_room();
+        r.record_match_game(Some("alice"));
+        r.record_match_game(None);
+        let state = r.match_state.as_ref().unwrap();
+        assert_eq!(state.draws, 1);
+        assert_eq!(state.scores[0].wins, 1);
+        assert_eq!(state.scores[1].wins, 0);
+        assert_eq!(state.game_number, 3);
+        assert_eq!(state.play_draw_chooser.as_deref(), Some("bob"));
+        assert!(!r.match_decided());
+    }
+
+    #[test]
+    fn bo3_recording_the_same_game_twice_scores_once() {
+        let mut r = bo3_room();
+        r.record_match_game(Some("alice"));
+        // A repeat finish for game 1 must not score again: the guard keys on
+        // the recorded game numbers, so rewind and replay the same call.
+        if let Some(state) = &mut r.match_state {
+            state.game_number = 1;
+        }
+        r.record_match_game(Some("alice"));
+        let state = r.match_state.as_ref().unwrap();
+        assert_eq!(state.scores[0].wins, 1);
+        assert_eq!(state.games.len(), 1);
+    }
+
+    #[test]
+    fn bo3_decided_match_records_no_further_games() {
+        let mut r = bo3_room();
+        r.record_match_game(Some("alice"));
+        r.record_match_game(Some("alice"));
+        r.record_match_game(Some("bob"));
+        let state = r.match_state.as_ref().unwrap();
+        assert_eq!(state.scores[1].wins, 0);
+        assert_eq!(state.games.len(), 2);
+    }
+
+    #[test]
+    fn rooms_without_best_of_keep_no_match_state() {
+        let mut r = room(true);
+        r.begin_match_if_configured(&["alice".to_string(), "bob".to_string()]);
+        r.record_match_game(Some("alice"));
+        assert!(r.match_state.is_none());
+        assert!(r.to_room_info().match_info.is_none());
+    }
+
+    fn test_card(name: &str, set_code: &str, number: &str) -> DeckCard {
+        let mut card = DeckCard::default();
+        card.identity.name = name.to_string();
+        card.identity.set_code = set_code.to_string();
+        card.identity.card_number = number.to_string();
+        card
+    }
+
+    fn test_deck(main: Vec<DeckCard>, sideboard: Vec<DeckCard>) -> Deck {
+        Deck {
+            name: "test".to_string(),
+            cards: main,
+            sideboard,
+            ..Deck::default()
+        }
+    }
+
+    fn bo3_room_with_decks() -> Room {
+        let mut r = room(true);
+        r.best_of = Some(3);
+        r.add_player("alice".into(), "alice".into(), false, None)
+            .unwrap();
+        r.add_player("bob".into(), "bob".into(), false, None)
+            .unwrap();
+        let alice_deck = test_deck(
+            vec![test_card("Bolt", "AAA", "1"), test_card("Bolt", "AAA", "1")],
+            vec![test_card("Charm", "AAA", "2")],
+        );
+        r.set_deck_selection("alice", "a".into(), alice_deck, None, None, None)
+            .unwrap();
+        r.set_deck_selection(
+            "bob",
+            "b".into(),
+            test_deck(vec![test_card("Bear", "BBB", "1")], vec![]),
+            None,
+            None,
+            None,
+        )
+        .unwrap();
+        r.begin_match_if_configured(&["alice".to_string(), "bob".to_string()]);
+        r
+    }
+
+    #[test]
+    fn sideboard_rearrangement_of_registered_cards_is_accepted() {
+        let mut r = bo3_room_with_decks();
+        assert!(!r.sideboard_validation_active());
+        r.record_match_game(Some("bob"));
+        assert!(r.sideboard_validation_active());
+        // Swap one Bolt out for the Charm: same 75-card multiset.
+        let swapped = test_deck(
+            vec![test_card("Bolt", "AAA", "1"), test_card("Charm", "AAA", "2")],
+            vec![test_card("Bolt", "AAA", "1")],
+        );
+        assert!(r.validate_sideboard_change("alice", &swapped).is_ok());
+        // No change at all is fine too.
+        let unchanged = test_deck(
+            vec![test_card("Bolt", "AAA", "1"), test_card("Bolt", "AAA", "1")],
+            vec![test_card("Charm", "AAA", "2")],
+        );
+        assert!(r.validate_sideboard_change("alice", &unchanged).is_ok());
+    }
+
+    #[test]
+    fn sideboard_change_with_unregistered_cards_is_rejected() {
+        let mut r = bo3_room_with_decks();
+        r.record_match_game(Some("bob"));
+        // A card that was never registered.
+        let added = test_deck(
+            vec![test_card("Bolt", "AAA", "1"), test_card("Counterspell", "AAA", "9")],
+            vec![test_card("Charm", "AAA", "2")],
+        );
+        assert!(r.validate_sideboard_change("alice", &added).is_err());
+        // Same name, different printing.
+        let reprint = test_deck(
+            vec![test_card("Bolt", "ZZZ", "99"), test_card("Bolt", "AAA", "1")],
+            vec![test_card("Charm", "AAA", "2")],
+        );
+        assert!(r.validate_sideboard_change("alice", &reprint).is_err());
+        // Dropping a card entirely.
+        let shrunk = test_deck(vec![test_card("Bolt", "AAA", "1")], vec![]);
+        assert!(r.validate_sideboard_change("alice", &shrunk).is_err());
+        // Unknown seat.
+        assert!(r.validate_sideboard_change("carol", &shrunk).is_err());
+    }
+
+    #[test]
+    fn clear_match_drops_registered_decks() {
+        let mut r = bo3_room_with_decks();
+        assert!(!r.match_registered_decks.is_empty());
+        r.clear_match();
+        assert!(r.match_state.is_none());
+        assert!(r.match_registered_decks.is_empty());
+        assert!(!r.sideboard_validation_active());
     }
 }

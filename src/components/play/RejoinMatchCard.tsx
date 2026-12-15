@@ -21,6 +21,8 @@ import {
 import { ROUTES } from "@/lib/constants";
 import { usePreferencesStore } from "@/stores/usePreferencesStore";
 import { useServerStore } from "@/stores/useServerStore";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface RejoinMatchCardProps {
   session: ActiveGameSession;
   onAbandoned: () => void;
@@ -88,7 +90,7 @@ export function RejoinMatchCard({ session, onAbandoned }: RejoinMatchCardProps) 
       endActiveGameSessionAbandonment();
       setAbandoning(false);
       setAbandonFailed(true);
-      toast.error(`Couldn't reach the previous match relay.`);
+      toast.error(i18n._(msg`Couldn't reach the previous match relay.`));
     }
   }
   return (
@@ -98,11 +100,11 @@ export function RejoinMatchCard({ session, onAbandoned }: RejoinMatchCardProps) 
           <Swords className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="font-medium">Match in progress</p>
+          <p className="font-medium">{i18n._(msg`Match in progress`)}</p>
           <p className="break-words text-ui-body text-muted-foreground">
             {currentRoom?.room_id === session.roomId
-              ? `You're still seated at ${currentRoom.room_name}.`
-              : `You're still seated in an online match.`}
+              ? i18n._(msg`You're still seated at ${currentRoom.room_name}.`)
+              : i18n._(msg`You're still seated in an online match.`)}
           </p>
         </div>
         <div className="flex flex-wrap shrink-0 items-center gap-2">
@@ -117,7 +119,7 @@ export function RejoinMatchCard({ session, onAbandoned }: RejoinMatchCardProps) 
             }}
           >
             <X className="h-3.5 w-3.5" />
-            Abandon match
+            {i18n._(msg`Abandon match`)}
           </Button>
           <Button
             variant="primary"
@@ -127,7 +129,7 @@ export function RejoinMatchCard({ session, onAbandoned }: RejoinMatchCardProps) 
             onClick={() => navigate(ROUTES.LOBBY)}
           >
             <Swords className="h-3.5 w-3.5" />
-            Rejoin
+            {i18n._(msg`Rejoin`)}
           </Button>
         </div>
       </section>
@@ -140,11 +142,11 @@ export function RejoinMatchCard({ session, onAbandoned }: RejoinMatchCardProps) 
       >
         <DialogContent className="max-w-sm overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>Abandon match?</DialogTitle>
+            <DialogTitle>{i18n._(msg`Abandon match?`)}</DialogTitle>
             <DialogDescription>
               {abandonFailed
-                ? `The relay could not be reached. You can remove this match from this device, but your seat may remain until the relay times it out.`
-                : `You will leave your seat and will not be able to rejoin this match.`}
+                ? i18n._(msg`The relay could not be reached. You can remove this match from this device, but your seat may remain until the relay times it out.`)
+                : i18n._(msg`You will leave your seat and will not be able to rejoin this match.`)}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2">
@@ -154,7 +156,7 @@ export function RejoinMatchCard({ session, onAbandoned }: RejoinMatchCardProps) 
               disabled={abandoning}
               onClick={() => setConfirmAbandon(false)}
             >
-              Keep playing
+              {i18n._(msg`Keep playing`)}
             </Button>
             <Button
               variant="destructive"
@@ -167,10 +169,10 @@ export function RejoinMatchCard({ session, onAbandoned }: RejoinMatchCardProps) 
             >
               {abandoning && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               {abandoning
-                ? `Abandoning\u2026`
+                ? i18n._(msg`Abandoning…`)
                 : abandonFailed
-                  ? `Remove from this device`
-                  : `Abandon match`}
+                  ? i18n._(msg`Remove from this device`)
+                  : i18n._(msg`Abandon match`)}
             </Button>
           </DialogFooter>
         </DialogContent>

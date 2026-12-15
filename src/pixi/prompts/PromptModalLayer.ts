@@ -79,6 +79,8 @@ import {
   PromptLayerBase,
 } from "./PromptLayerBase";
 import { promptCardSections } from "./promptCardSections";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 const CHOICE_MODAL_WIDTH = 560;
 const CARD_PROMPT_MIN_WIDTH = 360;
@@ -132,7 +134,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
           canRepeat: false,
         }));
         this.renderSelection(
-          { title: "Choose who plays first", targets: [] },
+          { title: i18n._(msg`Choose who plays first`), targets: [] },
           options,
           1,
           1,
@@ -403,7 +405,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
       });
       minimize.on("pointertap", () => this.spec!.onHideModal());
       minimize.accessible = true;
-      minimize.accessibleTitle = "Hide prompt to inspect battlefield";
+      minimize.accessibleTitle = i18n._(msg`Hide prompt to inspect battlefield`);
       minimize.tabIndex = 0;
       const minimizeInset = Math.max(22, 12 + getUiControlFloor() / 2);
       minimize.position.set(width - minimizeInset, minimizeInset);
@@ -818,7 +820,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
         availableWidth,
         state.bodyTop - CHOICE_SEARCH_HEIGHT,
         visibleOptions.length,
-        "Search choices",
+        i18n._(msg`Search choices`),
         compactSelection,
         PANEL_PADDING,
       );
@@ -826,7 +828,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
 
     if (visibleOptions.length === 0) {
       const empty = promptText(
-        "No choices match your search",
+        i18n._(msg`No choices match your search`),
         compactSelection ? 14 : 12,
         this.theme.appTheme.muted,
         { width: availableWidth, align: "center" },
@@ -1035,7 +1037,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
       canConfirm ? this.successForeground : this.theme.appTheme["muted-foreground"],
       { weight: "600", width: Math.max(1, availableWidth - confirmWidth - 12) },
     );
-    const confirmLabel = minTotal === 0 && selectedTotal === 0 ? "SKIP" : "CONFIRM";
+    const confirmLabel = minTotal === 0 && selectedTotal === 0 ? i18n._(msg`SKIP`) : i18n._(msg`CONFIRM`);
     const confirm = this.makeButton(
       confirmLabel,
       () => {
@@ -1183,7 +1185,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
           this.choiceSearchInput?.focus({ preventScroll: true });
         },
         {
-          title: "Clear filter",
+          title: i18n._(msg`Clear filter`),
           icon: "lucide-x",
           outline: true,
           compact: true,
@@ -1295,7 +1297,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
         width - PANEL_PADDING * 2,
         state.bodyTop,
         visibleCount,
-        "Search cards by name",
+        i18n._(msg`Search cards by name`),
         horizontalScroll,
         PANEL_PADDING,
       );
@@ -1306,7 +1308,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     const startY = 4;
     if (showFilter && visibleCount === 0) {
       const empty = promptText(
-        "No cards match your search",
+        i18n._(msg`No cards match your search`),
         12,
         this.theme.appTheme["muted-foreground"],
         { width: width - PANEL_PADDING * 2, align: "center" },
@@ -1505,7 +1507,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     );
     status.position.set(0, 10);
     footer.addChild(status);
-    const label = reveal ? "CONTINUE" : chosen.length === 0 && min === 0 ? "SKIP" : "CONFIRM";
+    const label = reveal ? i18n._(msg`CONTINUE`) : chosen.length === 0 && min === 0 ? i18n._(msg`SKIP`) : i18n._(msg`CONFIRM`);
     const confirm = this.makeButton(
       label,
       () => {
@@ -1517,7 +1519,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     confirm.position.set(width - PANEL_PADDING * 2 - confirm.buttonWidth, 0);
     footer.addChild(confirm);
     if (compactScrollRow && compactScrollOverflow && this.spec?.action.onBrowseRevealGrid) {
-      const grid = this.makeButton("GRID", () => this.spec!.action.onBrowseRevealGrid?.(), {
+      const grid = this.makeButton(i18n._(msg`GRID`), () => this.spec!.action.onBrowseRevealGrid?.(), {
         width: 96,
       });
       grid.position.set(confirm.x - grid.buttonWidth - 8, 0);
@@ -1571,11 +1573,11 @@ export abstract class PromptModalLayer extends PromptLayerBase {
       disabled ? ", unavailable" : ""
     }`;
     tile.accessibleHint = disabled
-      ? "This card is not currently available"
+      ? i18n._(msg`This card is not currently available`)
       : onPress
         ? selected
-          ? "Activate to deselect this card"
-          : "Activate to select this card"
+          ? i18n._(msg`Activate to deselect this card`)
+          : i18n._(msg`Activate to select this card`)
         : "Focus or hover, then change view or flip face";
     tile.tabIndex = disabled ? -1 : 0;
     const sprite = new CardSprite(card, "hand");
@@ -1650,8 +1652,8 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     tile.accessible = !disabled;
     tile.accessibleTitle = `${card.identity.name}${selected ? ", selected" : ""}`;
     tile.accessibleHint = selected
-      ? "Activate to deselect this card"
-      : "Activate to select this card";
+      ? i18n._(msg`Activate to deselect this card`)
+      : i18n._(msg`Activate to select this card`);
     tile.tabIndex = disabled ? -1 : 0;
     const sprite = new CardSprite(card, "zone");
     const state = this.promptCardState(card);
@@ -1798,7 +1800,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
       });
       colorText.position.set(54, 13);
       const stateText = promptText(
-        selected ? `${count} selected` : "Not selected",
+        selected ? i18n._(msg`${count} selected`) : i18n._(msg`Not selected`),
         10,
         selected ? colorValue : this.theme.appTheme["muted-foreground"],
         { weight: "600" },
@@ -1878,7 +1880,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
       }
     }
     const status = promptText(
-      ready ? "Ready" : `${amount - total} left`,
+      ready ? i18n._(msg`Ready`) : i18n._(msg`${amount - total} left`),
       11,
       ready ? this.successForeground : this.theme.appTheme["muted-foreground"],
       { weight: "600" },
@@ -1886,7 +1888,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     status.position.set(previewX + (previewX > 0 ? 4 : 0), 11);
     footer.addChild(status);
     const confirm = this.makeButton(
-      "CONFIRM",
+      i18n._(msg`CONFIRM`),
       () => {
         const chosenColors: Record<string, number> = {};
         for (const [color, count] of this.counts) {
@@ -1952,7 +1954,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
       availableWidth - edgeWidth * 2 - stepWidth * 2 - controlGap * 4,
     );
     let x = 0;
-    const minimum = this.makeButton("MIN", () => setValue(min), {
+    const minimum = this.makeButton(i18n._(msg`MIN`), () => setValue(min), {
       title: `Set to minimum ${min}`,
       outline: true,
       width: edgeWidth,
@@ -1963,7 +1965,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     x += edgeWidth + controlGap;
 
     const decrease = this.makeButton("", () => setValue((isValid ? parsedValue : min) - 1), {
-      title: "Decrease value",
+      title: i18n._(msg`Decrease value`),
       icon: "lucide-minus",
       iconSize: 20,
       outline: true,
@@ -2020,7 +2022,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     x += valueWidth + controlGap;
 
     const increase = this.makeButton("", () => setValue((isValid ? parsedValue : min) + 1), {
-      title: "Increase value",
+      title: i18n._(msg`Increase value`),
       icon: "lucide-plus",
       iconSize: 20,
       outline: true,
@@ -2032,7 +2034,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     body.addChild(increase);
     x += stepWidth + controlGap;
 
-    const maximum = this.makeButton("MAX", () => setValue(max), {
+    const maximum = this.makeButton(i18n._(msg`MAX`), () => setValue(max), {
       title: `Set to maximum ${max}`,
       outline: true,
       width: edgeWidth,
@@ -2055,7 +2057,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     rangeText.position.set(0, 11);
     footer.addChild(rangeText);
     const confirm = this.makeButton(
-      "CONFIRM",
+      i18n._(msg`CONFIRM`),
       () => this.spec!.respond({ type: "numberDecision", chosenNumber: parsedValue }),
       { disabled: !isValid, width: 126 },
     );
@@ -2111,7 +2113,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     body.addChild(instruction);
     body.sortableChildren = true;
 
-    const orderLabel = promptText("RESOLUTION ORDER", 11, this.theme.appTheme["muted-foreground"], {
+    const orderLabel = promptText(i18n._(msg`RESOLUTION ORDER`), 11, this.theme.appTheme["muted-foreground"], {
       weight: "700",
     });
     orderLabel.position.set(CARD_TILE_EDGE_INSET, instruction.y + instruction.height + 8);
@@ -2193,7 +2195,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
         this.rebuild();
       };
       const previous = this.makeButton("", () => move(-1), {
-        title: "Move earlier",
+        title: i18n._(msg`Move earlier`),
         icon: "lucide-chevron-left",
         outline: true,
         compact: true,
@@ -2207,7 +2209,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
         hoverBorderAlpha: 1,
       });
       const next = this.makeButton("", () => move(1), {
-        title: "Move later",
+        title: i18n._(msg`Move later`),
         icon: "lucide-chevron-right",
         outline: true,
         compact: true,
@@ -2269,7 +2271,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     });
 
     const confirm = this.makeButton(
-      "CONFIRM ORDER",
+      i18n._(msg`CONFIRM ORDER`),
       () => this.spec!.respond({ type: "reorderDecision", orderedIds: [...this.order] }),
       { width: 150 },
     );
@@ -2540,7 +2542,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     });
     body.sortableChildren = true;
     const byId = new Map(cards.map((card) => [card.id, card]));
-    const poolLabel = promptText("CARDS TO PLACE", 11, this.theme.appTheme["muted-foreground"], {
+    const poolLabel = promptText(i18n._(msg`CARDS TO PLACE`), 11, this.theme.appTheme["muted-foreground"], {
       weight: "700",
     });
     poolLabel.position.set(0, 2);
@@ -2779,7 +2781,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     status.position.set(0, 3);
     footer.addChild(status);
     const confirm = this.makeButton(
-      "CONFIRM",
+      i18n._(msg`CONFIRM`),
       () => {
         this.spec!.respond({
           type: "scryDecision",
@@ -2991,15 +2993,15 @@ export abstract class PromptModalLayer extends PromptLayerBase {
   protected scryDestinationLabel(destination: ScryDestination): string {
     switch (destination) {
       case "libraryTop":
-        return "TOP OF LIBRARY";
+        return i18n._(msg`TOP OF LIBRARY`);
       case "libraryBottom":
-        return "BOTTOM OF LIBRARY";
+        return i18n._(msg`BOTTOM OF LIBRARY`);
       case "graveyard":
-        return "GRAVEYARD";
+        return i18n._(msg`GRAVEYARD`);
       case "exile":
-        return "EXILE";
+        return i18n._(msg`EXILE`);
       case "hand":
-        return "HAND";
+        return i18n._(msg`HAND`);
     }
   }
 
@@ -3054,15 +3056,15 @@ export abstract class PromptModalLayer extends PromptLayerBase {
   protected scryDestinationHint(destination: ScryDestination): string {
     switch (destination) {
       case "libraryTop":
-        return "Put on top";
+        return i18n._(msg`Put on top`);
       case "libraryBottom":
-        return "Send to bottom";
+        return i18n._(msg`Send to bottom`);
       case "graveyard":
-        return "To graveyard";
+        return i18n._(msg`To graveyard`);
       case "exile":
-        return "Exile";
+        return i18n._(msg`Exile`);
       case "hand":
-        return "To hand";
+        return i18n._(msg`To hand`);
     }
   }
   protected renderDamageOrder(): void {
@@ -3087,7 +3089,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
             intent: "damage" as const,
           }));
     const presentation: PromptPresentation = {
-      title: "Order Combat Damage",
+      title: i18n._(msg`Order Combat Damage`),
       description: `${damageOrder.attackerName} is blocked by ${damageOrder.blockerCards.length} creatures. Choose which blocker receives damage first.`,
       targets,
     };
@@ -3117,9 +3119,9 @@ export abstract class PromptModalLayer extends PromptLayerBase {
       });
     const progressText = promptText(
       complete
-        ? "Order complete"
+        ? i18n._(msg`Order complete`)
         : selectedCount === 0
-          ? "Choose the first blocker"
+          ? i18n._(msg`Choose the first blocker`)
           : `Choose blocker ${selectedCount + 1} of ${damageOrder.blockerCards.length}`,
       12,
       complete ? this.successForeground : this.theme.appTheme.foreground,
@@ -3201,7 +3203,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
       );
       stats.position.set(50, label.y + label.height + 4);
       const state = promptText(
-        selected ? `ORDER ${index + 1}` : "SELECT",
+        selected ? i18n._(msg`ORDER ${index + 1}`) : i18n._(msg`SELECT`),
         10,
         selected ? this.theme.gameTheme.cardSelection : this.theme.appTheme["muted-foreground"],
         { weight: "700", letterSpacing: 0.7, role: "label" },
@@ -3237,7 +3239,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
       y += rowHeight + 8;
     }
 
-    const auto = this.makeButton("AUTO", damageOrder.onAuto, {
+    const auto = this.makeButton(i18n._(msg`AUTO`), damageOrder.onAuto, {
       outline: true,
       disabled: this.spec!.action.isWaitingForResponse,
     });
@@ -3245,14 +3247,14 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     auto.position.set(footerLeft, 0);
     footer.addChild(auto);
     if (selectedCount > 0) {
-      const undo = this.makeButton("UNDO", damageOrder.onUndo, {
+      const undo = this.makeButton(i18n._(msg`UNDO`), damageOrder.onUndo, {
         outline: true,
         disabled: this.spec!.action.isWaitingForResponse,
       });
       undo.position.set(footerLeft + auto.buttonWidth + 8, 0);
       footer.addChild(undo);
     }
-    const confirm = this.makeButton("CONFIRM ORDER", damageOrder.onConfirm, {
+    const confirm = this.makeButton(i18n._(msg`CONFIRM ORDER`), damageOrder.onConfirm, {
       disabled: this.spec!.action.isWaitingForResponse || !complete,
       icon: "lucide-swords",
       width: 156,
@@ -3279,7 +3281,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
         : []),
     ];
     const presentation: PromptPresentation = {
-      title: "Assign Combat Damage",
+      title: i18n._(msg`Assign Combat Damage`),
       description: attacker
         ? `${attacker.identity.name} assigns ${input.totalDamage} combat damage.`
         : undefined,
@@ -3523,7 +3525,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     const legal = remaining === 0 && this.damageAssignmentLegal(input);
     const confirmDisabled = waiting || !legal;
     const confirm = this.makeButton(
-      "ASSIGN DAMAGE",
+      i18n._(msg`ASSIGN DAMAGE`),
       () =>
         this.spec!.respond({
           type: "combatDamageAssignmentDecision",
@@ -3537,13 +3539,13 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     confirm.alpha = confirmDisabled ? 0.56 : 1;
     confirm.position.set(availableWidth - confirm.buttonWidth, 0);
     const auto = this.makeButton(
-      "AUTO",
+      i18n._(msg`AUTO`),
       () => {
         this.autoAssignDamage(input, assignees);
         this.rebuild();
       },
       {
-        title: "Automatically distribute combat damage",
+        title: i18n._(msg`Automatically distribute combat damage`),
         icon: "lucide-wand-sparkles",
         outline: true,
         disabled: waiting,
@@ -3661,9 +3663,9 @@ export abstract class PromptModalLayer extends PromptLayerBase {
       ];
     });
     this.renderRollResults(
-      { ...presentation, title: `${presentation.title || "Dice roll"} · d${sides}` },
+      { ...presentation, title: `${presentation.title || i18n._(msg`Dice roll`)} · d${sides}` },
       entries,
-      "Dice roll",
+      i18n._(msg`Dice roll`),
       () => this.spec!.respond({ type: "diceRolledAcknowledged" }),
     );
   }
@@ -3736,7 +3738,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     const labelHeight = Math.max(0, ...labels.map((label) => label?.height ?? 0));
     const winnerLabel = winner ? (winner.label ?? String(winner.value)) : null;
     const resultLabel = winner
-      ? promptText("RESULT", 9, this.rollPlayerColor(winner.playerId), {
+      ? promptText(i18n._(msg`RESULT`), 9, this.rollPlayerColor(winner.playerId), {
           weight: "700",
           letterSpacing: 0.8,
         })
@@ -3840,7 +3842,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
       this.rollHighlightLabel = winnerLabel;
       body.addChild(resultLabel, winnerText);
     }
-    const confirm = this.makeButton("CONTINUE", onConfirm, {
+    const confirm = this.makeButton(i18n._(msg`CONTINUE`), onConfirm, {
       disabled: !this.rollSettled,
       width: 120,
     });

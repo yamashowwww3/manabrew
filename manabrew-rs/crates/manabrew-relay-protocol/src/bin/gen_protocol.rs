@@ -17,7 +17,7 @@ use manabrew_protocol::transport::{
 };
 use manabrew_relay_protocol::directory::Listings;
 use manabrew_relay_protocol::{
-    QueueBracketCount, QueuedDeck, RematchInfo, ResumeRoomRequest, PROTOCOL_VERSION,
+    MatchInfo, QueueBracketCount, QueuedDeck, RematchInfo, ResumeRoomRequest, PROTOCOL_VERSION,
 };
 use ts_rs::TS;
 
@@ -68,6 +68,7 @@ fn main() {
     QueuedDeck::export_all_to(&out).expect("export QueuedDeck");
     QueueBracketCount::export_all_to(&out).expect("export QueueBracketCount");
     RematchInfo::export_all_to(&out).expect("export RematchInfo");
+    MatchInfo::export_all_to(&out).expect("export MatchInfo");
     Listings::export_all_to(&out).expect("export Listings");
 
     let prompts_dir = out.join("prompts");

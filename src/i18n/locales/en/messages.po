@@ -159,3 +159,3368 @@ msgstr "Unlocked"
 #: src/components/game/RulesPreviewAccessibility.tsx:143
 msgid "Unsolved · inactive"
 msgstr "Unsolved · inactive"
+
+msgid "Singleplayer"
+msgstr "Singleplayer"
+
+msgid "Multiplayer"
+msgstr "Multiplayer"
+
+msgid "Choose your decks and play against the AI at your own pace."
+msgstr "Choose your decks and play against the AI at your own pace."
+
+msgid "Join an open table or create a room for your group."
+msgstr "Join an open table or create a room for your group."
+
+msgid "Ready to play?"
+msgstr "Ready to play?"
+
+msgid "Start a match your way, or open a deck from your collection."
+msgstr "Start a match your way, or open a deck from your collection."
+
+msgid "Play modes"
+msgstr "Play modes"
+
+msgid "Explore community decks"
+msgstr "Explore community decks"
+
+msgid "Browse complete decklists, discover popular builds, and save a version to your collection."
+msgstr "Browse complete decklists, discover popular builds, and save a version to your collection."
+
+msgid "{openTables} tables open"
+msgstr "{openTables} tables open"
+
+msgid "{openTables} table open"
+msgstr "{openTables} table open"
+
+msgid "{0} online"
+msgstr "{0} online"
+
+msgid "{searching} finding a match"
+msgstr "{searching} finding a match"
+
+msgid "Guest profile"
+msgstr "Guest profile"
+
+msgid "Dismiss"
+msgstr "Dismiss"
+
+msgid "Create a free account to claim your name and keep your decks on every device."
+msgstr "Create a free account to claim your name and keep your decks on every device."
+
+msgid "Other players see this name at the table."
+msgstr "Other players see this name at the table."
+
+msgid "Create account"
+msgstr "Create account"
+
+msgid "Change name"
+msgstr "Change name"
+
+msgid "You are playing as {0}."
+msgstr "You are playing as {0}."
+
+msgid "Card Search"
+msgstr "Card Search"
+
+msgid "Study a set for draft or prerelease. Explore cards, printings, and rulings."
+msgstr "Study a set for draft or prerelease. Explore cards, printings, and rulings."
+
+msgid "Life Tracker"
+msgstr "Life Tracker"
+
+msgid "Life, poison, and commander damage for paper nights."
+msgstr "Life, poison, and commander damage for paper nights."
+
+msgid "My Collection"
+msgstr "My Collection"
+
+msgid "Track the cards you own and import or export your collection."
+msgstr "Track the cards you own and import or export your collection."
+
+msgid "More ways to play and tools"
+msgstr "More ways to play and tools"
+
+msgid "Utilities"
+msgstr "Utilities"
+
+msgid "Preferences"
+msgstr "Preferences"
+
+msgid "About Manabrew"
+msgstr "About Manabrew"
+
+msgid "Design System"
+msgstr "Design System"
+
+msgid "Website"
+msgstr "Website"
+
+msgid "My Decks"
+msgstr "My Decks"
+
+msgid "My decks"
+msgstr "My decks"
+
+msgid "Build / Import"
+msgstr "Build / Import"
+
+msgid "View All"
+msgstr "View All"
+
+msgid "Retry"
+msgstr "Retry"
+
+msgid "Your first deck is waiting to be brewed."
+msgstr "Your first deck is waiting to be brewed."
+
+msgid "Build from scratch, import a decklist, or start with a preset below."
+msgstr "Build from scratch, import a decklist, or start with a preset below."
+
+msgid "Last played"
+msgstr "Last played"
+
+msgid "Preset copy"
+msgstr "Preset copy"
+
+msgid "Preset decks"
+msgstr "Preset decks"
+
+msgid "Loading…"
+msgstr "Loading…"
+
+msgid "Official preset"
+msgstr "Official preset"
+
+msgid "No preset decks are available."
+msgstr "No preset decks are available."
+
+msgid "Loading preset decks…"
+msgstr "Loading preset decks…"
+
+msgid "Community decks"
+msgstr "Community decks"
+
+msgid "No Community decks are available."
+msgstr "No Community decks are available."
+
+msgid "Scroll {label} left"
+msgstr "Scroll {label} left"
+
+msgid "Scroll {label} right"
+msgstr "Scroll {label} right"
+
+msgid "Loading deck"
+msgstr "Loading deck"
+
+msgid "Deck not found"
+msgstr "Deck not found"
+
+msgid "This saved deck may have been renamed or removed."
+msgstr "This saved deck may have been renamed or removed."
+
+msgid "Back to Play"
+msgstr "Back to Play"
+
+msgid "{cardCount} cards"
+msgstr "{cardCount} cards"
+
+msgid "Edit Deck"
+msgstr "Edit Deck"
+
+msgid "Match in progress"
+msgstr "Match in progress"
+
+msgid "You're still seated at {0}."
+msgstr "You're still seated at {0}."
+
+msgid "You're still seated in an online match."
+msgstr "You're still seated in an online match."
+
+msgid "Abandon match"
+msgstr "Abandon match"
+
+msgid "Rejoin"
+msgstr "Rejoin"
+
+msgid "Abandon match?"
+msgstr "Abandon match?"
+
+msgid "The relay could not be reached. You can remove this match from this device, but your seat may remain until the relay times it out."
+msgstr "The relay could not be reached. You can remove this match from this device, but your seat may remain until the relay times it out."
+
+msgid "You will leave your seat and will not be able to rejoin this match."
+msgstr "You will leave your seat and will not be able to rejoin this match."
+
+msgid "Keep playing"
+msgstr "Keep playing"
+
+msgid "Abandoning…"
+msgstr "Abandoning…"
+
+msgid "Remove from this device"
+msgstr "Remove from this device"
+
+msgid "Couldn't reach the previous match relay."
+msgstr "Couldn't reach the previous match relay."
+
+msgid "Language"
+msgstr "Language"
+
+msgid "Changes menus and card printings when a translation is available."
+msgstr "Changes menus and card printings when a translation is available."
+
+msgid "Application language"
+msgstr "Application language"
+
+msgid "Use system language"
+msgstr "Use system language"
+
+msgid "Currently using {0}"
+msgstr "Currently using {0}"
+
+msgid "Username"
+msgstr "Username"
+
+msgid "Username updated"
+msgstr "Username updated"
+
+msgid "That name is already claimed. Pick another."
+msgstr "That name is already claimed. Pick another."
+
+msgid "Could not update username"
+msgstr "Could not update username"
+
+msgid "Saving…"
+msgstr "Saving…"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "Playing as a guest."
+msgstr "Playing as a guest."
+
+msgid "Sync your decks on every device"
+msgstr "Sync your decks on every device"
+
+msgid "An account keeps your decks and Community publications yours wherever you play. Playing never requires one."
+msgstr "An account keeps your decks and Community publications yours wherever you play. Playing never requires one."
+
+msgid "Sign in"
+msgstr "Sign in"
+
+msgid "Change handle"
+msgstr "Change handle"
+
+msgid "Member since {memberSince}"
+msgstr "Member since {memberSince}"
+
+msgid "This handle was generated for you — pick your own."
+msgstr "This handle was generated for you — pick your own."
+
+msgid "Default Playmat"
+msgstr "Default Playmat"
+
+msgid "Used in games when the deck you're playing has no custom playmat of its own."
+msgstr "Used in games when the deck you're playing has no custom playmat of its own."
+
+msgid "Remove playmat"
+msgstr "Remove playmat"
+
+msgid "Battlefield Zone Column Order"
+msgstr "Battlefield Zone Column Order"
+
+msgid "Controls placement of Library / Graveyard / Exile in the in-field zone column."
+msgstr "Controls placement of Library / Graveyard / Exile in the in-field zone column."
+
+msgid "Card Size"
+msgstr "Card Size"
+
+msgid "Scales cards on every battlefield and your hand fan. 100% is the largest board with three rows; 150% fills each battlefield with two rows of bigger cards."
+msgstr "Scales cards on every battlefield and your hand fan. 100% is the largest board with three rows; 150% fills each battlefield with two rows of bigger cards."
+
+msgid "Hand Ordering"
+msgstr "Hand Ordering"
+
+msgid "Drag cards sideways for a custom order, or keep every hand sorted automatically by color or mana value."
+msgstr "Drag cards sideways for a custom order, or keep every hand sorted automatically by color or mana value."
+
+msgid "Battlefield Layout"
+msgstr "Battlefield Layout"
+
+msgid "\"Free placement\" lets you drag cards anywhere. \"Auto-arrange\" keeps the battlefield tidy in rows (creatures, then others, then lands) and ignores manual placement."
+msgstr "\"Free placement\" lets you drag cards anywhere. \"Auto-arrange\" keeps the battlefield tidy in rows (creatures, then others, then lands) and ignores manual placement."
+
+msgid "Zone Piles"
+msgstr "Zone Piles"
+
+msgid "\"Locked\" keeps the deck, graveyard, exile, and command piles fixed on the battlefield so a drag can't move them. Tapping to open still works."
+msgstr "\"Locked\" keeps the deck, graveyard, exile, and command piles fixed on the battlefield so a drag can't move them. Tapping to open still works."
+
+msgid "Usage Analytics"
+msgstr "Usage Analytics"
+
+msgid "Sends which screens you open and how many clicks it takes to reach your first game, under a pseudonymous ID. No deck contents, text or click positions. Browsers with Global Privacy Control never send it."
+msgstr "Sends which screens you open and how many clicks it takes to reach your first game, under a pseudonymous ID. No deck contents, text or click positions. Browsers with Global Privacy Control never send it."
+
+msgid "Battlefield Card Style"
+msgstr "Battlefield Card Style"
+
+msgid "Manabrew shows a composed card with current game information. Realistic shows the printed scan. Art-forward uses artwork with compact labels. This setting only affects battlefield cards."
+msgstr "Manabrew shows a composed card with current game information. Realistic shows the printed scan. Art-forward uses artwork with compact labels. This setting only affects battlefield cards."
+
+msgid "In-game Animations"
+msgstr "In-game Animations"
+
+msgid "Decorative board effects — creature entrance stomp + dust, stat and damage pops, glow pulses. Turn these off to save performance on weaker hardware; the board still works (cards move, state indicators and damage numbers stay)."
+msgstr "Decorative board effects — creature entrance stomp + dust, stat and damage pops, glow pulses. Turn these off to save performance on weaker hardware; the board still works (cards move, state indicators and damage numbers stay)."
+
+msgid "Preload Card Images"
+msgstr "Preload Card Images"
+
+msgid "Loads every card image of every deck before the game starts, so cards never appear blank mid-game. On a slow connection, it might be worth turning this off."
+msgstr "Loads every card image of every deck before the game starts, so cards never appear blank mid-game. On a slow connection, it might be worth turning this off."
+
+msgid "Ironsmith engine (experimental)"
+msgstr "Ironsmith engine (experimental)"
+
+msgid "Adds the experimental Ironsmith trusted engine as a Create Room option. Card support is partial and games may be rough — off by default. Leave this off unless you're testing Ironsmith."
+msgstr "Adds the experimental Ironsmith trusted engine as a Create Room option. Card support is partial and games may be rough — off by default. Leave this off unless you're testing Ironsmith."
+
+msgid "AI opponent"
+msgstr "AI opponent"
+
+msgid "Choose who pilots computer opponents in Forge games. ManaBot is fast. Forge bot makes stronger decisions, but can take 10+ seconds per bot on large Commander boards."
+msgstr "Choose who pilots computer opponents in Forge games. ManaBot is fast. Forge bot makes stronger decisions, but can take 10+ seconds per bot on large Commander boards."
+
+msgid "Opponent layout"
+msgstr "Opponent layout"
+
+msgid "Focus on one opponent, or keep every opponent field equally visible."
+msgstr "Focus on one opponent, or keep every opponent field equally visible."
+
+msgid "Peer to Peer"
+msgstr "Peer to Peer"
+
+msgid "Skip manabrew servers and connect directly to the other players at the table. This shares your IP address with the people you play with, and only activates if every player in the game has it enabled."
+msgstr "Skip manabrew servers and connect directly to the other players at the table. This shares your IP address with the people you play with, and only activates if every player in the game has it enabled."
+
+msgid "Hand Card Style"
+msgstr "Hand Card Style"
+
+msgid "Manabrew cards show current game information. Realistic shows the printed scan. Each card can still be switched."
+msgstr "Manabrew cards show current game information. Realistic shows the printed scan. Each card can still be switched."
+
+msgid "Default Stack Card View"
+msgstr "Default Stack Card View"
+
+msgid "Choose the initial Manabrew or Realistic view for stack cards. Switching views does not flip the card's front/back face."
+msgstr "Choose the initial Manabrew or Realistic view for stack cards. Switching views does not flip the card's front/back face."
+
+msgid "Card Preview Style"
+msgstr "Card Preview Style"
+
+msgid "Manabrew shows current rules and game information. Realistic shows the printed scan. Front/back face selection stays independent."
+msgstr "Manabrew shows current rules and game information. Realistic shows the printed scan. Front/back face selection stays independent."
+
+msgid "Flash duration"
+msgstr "Flash duration"
+
+msgid "Card-play flash duration."
+msgstr "Card-play flash duration."
+
+msgid "Click to edit color value"
+msgstr "Click to edit color value"
+
+msgid "Account"
+msgstr "Account"
+
+msgid "My assets"
+msgstr "My assets"
+
+msgid "Theme"
+msgstr "Theme"
+
+msgid "Prompts"
+msgstr "Prompts"
+
+msgid "Shortcuts"
+msgstr "Shortcuts"
+
+msgid "Server"
+msgstr "Server"
+
+msgid "Cache"
+msgstr "Cache"
+
+msgid "Relay listings"
+msgstr "Relay listings"
+
+msgid "Sounds"
+msgstr "Sounds"
+
+msgid "Mute or set the volume for all app sounds."
+msgstr "Mute or set the volume for all app sounds."
+
+msgid "Settings section"
+msgstr "Settings section"
+
+msgid "Card Image Cache"
+msgstr "Card Image Cache"
+
+msgid "Clearing…"
+msgstr "Clearing…"
+
+msgid "Clear image cache & reload"
+msgstr "Clear image cache & reload"
+
+msgid "Host"
+msgstr "Host"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "Password"
+msgstr "Password"
+
+msgid "Save & Reconnect"
+msgstr "Save & Reconnect"
+
+msgid "Saved servers"
+msgstr "Saved servers"
+
+msgid "Built-in"
+msgstr "Built-in"
+
+msgid "Your servers"
+msgstr "Your servers"
+
+msgid "Remove {0}"
+msgstr "Remove {0}"
+
+msgid "Save current server…"
+msgstr "Save current server…"
+
+msgid "Connected as {0}"
+msgstr "Connected as {0}"
+
+msgid "Connecting..."
+msgstr "Connecting..."
+
+msgid "Name this server"
+msgstr "Name this server"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Saves the current host, port, and password so you can switch back later."
+msgstr "Saves the current host, port, and password so you can switch back later."
+
+msgid "Server connection settings. Saving will disconnect and reconnect with the new credentials."
+msgstr "Server connection settings. Saving will disconnect and reconnect with the new credentials."
+
+msgid "App Theme"
+msgstr "App Theme"
+
+msgid "App Theme Colors"
+msgstr "App Theme Colors"
+
+msgid "Game Theme Colors"
+msgstr "Game Theme Colors"
+
+msgid "Library"
+msgstr "Library"
+
+msgid "Graveyard"
+msgstr "Graveyard"
+
+msgid "Exile"
+msgstr "Exile"
+
+msgid "Customize playmat"
+msgstr "Customize playmat"
+
+msgid "Set playmat"
+msgstr "Set playmat"
+
+msgid "Light"
+msgstr "Light"
+
+msgid "Dark"
+msgstr "Dark"
+
+msgid "System"
+msgstr "System"
+
+msgid "Controls app theme preference."
+msgstr "Controls app theme preference."
+
+msgid "Filter colors... (e.g. primary, counter, arrow)"
+msgstr "Filter colors... (e.g. primary, counter, arrow)"
+
+msgid "Reset Colors"
+msgstr "Reset Colors"
+
+msgid " cards"
+msgstr " cards"
+
+msgid "(Not available in \"{0}\")"
+msgstr "(Not available in \"{0}\")"
+
+msgid ", assigned to {0}"
+msgstr ", assigned to {0}"
+
+msgid ", not legal"
+msgstr ", not legal"
+
+msgid ", selected"
+msgstr ", selected"
+
+msgid "100-card singleton, 25 life, Lesson sideboard"
+msgstr "100-card singleton, 25 life, Lesson sideboard"
+
+msgid "100-card singleton, 30 life, commons"
+msgstr "100-card singleton, 30 life, commons"
+
+msgid "100-card singleton, 40 life"
+msgstr "100-card singleton, 40 life"
+
+msgid "1v1 Commander, 20 life"
+msgstr "1v1 Commander, 20 life"
+
+msgid "60-card constructed, rotating sets"
+msgstr "60-card constructed, rotating sets"
+
+msgid "60-card singleton, 25 life"
+msgstr "60-card singleton, 25 life"
+
+msgid "60-card singleton, planeswalker cmdr"
+msgstr "60-card singleton, planeswalker cmdr"
+
+msgid "60-card, 8th Edition forward"
+msgstr "60-card, 8th Edition forward"
+
+msgid "60-card, Fourth Edition through Scourge"
+msgstr "60-card, Fourth Edition through Scourge"
+
+msgid "60-card, Return to Ravnica forward"
+msgstr "60-card, Return to Ravnica forward"
+
+msgid "60-card, all sets, banned list"
+msgstr "60-card, all sets, banned list"
+
+msgid "60-card, all sets, restricted list"
+msgstr "60-card, all sets, restricted list"
+
+msgid "60-card, commons only"
+msgstr "60-card, commons only"
+
+msgid "A Manabrew node hosts this table, under its own name. Anyone in the lobby can take a seat."
+msgstr "A Manabrew node hosts this table, under its own name. Anyone in the lobby can take a seat."
+
+msgid "Add a player"
+msgstr "Add a player"
+
+msgid "Add bot"
+msgstr "Add bot"
+
+msgid "Allow spectators"
+msgstr "Allow spectators"
+
+msgid "Anyone in the lobby can take a seat."
+msgstr "Anyone in the lobby can take a seat."
+
+msgid "Assigned deck"
+msgstr "Assigned deck"
+
+msgid "At a table"
+msgstr "At a table"
+
+msgid "Available"
+msgstr "Available"
+
+msgid "Bracket {0}"
+msgstr "Bracket {0}"
+
+msgid "Cancel search"
+msgstr "Cancel search"
+
+msgid "Change format"
+msgstr "Change format"
+
+msgid "Chat"
+msgstr "Chat"
+
+msgid "Checking brackets"
+msgstr "Checking brackets"
+
+msgid "Checking browser engine support…"
+msgstr "Checking browser engine support…"
+
+msgid "Choose Bot Deck"
+msgstr "Choose Bot Deck"
+
+msgid "Choose Deck"
+msgstr "Choose Deck"
+
+msgid "Choose a deck for your seat"
+msgstr "Choose a deck for your seat"
+
+msgid "Choose a deck for {name}"
+msgstr "Choose a deck for {name}"
+
+msgid "Choose a deck to fill the commander slots."
+msgstr "Choose a deck to fill the commander slots."
+
+msgid "Choose a format"
+msgstr "Choose a format"
+
+msgid "Choose deck"
+msgstr "Choose deck"
+
+msgid "Choose your deck"
+msgstr "Choose your deck"
+
+msgid "Choose your deck for the next game. Other players keep their own selections."
+msgstr "Choose your deck for the next game. Other players keep their own selections."
+
+msgid "Colorless"
+msgstr "Colorless"
+
+msgid "Community"
+msgstr "Community"
+
+msgid "Community decks are downloaded when selected."
+msgstr "Community decks are downloaded when selected."
+
+msgid "Community · {0} cards"
+msgstr "Community · {0} cards"
+
+msgid "Connect to multiplayer to open a table."
+msgstr "Connect to multiplayer to open a table."
+
+msgid "Connected"
+msgstr "Connected"
+
+msgid "Connecting…"
+msgstr "Connecting…"
+
+msgid "Copies"
+msgstr "Copies"
+
+msgid "Copy password"
+msgstr "Copy password"
+
+msgid "Could not cancel the search."
+msgstr "Could not cancel the search."
+
+msgid "Could not find queued players for your table. You can still invite friends."
+msgstr "Could not find queued players for your table. You can still invite friends."
+
+msgid "Could not update spectators."
+msgstr "Could not update spectators."
+
+msgid "Couldn't copy the password"
+msgstr "Couldn't copy the password"
+
+msgid "Couldn't create the table."
+msgstr "Couldn't create the table."
+
+msgid "Couldn't join the table."
+msgstr "Couldn't join the table."
+
+msgid "Couldn't join — try again"
+msgstr "Couldn't join — try again"
+
+msgid "Create a table"
+msgstr "Create a table"
+
+msgid "Create a table for your group."
+msgstr "Create a table for your group."
+
+msgid "Create table"
+msgstr "Create table"
+
+msgid "Creating…"
+msgstr "Creating…"
+
+msgid "Deck"
+msgstr "Deck"
+
+msgid "Deck not shared"
+msgstr "Deck not shared"
+
+msgid "Deck sections"
+msgstr "Deck sections"
+
+msgid "Disconnected"
+msgstr "Disconnected"
+
+msgid "Empty deck"
+msgstr "Empty deck"
+
+msgid "Empty seats"
+msgstr "Empty seats"
+
+msgid "Engine"
+msgstr "Engine"
+
+msgid "Enter password"
+msgstr "Enter password"
+
+msgid "Enter the password to join {0}."
+msgstr "Enter the password to join {0}."
+
+msgid "Everyone at the table needs to be ready."
+msgstr "Everyone at the table needs to be ready."
+
+msgid "Failed to change player count."
+msgstr "Failed to change player count."
+
+msgid "Failed to open sealed pool: {0}"
+msgstr "Failed to open sealed pool: {0}"
+
+msgid "Failed to spawn bot."
+msgstr "Failed to spawn bot."
+
+msgid "Failed to start draft: {0}"
+msgstr "Failed to start draft: {0}"
+
+msgid "Failed to start game: {0}"
+msgstr "Failed to start game: {0}"
+
+msgid "Failed to start sealed: {0}"
+msgstr "Failed to start sealed: {0}"
+
+msgid "Fill with bots"
+msgstr "Fill with bots"
+
+msgid "Filter decks"
+msgstr "Filter decks"
+
+msgid "Filter decks..."
+msgstr "Filter decks..."
+
+msgid "Find a game"
+msgstr "Find a game"
+
+msgid "Finding a match"
+msgstr "Finding a match"
+
+msgid "Finding a match · {brackets}"
+msgstr "Finding a match · {brackets}"
+
+msgid "Finding you a table…"
+msgstr "Finding you a table…"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Full"
+msgstr "Full"
+
+msgid "Full card support. Other players join from the lobby."
+msgstr "Full card support. Other players join from the lobby."
+
+msgid "Game in progress"
+msgstr "Game in progress"
+
+msgid "Hosted by {0}"
+msgstr "Hosted by {0}"
+
+msgid "Hosting"
+msgstr "Hosting"
+
+msgid "Hosting on your network"
+msgstr "Hosting on your network"
+
+msgid "How long the game waits for a disconnected player before it is aborted."
+msgstr "How long the game waits for a disconnected player before it is aborted."
+
+msgid "Humans only"
+msgstr "Humans only"
+
+msgid "Ignore"
+msgstr "Ignore"
+
+msgid "In game"
+msgstr "In game"
+
+msgid "Incompatible"
+msgstr "Incompatible"
+
+msgid "Invite"
+msgstr "Invite"
+
+msgid "Invite player"
+msgstr "Invite player"
+
+msgid "Invite players"
+msgstr "Invite players"
+
+msgid "Invite to your table"
+msgstr "Invite to your table"
+
+msgid "Invited"
+msgstr "Invited"
+
+msgid "Ironsmith WASM hosted by the table creator. Partial card support."
+msgstr "Ironsmith WASM hosted by the table creator. Partial card support."
+
+msgid "Ironsmith has partial card support, so some decks may not run. The host browser runs the game and sends each player only the information they can see."
+msgstr "Ironsmith has partial card support, so some decks may not run. The host browser runs the game and sends each player only the information they can see."
+
+msgid "Join"
+msgstr "Join"
+
+msgid "Join an open table or watch a game in progress."
+msgstr "Join an open table or watch a game in progress."
+
+msgid "Join table"
+msgstr "Join table"
+
+msgid "Join {0}"
+msgstr "Join {0}"
+
+msgid "Joining…"
+msgstr "Joining…"
+
+msgid "Leave table"
+msgstr "Leave table"
+
+msgid "Life"
+msgstr "Life"
+
+msgid "Loading Community decks…"
+msgstr "Loading Community decks…"
+
+msgid "Loading {0}…"
+msgstr "Loading {0}…"
+
+msgid "Max {0}"
+msgstr "Max {0}"
+
+msgid "New Game"
+msgstr "New Game"
+
+msgid "No Community decks match your search."
+msgstr "No Community decks match your search."
+
+msgid "No deck selected"
+msgstr "No deck selected"
+
+msgid "No player tables are active."
+msgstr "No player tables are active."
+
+msgid "No players match “{0}”"
+msgstr "No players match “{0}”"
+
+msgid "No players online"
+msgstr "No players online"
+
+msgid "No preset decks match your search."
+msgstr "No preset decks match your search."
+
+msgid "No saved decks match your search."
+msgstr "No saved decks match your search."
+
+msgid "No saved decks. Build one in the Deck Editor."
+msgstr "No saved decks. Build one in the Deck Editor."
+
+msgid "No tables match your search."
+msgstr "No tables match your search."
+
+msgid "Nobody is free right now"
+msgstr "Nobody is free right now"
+
+msgid "Not watchable"
+msgstr "Not watchable"
+
+msgid "Official table"
+msgstr "Official table"
+
+msgid "On your network · nearby host"
+msgstr "On your network · nearby host"
+
+msgid "On your network · {0}"
+msgstr "On your network · {0}"
+
+msgid "Open seat"
+msgstr "Open seat"
+
+msgid "Open table"
+msgstr "Open table"
+
+msgid "Opening the game table..."
+msgstr "Opening the game table..."
+
+msgid "Opponents"
+msgstr "Opponents"
+
+msgid "Packs"
+msgstr "Packs"
+
+msgid "Packs per player"
+msgstr "Packs per player"
+
+msgid "Password (optional)"
+msgstr "Password (optional)"
+
+msgid "Password copied to clipboard"
+msgstr "Password copied to clipboard"
+
+msgid "Password protected"
+msgstr "Password protected"
+
+msgid "Password-Protected Table"
+msgstr "Password-Protected Table"
+
+msgid "Password-protected table"
+msgstr "Password-protected table"
+
+msgid "People with the password can join."
+msgstr "People with the password can join."
+
+msgid "Pick a deck and battle a random AI opponent"
+msgstr "Pick a deck and battle a random AI opponent"
+
+msgid "Pick clock"
+msgstr "Pick clock"
+
+msgid "Picks per pass"
+msgstr "Picks per pass"
+
+msgid "Play"
+msgstr "Play"
+
+msgid "Play with an existing deck. To open packs, create a Limited table."
+msgstr "Play with an existing deck. To open packs, create a Limited table."
+
+msgid "Play with saved draft decks. Draft new decks in offline play."
+msgstr "Play with saved draft decks. Draft new decks in offline play."
+
+msgid "Play with saved sealed decks. Open new pools in offline play."
+msgstr "Play with saved sealed decks. Open new pools in offline play."
+
+msgid "Player's Table"
+msgstr "Player's Table"
+
+msgid "Players"
+msgstr "Players"
+
+msgid "Players & chat"
+msgstr "Players & chat"
+
+msgid "Players and chat"
+msgstr "Players and chat"
+
+msgid "Players in the lobby who aren't at a table."
+msgstr "Players in the lobby who aren't at a table."
+
+msgid "Playing"
+msgstr "Playing"
+
+msgid "Playing solo"
+msgstr "Playing solo"
+
+msgid "Playing · {modeLabel}"
+msgstr "Playing · {modeLabel}"
+
+msgid "Pre-built themed decks — always legal, great for testing mechanics."
+msgstr "Pre-built themed decks — always legal, great for testing mechanics."
+
+msgid "Preset deck"
+msgstr "Preset deck"
+
+msgid "Presets"
+msgstr "Presets"
+
+msgid "Privacy"
+msgstr "Privacy"
+
+msgid "Pull up a chair."
+msgstr "Pull up a chair."
+
+msgid "Random AI"
+msgstr "Random AI"
+
+msgid "Ready"
+msgstr "Ready"
+
+msgid "Ready up"
+msgstr "Ready up"
+
+msgid "Ready when you are"
+msgstr "Ready when you are"
+
+msgid "Ready with this deck"
+msgstr "Ready with this deck"
+
+msgid "Reconnect timeout"
+msgstr "Reconnect timeout"
+
+msgid "Refresh tables"
+msgstr "Refresh tables"
+
+msgid "Remove bot"
+msgstr "Remove bot"
+
+msgid "Remove {name}"
+msgstr "Remove {name}"
+
+msgid "Rules"
+msgstr "Rules"
+
+msgid "Search players…"
+msgstr "Search players…"
+
+msgid "Search tables"
+msgstr "Search tables"
+
+msgid "Search tables…"
+msgstr "Search tables…"
+
+msgid "Seat {0} actions"
+msgstr "Seat {0} actions"
+
+msgid "Seat {0}: open"
+msgstr "Seat {0}: open"
+
+msgid "Seat {0}: {accessibleLabel}"
+msgstr "Seat {0}: {accessibleLabel}"
+
+msgid "Seated"
+msgstr "Seated"
+
+msgid "Seats"
+msgstr "Seats"
+
+msgid "Select Deck"
+msgstr "Select Deck"
+
+msgid "Select a bot to choose its deck. Hover or tap + for seat actions."
+msgstr "Select a bot to choose its deck. Hover or tap + for seat actions."
+
+msgid "Select a format above to continue."
+msgstr "Select a format above to continue."
+
+msgid "Select the deck the AI will play in this lobby."
+msgstr "Select the deck the AI will play in this lobby."
+
+msgid "Select the deck you will play in this lobby."
+msgstr "Select the deck you will play in this lobby."
+
+msgid "Selected:"
+msgstr "Selected:"
+
+msgid "Selecting…"
+msgstr "Selecting…"
+
+msgid "Setting the table…"
+msgstr "Setting the table…"
+
+msgid "Show players and chat"
+msgstr "Show players and chat"
+
+msgid "Singleton"
+msgstr "Singleton"
+
+msgid "Start draft"
+msgstr "Start draft"
+
+msgid "Start game"
+msgstr "Start game"
+
+msgid "Start sealed"
+msgstr "Start sealed"
+
+msgid "Starting automatically once the table is full and everyone is ready."
+msgstr "Starting automatically once the table is full and everyone is ready."
+
+msgid "Starting your game"
+msgstr "Starting your game"
+
+msgid "Starting..."
+msgstr "Starting..."
+
+msgid "Table name"
+msgstr "Table name"
+
+msgid "Table seats: {0} of {maxPlayers} occupied"
+msgstr "Table seats: {0} of {maxPlayers} occupied"
+
+msgid "Tables from other players"
+msgstr "Tables from other players"
+
+msgid "Take seat {0}"
+msgstr "Take seat {0}"
+
+msgid "Take this seat"
+msgstr "Take this seat"
+
+msgid "The game"
+msgstr "The game"
+
+msgid "This deck is not legal in the room format."
+msgstr "This deck is not legal in the room format."
+
+msgid "This room has no draft config — recreate it as a Draft room."
+msgstr "This room has no draft config — recreate it as a Draft room."
+
+msgid "This room has no sealed config — recreate it as a Sealed room."
+msgstr "This room has no sealed config — recreate it as a Sealed room."
+
+msgid "Unready"
+msgstr "Unready"
+
+msgid "Untimed"
+msgstr "Untimed"
+
+msgid "Update the relay before starting a recoverable Limited session."
+msgstr "Update the relay before starting a recoverable Limited session."
+
+msgid "Update the relay before starting a timed draft."
+msgstr "Update the relay before starting a timed draft."
+
+msgid "Use deck’s commanders"
+msgstr "Use deck’s commanders"
+
+msgid "Waiting"
+msgstr "Waiting"
+
+msgid "Waiting for players"
+msgstr "Waiting for players"
+
+msgid "Waiting for the host to start."
+msgstr "Waiting for the host to start."
+
+msgid "Waiting for {requiredPlayers} more"
+msgstr "Waiting for {requiredPlayers} more"
+
+msgid "Watch"
+msgstr "Watch"
+
+msgid "Wrong password"
+msgstr "Wrong password"
+
+msgid "You"
+msgstr "You"
+
+msgid "You're ready"
+msgstr "You're ready"
+
+msgid "Your deck"
+msgstr "Your deck"
+
+msgid "Your table is open for others to join."
+msgstr "Your table is open for others to join."
+
+msgid "by {author}"
+msgstr "by {author}"
+
+msgid "experimental"
+msgstr "experimental"
+
+msgid "in this browser"
+msgstr "in this browser"
+
+msgid "on a node"
+msgstr "on a node"
+
+msgid "on this device"
+msgstr "on this device"
+
+msgid "trusted"
+msgstr "trusted"
+
+msgid "{0} cards"
+msgstr "{0} cards"
+
+msgid "{0} table"
+msgstr "{0} table"
+
+msgid "{0} tables"
+msgstr "{0} tables"
+
+msgid "{0} watching"
+msgstr "{0} watching"
+
+msgid "{0}/{1} seated"
+msgstr "{0}/{1} seated"
+
+msgid "{count} players"
+msgstr "{count} players"
+
+msgid "{creatures} creature"
+msgstr "{creatures} creature"
+
+msgid "{creatures} creatures"
+msgstr "{creatures} creatures"
+
+msgid "{engine} · {maxPlayers} seats"
+msgstr "{engine} · {maxPlayers} seats"
+
+msgid "{lands} land"
+msgstr "{lands} land"
+
+msgid "{lands} lands"
+msgstr "{lands} lands"
+
+msgid "{name} (bot)"
+msgstr "{name} (bot)"
+
+msgid "{name} (table host)"
+msgstr "{name} (table host)"
+
+msgid "{name} invited you to a draft"
+msgstr "{name} invited you to a draft"
+
+msgid "{name} invited you to a game"
+msgstr "{name} invited you to a game"
+
+msgid "{name} invited you to a sealed game"
+msgstr "{name} invited you to a sealed game"
+
+msgid "{name} invited you to a {0} game"
+msgstr "{name} invited you to a {0} game"
+
+msgid "{name} invited you to a {pool} draft"
+msgstr "{name} invited you to a {pool} draft"
+
+msgid "{name} invited you to a {pool} sealed game"
+msgstr "{name} invited you to a {pool} sealed game"
+
+msgid "{readyCount}/{0} ready"
+msgstr "{readyCount}/{0} ready"
+
+msgid "{spells} spell"
+msgstr "{spells} spell"
+
+msgid "{spells} spells"
+msgstr "{spells} spells"
+
+msgid "{username}'s Table"
+msgstr "{username}'s Table"
+
+msgid "Commander"
+msgstr "Commander"
+
+msgid "No commander candidates in this deck. Enter a commander name."
+msgstr "No commander candidates in this deck. Enter a commander name."
+
+msgid "— Choose —"
+msgstr "— Choose —"
+
+msgid "Card name"
+msgstr "Card name"
+
+msgid "Finding players for your table"
+msgstr "Finding players for your table"
+
+msgid "Inviting queued players at bracket {0}. You can invite friends too."
+msgstr "Inviting queued players at bracket {0}. You can invite friends too."
+
+msgid "Game state restored."
+msgstr "Game state restored."
+
+msgid "Connection could not be restored."
+msgstr "Connection could not be restored."
+
+msgid "Server updating, reconnecting…"
+msgstr "Server updating, reconnecting…"
+
+msgid "Reconnecting… (attempt {0})"
+msgstr "Reconnecting… (attempt {0})"
+
+msgid "1st Strike"
+msgstr "1st Strike"
+
+msgid "ASSIGN DAMAGE"
+msgstr "ASSIGN DAMAGE"
+
+msgid "AUTO"
+msgstr "AUTO"
+
+msgid "AUTOPASS"
+msgstr "AUTOPASS"
+
+msgid "About the combo recorder"
+msgstr "About the combo recorder"
+
+msgid "Action Required"
+msgstr "Action Required"
+
+msgid "Activate"
+msgstr "Activate"
+
+msgid "Activate an ability"
+msgstr "Activate an ability"
+
+msgid "Activate to deselect this card"
+msgstr "Activate to deselect this card"
+
+msgid "Activate to select this card"
+msgstr "Activate to select this card"
+
+msgid "Add mana"
+msgstr "Add mana"
+
+msgid "An Enduring Story"
+msgstr "An Enduring Story"
+
+msgid "An opponent disconnected. Waiting for them to reconnect…"
+msgstr "An opponent disconnected. Waiting for them to reconnect…"
+
+msgid "Assign Combat Damage"
+msgstr "Assign Combat Damage"
+
+msgid "Assign combat damage"
+msgstr "Assign combat damage"
+
+msgid "Attack"
+msgstr "Attack"
+
+msgid "Attack ({attackCount})"
+msgstr "Attack ({attackCount})"
+
+msgid "Attack All"
+msgstr "Attack All"
+
+msgid "Attackers"
+msgstr "Attackers"
+
+msgid "Attraction deck"
+msgstr "Attraction deck"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Automatically distribute combat damage"
+msgstr "Automatically distribute combat damage"
+
+msgid "Available actions"
+msgstr "Available actions"
+
+msgid "BOTTOM OF LIBRARY"
+msgstr "BOTTOM OF LIBRARY"
+
+msgid "Begin Combat"
+msgstr "Begin Combat"
+
+msgid "Blocked by"
+msgstr "Blocked by"
+
+msgid "Blockers"
+msgstr "Blockers"
+
+msgid "CARDS TO PLACE"
+msgstr "CARDS TO PLACE"
+
+msgid "CHOOSE HOW TO PAY"
+msgstr "CHOOSE HOW TO PAY"
+
+msgid "CONFIRM"
+msgstr "CONFIRM"
+
+msgid "CONFIRM ORDER"
+msgstr "CONFIRM ORDER"
+
+msgid "CONTINUE"
+msgstr "CONTINUE"
+
+msgid "Card images loaded"
+msgstr "Card images loaded"
+
+msgid "Cards in Hand"
+msgstr "Cards in Hand"
+
+msgid "Cast {0} for {1}"
+msgstr "Cast {0} for {1}"
+
+msgid "Choose Targets"
+msgstr "Choose Targets"
+
+msgid "Choose a color"
+msgstr "Choose a color"
+
+msgid "Choose a number"
+msgstr "Choose a number"
+
+msgid "Choose a target"
+msgstr "Choose a target"
+
+msgid "Choose action"
+msgstr "Choose action"
+
+msgid "Choose an action"
+msgstr "Choose an action"
+
+msgid "Choose cards"
+msgstr "Choose cards"
+
+msgid "Choose cards to put on bottom"
+msgstr "Choose cards to put on bottom"
+
+msgid "Choose from options"
+msgstr "Choose from options"
+
+msgid "Choose the first blocker"
+msgstr "Choose the first blocker"
+
+msgid "Choose this target"
+msgstr "Choose this target"
+
+msgid "Choose who plays first"
+msgstr "Choose who plays first"
+
+msgid "Choosing a deck"
+msgstr "Choosing a deck"
+
+msgid "City's Blessing"
+msgstr "City's Blessing"
+
+msgid "Cleanup"
+msgstr "Cleanup"
+
+msgid "Clear filter"
+msgstr "Clear filter"
+
+msgid "Close"
+msgstr "Close"
+
+msgid "Close phase stops"
+msgstr "Close phase stops"
+
+msgid "Close right panel"
+msgstr "Close right panel"
+
+msgid "Collapse"
+msgstr "Collapse"
+
+msgid "Combat"
+msgstr "Combat"
+
+msgid "Combat breakdown"
+msgstr "Combat breakdown"
+
+msgid "Command zone"
+msgstr "Command zone"
+
+msgid "Concede"
+msgstr "Concede"
+
+msgid "Concede the game?"
+msgstr "Concede the game?"
+
+msgid "Conceding…"
+msgstr "Conceding…"
+
+msgid "Concession could not be delivered: {error}. You can retry or cancel."
+msgstr "Concession could not be delivered: {error}. You can retry or cancel."
+
+msgid "Confirm"
+msgstr "Confirm"
+
+msgid "Connection lost"
+msgstr "Connection lost"
+
+msgid "Copied"
+msgstr "Copied"
+
+msgid "Copy logs"
+msgstr "Copy logs"
+
+msgid "Could not concede"
+msgstr "Could not concede"
+
+msgid "Could not leave"
+msgstr "Could not leave"
+
+msgid "Damage"
+msgstr "Damage"
+
+msgid "Damage Order"
+msgstr "Damage Order"
+
+msgid "Deciding"
+msgstr "Deciding"
+
+msgid "Decision #{0}, {1} (turn {2}, {3})"
+msgstr "Decision #{0}, {1} (turn {2}, {3})"
+
+msgid "Declare Attackers"
+msgstr "Declare Attackers"
+
+msgid "Declare Blockers"
+msgstr "Declare Blockers"
+
+msgid "Declare attackers"
+msgstr "Declare attackers"
+
+msgid "Declare blockers"
+msgstr "Declare blockers"
+
+msgid "Decrease value"
+msgstr "Decrease value"
+
+msgid "Delve"
+msgstr "Delve"
+
+msgid "Delved for {{0}}"
+msgstr "Delved for {{0}}"
+
+msgid "Deselect"
+msgstr "Deselect"
+
+msgid "Developer tools"
+msgstr "Developer tools"
+
+msgid "Dice roll"
+msgstr "Dice roll"
+
+msgid "Disable your {0} stop"
+msgstr "Disable your {0} stop"
+
+msgid "Disable {0} {1} stop"
+msgstr "Disable {0} {1} stop"
+
+msgid "Done"
+msgstr "Done"
+
+msgid "Drag a creature onto a target — or tap the creature, then its target — to attack."
+msgstr "Drag a creature onto a target — or tap the creature, then its target — to attack."
+
+msgid "Draw"
+msgstr "Draw"
+
+msgid "END TURN"
+msgstr "END TURN"
+
+msgid "EXILE"
+msgstr "EXILE"
+
+msgid "Enable your {0} stop"
+msgstr "Enable your {0} stop"
+
+msgid "Enable {0} {1} stop"
+msgstr "Enable {0} {1} stop"
+
+msgid "End"
+msgstr "End"
+
+msgid "End Combat"
+msgstr "End Combat"
+
+msgid "End the game for everyone?"
+msgstr "End the game for everyone?"
+
+msgid "End turn anyway"
+msgstr "End turn anyway"
+
+msgid "End turn with unspent mana?"
+msgstr "End turn with unspent mana?"
+
+msgid "Energy Counters"
+msgstr "Energy Counters"
+
+msgid "Est. {incomingDamage}{0}"
+msgstr "Est. {incomingDamage}{0}"
+
+msgid "Every other player must accept the repeat."
+msgstr "Every other player must accept the repeat."
+
+msgid "Everyone else is ready. Choose how you want to play again."
+msgstr "Everyone else is ready. Choose how you want to play again."
+
+msgid "Everyone is ready. Waiting for the host to start the next game…"
+msgstr "Everyone is ready. Waiting for the host to start the next game…"
+
+msgid "Exit full screen"
+msgstr "Exit full screen"
+
+msgid "Expand"
+msgstr "Expand"
+
+msgid "Experience Counters"
+msgstr "Experience Counters"
+
+msgid "FULL"
+msgstr "FULL"
+
+msgid "FULL CTRL"
+msgstr "FULL CTRL"
+
+msgid "Fewer times"
+msgstr "Fewer times"
+
+msgid "First or double strike"
+msgstr "First or double strike"
+
+msgid "Floating mana"
+msgstr "Floating mana"
+
+msgid "Full screen"
+msgstr "Full screen"
+
+msgid "GO TO {0}"
+msgstr "GO TO {0}"
+
+msgid "GRAVEYARD"
+msgstr "GRAVEYARD"
+
+msgid "GRID"
+msgstr "GRID"
+
+msgid "Game Over"
+msgstr "Game Over"
+
+msgid "Game board controls"
+msgstr "Game board controls"
+
+msgid "Game will be aborted in"
+msgstr "Game will be aborted in"
+
+msgid "HAND"
+msgstr "HAND"
+
+msgid "Hide"
+msgstr "Hide"
+
+msgid "Hide playmat"
+msgstr "Hide playmat"
+
+msgid "Hide prompt details"
+msgstr "Hide prompt details"
+
+msgid "Hide prompt to inspect battlefield"
+msgstr "Hide prompt to inspect battlefield"
+
+msgid "Hide side panel"
+msgstr "Hide side panel"
+
+msgid "How does this work?"
+msgstr "How does this work?"
+
+msgid "Increase value"
+msgstr "Increase value"
+
+msgid "Initiative"
+msgstr "Initiative"
+
+msgid "Inspect"
+msgstr "Inspect"
+
+msgid "Journal"
+msgstr "Journal"
+
+msgid "Junkyard"
+msgstr "Junkyard"
+
+msgid "Keep"
+msgstr "Keep"
+
+msgid "Keep observing"
+msgstr "Keep observing"
+
+msgid "Keep this hand, or mulligan to draw a new one."
+msgstr "Keep this hand, or mulligan to draw a new one."
+
+msgid "Keep this hand?"
+msgstr "Keep this hand?"
+
+msgid "Leave"
+msgstr "Leave"
+
+msgid "Leave and end game"
+msgstr "Leave and end game"
+
+msgid "Leave game"
+msgstr "Leave game"
+
+msgid "Leave the game?"
+msgstr "Leave the game?"
+
+msgid "Leave the table?"
+msgstr "Leave the table?"
+
+msgid "Leaving…"
+msgstr "Leaving…"
+
+msgid "Left"
+msgstr "Left"
+
+msgid "Load card images"
+msgstr "Load card images"
+
+msgid "Look at cards"
+msgstr "Look at cards"
+
+msgid "MAX"
+msgstr "MAX"
+
+msgid "MIN"
+msgstr "MIN"
+
+msgid "Main 1"
+msgstr "Main 1"
+
+msgid "Main 2"
+msgstr "Main 2"
+
+msgid "Make a choice"
+msgstr "Make a choice"
+
+msgid "Max {n}"
+msgstr "Max {n}"
+
+msgid "Monarch"
+msgstr "Monarch"
+
+msgid "More times"
+msgstr "More times"
+
+msgid "Move earlier"
+msgstr "Move earlier"
+
+msgid "Move later"
+msgstr "Move later"
+
+msgid "Mulligan"
+msgstr "Mulligan"
+
+msgid "Mulligan {0} — keeping puts {1} back."
+msgstr "Mulligan {0} — keeping puts {1} back."
+
+msgid "NEXT TURN"
+msgstr "NEXT TURN"
+
+msgid "No"
+msgstr "No"
+
+msgid "No Blocks"
+msgstr "No Blocks"
+
+msgid "No cards match your search"
+msgstr "No cards match your search"
+
+msgid "No choices match your search"
+msgstr "No choices match your search"
+
+msgid "No current combat assignments."
+msgstr "No current combat assignments."
+
+msgid "Not selected"
+msgstr "Not selected"
+
+msgid "Nothing recorded yet."
+msgstr "Nothing recorded yet."
+
+msgid "ORDER {0}"
+msgstr "ORDER {0}"
+
+msgid "Open board settings to turn off this prompt"
+msgstr "Open board settings to turn off this prompt"
+
+msgid "Open chat"
+msgstr "Open chat"
+
+msgid "Open chat, {unread} unread messages"
+msgstr "Open chat, {unread} unread messages"
+
+msgid "Open game menu"
+msgstr "Open game menu"
+
+msgid "Open journal with {0} entries"
+msgstr "Open journal with {0} entries"
+
+msgid "Open phase stops"
+msgstr "Open phase stops"
+
+msgid "Open prompt"
+msgstr "Open prompt"
+
+msgid "Open {incomingDamage}{0}"
+msgstr "Open {incomingDamage}{0}"
+
+msgid "Order Combat Damage"
+msgstr "Order Combat Damage"
+
+msgid "Order blockers for damage assignment"
+msgstr "Order blockers for damage assignment"
+
+msgid "Order complete"
+msgstr "Order complete"
+
+msgid "PASS"
+msgstr "PASS"
+
+msgid "PASSING"
+msgstr "PASSING"
+
+msgid "PROMPT"
+msgstr "PROMPT"
+
+msgid "PROMPT INFO"
+msgstr "PROMPT INFO"
+
+msgid "Pass"
+msgstr "Pass"
+
+msgid "Pass anyway"
+msgstr "Pass anyway"
+
+msgid "Pass priority"
+msgstr "Pass priority"
+
+msgid "Pass until end of turn"
+msgstr "Pass until end of turn"
+
+msgid "Pass until the next turn"
+msgstr "Pass until the next turn"
+
+msgid "Pass until the stack is empty"
+msgstr "Pass until the stack is empty"
+
+msgid "Pass with unspent mana?"
+msgstr "Pass with unspent mana?"
+
+msgid "Pay Mana"
+msgstr "Pay Mana"
+
+msgid "Pay mana cost"
+msgstr "Pay mana cost"
+
+msgid "Phase stops"
+msgstr "Phase stops"
+
+msgid "Pick a target — click an opponent or planeswalker"
+msgstr "Pick a target — click an opponent or planeswalker"
+
+msgid "Play a card or pass priority"
+msgstr "Play a card or pass priority"
+
+msgid "Poison Counters"
+msgstr "Poison Counters"
+
+msgid "Priority"
+msgstr "Priority"
+
+msgid "Prompt is open."
+msgstr "Prompt is open."
+
+msgid "Prompt open"
+msgstr "Prompt open"
+
+msgid "Prompt required. Click to reopen."
+msgstr "Prompt required. Click to reopen."
+
+msgid "Put on top"
+msgstr "Put on top"
+
+msgid "Put onto battlefield"
+msgstr "Put onto battlefield"
+
+msgid "RESOLUTION ORDER"
+msgstr "RESOLUTION ORDER"
+
+msgid "RESOLVE STACK"
+msgstr "RESOLVE STACK"
+
+msgid "RESULT"
+msgstr "RESULT"
+
+msgid "Radiation Counters"
+msgstr "Radiation Counters"
+
+msgid "Receive the first game state"
+msgstr "Receive the first game state"
+
+msgid "Reconnecting to the game…"
+msgstr "Reconnecting to the game…"
+
+msgid "Reconnecting to the table…"
+msgstr "Reconnecting to the table…"
+
+msgid "Record a combo first."
+msgstr "Record a combo first."
+
+msgid "Record combo"
+msgstr "Record combo"
+
+msgid "Rematches are unavailable at this table. Update the host and server to play again."
+msgstr "Rematches are unavailable at this table. Update the host and server to play again."
+
+msgid "Render Manabrew cards"
+msgstr "Render Manabrew cards"
+
+msgid "Reorder the cards"
+msgstr "Reorder the cards"
+
+msgid "Repeat recorded actions (experimental)"
+msgstr "Repeat recorded actions (experimental)"
+
+msgid "Repeat these actions?"
+msgstr "Repeat these actions?"
+
+msgid "Repeat {iterations} times"
+msgstr "Repeat {iterations} times"
+
+msgid "Replaying the game…"
+msgstr "Replaying the game…"
+
+msgid "Restore"
+msgstr "Restore"
+
+msgid "Restore the game?"
+msgstr "Restore the game?"
+
+msgid "Restoring…"
+msgstr "Restoring…"
+
+msgid "Rewind"
+msgstr "Rewind"
+
+msgid "Rewind the game?"
+msgstr "Rewind the game?"
+
+msgid "SELECT"
+msgstr "SELECT"
+
+msgid "SKIP"
+msgstr "SKIP"
+
+msgid "Scry"
+msgstr "Scry"
+
+msgid "Scry: choose cards to put on the bottom"
+msgstr "Scry: choose cards to put on the bottom"
+
+msgid "Search cards by name"
+msgstr "Search cards by name"
+
+msgid "Search choices"
+msgstr "Search choices"
+
+msgid "Select"
+msgstr "Select"
+
+msgid "Select a tile to set or clear a stop. Changes apply immediately."
+msgstr "Select a tile to set or clear a stop. Changes apply immediately."
+
+msgid "Select above or below a tile to set or clear a stop. Changes apply immediately."
+msgstr "Select above or below a tile to set or clear a stop. Changes apply immediately."
+
+msgid "Select an entry to rewind the game to it."
+msgstr "Select an entry to rewind the game to it."
+
+msgid "Select for cost"
+msgstr "Select for cost"
+
+msgid "Send to bottom"
+msgstr "Send to bottom"
+
+msgid "Sending concession…"
+msgstr "Sending concession…"
+
+msgid "Show prompt details"
+msgstr "Show prompt details"
+
+msgid "Show side panel"
+msgstr "Show side panel"
+
+msgid "Something went wrong and the game can't continue. Please contact the developer."
+msgstr "Something went wrong and the game can't continue. Please contact the developer."
+
+msgid "Speed"
+msgstr "Speed"
+
+msgid "Start the game engine"
+msgstr "Start the game engine"
+
+msgid "Stop recording"
+msgstr "Stop recording"
+
+msgid "Stop recording to replay the combo."
+msgstr "Stop recording to replay the combo."
+
+msgid "Stop watching"
+msgstr "Stop watching"
+
+msgid "Stop watching?"
+msgstr "Stop watching?"
+
+msgid "TOP OF LIBRARY"
+msgstr "TOP OF LIBRARY"
+
+msgid "Take your seat"
+msgstr "Take your seat"
+
+msgid "Tap PASS to pass priority."
+msgstr "Tap PASS to pass priority."
+
+msgid "Tap an attacker, then your blocker, to assign a block."
+msgstr "Tap an attacker, then your blocker, to assign a block."
+
+msgid "Tap {0} Life to pay with life"
+msgstr "Tap {0} Life to pay with life"
+
+msgid "Target"
+msgstr "Target"
+
+msgid "The Ring tempts you"
+msgstr "The Ring tempts you"
+
+msgid "The game continues. You can watch again from the lobby."
+msgstr "The game continues. You can watch again from the lobby."
+
+msgid "The game could not be rewound. Your current game has been kept."
+msgstr "The game could not be rewound. Your current game has been kept."
+
+msgid "The game ends here. There is nothing to come back to."
+msgstr "The game ends here. There is nothing to come back to."
+
+msgid "The game failed to start"
+msgstr "The game failed to start"
+
+msgid "The game will continue from the same turn and prompt after they reconnect."
+msgstr "The game will continue from the same turn and prompt after they reconnect."
+
+msgid "The roster changed. Choose another deck to return to table setup and agree on the next game."
+msgstr "The roster changed. Choose another deck to return to table setup and agree on the next game."
+
+msgid "The snapshot for {target} is no longer available."
+msgstr "The snapshot for {target} is no longer available."
+
+msgid "The table closed. Return Home to start a new game."
+msgstr "The table closed. Return Home to start a new game."
+
+msgid "This app hosts the table. After conceding, stay connected so the remaining players can finish. Leaving later will end their game."
+msgstr "This app hosts the table. After conceding, stay connected so the remaining players can finish. Leaving later will end their game."
+
+msgid "This app is hosting the game engine, so it has to stay until the game ends. Conceding ends it now: your opponent wins and everyone sees the result."
+msgstr "This app is hosting the game engine, so it has to stay until the game ends. Conceding ends it now: your opponent wins and everyone sees the result."
+
+msgid "This app is hosting the game engine. Leaving shuts it down and ends the game for every player still in it, with no result for anyone."
+msgstr "This app is hosting the game engine. Leaving shuts it down and ends the game for every player still in it, with no result for anyone."
+
+msgid "This card is not currently available"
+msgstr "This card is not currently available"
+
+msgid "This will ask the other players to go back to {target}. Are you sure?"
+msgstr "This will ask the other players to go back to {target}. Are you sure?"
+
+msgid "This will take the game back to {target}. Are you sure?"
+msgstr "This will take the game back to {target}. Are you sure?"
+
+msgid "Ticket Counters"
+msgstr "Ticket Counters"
+
+msgid "Times to repeat"
+msgstr "Times to repeat"
+
+msgid "To graveyard"
+msgstr "To graveyard"
+
+msgid "To hand"
+msgstr "To hand"
+
+msgid "Turn off"
+msgstr "Turn off"
+
+msgid "Turn {0}, {1}"
+msgstr "Turn {0}, {1}"
+
+msgid "Turn {round}"
+msgstr "Turn {round}"
+
+msgid "Turn {turn}"
+msgstr "Turn {turn}"
+
+msgid "UNDO"
+msgstr "UNDO"
+
+msgid "Unblocked"
+msgstr "Unblocked"
+
+msgid "Undo selection"
+msgstr "Undo selection"
+
+msgid "Unspent mana empties when the current step or phase ends."
+msgstr "Unspent mana empties when the current step or phase ends."
+
+msgid "Untap"
+msgstr "Untap"
+
+msgid "Untap {name}"
+msgstr "Untap {name}"
+
+msgid "Upkeep"
+msgstr "Upkeep"
+
+msgid "WAITING FOR"
+msgstr "WAITING FOR"
+
+msgid "WAITING FOR OTHERS"
+msgstr "WAITING FOR OTHERS"
+
+msgid "Waiting for player…"
+msgstr "Waiting for player…"
+
+msgid "Waiting for the host to finish the game…"
+msgstr "Waiting for the host to finish the game…"
+
+msgid "Waiting for the other players…"
+msgstr "Waiting for the other players…"
+
+msgid "Waiting for your next decision"
+msgstr "Waiting for your next decision"
+
+msgid "Waiting for {0}…"
+msgstr "Waiting for {0}…"
+
+msgid "Waiting on {waitingNames}"
+msgstr "Waiting on {waitingNames}"
+
+msgid "Yes"
+msgstr "Yes"
+
+msgid "You can replay when you have priority and the stack is empty."
+msgstr "You can replay when you have priority and the stack is empty."
+
+msgid "You forfeit the game. This cannot be undone."
+msgstr "You forfeit the game. This cannot be undone."
+
+msgid "You give up your seat and the game goes on without you. There is no way back in."
+msgstr "You give up your seat and the game goes on without you. There is no way back in."
+
+msgid "You pass priority each time it comes to you."
+msgstr "You pass priority each time it comes to you."
+
+msgid "Your choices are paused. We’ll restore the current turn and prompt automatically."
+msgstr "Your choices are paused. We’ll restore the current turn and prompt automatically."
+
+msgid "Your seat is out, but this app still hosts the table. Stay connected so the other players can finish. You can leave through the game menu, which will warn you before ending their game."
+msgstr "Your seat is out, but this app still hosts the table. Stay connected so the other players can finish. You can leave through the game menu, which will warn you before ending their game."
+
+msgid "Your seat is out. Keep watching the table, or explicitly leave when you are ready."
+msgstr "Your seat is out. Keep watching the table, or explicitly leave when you are ready."
+
+msgid "Your vote could not be sent: {error}"
+msgstr "Your vote could not be sent: {error}"
+
+msgid "{0} asks to go back to {1}."
+msgstr "{0} asks to go back to {1}."
+
+msgid "{0} disconnected. Waiting for them to reconnect…"
+msgstr "{0} disconnected. Waiting for them to reconnect…"
+
+msgid "{0} left"
+msgstr "{0} left"
+
+msgid "{0} left the table. Choose another deck to return to table setup and agree on the next game."
+msgstr "{0} left the table. Choose another deck to return to table setup and agree on the next game."
+
+msgid "{0}/{1} to library bottom"
+msgstr "{0}/{1} to library bottom"
+
+msgid "{0}: hide phase stops"
+msgstr "{0}: hide phase stops"
+
+msgid "{0}: show phase stops"
+msgstr "{0}: show phase stops"
+
+msgid "{0}: {1}, skip"
+msgstr "{0}: {1}, skip"
+
+msgid "{0}: {1}, stop"
+msgstr "{0}: {1}, stop"
+
+msgid "{count} selected"
+msgstr "{count} selected"
+
+msgid "{label}: {0} stop"
+msgstr "{label}: {0} stop"
+
+msgid "Decision #{checkpointId}, {0} (turn {turn}, {1})"
+msgstr "Decision #{checkpointId}, {0} (turn {turn}, {1})"
+
+msgid "Turn {turn}, {0}"
+msgstr "Turn {turn}, {0}"
+
+msgid "Mulligan {0} — keeping puts {0} back."
+msgstr "Mulligan {0} — keeping puts {0} back."
+
+msgid "Cast {cardName} for {manaCost}"
+msgstr "Cast {cardName} for {manaCost}"
+
+msgid "Delved for {{delveCount}}"
+msgstr "Delved for {{delveCount}}"
+
+msgid "Tap {lifeToPay} Life to pay with life"
+msgstr "Tap {lifeToPay} Life to pay with life"
+
+msgid "{name}: {0}, stop"
+msgstr "{name}: {0}, stop"
+
+msgid "{name}: {0}, skip"
+msgstr "{name}: {0}, skip"
+
+msgid "Disable {name} {0} stop"
+msgstr "Disable {name} {0} stop"
+
+msgid "Enable {name} {0} stop"
+msgstr "Enable {name} {0} stop"
+
+msgid "Add a deck"
+msgstr "Add a deck"
+
+msgid "How would you like to start?"
+msgstr "How would you like to start?"
+
+msgid "Import from text"
+msgstr "Import from text"
+
+msgid "Paste a decklist copied from Moxfield or elsewhere."
+msgstr "Paste a decklist copied from Moxfield or elsewhere."
+
+msgid "From scratch"
+msgstr "From scratch"
+
+msgid "Start with an empty deck and add cards yourself."
+msgstr "Start with an empty deck and add cards yourself."
+
+msgid "Deck actions"
+msgstr "Deck actions"
+
+msgid "Edit as text"
+msgstr "Edit as text"
+
+msgid "Import list"
+msgstr "Import list"
+
+msgid "Copy deck list"
+msgstr "Copy deck list"
+
+msgid "Copy exact printings"
+msgstr "Copy exact printings"
+
+msgid "Deck labels"
+msgstr "Deck labels"
+
+msgid "Manage card tags"
+msgstr "Manage card tags"
+
+msgid "Edit playmat"
+msgstr "Edit playmat"
+
+msgid "Change deck printings"
+msgstr "Change deck printings"
+
+msgid "Optimize deck printings"
+msgstr "Optimize deck printings"
+
+msgid "Save as draft"
+msgstr "Save as draft"
+
+msgid "Local checkpoints"
+msgstr "Local checkpoints"
+
+msgid "Publish to Community"
+msgstr "Publish to Community"
+
+msgid "Command palette"
+msgstr "Command palette"
+
+msgid "Deck editor guide"
+msgstr "Deck editor guide"
+
+msgid "Delete deck"
+msgstr "Delete deck"
+
+msgid "This deck changed on another device"
+msgstr "This deck changed on another device"
+
+msgid "Your edits are saved locally. Choose which account version should be kept."
+msgstr "Your edits are saved locally. Choose which account version should be kept."
+
+msgid "Account version {0} · updated {1}"
+msgstr "Account version {0} · updated {1}"
+
+msgid "Keep my changes"
+msgstr "Keep my changes"
+
+msgid "Save this device’s deck as the next account version."
+msgstr "Save this device’s deck as the next account version."
+
+msgid "Use the account version"
+msgstr "Use the account version"
+
+msgid "Replace this device’s working deck with the latest account copy."
+msgstr "Replace this device’s working deck with the latest account copy."
+
+msgid "Save mine as a copy"
+msgstr "Save mine as a copy"
+
+msgid "Keep both decks without overwriting either version."
+msgstr "Keep both decks without overwriting either version."
+
+msgid "Deck checks"
+msgstr "Deck checks"
+
+msgid "Format legality"
+msgstr "Format legality"
+
+msgid "Legal"
+msgstr "Legal"
+
+
+
+msgid "Engine support"
+msgstr "Engine support"
+
+
+msgid "None flagged"
+msgstr "None flagged"
+
+msgid "Collection"
+msgstr "Collection"
+
+
+msgid "Complete"
+msgstr "Complete"
+
+msgid "Budget"
+msgstr "Budget"
+
+msgid "Tracked"
+msgstr "Tracked"
+
+msgid "Not set"
+msgstr "Not set"
+
+msgid "Undo {0}"
+msgstr "Undo {0}"
+
+msgid "Nothing to undo"
+msgstr "Nothing to undo"
+
+msgid "Redo {0}"
+msgstr "Redo {0}"
+
+msgid "Nothing to redo"
+msgstr "Nothing to redo"
+
+msgid "Deck view"
+msgstr "Deck view"
+
+msgid "List"
+msgstr "List"
+
+msgid "Grid"
+msgstr "Grid"
+
+msgid "Stacks"
+msgstr "Stacks"
+
+msgid "List view"
+msgstr "List view"
+
+msgid "Grid view"
+msgstr "Grid view"
+
+msgid "Stacks view"
+msgstr "Stacks view"
+
+msgid "Group"
+msgstr "Group"
+
+msgid "Sort"
+msgstr "Sort"
+
+msgid "Group by: {0}"
+msgstr "Group by: {0}"
+
+msgid "Sort by: {0}"
+msgstr "Sort by: {0}"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Mana Value"
+msgstr "Mana Value"
+
+msgid "Color"
+msgstr "Color"
+
+msgid "Custom Tags"
+msgstr "Custom Tags"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Quantity"
+msgstr "Quantity"
+
+msgid "Owned First"
+msgstr "Owned First"
+
+msgid "Not Owned First"
+msgstr "Not Owned First"
+
+msgid "White"
+msgstr "White"
+
+msgid "Blue"
+msgstr "Blue"
+
+msgid "Black"
+msgstr "Black"
+
+msgid "Red"
+msgstr "Red"
+
+msgid "Green"
+msgstr "Green"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Search decks"
+msgstr "Search decks"
+
+msgid "Search decks…"
+msgstr "Search decks…"
+
+msgid "Clear deck search"
+msgstr "Clear deck search"
+
+msgid "Filter by format"
+msgstr "Filter by format"
+
+msgid "All formats"
+msgstr "All formats"
+
+msgid "Sort decks"
+msgstr "Sort decks"
+
+msgid "Sort order"
+msgstr "Sort order"
+
+msgid "Colors"
+msgstr "Colors"
+
+msgid "Filter by {0}"
+msgstr "Filter by {0}"
+
+msgid "Clear all filters"
+msgstr "Clear all filters"
+
+msgid "Open {0}"
+msgstr "Open {0}"
+
+msgid "Actions for {0}"
+msgstr "Actions for {0}"
+
+msgid "Playtest vs AI"
+msgstr "Playtest vs AI"
+
+msgid "View in Community"
+msgstr "View in Community"
+
+msgid "Save to account"
+msgstr "Save to account"
+
+msgid "Rename"
+msgstr "Rename"
+
+msgid "Delete"
+msgstr "Delete"
+
+
+msgid "Delete Deck"
+msgstr "Delete Deck"
+
+msgid "Are you sure you want to delete “{0}”? This action cannot be undone."
+msgstr "Are you sure you want to delete “{0}”? This action cannot be undone."
+
+msgid "Open your deck on Moxfield."
+msgstr "Open your deck on Moxfield."
+
+msgid "Click the ••• menu, then Export."
+msgstr "Click the ••• menu, then Export."
+
+msgid "Choose \"Copy Plain Text\" and copy it to your clipboard."
+msgstr "Choose \"Copy Plain Text\" and copy it to your clipboard."
+
+msgid "Auto-detect"
+msgstr "Auto-detect"
+
+msgid "Couldn't read the clipboard. Paste manually instead."
+msgstr "Couldn't read the clipboard. Paste manually instead."
+
+msgid "Import failed"
+msgstr "Import failed"
+
+msgid "Import a deck"
+msgstr "Import a deck"
+
+msgid "Building \"{0}\"…"
+msgstr "Building \"{0}\"…"
+
+msgid "Review import"
+msgstr "Review import"
+
+msgid "Confirm import"
+msgstr "Confirm import"
+
+msgid "Add cards from a list"
+msgstr "Add cards from a list"
+
+msgid "Adding cards to this deck…"
+msgstr "Adding cards to this deck…"
+
+msgid "Paste a deck list to merge its cards into this deck."
+msgstr "Paste a deck list to merge its cards into this deck."
+
+msgid "Review addition"
+msgstr "Review addition"
+
+msgid "Confirm addition"
+msgstr "Confirm addition"
+
+msgid "Edit deck as text"
+msgstr "Edit deck as text"
+
+msgid "Updating this deck…"
+msgstr "Updating this deck…"
+
+msgid "Review changes"
+msgstr "Review changes"
+
+msgid "Apply changes"
+msgstr "Apply changes"
+
+msgid "Edit list"
+msgstr "Edit list"
+
+
+msgid "{0} cards · {1} entries"
+msgstr "{0} cards · {1} entries"
+
+msgid "This clears the command zone, main deck, sideboard, and maybeboard. Other supplementary zones stay unchanged."
+msgstr "This clears the command zone, main deck, sideboard, and maybeboard. Other supplementary zones stay unchanged."
+
+msgid "The list matches the current deck."
+msgstr "The list matches the current deck."
+
+msgid "Change"
+msgstr "Change"
+
+msgid "Qty"
+msgstr "Qty"
+
+msgid "Card"
+msgstr "Card"
+
+msgid "Destination"
+msgstr "Destination"
+
+msgid "Printing"
+msgstr "Printing"
+
+msgid "Sideboard"
+msgstr "Sideboard"
+
+msgid "Maybeboard"
+msgstr "Maybeboard"
+
+msgid "Main deck"
+msgstr "Main deck"
+
+msgid "foil"
+msgstr "foil"
+
+msgid "Foil · default printing"
+msgstr "Foil · default printing"
+
+msgid "Default printing"
+msgstr "Default printing"
+
+msgid "One line was not recognized and will be skipped."
+msgstr "One line was not recognized and will be skipped."
+
+msgid "{0} lines were not recognized and will be skipped."
+msgstr "{0} lines were not recognized and will be skipped."
+
+msgid "Cards and requested printings must all resolve before changes are applied. Unchanged copies keep their printing, finish, and custom appearance."
+msgstr "Cards and requested printings must all resolve before changes are applied. Unchanged copies keep their printing, finish, and custom appearance."
+
+msgid "Exact set, collector number, and foil finish are preserved when supplied. Unavailable printings are reported after verification."
+msgstr "Exact set, collector number, and foil finish are preserved when supplied. Unavailable printings are reported after verification."
+
+msgid "How to export from Moxfield"
+msgstr "How to export from Moxfield"
+
+msgid "Deck name"
+msgstr "Deck name"
+
+msgid "Empty list"
+msgstr "Empty list"
+
+
+
+
+
+msgid "No recognizable card entries yet"
+msgstr "No recognizable card entries yet"
+
+msgid "Commander entries fill an empty command zone. If it already has a commander, they are added to the main deck instead."
+msgstr "Commander entries fill an empty command zone. If it already has a commander, they are added to the main deck instead."
+
+msgid " {0} cards"
+msgstr " {0} cards"
+
+msgid "1 unknown card name"
+msgstr "1 unknown card name"
+
+msgid "{0} unknown card names"
+msgstr "{0} unknown card names"
+
+msgid "Deck list"
+msgstr "Deck list"
+
+msgid "Paste"
+msgstr "Paste"
+
+msgid "1 unrecognized line"
+msgstr "1 unrecognized line"
+
+msgid "{0} unrecognized lines"
+msgstr "{0} unrecognized lines"
+
+msgid " to fix before review"
+msgstr " to fix before review"
+
+msgid " will be skipped"
+msgstr " will be skipped"
+
+msgid "Line {0}: "
+msgstr "Line {0}: "
+
+msgid "No exact match for \"{0}\"."
+msgstr "No exact match for \"{0}\"."
+
+msgid "Use a positive whole number for the quantity."
+msgstr "Use a positive whole number for the quantity."
+
+msgid "Enter a quantity followed by a card name."
+msgstr "Enter a quantity followed by a card name."
+
+msgid "Next"
+msgstr "Next"
+
+msgid "Previous"
+msgstr "Previous"
+
+msgid "Select all"
+msgstr "Select all"
+
+msgid "Match case"
+msgstr "Match case"
+
+msgid "Regex"
+msgstr "Regex"
+
+msgid "Whole word"
+msgstr "Whole word"
+
+msgid "Replace"
+msgstr "Replace"
+
+msgid "Replace all"
+msgstr "Replace all"
+
+msgid "Close find and replace"
+msgstr "Close find and replace"
+
+msgid "No exact card name found."
+msgstr "No exact card name found."
+
+msgid "Sync pending"
+msgstr "Sync pending"
+
+msgid "Deck Editor"
+msgstr "Deck Editor"
+
+msgid "Refresh"
+msgstr "Refresh"
+
+msgid "Loading your decks"
+msgstr "Loading your decks"
+
+msgid "Add deck"
+msgstr "Add deck"
+
+msgid "Drafts"
+msgstr "Drafts"
+
+msgid "Published in Community"
+msgstr "Published in Community"
+
+msgid "Loading published decks…"
+msgstr "Loading published decks…"
+
+msgid "You haven’t published a deck yet. Use the share action on any deck."
+msgstr "You haven’t published a deck yet. Use the share action on any deck."
+
+msgid "Browse Community"
+msgstr "Browse Community"
+
+msgid "No published decks match your filters."
+msgstr "No published decks match your filters."
+
+msgid "Starter Decks"
+msgstr "Starter Decks"
+
+msgid "No decks match your filters."
+msgstr "No decks match your filters."
+
+msgid "Rename Deck"
+msgstr "Rename Deck"
+
+msgid "Remove account deck"
+msgstr "Remove account deck"
+
+msgid "“{0}” and all its versions will be permanently removed from your account on every device. Publications of it in Community stay online."
+msgstr "“{0}” and all its versions will be permanently removed from your account on every device. Publications of it in Community stay online."
+
+msgid "Keep deck"
+msgstr "Keep deck"
+
+msgid "Removing…"
+msgstr "Removing…"
+
+msgid "Remove deck"
+msgstr "Remove deck"
+
+msgid "Move the cursor to a card line to preview"
+msgstr "Move the cursor to a card line to preview"
+
+msgid "New tag"
+msgstr "New tag"
+
+msgid "Create tag"
+msgstr "Create tag"
+
+msgid "Create a reusable tag and add the dropped cards to it."
+msgstr "Create a reusable tag and add the dropped cards to it."
+
+msgid "Ramp, removal, combo…"
+msgstr "Ramp, removal, combo…"
+
+msgid "Unsaved Changes"
+msgstr "Unsaved Changes"
+
+msgid "You have unapplied changes to the deck list. Do you want to go back without saving?"
+msgstr "You have unapplied changes to the deck list. Do you want to go back without saving?"
+
+msgid "You have unsaved changes to your deck. Do you want to go back without saving?"
+msgstr "You have unsaved changes to your deck. Do you want to go back without saving?"
+
+msgid "You have unapplied changes to the deck list. Do you want to leave without saving?"
+msgstr "You have unapplied changes to the deck list. Do you want to leave without saving?"
+
+msgid "You have unsaved changes to your deck. Do you want to leave without saving?"
+msgstr "You have unsaved changes to your deck. Do you want to leave without saving?"
+
+msgid "Stay"
+msgstr "Stay"
+
+msgid "Leave Without Saving"
+msgstr "Leave Without Saving"
+
+msgid "Moving {0} card"
+msgstr "Moving {0} card"
+
+msgid "Moving {0} cards"
+msgstr "Moving {0} cards"
+
+msgid "Undo"
+msgstr "Undo"
+
+msgid "Deck copied to clipboard"
+msgstr "Deck copied to clipboard"
+
+msgid "Exact printings copied to clipboard"
+msgstr "Exact printings copied to clipboard"
+
+msgid "Could not write to the clipboard"
+msgstr "Could not write to the clipboard"
+
+msgid "Give this deck a name before saving"
+msgstr "Give this deck a name before saving"
+
+msgid "Saved to your account"
+msgstr "Saved to your account"
+
+msgid "Saved \"{0}\" — one card is unsupported by the Manabrew and Forge engines"
+msgstr "Saved \"{0}\" — one card is unsupported by the Manabrew and Forge engines"
+
+msgid "Saved \"{0}\" — {1} cards are unsupported by the Manabrew and Forge engines"
+msgstr "Saved \"{0}\" — {1} cards are unsupported by the Manabrew and Forge engines"
+
+msgid "deck is not legal in this format"
+msgstr "deck is not legal in this format"
+
+
+msgid "The account version could not be loaded. Your local copy is still saved."
+msgstr "The account version could not be loaded. Your local copy is still saved."
+
+msgid "{0} Your local copy is still saved."
+msgstr "{0} Your local copy is still saved."
+
+msgid "Account save failed. Your local copy is still saved."
+msgstr "Account save failed. Your local copy is still saved."
+
+msgid "Saved as a separate account deck"
+msgstr "Saved as a separate account deck"
+
+msgid "Deck conflict resolved"
+msgstr "Deck conflict resolved"
+
+msgid "Could not resolve the deck conflict"
+msgstr "Could not resolve the deck conflict"
+
+msgid "Saved \"{0}\" as draft — one card is unsupported by the Manabrew and Forge engines"
+msgstr "Saved \"{0}\" as draft — one card is unsupported by the Manabrew and Forge engines"
+
+msgid "Saved \"{0}\" as draft — {1} cards are unsupported by the Manabrew and Forge engines"
+msgstr "Saved \"{0}\" as draft — {1} cards are unsupported by the Manabrew and Forge engines"
+
+msgid "Draft \"{0}\" saved"
+msgstr "Draft \"{0}\" saved"
+
+msgid "Deck deleted"
+msgstr "Deck deleted"
+
+msgid "Failed to delete deck"
+msgstr "Failed to delete deck"
+
+msgid "Unsaved changes"
+msgstr "Unsaved changes"
+
+msgid "Saved locally"
+msgstr "Saved locally"
+
+msgid "Synced"
+msgstr "Synced"
+
+msgid "Sync failed"
+msgstr "Sync failed"
+
+msgid "Draft"
+msgstr "Draft"
+
+msgid "Saved"
+msgstr "Saved"
+
+msgid "Hub snapshot — read only"
+msgstr "Hub snapshot — read only"
+
+msgid "Starter deck — read only"
+msgstr "Starter deck — read only"
+
+msgid "Browse the cards below. Editing is locked."
+msgstr "Browse the cards below. Editing is locked."
+
+msgid "Copy and edit"
+msgstr "Copy and edit"
+
+msgid "Filter deck"
+msgstr "Filter deck"
+
+msgid "Filter deck…"
+msgstr "Filter deck…"
+
+msgid "Filter by name or use tag:, type:, color:, section:, mv>=, is:owned, is:missing, is:partial, is:foil, is:combo, and - to negate"
+msgstr "Filter by name or use tag:, type:, color:, section:, mv>=, is:owned, is:missing, is:partial, is:foil, is:combo, and - to negate"
+
+msgid "Clear deck filter"
+msgstr "Clear deck filter"
+
+msgid "Clear mana value filter"
+msgstr "Clear mana value filter"
+
+msgid "{0} mana"
+msgstr "{0} mana"
+
+msgid "Clear collection filter"
+msgstr "Clear collection filter"
+
+msgid "Collection: {0}"
+msgstr "Collection: {0}"
+
+msgid "Close search"
+msgstr "Close search"
+
+msgid "Add cards"
+msgstr "Add cards"
+
+msgid "Deck and analysis"
+msgstr "Deck and analysis"
+
+msgid "Start with a card or a list"
+msgstr "Start with a card or a list"
+
+msgid "Use Add cards to browse or paste a list with any deck sections."
+msgstr "Use Add cards to browse or paste a list with any deck sections."
+
+msgid "Paste a list"
+msgstr "Paste a list"
+
+msgid "Companion"
+msgstr "Companion"
+
+msgid "Deck analysis"
+msgstr "Deck analysis"
+
+msgid "Back to top"
+msgstr "Back to top"
+
+msgid "Clear Deck"
+msgstr "Clear Deck"
+
+msgid "Are you sure you want to clear \"{0}\"? This will remove all cards and delete the saved deck."
+msgstr "Are you sure you want to clear \"{0}\"? This will remove all cards and delete the saved deck."
+
+msgid "Deleting…"
+msgstr "Deleting…"
+
+msgid "The deck list changed. Reopen Edit as text to review it again."
+msgstr "The deck list changed. Reopen Edit as text to review it again."
+
+msgid "Sideboard plans"
+msgstr "Sideboard plans"
+
+msgid "{0} selected"
+msgstr "{0} selected"
+
+msgid "Drag cards here"
+msgstr "Drag cards here"
+
+msgid "Drag cards here from the search panel"
+msgstr "Drag cards here from the search panel"
+
+msgid "or use the + buttons on hover"
+msgstr "or use the + buttons on hover"
+
+msgid "Other"
+msgstr "Other"
+
+msgid "Drop cards here"
+msgstr "Drop cards here"
+
+msgid "Creatures"
+msgstr "Creatures"
+
+msgid "Planeswalkers"
+msgstr "Planeswalkers"
+
+msgid "Instants"
+msgstr "Instants"
+
+msgid "Sorceries"
+msgstr "Sorceries"
+
+msgid "Enchantments"
+msgstr "Enchantments"
+
+msgid "Artifacts"
+msgstr "Artifacts"
+
+msgid "Lands"
+msgstr "Lands"
+
+msgid "Battles"
+msgstr "Battles"
+
+msgid "Commanders"
+msgstr "Commanders"
+
+msgid "Companions"
+msgstr "Companions"
+
+msgid "Untagged"
+msgstr "Untagged"
+
+msgid "Filters"
+msgstr "Filters"
+
+msgid "Replace {0}"
+msgstr "Replace {0}"
+
+msgid "Search query"
+msgstr "Search query"
+
+msgid "Card name or Scryfall query"
+msgstr "Card name or Scryfall query"
+
+msgid "Reset query"
+msgstr "Reset query"
+
+msgid "Find a card"
+msgstr "Find a card"
+
+msgid "Look up a name, use a Scryfall query, or narrow with filters."
+msgstr "Look up a name, use a Scryfall query, or narrow with filters."
+
+msgid "Browse paper cards"
+msgstr "Browse paper cards"
+
+msgid "Search cards"
+msgstr "Search cards"
+
+msgid "Search for cards to add"
+msgstr "Search for cards to add"
+
+msgid "Search cards…"
+msgstr "Search cards…"
+
+msgid "Owned only"
+msgstr "Owned only"
+
+msgid "Study a set"
+msgstr "Study a set"
+
+msgid "Browse cards before a draft or prerelease."
+msgstr "Browse cards before a draft or prerelease."
+
+msgid "Colors & Mana"
+msgstr "Colors & Mana"
+
+msgid "Identity"
+msgstr "Identity"
+
+msgid "Produces"
+msgstr "Produces"
+
+msgid "Mana"
+msgstr "Mana"
+
+msgid "Color Identity: {0}"
+msgstr "Color Identity: {0}"
+
+msgid "Produces {0} mana"
+msgstr "Produces {0} mana"
+
+msgid "Card Properties"
+msgstr "Card Properties"
+
+msgid "Rarity"
+msgstr "Rarity"
+
+msgid "Stats"
+msgstr "Stats"
+
+msgid "Power comparison"
+msgstr "Power comparison"
+
+msgid "Toughness comparison"
+msgstr "Toughness comparison"
+
+msgid "Loyalty comparison"
+msgstr "Loyalty comparison"
+
+msgid "Text Search"
+msgstr "Text Search"
+
+msgid "Oracle"
+msgstr "Oracle"
+
+msgid "Card text contains…"
+msgstr "Card text contains…"
+
+msgid "Flavor"
+msgstr "Flavor"
+
+msgid "Flavor text contains…"
+msgstr "Flavor text contains…"
+
+msgid "Keyword"
+msgstr "Keyword"
+
+msgid "e.g. flying, haste, deathtouch"
+msgstr "e.g. flying, haste, deathtouch"
+
+msgid "Format & Legality"
+msgstr "Format & Legality"
+
+msgid "Printing & Availability"
+msgstr "Printing & Availability"
+
+msgid "Set"
+msgstr "Set"
+
+msgid "Artist"
+msgstr "Artist"
+
+msgid "Artist name…"
+msgstr "Artist name…"
+
+msgid "Year"
+msgstr "Year"
+
+msgid "Frame"
+msgstr "Frame"
+
+msgid "Border"
+msgstr "Border"
+
+msgid "Game"
+msgstr "Game"
+
+msgid "Lang"
+msgstr "Lang"
+
+msgid "Card Modifiers"
+msgstr "Card Modifiers"
+
+msgid "Is"
+msgstr "Is"
+
+msgid "Sort & Order"
+msgstr "Sort & Order"
+
+msgid "Sort by"
+msgstr "Sort by"
+
+msgid "Sort cards by"
+msgstr "Sort cards by"
+
+msgid "Default (EDHREC)"
+msgstr "Default (EDHREC)"
+
+msgid "Default (CMC)"
+msgstr "Default (CMC)"
+
+msgid "Sort direction"
+msgstr "Sort direction"
+
+msgid "Ascending"
+msgstr "Ascending"
+
+msgid "Descending"
+msgstr "Descending"
+
+msgid "{0} owned matches loaded"
+msgstr "{0} owned matches loaded"
+
+msgid "{0} paper cards loaded"
+msgstr "{0} paper cards loaded"
+
+msgid "{0} of {1} cards"
+msgstr "{0} of {1} cards"
+
+msgid "Error fetching cards. Please try again."
+msgstr "Error fetching cards. Please try again."
+
+msgid "Enter a card name or Scryfall query to find a replacement."
+msgstr "Enter a card name or Scryfall query to find a replacement."
+
+msgid "Enter a card name or a set code and collector number, such as TDC #8."
+msgstr "Enter a card name or a set code and collector number, such as TDC #8."
+
+msgid "Enter a card name or select filters to search."
+msgstr "Enter a card name or select filters to search."
+
+msgid "No cards match this search."
+msgstr "No cards match this search."
+
+msgid "Clear filters"
+msgstr "Clear filters"
+
+msgid "No owned replacements in the results loaded so far."
+msgstr "No owned replacements in the results loaded so far."
+
+msgid "No matching replacements found."
+msgstr "No matching replacements found."
+
+msgid "No paper cards match this search."
+msgstr "No paper cards match this search."
+
+msgid "No cards match these filters. Try another color or reset your filters."
+msgstr "No cards match these filters. Try another color or reset your filters."
+
+msgid "Creature"
+msgstr "Creature"
+
+msgid "Land"
+msgstr "Land"
+
+msgid "Instant"
+msgstr "Instant"
+
+msgid "Sorcery"
+msgstr "Sorcery"
+
+msgid "Enchant."
+msgstr "Enchant."
+
+msgid "Artifact"
+msgstr "Artifact"
+
+msgid "Any"
+msgstr "Any"
+
+msgid "Old"
+msgstr "Old"
+
+msgid "Modern"
+msgstr "Modern"
+
+msgid "Future"
+msgstr "Future"
+
+msgid "Borderless"
+msgstr "Borderless"
+
+msgid "Gold"
+msgstr "Gold"
+
+msgid "Paper"
+msgstr "Paper"
+
+msgid "Release Date"
+msgstr "Release Date"
+
+msgid "Power"
+msgstr "Power"
+
+msgid "Toughness"
+msgstr "Toughness"
+
+msgid "EDHREC Rank"
+msgstr "EDHREC Rank"
+
+msgid "Price (USD)"
+msgstr "Price (USD)"
+
+msgid "Price (EUR)"
+msgstr "Price (EUR)"
+
+msgid "Transform"
+msgstr "Transform"
+
+msgid "Modal DFC"
+msgstr "Modal DFC"
+
+msgid "Split"
+msgstr "Split"
+
+msgid "Flip"
+msgstr "Flip"
+
+msgid "Adventure"
+msgstr "Adventure"
+
+msgid "Meld"
+msgstr "Meld"
+
+msgid "Saga"
+msgstr "Saga"
+
+msgid "Level Up"
+msgstr "Level Up"
+
+msgid "Vanilla"
+msgstr "Vanilla"
+
+msgid "Token"
+msgstr "Token"
+
+msgid "Spell"
+msgstr "Spell"
+
+msgid "Permanent"
+msgstr "Permanent"
+
+msgid "Foil"
+msgstr "Foil"
+
+msgid "Non-Foil"
+msgstr "Non-Foil"
+
+msgid "Promo"
+msgstr "Promo"
+
+msgid "Digital Only"
+msgstr "Digital Only"
+
+msgid "Textless"
+msgstr "Textless"
+
+msgid "Full Art"
+msgstr "Full Art"
+
+msgid "Un-cards"
+msgstr "Un-cards"
+
+msgid "In Boosters"
+msgstr "In Boosters"
+
+msgid "Reserved List"
+msgstr "Reserved List"
+
+msgid "Reprint"
+msgstr "Reprint"
+
+msgid "First Print"
+msgstr "First Print"
+
+msgid "Unique Art"
+msgstr "Unique Art"
+
+msgid "Fetchland"
+msgstr "Fetchland"
+
+msgid "Load more matches"
+msgstr "Load more matches"
+
+msgid " · {maybeCount} maybeboard"
+msgstr " · {maybeCount} maybeboard"
+
+msgid " · {sideCount} sideboard"
+msgstr " · {sideCount} sideboard"
+
+msgid "Saved \"{0}\" — {validationError}"
+msgstr "Saved \"{0}\" — {validationError}"
+
+msgid "{addedCount} added · {removedCount} removed"
+msgstr "{addedCount} added · {removedCount} removed"
+
+msgid "{collectionGaps} gaps"
+msgstr "{collectionGaps} gaps"
+
+msgid "{commanderCount} command zone · "
+msgstr "{commanderCount} command zone · "
+
+msgid "{engine} engine"
+msgstr "{engine} engine"
+
+msgid "{legalityErrors} error"
+msgstr "{legalityErrors} error"
+
+msgid "{legalityErrors} errors"
+msgstr "{legalityErrors} errors"
+
+msgid "{mainCount} main"
+msgstr "{mainCount} main"
+
+msgid "{unsupportedCards} unsupported"
+msgstr "{unsupportedCards} unsupported"
+
+msgid "About this app"
+msgstr "About this app"
+
+msgid "Unofficial fan project, not affiliated with Wizards of the Coast. Built on Manabrew (AGPL-3.0) and the Forge engine; card images and data via Scryfall."
+msgstr "Unofficial fan project, not affiliated with Wizards of the Coast. Built on Manabrew (AGPL-3.0) and the Forge engine; card images and data via Scryfall."

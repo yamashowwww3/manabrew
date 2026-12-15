@@ -15,6 +15,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 const CHECK_TONE = {
   healthy: "text-legality-legal",
@@ -44,7 +46,7 @@ export function DeckStatusSummary({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" className="shrink-0" title="Deck checks">
+        <Button variant="ghost" size="sm" className="shrink-0" title={i18n._(msg`Deck checks`)}>
           <span className={cn("inline-flex items-center gap-1.5", CHECK_TONE[severity])}>
             <StatusIcon className="size-3.5" aria-hidden="true" />
           </span>
@@ -53,33 +55,35 @@ export function DeckStatusSummary({
       <DropdownMenuContent align="start" className="w-80 max-w-[calc(100vw-2rem)]">
         <StatusItem
           icon={<AlertTriangle className="h-3.5 w-3.5" />}
-          label="Format legality"
+          label={i18n._(msg`Format legality`)}
           value={
             legalityErrors > 0
-              ? `${legalityErrors} ${legalityErrors === 1 ? "error" : "errors"}`
-              : "Legal"
+              ? legalityErrors === 1
+                ? i18n._(msg`${legalityErrors} error`)
+                : i18n._(msg`${legalityErrors} errors`)
+              : i18n._(msg`Legal`)
           }
           tone={legalityErrors > 0 ? "error" : "healthy"}
           onSelect={() => onNavigate("validation")}
         />
         <StatusItem
           icon={<Wrench className="h-3.5 w-3.5" />}
-          label="Engine support"
-          value={unsupportedCards > 0 ? `${unsupportedCards} unsupported` : "None flagged"}
+          label={i18n._(msg`Engine support`)}
+          value={unsupportedCards > 0 ? i18n._(msg`${unsupportedCards} unsupported`) : i18n._(msg`None flagged`)}
           tone={unsupportedCards > 0 ? "warning" : "healthy"}
           onSelect={() => onNavigate(unsupportedCards > 0 ? "unsupported" : "validation")}
         />
         <StatusItem
           icon={<LibraryBig className="h-3.5 w-3.5" />}
-          label="Collection"
-          value={collectionGaps > 0 ? `${collectionGaps} gaps` : "Complete"}
+          label={i18n._(msg`Collection`)}
+          value={collectionGaps > 0 ? i18n._(msg`${collectionGaps} gaps`) : i18n._(msg`Complete`)}
           tone={collectionGaps > 0 ? "warning" : "healthy"}
           onSelect={() => onNavigate("collection")}
         />
         <StatusItem
           icon={<CircleDollarSign className="h-3.5 w-3.5" />}
-          label="Budget"
-          value={budgetTracked ? "Tracked" : "Not set"}
+          label={i18n._(msg`Budget`)}
+          value={budgetTracked ? i18n._(msg`Tracked`) : i18n._(msg`Not set`)}
           tone={budgetTracked ? "healthy" : "neutral"}
           onSelect={() => onNavigate("budget")}
         />

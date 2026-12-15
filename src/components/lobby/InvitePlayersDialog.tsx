@@ -9,6 +9,8 @@ import { useServerStore } from "@/stores/useServerStore";
 import { useInviteStore } from "@/stores/useInviteStore";
 import { stripUsernameTag } from "@/lib/username";
 import type { PlayerInfo } from "@/types/server";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface InvitePlayersDialogProps {
   open: boolean;
   onClose: () => void;
@@ -40,15 +42,15 @@ export function InvitePlayersDialog({ open, onClose }: InvitePlayersDialogProps)
       <DialogContent className="max-w-sm overflow-y-auto">
         <DialogTitle className="flex items-center gap-2">
           <UserPlus className="h-4 w-4" />
-          Invite players
+          {i18n._(msg`Invite players`)}
         </DialogTitle>
-        <DialogDescription>Players in the lobby who aren't at a table.</DialogDescription>
+        <DialogDescription>{i18n._(msg`Players in the lobby who aren't at a table.`)}</DialogDescription>
         <div className="relative">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder={`Search players\u2026`}
+            placeholder={i18n._(msg`Search players…`)}
             className="min-h-8 pl-8 text-ui-input touch:min-h-11"
             autoFocus
           />
@@ -57,7 +59,7 @@ export function InvitePlayersDialog({ open, onClose }: InvitePlayersDialogProps)
           <div className="space-y-0.5 pr-2">
             {candidates.length === 0 && (
               <p className="py-6 text-center text-ui-meta italic text-muted-foreground">
-                {query ? `No players match “${search.trim()}”` : `Nobody is free right now`}
+                {query ? i18n._(msg`No players match “${search.trim()}”`) : i18n._(msg`Nobody is free right now`)}
               </p>
             )}
             {candidates.map((player) => {
@@ -67,7 +69,7 @@ export function InvitePlayersDialog({ open, onClose }: InvitePlayersDialogProps)
                   key={player.player_id}
                   player={player}
                   presenceDotClass="bg-success"
-                  status={<span className="text-ui-meta text-muted-foreground">Available</span>}
+                  status={<span className="text-ui-meta text-muted-foreground">{i18n._(msg`Available`)}</span>}
                   action={
                     <Button
                       size="sm"
@@ -75,10 +77,10 @@ export function InvitePlayersDialog({ open, onClose }: InvitePlayersDialogProps)
                       className={PLAYER_ROW_ACTION_CLASS}
                       disabled={sent}
                       onClick={() => void invite(player.username)}
-                      title={`Invite to your table`}
+                      title={i18n._(msg`Invite to your table`)}
                     >
                       <UserPlus className="h-3 w-3" />
-                      {sent ? `Invited` : `Invite`}
+                      {sent ? i18n._(msg`Invited`) : i18n._(msg`Invite`)}
                     </Button>
                   }
                 />

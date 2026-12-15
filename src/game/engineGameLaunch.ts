@@ -20,6 +20,7 @@ export interface EngineGameRouteState {
   format: GameFormat;
   hostPlayerSlot: string | null;
   botPlayerSlots: string[];
+  playDrawChooserSlot: string | null;
 }
 
 export function isLiveEngineGameRouteState(state: unknown): state is EngineGameRouteState {
@@ -43,6 +44,7 @@ export function buildEngineGameRouteState(
   playerOrder: string[],
   playerDecks: PlayerDeckInfo[],
   startingLife: number,
+  playDrawChooser?: string | null,
 ): { state: EngineGameRouteState; error?: never } | { state?: never; error: string } {
   if (!room) return { error: "Could not find the room for this game." };
   if (room.engine === "Manabrew") {
@@ -68,6 +70,7 @@ export function buildEngineGameRouteState(
   const botPlayerSlots = playerOrder.flatMap((playerName, index) =>
     botNames.has(playerName) ? [`player-${index}`] : [],
   );
+  const chooserIndex = playDrawChooser ? playerOrder.indexOf(playDrawChooser) : -1;
   return {
     state: {
       multiplayer: true,
@@ -82,6 +85,7 @@ export function buildEngineGameRouteState(
       format: room.format,
       hostPlayerSlot: hostIndex >= 0 ? `player-${hostIndex}` : null,
       botPlayerSlots,
+      playDrawChooserSlot: chooserIndex >= 0 ? `player-${chooserIndex}` : null,
     },
   };
 }

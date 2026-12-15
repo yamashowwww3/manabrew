@@ -4,6 +4,7 @@ import type {
   EngineDirective,
   EngineKind,
   GameFormat,
+  MatchInfo,
   PlayerDeckInfo,
   Prompt,
   PromptOutput,
@@ -16,6 +17,9 @@ export type {
   DraftConfig,
   EngineKind,
   GameFormat,
+  MatchGameRecord,
+  MatchInfo,
+  MatchScore,
   PlayerDeckInfo,
   QueueBracketCount,
   QueuedDeck,
@@ -61,6 +65,7 @@ export interface RoomInfo {
   table_bracket?: number;
   auto_start?: boolean;
   rematch?: RematchInfo;
+  match_info?: MatchInfo;
 }
 export interface RoomPlayerInfo {
   username: string;
@@ -136,6 +141,8 @@ export interface GameStartedPayload {
   player_order: string[];
   player_decks: PlayerDeckInfo[];
   starting_life: number;
+  /** Loser of the previous game in a best-of match; absent means dice roll. */
+  play_draw_chooser?: string;
 }
 export interface StateUpdatePayload {
   from_player: string;
@@ -234,6 +241,7 @@ export const RELAY_FEATURE = {
   RoomSeats: "room_seats",
   GameOutcome: "game_outcome",
   GameRematch: "game_rematch",
+  MatchBo3: "match_bo3",
   LimitedSessions: "limited_sessions",
   LimitedDraftClocks: "limited_draft_clocks",
   LimitedSessionRecovery: "limited_session_recovery",
@@ -290,6 +298,7 @@ export const SERVER_ERROR_CODE = {
   GameNotInProgress: "game_not_in_progress",
   FormatNotChosen: "format_not_chosen",
   InvalidDraftConfig: "invalid_draft_config",
+  InvalidSideboard: "invalid_sideboard",
   AlreadyInRoom: "already_in_room",
   DuplicateUsername: "duplicate_username",
   PlayerNotFound: "player_not_found",

@@ -6,6 +6,8 @@ import { SignInMethodsCard } from "@/components/settings/SignInMethodsCard";
 import { AccountActionsCard } from "@/components/settings/AccountActionsCard";
 import { useSignInDialog } from "@/stores/useSignInDialogStore";
 import { useAuthStore } from "@/stores/useAuthStore";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 export function AccountSection() {
   const account = useAuthStore((s) => s.account);
   const identities = useAuthStore((s) => s.identities);
@@ -24,10 +26,11 @@ export function AccountSection() {
           <div className="mt-5 border-t border-border/70 pt-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="space-y-1">
-                <p className="text-ui-label font-medium">Sync your decks on every device</p>
+                <p className="text-ui-label font-medium">{i18n._(msg`Sync your decks on every device`)}</p>
                 <p className="text-ui-body text-muted-foreground">
-                  An account keeps your decks and Community publications yours wherever you play.
-                  Playing never requires one.
+                  {i18n._(
+                    msg`An account keeps your decks and Community publications yours wherever you play. Playing never requires one.`,
+                  )}
                 </p>
               </div>
               <Button
@@ -35,7 +38,7 @@ export function AccountSection() {
                 className="shrink-0 self-start sm:self-center"
                 onClick={() => showSignIn()}
               >
-                Sign in
+                {i18n._(msg`Sign in`)}
               </Button>
             </div>
           </div>

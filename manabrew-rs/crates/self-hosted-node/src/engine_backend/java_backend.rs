@@ -1414,6 +1414,7 @@ pub fn run_hosted_engine_game(
     ai_player_indices: Vec<usize>,
     bot_player_indices: Vec<usize>,
     starting_life: i32,
+    play_draw_chooser_slot: Option<String>,
     remote_prompt_tx: std_mpsc::Sender<(usize, AgentMessage)>,
     remote_response_rxs: Vec<(usize, std_mpsc::Receiver<ClientToServerMessage>)>,
     game_over_tx: std_mpsc::Sender<HostedGameOver>,
@@ -1430,6 +1431,7 @@ pub fn run_hosted_engine_game(
         ai_player_indices,
         bot_player_indices,
         starting_life,
+        play_draw_chooser_slot,
         remote_prompt_tx,
         remote_response_rxs,
         game_over_tx,
@@ -1450,6 +1452,7 @@ pub fn run_hosted_engine_game(
     _ai_player_indices: Vec<usize>,
     _bot_player_indices: Vec<usize>,
     _starting_life: i32,
+    _play_draw_chooser_slot: Option<String>,
     _remote_prompt_tx: std_mpsc::Sender<(usize, AgentMessage)>,
     _remote_response_rxs: Vec<(usize, std_mpsc::Receiver<ClientToServerMessage>)>,
     _game_over_tx: std_mpsc::Sender<HostedGameOver>,
@@ -1559,6 +1562,7 @@ fn run_hosted_engine_game_inner(
     ai_player_indices: Vec<usize>,
     bot_player_indices: Vec<usize>,
     starting_life: i32,
+    play_draw_chooser_slot: Option<String>,
     remote_prompt_tx: std_mpsc::Sender<(usize, AgentMessage)>,
     remote_response_rxs: Vec<(usize, std_mpsc::Receiver<ClientToServerMessage>)>,
     game_over_tx: std_mpsc::Sender<HostedGameOver>,
@@ -1597,6 +1601,7 @@ fn run_hosted_engine_game_inner(
         players,
     );
     request.checkpoint_metrics = true;
+    request.play_draw_chooser_slot = play_draw_chooser_slot;
     let mut request: Value = serde_json::to_value(request).map_err(|err| err.to_string())?;
     if ai_player_indices.is_empty() {
         request["decisionJournal"] = json!(true);
@@ -3143,6 +3148,8 @@ pub struct StartGameRequest {
     seed: u64,
     players: Vec<PlayerConfig>,
     checkpoint_metrics: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    play_draw_chooser_slot: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -3195,6 +3202,7 @@ impl StartGameRequest {
             seed,
             players,
             checkpoint_metrics: false,
+            play_draw_chooser_slot: None,
         }
     }
 

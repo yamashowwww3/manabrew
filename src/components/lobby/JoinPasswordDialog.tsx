@@ -11,6 +11,8 @@ import { Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { JOIN_REJECTED_INCORRECT_PASSWORD } from "@/stores/useServerStore";
 import type { RoomInfo } from "@/types/server";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface JoinPasswordDialogProps {
   room: RoomInfo | null;
   onClose: () => void;
@@ -44,8 +46,8 @@ export function JoinPasswordDialog({ room, onClose, onJoin }: JoinPasswordDialog
       setPassword("");
       setError(
         e instanceof Error && e.message === JOIN_REJECTED_INCORRECT_PASSWORD
-          ? "Wrong password"
-          : "Couldn't join — try again",
+          ? i18n._(msg`Wrong password`)
+          : i18n._(msg`Couldn't join — try again`),
       );
       inputRef.current?.focus();
     } finally {
@@ -57,9 +59,9 @@ export function JoinPasswordDialog({ room, onClose, onJoin }: JoinPasswordDialog
       <DialogContent className="max-w-sm overflow-y-auto">
         <DialogTitle className="flex items-center gap-2">
           <Lock className="h-4 w-4" />
-          Password-Protected Table
+          {i18n._(msg`Password-Protected Table`)}
         </DialogTitle>
-        <DialogDescription>Enter the password to join {room?.room_name}.</DialogDescription>
+        <DialogDescription>{i18n._(msg`Enter the password to join ${room?.room_name ?? ""}.`)}</DialogDescription>
 
         <div className="space-y-1.5">
           <div
@@ -85,11 +87,11 @@ export function JoinPasswordDialog({ room, onClose, onJoin }: JoinPasswordDialog
               onKeyDown={(e) => {
                 if (e.key === "Enter") void submit();
               }}
-              aria-label={`Password`}
+              aria-label={i18n._(msg`Password`)}
               className="absolute inset-0 h-full w-full cursor-text opacity-0 touch:min-h-11 touch:min-w-11 text-ui-input"
             />
             {password.length === 0 && !focused && (
-              <span className="text-ui-input text-muted-foreground">Enter password</span>
+              <span className="text-ui-input text-muted-foreground">{i18n._(msg`Enter password`)}</span>
             )}
             {password.split("").map((_, i) => {
               const isSelected = focused && i >= selection.start && i < selection.end;
@@ -123,7 +125,7 @@ export function JoinPasswordDialog({ room, onClose, onJoin }: JoinPasswordDialog
             onClick={() => void submit()}
             disabled={password.length === 0 || submitting}
           >
-            {submitting ? `Joining…` : `Join`}
+            {submitting ? i18n._(msg`Joining…`) : i18n._(msg`Join`)}
           </Button>
         </DialogFooter>
       </DialogContent>

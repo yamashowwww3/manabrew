@@ -10,6 +10,8 @@ import { useDeckSelection, type CommanderImportOptions } from "./useDeckSelectio
 import { DeckPickerDialog } from "./DeckPickerDialog";
 import { DeckSelectionList } from "./DeckSelectionList";
 import { DeckSelectionCommander } from "./DeckSelectionCommander";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface CreateGameDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -79,28 +81,28 @@ export function CreateGameDialog({
       onOpenChange={handleOpenChange}
       trigger={trigger}
       compact={model.denseDecks}
-      title={target === "bot" ? "Choose Bot Deck" : isLobbyMode ? "Choose Deck" : "New Game"}
+      title={target === "bot" ? i18n._(msg`Choose Bot Deck`) : isLobbyMode ? i18n._(msg`Choose Deck`) : i18n._(msg`New Game`)}
       description={
         commanderImport
-          ? "Choose a deck to fill the commander slots."
+          ? i18n._(msg`Choose a deck to fill the commander slots.`)
           : rematch
-            ? "Choose your deck for the next game. Other players keep their own selections."
+            ? i18n._(msg`Choose your deck for the next game. Other players keep their own selections.`)
             : target === "bot"
-              ? "Select the deck the AI will play in this lobby."
+              ? i18n._(msg`Select the deck the AI will play in this lobby.`)
               : isLobbyMode
-                ? "Select the deck you will play in this lobby."
-                : "Pick a deck and battle a random AI opponent"
+                ? i18n._(msg`Select the deck you will play in this lobby.`)
+                : i18n._(msg`Pick a deck and battle a random AI opponent`)
       }
       selection={
         selectedDeckEntry &&
         (!isLobbyMode ? (
           <>
-            <span className="text-muted-foreground shrink-0">Playing</span>
+            <span className="text-muted-foreground shrink-0">{i18n._(msg`Playing`)}</span>
             <span className="font-medium break-words">{selectedDeckEntry.name}</span>
             <span className="text-muted-foreground shrink-0">vs</span>
             <span className="inline-flex items-center gap-1 text-muted-foreground shrink-0">
               <Shuffle className="h-3 w-3" />
-              Random AI
+              {i18n._(msg`Random AI`)}
             </span>
           </>
         ) : (
@@ -109,12 +111,12 @@ export function CreateGameDialog({
               className="block truncate text-ui-label text-muted-foreground"
               title={selectedDeckEntry.name}
             >
-              Selected:{" "}
+              {i18n._(msg`Selected:`)}{" "}
               <span className="font-medium text-foreground">{selectedDeckEntry.name}</span>
             </span>
             {!selectedDeckValidation.legal && (
               <span className="block break-words text-ui-meta text-warning">
-                {selectedDeckValidation.errors[0] ?? "This deck is not legal in the room format."}
+                {selectedDeckValidation.errors[0] ?? i18n._(msg`This deck is not legal in the room format.`)}
               </span>
             )}
             {model.needsCommander && (
@@ -127,14 +129,14 @@ export function CreateGameDialog({
       }
       confirmLabel={
         starting
-          ? "Selecting…"
+          ? i18n._(msg`Selecting…`)
           : commanderImport
-            ? "Use deck’s commanders"
+            ? i18n._(msg`Use deck’s commanders`)
             : rematch
-              ? "Ready with this deck"
+              ? i18n._(msg`Ready with this deck`)
               : isLobbyMode
-                ? "Select Deck"
-                : "Play"
+                ? i18n._(msg`Select Deck`)
+                : i18n._(msg`Play`)
       }
       confirmIcon={
         starting ? (
@@ -155,7 +157,7 @@ export function CreateGameDialog({
         {!isLobbyMode && (
           <div className="w-full sm:w-48 border-b sm:border-b-0 sm:border-r flex-shrink-0 p-4 space-y-5 sm:overflow-y-auto bg-muted/20">
             <div>
-              <SectionLabel>Format</SectionLabel>
+              <SectionLabel>{i18n._(msg`Format`)}</SectionLabel>
               <div className="mt-2 space-y-2">
                 {GAME_FORMATS.map((format) => (
                   <button
@@ -185,27 +187,27 @@ export function CreateGameDialog({
             </div>
 
             <div>
-              <SectionLabel>Rules</SectionLabel>
+              <SectionLabel>{i18n._(msg`Rules`)}</SectionLabel>
               <div className="mt-2 space-y-1.5">
                 <RulePill
-                  label={`Deck`}
+                  label={i18n._(msg`Deck`)}
                   value={
                     selectedFormat.deckRules.minDeckSize +
                     (selectedFormat.deckRules.maxDeckSize
                       ? `–${selectedFormat.deckRules.maxDeckSize}`
                       : "+") +
-                    " cards"
+                    i18n._(msg` cards`)
                   }
                 />
                 <RulePill
-                  label={`Copies`}
+                  label={i18n._(msg`Copies`)}
                   value={
                     selectedFormat.deckRules.maxCopies === 1
-                      ? "Singleton"
-                      : `Max ${selectedFormat.deckRules.maxCopies}`
+                      ? i18n._(msg`Singleton`)
+                      : i18n._(msg`Max ${selectedFormat.deckRules.maxCopies}`)
                   }
                 />
-                <RulePill label={`Life`} value={`${selectedFormat.deckRules.startingLife}`} />
+                <RulePill label={i18n._(msg`Life`)} value={`${selectedFormat.deckRules.startingLife}`} />
               </div>
             </div>
 
@@ -213,7 +215,7 @@ export function CreateGameDialog({
 
             <div>
               <SectionLabel>
-                Opponents
+                {i18n._(msg`Opponents`)}
                 <span className="ml-1 text-ui-meta font-mono text-warning bg-warning/10 px-1 rounded">
                   DEV
                 </span>

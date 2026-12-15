@@ -1,5 +1,7 @@
 import { Users } from "lucide-react";
 import type { RoomInfo } from "@/types/server";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 export function TableMatchmakingSettings({ room }: { room: RoomInfo }) {
   if (
@@ -17,9 +19,9 @@ export function TableMatchmakingSettings({ room }: { room: RoomInfo }) {
     <div className="flex basis-full items-start gap-2">
       <Users className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
       <div className="min-w-0">
-        <p className="text-ui-label font-medium">Finding players for your table</p>
+        <p className="text-ui-label font-medium">{i18n._(msg`Finding players for your table`)}</p>
         <p className="mt-1 text-ui-meta text-muted-foreground">
-          Inviting queued players at bracket {room.table_bracket}. You can invite friends too.
+          {i18n._(msg`Inviting queued players at bracket ${room.table_bracket}. You can invite friends too.`)}
         </p>
       </div>
     </div>

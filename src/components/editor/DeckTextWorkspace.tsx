@@ -26,6 +26,8 @@ import type { DeckFormat } from "@/protocol/deck";
 import type { CardDto } from "@/protocol/game";
 import { DeckTextInput } from "./DeckTextInput";
 import type { DeckTextEditorHandle } from "./DeckTextEditor";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 interface DeckTextWorkspaceProps {
   open: boolean;
@@ -59,15 +61,19 @@ function deckListChanges(before: ParsedDeckEntry[], after: ParsedDeckEntry[]): D
   for (const entry of after) tally(entry, entry.count);
   return [...rows.values()].filter((row) => row.delta !== 0);
 }
-const GUIDE_STEPS = [
-  `Open your deck on Moxfield.`,
-  `Click the ••• menu, then Export.`,
-  `Choose "Copy Plain Text" and copy it to your clipboard.`,
-];
-const IMPORT_FORMATS = [
-  { id: "", name: "Auto-detect" },
-  ...GAME_FORMATS.filter((format) => format.id !== "oathbreaker" && !format.deckFormat),
-];
+function guideSteps() {
+  return [
+    i18n._(msg`Open your deck on Moxfield.`),
+    i18n._(msg`Click the ••• menu, then Export.`),
+    i18n._(msg`Choose "Copy Plain Text" and copy it to your clipboard.`),
+  ];
+}
+function importFormats() {
+  return [
+    { id: "", name: i18n._(msg`Auto-detect`) },
+    ...GAME_FORMATS.filter((format) => format.id !== "oathbreaker" && !format.deckFormat),
+  ];
+}
 export function DeckTextWorkspace({
   open,
   onOpenChange,
@@ -149,7 +155,7 @@ export function DeckTextWorkspace({
         editor.current?.focus();
       }
     } catch {
-      toast.error(`Couldn't read the clipboard. Paste manually instead.`);
+      toast.error(i18n._(msg`Couldn't read the clipboard. Paste manually instead.`));
     }
   }, [recordClipboard]);
   const handleImportClick = useCallback(async () => {
@@ -168,7 +174,7 @@ export function DeckTextWorkspace({
       if (applied !== false) close();
       else setImporting(false);
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : `Import failed`);
+      toast.error(e instanceof Error ? e.message : i18n._(msg`Import failed`));
       setImporting(false);
     }
   }, [
@@ -186,25 +192,25 @@ export function DeckTextWorkspace({
   ]);
   const copy = {
     create: {
-      title: `Import a deck`,
-      busy: `Building "${name.trim() || DEFAULT_IMPORT_NAME}"…`,
+      title: i18n._(msg`Import a deck`),
+      busy: i18n._(msg`Building "${name.trim() || DEFAULT_IMPORT_NAME}"…`),
       hint: null,
-      review: `Review import`,
-      confirm: `Confirm import`,
+      review: i18n._(msg`Review import`),
+      confirm: i18n._(msg`Confirm import`),
     },
     add: {
-      title: `Add cards from a list`,
-      busy: `Adding cards to this deck\u2026`,
-      hint: `Paste a deck list to merge its cards into this deck.`,
-      review: `Review addition`,
-      confirm: `Confirm addition`,
+      title: i18n._(msg`Add cards from a list`),
+      busy: i18n._(msg`Adding cards to this deck…`),
+      hint: i18n._(msg`Paste a deck list to merge its cards into this deck.`),
+      review: i18n._(msg`Review addition`),
+      confirm: i18n._(msg`Confirm addition`),
     },
     edit: {
-      title: `Edit deck as text`,
-      busy: `Updating this deck\u2026`,
+      title: i18n._(msg`Edit deck as text`),
+      busy: i18n._(msg`Updating this deck…`),
       hint: null,
-      review: `Review changes`,
-      confirm: `Apply changes`,
+      review: i18n._(msg`Review changes`),
+      confirm: i18n._(msg`Apply changes`),
     },
   }[mode];
   const description = importing ? copy.busy : copy.hint;
@@ -236,23 +242,26 @@ export function DeckTextWorkspace({
                   setReviewing(false);
                 }}
               >
-                <ArrowLeft className="h-3.5 w-3.5" /> Edit list
+                <ArrowLeft className="h-3.5 w-3.5" /> {i18n._(msg`Edit list`)}
               </Button>
               <span className="text-ui-meta text-muted-foreground">
                 {mode === "edit"
-                  ? `${addedCount} added · ${removedCount} removed`
-                  : `${mainCount + sideCount + maybeCount + commanderCount} cards · ${entries.length} entries`}
+                  ? i18n._(msg`${addedCount} added · ${removedCount} removed`)
+                  : i18n._(
+                      msg`${mainCount + sideCount + maybeCount + commanderCount} cards · ${entries.length} entries`,
+                    )}
               </span>
             </div>
             {mode === "edit" && entries.length === 0 && removedCount > 0 && (
               <p className="rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-ui-body text-warning">
-                This clears the command zone, main deck, sideboard, and maybeboard. Other
-                supplementary zones stay unchanged.
+                {i18n._(
+                  msg`This clears the command zone, main deck, sideboard, and maybeboard. Other supplementary zones stay unchanged.`,
+                )}
               </p>
             )}
             {reviewRows.length === 0 ? (
               <p className="rounded-lg border px-3 py-6 text-center text-ui-body text-muted-foreground">
-                The list matches the current deck.
+                {i18n._(msg`The list matches the current deck.`)}
               </p>
             ) : (
               <div className="max-h-[45dvh] overflow-auto rounded-lg border">
@@ -260,11 +269,11 @@ export function DeckTextWorkspace({
                   <thead className="sticky top-0 bg-background text-left text-muted-foreground">
                     <tr>
                       <th className="px-3 py-2 font-medium">
-                        {mode === "edit" ? `Change` : `Qty`}
+                        {mode === "edit" ? i18n._(msg`Change`) : i18n._(msg`Qty`)}
                       </th>
-                      <th className="px-3 py-2 font-medium">Card</th>
-                      <th className="px-3 py-2 font-medium">Destination</th>
-                      <th className="px-3 py-2 font-medium">Printing</th>
+                      <th className="px-3 py-2 font-medium">{i18n._(msg`Card`)}</th>
+                      <th className="px-3 py-2 font-medium">{i18n._(msg`Destination`)}</th>
+                      <th className="px-3 py-2 font-medium">{i18n._(msg`Printing`)}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y">
@@ -284,19 +293,19 @@ export function DeckTextWorkspace({
                         <td className="px-3 py-2 font-medium">{entry.name}</td>
                         <td className="px-3 py-2 text-muted-foreground">
                           {isDetectedCommander(entry)
-                            ? `Command zone`
+                            ? i18n._(msg`Command zone`)
                             : entry.side
-                              ? `Sideboard`
+                              ? i18n._(msg`Sideboard`)
                               : entry.maybe
-                                ? `Maybeboard`
-                                : `Main deck`}
+                                ? i18n._(msg`Maybeboard`)
+                                : i18n._(msg`Main deck`)}
                         </td>
                         <td className="px-3 py-2 text-muted-foreground">
                           {entry.setCode
-                            ? `${entry.setCode.toUpperCase()}${entry.collectorNumber ? ` #${entry.collectorNumber}` : ""}${entry.foil ? ` · foil` : ""}`
+                            ? `${entry.setCode.toUpperCase()}${entry.collectorNumber ? ` #${entry.collectorNumber}` : ""}${entry.foil ? ` · ${i18n._(msg`foil`)}` : ""}`
                             : entry.foil
-                              ? `Foil · default printing`
-                              : `Default printing`}
+                              ? i18n._(msg`Foil · default printing`)
+                              : i18n._(msg`Default printing`)}
                         </td>
                       </tr>
                     ))}
@@ -307,19 +316,25 @@ export function DeckTextWorkspace({
             {unrecognizedLines.length > 0 && (
               <div className="rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-ui-meta text-warning">
                 {unrecognizedLines.length === 1
-                  ? `One line was not recognized and will be skipped.`
-                  : `${unrecognizedLines.length} lines were not recognized and will be skipped.`}
+                  ? i18n._(msg`One line was not recognized and will be skipped.`)
+                  : i18n._(
+                      msg`${unrecognizedLines.length} lines were not recognized and will be skipped.`,
+                    )}
               </div>
             )}
             <p className="text-ui-body text-muted-foreground">
               {mode === "edit"
-                ? `Cards and requested printings must all resolve before changes are applied. Unchanged copies keep their printing, finish, and custom appearance.`
-                : `Exact set, collector number, and foil finish are preserved when supplied. Unavailable printings are reported after verification.`}
+                ? i18n._(
+                    msg`Cards and requested printings must all resolve before changes are applied. Unchanged copies keep their printing, finish, and custom appearance.`,
+                  )
+                : i18n._(
+                    msg`Exact set, collector number, and foil finish are preserved when supplied. Unavailable printings are reported after verification.`,
+                  )}
             </p>
           </div>
           <div className="flex shrink-0 items-center justify-end gap-2 border-t pt-2">
             <Button variant="ghost" size="sm" onClick={close}>
-              Cancel
+              {i18n._(msg`Cancel`)}
             </Button>
             <Button
               variant="primary"
@@ -349,9 +364,9 @@ export function DeckTextWorkspace({
           >
             {mode === "create" && (
               <details className="text-ui-meta text-muted-foreground">
-                <summary className="cursor-pointer">How to export from Moxfield</summary>
+                <summary className="cursor-pointer">{i18n._(msg`How to export from Moxfield`)}</summary>
                 <ol className="mt-2 list-decimal space-y-1 pl-5">
-                  {GUIDE_STEPS.map((label) => (
+                  {guideSteps().map((label) => (
                     <li key={label}>{label}</li>
                   ))}
                 </ol>
@@ -361,7 +376,7 @@ export function DeckTextWorkspace({
             {mode === "create" && (
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_12rem]">
                 <div className="space-y-1.5">
-                  <label className="touch:min-h-11 text-ui-label font-medium">Deck name</label>
+                  <label className="touch:min-h-11 text-ui-label font-medium">{i18n._(msg`Deck name`)}</label>
                   <Input
                     value={name}
                     onChange={(e) => setCustomName(e.target.value)}
@@ -369,13 +384,13 @@ export function DeckTextWorkspace({
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <span className="block text-ui-label font-medium">Format</span>
+                  <span className="block text-ui-label font-medium">{i18n._(msg`Format`)}</span>
                   <FormatDropdown
                     value={formatId}
-                    formats={IMPORT_FORMATS}
+                    formats={importFormats()}
                     onValueChange={(value) => setFormatId(value as DeckFormat | "")}
                     triggerClassName="min-h-9 w-full justify-start [&>svg:last-child]:ml-auto"
-                    triggerLabel="Format"
+                    triggerLabel={i18n._(msg`Format`)}
                   />
                 </div>
               </div>
@@ -399,30 +414,35 @@ export function DeckTextWorkspace({
             {valid ? (
               <p className="text-ui-meta text-muted-foreground">
                 {mode === "edit" && entries.length === 0 ? (
-                  "Empty list"
+                  i18n._(msg`Empty list`)
                 ) : (
                   <>
-                    {commanderCount > 0 ? `${commanderCount} command zone · ` : ""}
-                    {mainCount} main
-                    {mode === "edit" || sideCount > 0 ? ` · ${sideCount} sideboard` : ""}
-                    {mode === "edit" || maybeCount > 0 ? ` · ${maybeCount} maybeboard` : ""}
+                    {commanderCount > 0 ? i18n._(msg`${commanderCount} command zone · `) : ""}
+                    {i18n._(msg`${mainCount} main`)}
+                    {mode === "edit" || sideCount > 0
+                      ? i18n._(msg` · ${sideCount} sideboard`)
+                      : ""}
+                    {mode === "edit" || maybeCount > 0
+                      ? i18n._(msg` · ${maybeCount} maybeboard`)
+                      : ""}
                   </>
                 )}
               </p>
             ) : dirty && unrecognizedLines.length === 0 ? (
-              <p className="text-ui-meta text-muted-foreground">No recognizable card entries yet</p>
+              <p className="text-ui-meta text-muted-foreground">{i18n._(msg`No recognizable card entries yet`)}</p>
             ) : null}
             {mode === "add" && commanderCount > 0 && (
               <p className="text-ui-body text-muted-foreground">
-                Commander entries fill an empty command zone. If it already has a commander, they
-                are added to the main deck instead.
+                {i18n._(
+                  msg`Commander entries fill an empty command zone. If it already has a commander, they are added to the main deck instead.`,
+                )}
               </p>
             )}
           </div>
 
           <div className="flex shrink-0 items-center justify-end gap-2 pt-2 border-t">
             <Button variant="ghost" size="sm" onClick={close}>
-              Cancel
+              {i18n._(msg`Cancel`)}
             </Button>
             <Button
               variant="primary"
@@ -437,7 +457,7 @@ export function DeckTextWorkspace({
               <Download className="h-3.5 w-3.5" />
               {copy.review}
               {valid && mode !== "edit"
-                ? ` ${mainCount + sideCount + maybeCount + commanderCount} cards`
+                ? i18n._(msg` ${mainCount + sideCount + maybeCount + commanderCount} cards`)
                 : ""}
             </Button>
           </div>

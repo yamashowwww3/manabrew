@@ -21,8 +21,10 @@ import { forgeWasmNeedsValidation, useForgeWasmHostingEnabled } from "@/lib/forg
 import { validateForgeWasm } from "@/game/forgeWasmValidation";
 import { cn } from "@/lib/utils";
 import { IRONSMITH_WASM_AVAILABLE } from "@/game/ironsmithWasmAvailable";
-import { DEFAULT_RECONNECT_TIMEOUT_S } from "@/types/server";
+import { DEFAULT_RECONNECT_TIMEOUT_S, RELAY_FEATURE } from "@/types/server";
 import type { GameFormat, RoomPlayerInfo } from "@/types/server";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface TableSetupProps {
   username: string | null;
   onClose: () => void;
@@ -30,6 +32,7 @@ interface TableSetupProps {
 }
 export function TableSetup({ username, onClose, onCreatingChange }: TableSetupProps) {
   const { connected, createRoom } = useServerStore();
+  const supportsMatchBo3 = useServerStore((state) => state.hasRelayFeature(RELAY_FEATURE.MatchBo3));
   const isTauri = getPlatformType() === "tauri";
   const forgeRoomAvailable = useForgeRoomAvailabilityStore((state) => state.available);
   const ironsmithOptedIn = usePreferencesStore((s) => s.ironsmithRuntimeEnabled);
@@ -47,6 +50,7 @@ export function TableSetup({ username, onClose, onCreatingChange }: TableSetupPr
     return last?.kind === "match" ? last.players : null;
   });
   const [roomName, setRoomName] = useState("");
+  const [bestOfThree, setBestOfThree] = useState(false);
   const [roomPassword, setRoomPassword] = useState("");
   const [reconnectTimeoutS, setReconnectTimeoutS] = useState<number>(DEFAULT_RECONNECT_TIMEOUT_S);
   const [creating, setCreating] = useState(false);
@@ -70,29 +74,32 @@ export function TableSetup({ username, onClose, onCreatingChange }: TableSetupPr
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
   const maxPlayers = matchPlayersOverride ?? defaultMatchPlayers(format);
-  const defaultName = `${username ?? `Player`}'s Table`;
-  const disabledReason = connected ? null : "Connect to multiplayer to open a table.";
+  const defaultName = username ? i18n._(msg`${username}'s Table`) : i18n._(msg`Player's Table`);
+  const disabledReason = connected ? null : i18n._(msg`Connect to multiplayer to open a table.`);
   const onNode = engine === "Forge" && hostedNode;
-  const splashLabel = onNode ? `Finding you a table\u2026` : `Setting the table\u2026`;
+  const bestOfThreeAvailable =
+    supportsMatchBo3 && maxPlayers === 2 && format !== "Draft" && format !== "Sealed" && !onNode;
+  const bestOf = bestOfThree && bestOfThreeAvailable ? 3 : undefined;
+  const splashLabel = onNode ? i18n._(msg`Finding you a table…`) : i18n._(msg`Setting the table…`);
   const openTableHint = onNode
-    ? `A Manabrew node hosts this table, under its own name. Anyone in the lobby can take a seat.`
+    ? i18n._(msg`A Manabrew node hosts this table, under its own name. Anyone in the lobby can take a seat.`)
     : roomPassword.trim()
-      ? `People with the password can join.`
-      : `Anyone in the lobby can take a seat.`;
-  const hostUsername = username ?? "You";
+      ? i18n._(msg`People with the password can join.`)
+      : i18n._(msg`Anyone in the lobby can take a seat.`);
+  const hostUsername = username ?? i18n._(msg`You`);
   const hostPlayer: RoomPlayerInfo = { username: hostUsername, ready: true, connected: true };
   async function handleCreate() {
     if (!connected) return;
     trackClientUiAction("lobby_create_table");
     setCreating(true);
     const checking = engine === "Forge" && forgeWasm && !isTauri && forgeWasmNeedsValidation();
-    showSplash(checking ? "Checking browser engine support\u2026" : splashLabel);
+    showSplash(checking ? i18n._(msg`Checking browser engine support…`) : splashLabel);
     let splashUntil = Date.now() + CREATE_SPLASH_MIN_MS;
     try {
       let useNode = onNode;
       if (checking) {
         useNode = !(await validateForgeWasm());
-        showSplash(useNode ? "Finding you a table\u2026" : splashLabel);
+        showSplash(useNode ? i18n._(msg`Finding you a table…`) : splashLabel);
         splashUntil = Date.now() + CREATE_SPLASH_MIN_MS;
       }
       if (useNode) {
@@ -107,6 +114,7 @@ export function TableSetup({ username, onClose, onCreatingChange }: TableSetupPr
           reconnectTimeoutS,
           password,
           background,
+          bestOf,
         );
       }
       usePreferencesStore.getState().setLastRoomSetup({
@@ -117,7 +125,7 @@ export function TableSetup({ username, onClose, onCreatingChange }: TableSetupPr
       await new Promise((resolve) => setTimeout(resolve, splashUntil - Date.now()));
       onClose();
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : `Couldn't create the table.`);
+      toast.error(error instanceof Error ? error.message : i18n._(msg`Couldn't create the table.`));
     } finally {
       setCreating(false);
       showSplash(null);
@@ -135,7 +143,7 @@ export function TableSetup({ username, onClose, onCreatingChange }: TableSetupPr
             <div className={cn("border-b border-border/60 px-5 py-4", onNode && "hidden")}>
               <input
                 id="table-name"
-                aria-label={`Table name`}
+                aria-label={i18n._(msg`Table name`)}
                 value={roomName}
                 onChange={(e) => setRoomName(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleCreate()}
@@ -147,17 +155,17 @@ export function TableSetup({ username, onClose, onCreatingChange }: TableSetupPr
               <div className="mt-3 flex max-w-64 items-center gap-1.5">
                 {roomPassword.trim() && (
                   <LockKeyhole
-                    aria-label={`Password protected`}
+                    aria-label={i18n._(msg`Password protected`)}
                     className="h-3 w-3 shrink-0 text-muted-foreground"
                   />
                 )}
                 <input
-                  aria-label={`Password (optional)`}
+                  aria-label={i18n._(msg`Password (optional)`)}
                   type="text"
                   value={roomPassword}
                   onChange={(e) => setRoomPassword(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleCreate()}
-                  placeholder={`Password (optional)`}
+                  placeholder={i18n._(msg`Password (optional)`)}
                   autoComplete="off"
                   className="w-full bg-transparent text-ui-input text-foreground/80 outline-none placeholder:text-foreground/80 touch:min-h-11 touch:min-w-11"
                 />
@@ -180,7 +188,7 @@ export function TableSetup({ username, onClose, onCreatingChange }: TableSetupPr
                     </span>
                     <span className="flex flex-wrap items-center justify-center gap-1 text-ui-meta text-muted-foreground">
                       <EngineMark engine={engine} className="h-3 w-3" />
-                      {engine} · {maxPlayers} seats
+                      {i18n._(msg`{engine} · {maxPlayers} seats`)}
                     </span>
                   </span>
                 }
@@ -206,7 +214,7 @@ export function TableSetup({ username, onClose, onCreatingChange }: TableSetupPr
                   ) : (
                     <Swords className="h-4 w-4" />
                   )}
-                  {creating ? `Creating\u2026` : `Create table`}
+                  {creating ? i18n._(msg`Creating…`) : i18n._(msg`Create table`)}
                 </Button>
               </div>
             </div>
@@ -218,6 +226,9 @@ export function TableSetup({ username, onClose, onCreatingChange }: TableSetupPr
               onFormatChange={setFormat}
               maxPlayers={maxPlayers}
               onMaxPlayersChange={setMatchPlayersOverride}
+              bestOfThree={bestOfThree && bestOfThreeAvailable}
+              bestOfThreeAvailable={bestOfThreeAvailable}
+              onBestOfThreeChange={setBestOfThree}
             />
             <TableSetupHostingCard
               engine={engine}

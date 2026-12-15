@@ -1,5 +1,5 @@
 import { Container, Graphics, Rectangle, type FederatedPointerEvent } from "pixi.js";
-import { PHASE_BAR_ENTRIES, PHASES } from "@/components/game/game.constants";
+import { PHASE_BAR_ENTRIES, PHASES, phaseLabel } from "@/components/game/game.constants";
 import { opponentsInTurnOrder, togglePhaseStops } from "@/components/game/game.utils";
 import type { Theme } from "@/hooks/useTheme";
 import { TOUCH_MOVE_SLOP_PX } from "@/lib/responsive";
@@ -18,6 +18,8 @@ import { PromptButton } from "./PromptButton";
 import { promptText } from "./PromptLayerBase";
 import { phaseColumnCount, PromptPlayerPhaseRows } from "./PromptPlayerPhaseRows";
 import type { PromptOverlaySpec } from "./prompt.types";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 const GAP = 4;
 const ROW_GAP = 8;
@@ -185,7 +187,7 @@ export class PromptPhaseControls extends Container {
             : (phaseWidth - Math.max(0, opponents.length - 1) * GAP) / opponents.length;
           const targetWidth = self ? phaseWidth : phaseWidth / opponents.length;
           const button = new PromptButton(theme, {
-            label: `${player.name}: ${entry.label}, ${enabled ? "stop" : "skip"}`,
+            label: enabled ? i18n._(msg`${player.name}: ${phaseLabel(entry.id)}, stop`) : i18n._(msg`${player.name}: ${phaseLabel(entry.id)}, skip`),
             labelPlacement: "hidden",
             width: targetWidth,
             height: indicatorHeight,

@@ -8,6 +8,8 @@ import { stripUsernameTag } from "@/lib/username";
 import { cn } from "@/lib/utils";
 import { PROTOCOL_VERSION } from "@/protocol";
 import type { RoomInfo } from "@/types/server";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface OpenTableCardProps {
   room: RoomInfo;
   currentRoomId: string | null;
@@ -44,8 +46,8 @@ export function OpenTableCard({ room, currentRoomId, joining, onJoin }: OpenTabl
         {room.official && (
           <span
             role="img"
-            aria-label={`Official table`}
-            title={`Official table`}
+            aria-label={i18n._(msg`Official table`)}
+            title={i18n._(msg`Official table`)}
             className="inline-flex shrink-0"
           >
             <BadgeCheck aria-hidden="true" className="h-4 w-4 text-primary" />
@@ -54,8 +56,8 @@ export function OpenTableCard({ room, currentRoomId, joining, onJoin }: OpenTabl
         {room.password_protected && (
           <span
             role="img"
-            aria-label={`Password-protected table`}
-            title={`Password-protected table`}
+            aria-label={i18n._(msg`Password-protected table`)}
+            title={i18n._(msg`Password-protected table`)}
             className="inline-flex shrink-0"
           >
             <LockKeyhole aria-hidden="true" className="h-3.5 w-3.5 text-format-badge-amber" />
@@ -63,13 +65,13 @@ export function OpenTableCard({ room, currentRoomId, joining, onJoin }: OpenTabl
         )}
         {!isCompatible && (
           <span className="inline-flex items-center rounded bg-format-badge-rose/15 px-2 py-0.5 text-ui-meta font-semibold leading-tight text-format-badge-rose">
-            Incompatible
+            {i18n._(msg`Incompatible`)}
           </span>
         )}
       </div>
       {/* Rendered even with no host so the seat ring lines up across the row. */}
       <p className="-mt-1.5 break-words text-ui-meta text-muted-foreground">
-        {showHost ? `Hosted by ${stripUsernameTag(room.host)}` : " "}
+        {showHost ? i18n._(msg`Hosted by ${stripUsernameTag(room.host)}`) : " "}
       </p>
 
       <OpenTableSeats
@@ -91,24 +93,24 @@ export function OpenTableCard({ room, currentRoomId, joining, onJoin }: OpenTabl
 
       {room.status === "InGame" && (
         <div className="space-y-1 text-ui-meta text-muted-foreground">
-          <p className="font-semibold text-foreground">Playing · {modeLabel}</p>
+          <p className="font-semibold text-foreground">{i18n._(msg`Playing · ${modeLabel}`)}</p>
           {room.players.map((player) => (
             <p key={player.username} className="break-words">
-              {stripUsernameTag(player.username)} · {player.selected_deck_name ?? "Deck not shared"}
+              {stripUsernameTag(player.username)} · {player.selected_deck_name ?? i18n._(msg`Deck not shared`)}
             </p>
           ))}
-          {!!room.spectator_count && <p>{room.spectator_count} watching</p>}
+          {!!room.spectator_count && <p>{i18n._(msg`${room.spectator_count} watching`)}</p>}
         </div>
       )}
 
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
         <span className="flex items-center gap-1.5 text-ui-meta text-muted-foreground">
           <Users aria-hidden="true" className="h-3.5 w-3.5" />
-          {room.players.length}/{room.max_players} seated
+          {i18n._(msg`${room.players.length}/${room.max_players} seated`)}
         </span>
         {isMyRoom ? (
           <Badge variant="secondary" className="text-ui-meta">
-            Seated
+            {i18n._(msg`Seated`)}
           </Badge>
         ) : canJoin ? (
           <Button
@@ -120,7 +122,7 @@ export function OpenTableCard({ room, currentRoomId, joining, onJoin }: OpenTabl
             onClick={() => onJoin(room)}
           >
             <UserRoundPlus aria-hidden="true" className="h-3.5 w-3.5" />
-            {joining ? `Joining\u2026` : `Join table`}
+            {joining ? i18n._(msg`Joining…`) : i18n._(msg`Join table`)}
           </Button>
         ) : canWatch ? (
           <Button
@@ -131,12 +133,12 @@ export function OpenTableCard({ room, currentRoomId, joining, onJoin }: OpenTabl
             onClick={() => onJoin(room)}
           >
             <Eye className="h-3.5 w-3.5" />
-            {joining ? "Joining…" : "Watch"}
+            {joining ? i18n._(msg`Joining…`) : i18n._(msg`Watch`)}
           </Button>
         ) : room.status === "InGame" ? (
-          <span className="text-ui-meta text-muted-foreground">Not watchable</span>
+          <span className="text-ui-meta text-muted-foreground">{i18n._(msg`Not watchable`)}</span>
         ) : isFull ? (
-          <span className="text-ui-meta text-muted-foreground">Full</span>
+          <span className="text-ui-meta text-muted-foreground">{i18n._(msg`Full`)}</span>
         ) : null}
       </div>
     </article>

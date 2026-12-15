@@ -18,6 +18,8 @@ import { cn } from "@/lib/utils";
 import { peekCard, useScryfallStore } from "@/stores/useScryfallStore";
 import type { CardDto } from "@/protocol/game";
 import type { CodeMirrorDeckTextHandle, DeckTextEditorHandle } from "./DeckTextEditor";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 const DeckTextEditor = lazy(() => import("./DeckTextEditor"));
 
@@ -64,7 +66,9 @@ export function DeckTextInput({
   const hasIssues = issues.length > 0;
   const diagnostics = [...issues, ...unknownCards].sort((a, b) => a.line - b.line);
   const unknownSummary =
-    unknownCards.length === 1 ? "1 unknown card name" : `${unknownCards.length} unknown card names`;
+    unknownCards.length === 1
+      ? i18n._(msg`1 unknown card name`)
+      : i18n._(msg`${unknownCards.length} unknown card names`);
 
   useEffect(() => {
     if (cardNames.length === 0) return;
@@ -128,7 +132,7 @@ export function DeckTextInput({
     <div className={cn("min-w-0", workspace ? "flex min-h-0 flex-1 flex-col gap-2" : "space-y-2")}>
       <div className={cn("flex items-center justify-between gap-2", workspace && "sr-only")}>
         <span id={labelId} className="text-ui-label font-semibold">
-          Deck list
+          {i18n._(msg`Deck list`)}
         </span>
         {!workspace && (
           <Button
@@ -137,7 +141,7 @@ export function DeckTextInput({
             className="touch:min-w-11 touch:min-h-11 min-h-6 gap-1.5 px-2"
             onClick={onPaste}
           >
-            <ClipboardPaste className="size-3.5" /> Paste
+            <ClipboardPaste className="size-3.5" /> {i18n._(msg`Paste`)}
           </Button>
         )}
       </div>
@@ -216,8 +220,10 @@ export function DeckTextInput({
             ) : (
               <TriangleAlert className="size-4 shrink-0" aria-hidden="true" />
             )}
-            {issues.length === 1 ? "1 unrecognized line" : `${issues.length} unrecognized lines`}
-            {editing ? " to fix before review" : " will be skipped"}
+            {issues.length === 1
+              ? i18n._(msg`1 unrecognized line`)
+              : i18n._(msg`${issues.length} unrecognized lines`)}
+            {editing ? i18n._(msg` to fix before review`) : i18n._(msg` will be skipped`)}
           </div>
         )}
         {unknownCards.length > 0 && (
@@ -237,12 +243,12 @@ export function DeckTextInput({
                   className="touch:min-h-11 h-auto min-h-7 justify-start whitespace-normal px-2 py-1 text-left"
                   onClick={() => editor.current?.focus(issue)}
                 >
-                  Line {issue.line}:{" "}
+                  {i18n._(msg`Line ${issue.line}: `)}
                   {"name" in issue
-                    ? `No exact match for "${issue.name}".`
+                    ? i18n._(msg`No exact match for "${issue.name}".`)
                     : issue.problem === "quantity"
-                      ? "Use a positive whole number for the quantity."
-                      : "Enter a quantity followed by a card name."}
+                      ? i18n._(msg`Use a positive whole number for the quantity.`)
+                      : i18n._(msg`Enter a quantity followed by a card name.`)}
                 </Button>
               </li>
             ))}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { getPlatform } from "@/platform";
 import { TableMatchmakingSettings } from "@/components/lobby/TableMatchmakingSettings";
+import { MatchScoreBadge } from "@/components/lobby/MatchScoreBadge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { RELAY_FEATURE } from "@/types/server";
 import { useServerStore } from "@/stores/useServerStore";
@@ -16,6 +17,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { GameFormat, RoomInfo } from "@/types/server";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 const HOST_SELECTABLE_FORMATS: GameFormat[] = [
   "Standard",
   "Pioneer",
@@ -68,9 +71,9 @@ export function TableRoomHeader({
       await navigator.clipboard.writeText(roomPassword);
       setCopiedPassword(true);
       setTimeout(() => setCopiedPassword(false), 1500);
-      toast.success(`Password copied to clipboard`);
+      toast.success(i18n._(msg`Password copied to clipboard`));
     } catch {
-      toast.error(`Couldn't copy the password`);
+      toast.error(i18n._(msg`Couldn't copy the password`));
     }
   }
   return (
@@ -80,7 +83,7 @@ export function TableRoomHeader({
       </h2>
       <dl className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-3 text-ui-label">
         <div className="flex items-center gap-2">
-          <dt className="text-muted-foreground">Format</dt>
+          <dt className="text-muted-foreground">{i18n._(msg`Format`)}</dt>
           <dd>
             {inLobby && isController && !isLimitedRoom && onSetFormat ? (
               <FormatDropdown
@@ -100,7 +103,7 @@ export function TableRoomHeader({
           </dd>
         </div>
         <div className="flex items-center gap-2">
-          <dt className="text-muted-foreground">Seats</dt>
+          <dt className="text-muted-foreground">{i18n._(msg`Seats`)}</dt>
           <dd>
             {inLobby && isController && !isLimitedRoom && onSetMaxPlayers ? (
               <DropdownMenu>
@@ -122,10 +125,10 @@ export function TableRoomHeader({
                           count < room.players.length
                         }
                       >
-                        {count} players
+                        {i18n._(msg`${count} players`)}
                         {blockedByFormat && (
                           <span className="ml-2 text-ui-meta text-muted-foreground">
-                            (Not available in "{room.format}")
+                            {i18n._(msg`(Not available in "${room.format}")`)}
                           </span>
                         )}
                       </DropdownMenuItem>
@@ -139,19 +142,19 @@ export function TableRoomHeader({
           </dd>
         </div>
         <div className="flex items-center gap-2">
-          <dt className="text-muted-foreground">Privacy</dt>
+          <dt className="text-muted-foreground">{i18n._(msg`Privacy`)}</dt>
           <dd className="flex items-center gap-1.5">
             {room.password_protected ? (
               <>
                 <LockKeyhole aria-hidden="true" className="h-3.5 w-3.5 text-format-badge-amber" />
-                Password protected
+                {i18n._(msg`Password protected`)}
                 {roomPassword && (
                   <Button
                     variant="ghost"
                     size="icon"
                     onClick={copyPassword}
-                    title={`Copy password`}
-                    aria-label={`Copy password`}
+                    title={i18n._(msg`Copy password`)}
+                    aria-label={i18n._(msg`Copy password`)}
                     className="-my-1 min-h-7 w-7 touch:min-h-11 touch:min-w-11"
                   >
                     {copiedPassword ? <Check /> : <Copy />}
@@ -159,14 +162,14 @@ export function TableRoomHeader({
                 )}
               </>
             ) : (
-              `Open table`
+              i18n._(msg`Open table`)
             )}
           </dd>
         </div>
         {spectatorsEnabled && room.engine === "Forge" && !isLimitedRoom && (
           <div className="flex items-center gap-2">
             <dt className="text-muted-foreground">
-              <label htmlFor="allow-spectators">Allow spectators</label>
+              <label htmlFor="allow-spectators">{i18n._(msg`Allow spectators`)}</label>
             </dt>
             <dd>
               <Checkbox
@@ -176,7 +179,7 @@ export function TableRoomHeader({
                 onCheckedChange={(allow) =>
                   void getPlatform()
                     .server?.setAllowSpectators(allow === true)
-                    .catch(() => toast.error("Could not update spectators."))
+                    .catch(() => toast.error(i18n._(msg`Could not update spectators.`)))
                 }
               />
             </dd>
@@ -185,30 +188,35 @@ export function TableRoomHeader({
         {room.draft_config && (
           <>
             <div className="flex items-center gap-2">
-              <dt className="text-muted-foreground">Packs</dt>
+              <dt className="text-muted-foreground">{i18n._(msg`Packs`)}</dt>
               <dd className="font-medium">{room.draft_config.rounds}</dd>
             </div>
             <div className="flex items-center gap-2">
-              <dt className="text-muted-foreground">Picks per pass</dt>
+              <dt className="text-muted-foreground">{i18n._(msg`Picks per pass`)}</dt>
               <dd className="font-medium">{room.draft_config.picks_per_pass}</dd>
             </div>
             <div className="flex items-center gap-2">
-              <dt className="text-muted-foreground">Pick clock</dt>
+              <dt className="text-muted-foreground">{i18n._(msg`Pick clock`)}</dt>
               <dd className="font-medium">
-                {room.draft_config.pick_seconds ? `${room.draft_config.pick_seconds}s` : "Untimed"}
+                {room.draft_config.pick_seconds ? `${room.draft_config.pick_seconds}s` : i18n._(msg`Untimed`)}
               </dd>
             </div>
             <div className="flex items-center gap-2">
-              <dt className="text-muted-foreground">Empty seats</dt>
+              <dt className="text-muted-foreground">{i18n._(msg`Empty seats`)}</dt>
               <dd className="text-right font-medium">
-                {room.draft_config.fill_with_bots ? `Fill with bots` : `Humans only`}
+                {room.draft_config.fill_with_bots ? i18n._(msg`Fill with bots`) : i18n._(msg`Humans only`)}
               </dd>
             </div>
           </>
         )}
+        {room.match_info && (
+          <div className="flex items-center gap-2">
+            <MatchScoreBadge match={room.match_info} />
+          </div>
+        )}
         {room.sealed_config && (
           <div className="flex items-center gap-2">
-            <dt className="text-muted-foreground">Packs per player</dt>
+            <dt className="text-muted-foreground">{i18n._(msg`Packs per player`)}</dt>
             <dd className="font-medium">{room.sealed_config.num_boosters}</dd>
           </div>
         )}

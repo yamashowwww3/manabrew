@@ -92,6 +92,7 @@ interface ServerState {
   playerOrder: string[];
   playerDecks: PlayerDeckInfo[];
   startingLife: number;
+  playDrawChooser: string | null;
   connect(
     host: string,
     port: number,
@@ -115,6 +116,7 @@ interface ServerState {
     reconnectTimeoutS?: number,
     password?: string,
     tableStyle?: BoardBackgroundId,
+    bestOf?: number,
   ): Promise<void>;
   joinRoom(roomId: string, password?: string, observe?: boolean): Promise<void>;
   resumeRoomAfterRestart(): Promise<void>;
@@ -262,6 +264,7 @@ export const useServerStore = create<ServerState>()(
       playerOrder: [],
       playerDecks: [],
       startingLife: DEFAULT_STARTING_LIFE,
+      playDrawChooser: null,
       async connect(host, port, username, password, lan) {
         const platform = getPlatform();
         if (!platform.server) {
@@ -348,6 +351,7 @@ export const useServerStore = create<ServerState>()(
           playerOrder: [],
           playerDecks: [],
           startingLife: DEFAULT_STARTING_LIFE,
+          playDrawChooser: null,
           rooms: [],
           players: [],
         });
@@ -370,6 +374,7 @@ export const useServerStore = create<ServerState>()(
         reconnectTimeoutS,
         password,
         tableStyle,
+        bestOf,
       ) {
         const platform = getPlatform();
         if (!platform.server) return;
@@ -384,6 +389,7 @@ export const useServerStore = create<ServerState>()(
           reconnectTimeoutS,
           password,
           tableStyle,
+          bestOf,
         });
         if (roomId) {
           if (engine === "Forge") set({ hostingForgeRoom: true });
@@ -508,6 +514,7 @@ export const useServerStore = create<ServerState>()(
             playerOrder: [],
             playerDecks: [],
             startingLife: DEFAULT_STARTING_LIFE,
+            playDrawChooser: null,
           });
           if (!platform.server) return;
           if (!requireServerLeave) {
@@ -784,6 +791,7 @@ export const useServerStore = create<ServerState>()(
               playerOrder: payload.player_order,
               playerDecks: payload.player_decks,
               startingLife: payload.starting_life,
+              playDrawChooser: payload.play_draw_chooser ?? null,
             });
           }),
         );
@@ -814,6 +822,7 @@ export const useServerStore = create<ServerState>()(
                 playerOrder: [],
                 playerDecks: [],
                 startingLife: DEFAULT_STARTING_LIFE,
+                playDrawChooser: null,
               });
               void get().listRooms();
               return;
@@ -842,6 +851,7 @@ export const useServerStore = create<ServerState>()(
                 playerOrder: [],
                 playerDecks: [],
                 startingLife: DEFAULT_STARTING_LIFE,
+                playDrawChooser: null,
                 rooms: [],
                 players: [],
                 reconnect: { phase: "idle", attempt: 0 },

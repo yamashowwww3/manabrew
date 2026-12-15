@@ -4,11 +4,11 @@ import { buildGameColors, type BasePalette } from "./buildGameColors";
 import { BRAND_COLORS } from "./brand";
 
 const { ember, mana, sage, neutral } = BRAND_COLORS;
-const lightMuted = "#E6DACA";
-const lightBorder = "#C7B9A8";
-const darkBorder = "#514753";
-const lightInput = "#887765";
-const darkInput = "#7E7282";
+const lightMuted = "#E9DFC9";
+const lightBorder = "#C4B391";
+const darkBorder = "#33465E";
+const lightInput = "#7A6A4F";
+const darkInput = "#6E8296";
 const lightDestructive = "#A6283F";
 const darkDestructive = "#F0788B";
 const lightWarning = "#735400";
@@ -30,9 +30,9 @@ const palette: BasePalette = {
   cyan: "#4cbfd3",
   blue: "#527fbd",
   sky: "#58abd2",
-  indigo: "#4c2769",
-  violet: "#a85fc5",
-  purple: "#71379b",
+  indigo: "#234E7A",
+  violet: "#5F87B4",
+  purple: "#1B3A5C",
   pink: "#ce5d82",
   slate: "#7a8180",
   brown: "#ad6848",
@@ -53,7 +53,7 @@ const MANABREW_THEME: {
   gameColors: GameThemeColorMap;
   gameFontSizes: GameFontSizes;
 } = {
-  name: "Manabrew",
+  name: "れっつごーPT東京",
   light: {
     background: neutral.cream,
     foreground: neutral.soot,
@@ -102,7 +102,7 @@ const MANABREW_THEME: {
     accent: neutral.darkPewter,
     "accent-foreground": neutral.steam,
     "brand-accent": sage[400],
-    "brand-accent-muted": "#303B2D",
+    "brand-accent-muted": "#3A3218",
     "brand-accent-foreground": sage[100],
     destructive: darkDestructive,
     "destructive-foreground": neutral.soot,

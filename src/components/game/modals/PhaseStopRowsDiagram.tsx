@@ -1,5 +1,7 @@
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 import type { CSSProperties } from "react";
-import { PHASE_BAR_ENTRIES } from "@/components/game/game.constants";
+import { PHASE_BAR_ENTRIES, phaseLabel } from "@/components/game/game.constants";
 import { togglePhaseStops } from "@/components/game/game.utils";
 import { useTheme } from "@/hooks/useTheme";
 import { cn } from "@/lib/utils";
@@ -153,7 +155,7 @@ export function PhaseStopRowsDiagram({
             <button
               key={`${player.id}:${entry.id}`}
               type="button"
-              aria-label={`${player.name}: ${entry.label}, stop`}
+              aria-label={i18n._(msg`${player.name}: ${phaseLabel(entry.id)}, stop`)}
               aria-pressed={enabled}
               className={cn(
                 STOP_DIAGRAM_TARGET,

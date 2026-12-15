@@ -1,5 +1,7 @@
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 import { useState } from "react";
-import { PHASE_BAR_ENTRIES, PHASES } from "@/components/game/game.constants";
+import { PHASE_BAR_ENTRIES, PHASES, phaseLabel } from "@/components/game/game.constants";
 import { togglePhaseStops } from "@/components/game/game.utils";
 import { useIsTouch } from "@/hooks/useBreakpoints";
 import { useTheme } from "@/hooks/useTheme";
@@ -106,7 +108,7 @@ export function PhaseStopCompactDiagram({ players, step, turnColor }: PhaseStopD
               <button
                 key={player.id}
                 type="button"
-                aria-label={`${player.name}: ${entry.label}, stop`}
+                aria-label={i18n._(msg`${player.name}: ${phaseLabel(entry.id)}, stop`)}
                 aria-pressed={hasStop(entry, player)}
                 className={STOP_DIAGRAM_TARGET}
                 style={overlayBox(

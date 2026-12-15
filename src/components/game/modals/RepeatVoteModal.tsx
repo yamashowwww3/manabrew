@@ -3,6 +3,8 @@ import { Modal } from "./Modal";
 import { Button } from "@/components/ui/button";
 import { DynamicTextRender } from "@/components/game/DynamicTextRender";
 import type { RepeatVoteDto } from "@/protocol";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface RepeatVoteModalProps {
   repeatVote: RepeatVoteDto;
   resolvePlayerName: (playerId: string) => string;
@@ -24,7 +26,7 @@ export function RepeatVoteModal({ repeatVote, resolvePlayerName, onVote }: Repea
   return (
     <Modal maxWidth="max-w-md">
       <Modal.Header>
-        <h2 className="text-base font-semibold">Repeat these actions?</h2>
+        <h2 className="text-base font-semibold">{i18n._(msg`Repeat these actions?`)}</h2>
       </Modal.Header>
       <Modal.Body className="space-y-3 text-sm">
         <p>
@@ -37,7 +39,7 @@ export function RepeatVoteModal({ repeatVote, resolvePlayerName, onVote }: Repea
             </li>
           ))}
         </ol>
-        <p className="text-muted-foreground">You pass priority each time it comes to you.</p>
+        <p className="text-muted-foreground">{i18n._(msg`You pass priority each time it comes to you.`)}</p>
         {error && (
           <p role="alert" className="rounded-lg border border-destructive p-3 text-destructive">
             Your vote could not be sent: {error}

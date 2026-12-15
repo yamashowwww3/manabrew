@@ -21,11 +21,13 @@ export const ROUTES = {
   DESIGN_SYSTEM: "/design-system",
 } as const;
 
-export const GITHUB_REPO_URL = "https://github.com/witchesofthehill/manabrew";
+// AGPL source for this fork (upstream: witchesofthehill/manabrew).
+export const GITHUB_REPO_URL = "https://github.com/yamashowwww3/manabrew";
 export const DISCORD_INVITE_URL = "https://discord.gg/NqrKpbhtcd";
 export const WEBSITE_URL = "https://manabrew.app";
 export const DOCS_URL = "https://docs.manabrew.app";
 
+export const APP_NAME = "れっつごーPT東京";
 export const APP_VERSION = __APP_VERSION__;
 
 export const STORAGE_KEYS = {

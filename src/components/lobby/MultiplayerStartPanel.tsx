@@ -5,6 +5,8 @@ import { OpenTableSeats } from "@/components/lobby/OpenTableSeats";
 import { Button } from "@/components/ui/button";
 import { useIsShortScreen, useIsTouch } from "@/hooks/useBreakpoints";
 import { tableLabel, useMatchmakingStore } from "@/stores/useMatchmakingStore";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface MultiplayerStartPanelProps {
   disabled: boolean;
   searching: boolean;
@@ -26,20 +28,20 @@ export function MultiplayerStartPanel({
 
   const title = searching ? (
     <>
-      Finding a match
+      {i18n._(msg`Finding a match`)}
       <span aria-hidden className="inline-block animate-ellipsis motion-reduce:animate-none">
         ...
       </span>
     </>
   ) : (
-    "Pull up a chair."
+    i18n._(msg`Pull up a chair.`)
   );
   const detail = searching
     ? [
         podSizes.map(tableLabel).join(" or "),
         brackets.length > 0
-          ? `Bracket ${[...brackets].sort((a, b) => a - b).join(", ")}`
-          : "Checking brackets",
+          ? i18n._(msg`Bracket ${[...brackets].sort((a, b) => a - b).join(", ")}`)
+          : i18n._(msg`Checking brackets`),
       ].join(" · ")
     : null;
   const actions = searching ? (
@@ -47,21 +49,21 @@ export function MultiplayerStartPanel({
       variant="outline"
       onClick={() =>
         void leave().catch((error: unknown) =>
-          toast.error(error instanceof Error ? error.message : "Could not cancel the search."),
+          toast.error(error instanceof Error ? error.message : i18n._(msg`Could not cancel the search.`)),
         )
       }
     >
-      Cancel search
+      {i18n._(msg`Cancel search`)}
     </Button>
   ) : (
     <div className="flex flex-col gap-2 sm:flex-row">
       {onFindGame && (
         <Button variant="primary" onClick={onFindGame} disabled={disabled}>
-          <Search /> Find a game
+          <Search /> {i18n._(msg`Find a game`)}
         </Button>
       )}
       <Button variant={onFindGame ? "outline" : "primary"} onClick={onSetUp} disabled={disabled}>
-        <Plus /> Create a table
+        <Plus /> {i18n._(msg`Create a table`)}
       </Button>
     </div>
   );
@@ -74,7 +76,7 @@ export function MultiplayerStartPanel({
             {title}
           </h2>
           <p className="mt-1 text-ui-meta text-muted-foreground">
-            {detail ?? "Create a table for your group."}
+            {detail ?? i18n._(msg`Create a table for your group.`)}
           </p>
         </div>
         {actions}

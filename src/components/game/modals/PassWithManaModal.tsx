@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { ManaSymbols } from "@/components/game/ManaSymbols";
 import { getManaPoolEntries } from "@/components/game/manaUtils";
 import { Modal } from "./Modal";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 export type PendingPassKind = "priority" | "endTurn";
 
@@ -28,14 +30,12 @@ export function PassWithManaModal({
     <Modal maxWidth="max-w-md" onClose={onCancel}>
       <Modal.Header onClose={onCancel}>
         <h2 className="text-base font-semibold">
-          {endingTurn ? "End turn with unspent mana?" : "Pass with unspent mana?"}
+          {endingTurn ? i18n._(msg`End turn with unspent mana?`) : i18n._(msg`Pass with unspent mana?`)}
         </h2>
       </Modal.Header>
       <Modal.Body className="space-y-3">
-        <p className="text-ui-body text-muted-foreground">
-          Unspent mana empties when the current step or phase ends.
-        </p>
-        <dl className="flex flex-wrap gap-2" aria-label="Floating mana">
+        <p className="text-ui-body text-muted-foreground">{i18n._(msg`Unspent mana empties when the current step or phase ends.`)}</p>
+        <dl className="flex flex-wrap gap-2" aria-label={i18n._(msg`Floating mana`)}>
           {entries.map(({ color, count }) => (
             <div
               key={color}
@@ -55,17 +55,15 @@ export function PassWithManaModal({
           size="sm"
           className="text-muted-foreground hover:text-foreground"
           onClick={onOpenSetting}
-          title="Open board settings to turn off this prompt"
+          title={i18n._(msg`Open board settings to turn off this prompt`)}
         >
-          <Settings className="h-4 w-4" />
-          Turn off
-        </Button>
+          <Settings className="h-4 w-4" />{i18n._(msg`Turn off`)}</Button>
         <div className="flex items-center gap-2">
           <Modal.Close data-autofocus variant="ghost" onClose={onCancel}>
             Cancel
           </Modal.Close>
           <Button variant="primary" onClick={onConfirm}>
-            {endingTurn ? "End turn anyway" : "Pass anyway"}
+            {endingTurn ? i18n._(msg`End turn anyway`) : i18n._(msg`Pass anyway`)}
           </Button>
         </div>
       </Modal.Footer>

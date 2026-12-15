@@ -7,6 +7,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface NewDeckChoiceDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -52,20 +54,20 @@ export function NewDeckChoiceDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Add a deck</DialogTitle>
-          <DialogDescription>How would you like to start?</DialogDescription>
+          <DialogTitle>{i18n._(msg`Add a deck`)}</DialogTitle>
+          <DialogDescription>{i18n._(msg`How would you like to start?`)}</DialogDescription>
         </DialogHeader>
         <div className="grid gap-3 sm:grid-cols-2">
           <ChoiceCard
             icon={ClipboardPaste}
-            title={`Import from text`}
-            desc="Paste a decklist copied from Moxfield or elsewhere."
+            title={i18n._(msg`Import from text`)}
+            desc={i18n._(msg`Paste a decklist copied from Moxfield or elsewhere.`)}
             onClick={onImport}
           />
           <ChoiceCard
             icon={Sparkles}
-            title={`From scratch`}
-            desc="Start with an empty deck and add cards yourself."
+            title={i18n._(msg`From scratch`)}
+            desc={i18n._(msg`Start with an empty deck and add cards yourself.`)}
             onClick={onFromScratch}
           />
         </div>

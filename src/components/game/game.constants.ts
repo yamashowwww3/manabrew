@@ -1,6 +1,8 @@
 import type { StepKind } from "@/protocol";
 import { scryfallAssetUrl } from "@/lib/scryfallAssets";
 import type { InGameCardPreviewSize } from "@/stores/usePreferencesStore";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 /** The single UI-side list of turn steps, ordered to match the engine's turn
  *  structure. Ids are protocol `StepKind` values — never restate them elsewhere. */
 export const PHASES: readonly {
@@ -105,6 +107,38 @@ export const ZONE_TILE_KEY = {
   attractions: "attr",
   junkyard: "junk",
 } as const;
+/** Localized display label for a turn step. Evaluated at call time so it
+ * follows the active locale (module constants are frozen at load). */
+export function phaseLabel(step: StepKind | string): string {
+  switch (step) {
+    case "untap": return i18n._(msg`Untap`);
+    case "upkeep": return i18n._(msg`Upkeep`);
+    case "draw": return i18n._(msg`Draw`);
+    case "main1": return i18n._(msg`Main 1`);
+    case "combatBegin": return i18n._(msg`Begin Combat`);
+    case "combatDeclareAttackers": return i18n._(msg`Attackers`);
+    case "combatDeclareBlockers": return i18n._(msg`Blockers`);
+    case "combatFirstStrikeDamage": return i18n._(msg`1st Strike`);
+    case "combatDamage": return i18n._(msg`Damage`);
+    case "combatEnd": return i18n._(msg`End Combat`);
+    case "main2": return i18n._(msg`Main 2`);
+    case "endOfTurn": return i18n._(msg`End`);
+    case "cleanup": return i18n._(msg`Cleanup`);
+    case "combat": return i18n._(msg`Combat`);
+    default: return step;
+  }
+}
+export function zoneLabel(zoneKey: string): string {
+  switch (zoneKey) {
+    case ZONE_TILE_KEY.library: return i18n._(msg`Library`);
+    case ZONE_TILE_KEY.graveyard: return i18n._(msg`Graveyard`);
+    case ZONE_TILE_KEY.exile: return i18n._(msg`Exile`);
+    case ZONE_TILE_KEY.command: return i18n._(msg`Command zone`);
+    case ZONE_TILE_KEY.attractions: return i18n._(msg`Attraction deck`);
+    case ZONE_TILE_KEY.junkyard: return i18n._(msg`Junkyard`);
+    default: return ZONE_BADGES[zoneKey]?.label ?? zoneKey;
+  }
+}
 export const zoneBadgeId = (zoneKey: string): string => `zone-${zoneKey}`;
 
 export const ZONE_BADGES: Record<string, { icon: string; label: string }> = {
@@ -124,58 +158,58 @@ export const CARD_BACK_IMAGE_URL = scryfallAssetUrl(
 
 export const PROMPT_LABELS: Record<string, string> = {
   get ["mulligan"]() {
-    return `Keep this hand?`;
+    return i18n._(msg`Keep this hand?`);
   },
   get ["mulliganPutBack"]() {
-    return `Choose cards to put on bottom`;
+    return i18n._(msg`Choose cards to put on bottom`);
   },
   get ["chooseAction"]() {
-    return `Play a card or pass priority`;
+    return i18n._(msg`Play a card or pass priority`);
   },
   get ["chooseAttackers"]() {
-    return `Declare attackers`;
+    return i18n._(msg`Declare attackers`);
   },
   get ["chooseBlockers"]() {
-    return `Declare blockers`;
+    return i18n._(msg`Declare blockers`);
   },
   get ["chooseBoardTargets"]() {
-    return `Choose a target`;
+    return i18n._(msg`Choose a target`);
   },
   get ["revealCards"]() {
-    return `Look at cards`;
+    return i18n._(msg`Look at cards`);
   },
   get ["chooseBoolean"]() {
-    return `Make a choice`;
+    return i18n._(msg`Make a choice`);
   },
   get ["chooseFromSelection"]() {
-    return `Choose from options`;
+    return i18n._(msg`Choose from options`);
   },
   get ["scry"]() {
-    return `Scry: choose cards to put on the bottom`;
+    return i18n._(msg`Scry: choose cards to put on the bottom`);
   },
   get ["chooseCards"]() {
-    return `Choose cards`;
+    return i18n._(msg`Choose cards`);
   },
   get ["payManaCost"]() {
-    return `Pay mana cost`;
+    return i18n._(msg`Pay mana cost`);
   },
   get ["chooseColor"]() {
-    return `Choose a color`;
+    return i18n._(msg`Choose a color`);
   },
   get ["chooseNumber"]() {
-    return `Choose a number`;
+    return i18n._(msg`Choose a number`);
   },
   get ["chooseDamageAssignmentOrder"]() {
-    return `Order blockers for damage assignment`;
+    return i18n._(msg`Order blockers for damage assignment`);
   },
   get ["chooseCombatDamageAssignment"]() {
-    return `Assign combat damage`;
+    return i18n._(msg`Assign combat damage`);
   },
   get ["reorder"]() {
-    return `Reorder the cards`;
+    return i18n._(msg`Reorder the cards`);
   },
   get ["gameOver"]() {
-    return `Game Over`;
+    return i18n._(msg`Game Over`);
   },
 };
 export const CARD_BADGES = {

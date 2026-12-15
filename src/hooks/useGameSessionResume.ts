@@ -200,6 +200,7 @@ export function useGameSessionResume() {
       server.playerOrder,
       server.playerDecks,
       server.startingLife,
+      server.playDrawChooser,
     );
     useServerStore.setState({ gameStarted: false });
     settled.current = true;

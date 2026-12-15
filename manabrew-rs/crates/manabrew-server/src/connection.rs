@@ -1048,6 +1048,7 @@ fn publish_started_game(state: &Arc<ServerState>, started: lobby::StartedGame) {
                             player_order: started.player_order.clone(),
                             player_decks: visible_decks(&room, &username, &started.player_decks),
                             starting_life: started.starting_life,
+                            play_draw_chooser: started.play_draw_chooser.clone(),
                         },
                     ))
                 })
@@ -1696,6 +1697,7 @@ fn handle_client_message(
             password,
             reconnect_timeout_s,
             table_style,
+            best_of,
         } => {
             info!(
                 "[lobby] '{}' creating room '{}' (max={}, format={:?}, hosted={}, engine={:?}, draft={}, sealed={})",
@@ -1723,6 +1725,7 @@ fn handle_client_message(
                 password,
                 reconnect_timeout_s,
                 table_style,
+                best_of,
             ) {
                 Ok((info, resume_token)) => {
                     info!(
@@ -2204,6 +2207,10 @@ fn handle_client_message(
                     player_order: replay.player_order.clone(),
                     player_decks: visible_decks(&room, username, &replay.player_decks),
                     starting_life: replay.starting_life,
+                    play_draw_chooser: room
+                        .match_state
+                        .as_ref()
+                        .and_then(|state| state.play_draw_chooser.clone()),
                 }];
                 let seat_state = slot
                     .as_ref()

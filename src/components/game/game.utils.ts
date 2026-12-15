@@ -15,10 +15,13 @@ import {
   CARD_W,
   GAME_CARD_SIZES,
   PHASES,
+  phaseLabel,
   PROMPT_LABELS,
   PROMPT_MODAL_VIEWPORT_MARGIN,
 } from "./game.constants";
 import { isHorizontalGameCard } from "@/lib/horizontalGameCard";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 const MANA_COLOR_LABEL: Record<ManaColor, string> = {
   W: `White`,
@@ -122,7 +125,7 @@ export function getInitials(name: string): string {
     .slice(0, 2);
 }
 export function getPromptLabel(promptType?: string): string {
-  if (!promptType) return `Waiting for your next decision`;
+  if (!promptType) return i18n._(msg`Waiting for your next decision`);
   return PROMPT_LABELS[promptType] ?? promptType;
 }
 export function isCreature(card: Pick<CardRulesSummary, "types">): boolean {
@@ -250,14 +253,14 @@ export function deriveCardChoiceIndicators(card: Pick<CardDto, "choices">): Card
 }
 
 export function stepLabel(step: CheckpointDto["step"]): string {
-  return PHASES.find((phase) => phase.id === step)?.label ?? step;
+  return phaseLabel(step);
 }
 
 export function checkpointLabel(checkpoint: CheckpointDto): string {
   if (checkpoint.decision) {
-    return `decision #${checkpoint.checkpointId}, ${checkpoint.decision.toLowerCase()} (turn ${checkpoint.turn}, ${stepLabel(checkpoint.step)})`;
+    return i18n._(msg`Decision #${checkpoint.checkpointId}, ${checkpoint.decision.toLowerCase()} (turn ${checkpoint.turn}, ${stepLabel(checkpoint.step)})`);
   }
-  return `turn ${checkpoint.turn}, ${stepLabel(checkpoint.step)}`;
+  return i18n._(msg`Turn ${checkpoint.turn}, ${stepLabel(checkpoint.step)}`);
 }
 
 export function opponentsInTurnOrder<T extends { id: string }>(

@@ -173,6 +173,7 @@ public final class ManaBrewEngineAdapter {
         final Match match = new Match(rules, registeredPlayers, "ManaBrew");
         final Game game = match.createGame();
         session.attach(match, game, botSeats, request.isSnapshotRecording());
+        session.setPlayDrawChooserSlot(request.playDrawChooserSlot);
         new CardCosmeticBindings(game, deckEntries, request.getPlayers());
         if (request.checkpointMetrics) {
             session.enableCheckpointMetrics();
@@ -617,6 +618,7 @@ public final class ManaBrewEngineAdapter {
         final StartGameRequest request = new StartGameRequest(
                 gameId, variant, startingLife, seed, snapshotRecording, players);
         request.startingLifeSpecified = root.has("startingLife");
+        request.playDrawChooserSlot = optionalString(root, "playDrawChooserSlot");
         if (root.has("forgeAiPolicy")) {
             final JsonElement policy = root.get("forgeAiPolicy");
             if (!policy.isJsonPrimitive() || !policy.getAsJsonPrimitive().isString()
@@ -703,6 +705,7 @@ public final class ManaBrewEngineAdapter {
         private String journalStart;
         private boolean journalCommitBarrier;
         private ForgeAiPolicy forgeAiPolicy;
+        private String playDrawChooserSlot;
         private final List<PlayerConfig> players;
 
         public StartGameRequest(

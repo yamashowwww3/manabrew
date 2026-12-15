@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { ChatPanel } from "@/components/lobby/ChatPanel";
 import { useChatStore } from "@/stores/useChatStore";
 import { useServerStore } from "@/stores/useServerStore";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 export function GameChatButton({
   active = false,
@@ -18,9 +20,9 @@ export function GameChatButton({
       variant={active ? "selected" : "outline"}
       size="icon"
       className="relative h-10 w-10 shrink-0 touch:min-h-11 touch:min-w-11 rounded-full shadow-lg backdrop-blur-sm"
-      aria-label={unread > 0 ? `Open chat, ${unread} unread messages` : "Open chat"}
+      aria-label={unread > 0 ? i18n._(msg`Open chat, ${unread} unread messages`) : i18n._(msg`Open chat`)}
       aria-pressed={active}
-      title="Open chat"
+      title={i18n._(msg`Open chat`)}
       onClick={onClick}
     >
       <MessageSquare className="h-4 w-4" />

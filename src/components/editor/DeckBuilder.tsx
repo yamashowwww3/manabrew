@@ -129,6 +129,8 @@ import { DeckSaveConflictDialog } from "./DeckSaveConflictDialog";
 import { DeckStatusSummary } from "./DeckStatusSummary";
 import { PrintingOptimizerDialog } from "./PrintingOptimizerDialog";
 import { DeckActionsMenu } from "./DeckActionsMenu";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 function enrichmentKey(
   locale: ScryfallLanguage,
   name: string,
@@ -1094,7 +1096,7 @@ export function DeckBuilder({
     const text = exportToArena(currentDeck);
     navigator.clipboard.writeText(text).then(() => {
       trackClientEvent("feature_used", { feature: "deck_export" });
-      toast.success(`Deck copied to clipboard`);
+      toast.success(i18n._(msg`Deck copied to clipboard`));
     });
   }
   function handleExactExport() {
@@ -1102,9 +1104,9 @@ export function DeckBuilder({
       .writeText(exportWithPrintings(currentDeck))
       .then(() => {
         trackClientEvent("feature_used", { feature: "deck_export" });
-        toast.success(`Exact printings copied to clipboard`);
+        toast.success(i18n._(msg`Exact printings copied to clipboard`));
       })
-      .catch(() => toast.error(`Could not write to the clipboard`));
+      .catch(() => toast.error(i18n._(msg`Could not write to the clipboard`)));
   }
   function openEditList() {
     onEditListChange(exportEditableDeckList(currentDeck));
@@ -1114,7 +1116,7 @@ export function DeckBuilder({
     const sourceDeck = deckOverride ?? currentDeck;
     const normalizedName = sourceDeck.name.trim();
     if (!normalizedName) {
-      toast.error(`Give this deck a name before saving`);
+      toast.error(i18n._(msg`Give this deck a name before saving`));
       return;
     }
     // A full save always clears the draft flag; keeping it here used to leak
@@ -1142,7 +1144,7 @@ export function DeckBuilder({
         if (changedDuringSave) useDeckStore.setState({ currentDeck: latestDeck });
         else rebaseDeckHistory(beforeAccountUpdate, useDeckStore.getState().currentDeck);
         setSyncState("synced");
-        if (!quiet) toast.success("Saved to your account");
+        if (!quiet) toast.success(i18n._(msg`Saved to your account`));
       } else {
         setSyncState("local");
         if (!quiet) showAccountSaveNudge();
@@ -1150,12 +1152,17 @@ export function DeckBuilder({
       if (!quiet && hasUnsupportedCards) {
         toast.warning(
           unsupportedNames.size === 1
-            ? `Saved "${deckToSave.name}" — one card is unsupported by the Manabrew and Forge engines`
-            : `Saved "${deckToSave.name}" — ${unsupportedNames.size} cards are unsupported by the Manabrew and Forge engines`,
+            ? i18n._(
+                msg`Saved "${deckToSave.name}" — one card is unsupported by the Manabrew and Forge engines`,
+              )
+            : i18n._(
+                msg`Saved "${deckToSave.name}" — ${unsupportedNames.size} cards are unsupported by the Manabrew and Forge engines`,
+              ),
         );
       } else if (!quiet && !deckValidation.legal) {
-        const validationError = deckValidation.errors[0] ?? `deck is not legal in this format`;
-        toast.warning(`Saved "${deckToSave.name}" — ${validationError}`);
+        const validationError =
+          deckValidation.errors[0] ?? i18n._(msg`deck is not legal in this format`);
+        toast.warning(i18n._(msg`Saved "${deckToSave.name}" — ${validationError}`));
       }
     } catch (error) {
       if (
@@ -1168,15 +1175,17 @@ export function DeckBuilder({
           setSaveConflict(await fetchAccountDeck(accountSavedDeck.accountDeckId));
         } catch {
           setSyncState("failed");
-          toast.error(`The account version could not be loaded. Your local copy is still saved.`);
+          toast.error(
+            i18n._(msg`The account version could not be loaded. Your local copy is still saved.`),
+          );
         }
       } else {
         setSyncState("failed");
         if (!quiet) {
           toast.error(
             error instanceof Error
-              ? `${error.message} Your local copy is still saved.`
-              : `Account save failed. Your local copy is still saved.`,
+              ? i18n._(msg`${error.message} Your local copy is still saved.`)
+              : i18n._(msg`Account save failed. Your local copy is still saved.`),
           );
         }
       }
@@ -1223,11 +1232,15 @@ export function DeckBuilder({
       setSaveConflict(null);
       conflictDeckRef.current = null;
       toast.success(
-        action === "copy" ? `Saved as a separate account deck` : `Deck conflict resolved`,
+        action === "copy"
+          ? i18n._(msg`Saved as a separate account deck`)
+          : i18n._(msg`Deck conflict resolved`),
       );
     } catch (error) {
       setSyncState("failed");
-      toast.error(error instanceof Error ? error.message : `Could not resolve the deck conflict`);
+      toast.error(
+        error instanceof Error ? error.message : i18n._(msg`Could not resolve the deck conflict`),
+      );
     } finally {
       setIsSaving(false);
     }
@@ -1241,11 +1254,15 @@ export function DeckBuilder({
     if (hasUnsupportedCards) {
       toast.warning(
         unsupportedNames.size === 1
-          ? `Saved "${currentDeck.name}" as draft — one card is unsupported by the Manabrew and Forge engines`
-          : `Saved "${currentDeck.name}" as draft — ${unsupportedNames.size} cards are unsupported by the Manabrew and Forge engines`,
+          ? i18n._(
+              msg`Saved "${currentDeck.name}" as draft — one card is unsupported by the Manabrew and Forge engines`,
+            )
+          : i18n._(
+              msg`Saved "${currentDeck.name}" as draft — ${unsupportedNames.size} cards are unsupported by the Manabrew and Forge engines`,
+            ),
       );
     } else {
-      toast.success(`Draft "${currentDeck.name}" saved`);
+      toast.success(i18n._(msg`Draft "${currentDeck.name}" saved`));
     }
   }
   async function handleDeleteCurrentDeck() {
@@ -1275,10 +1292,10 @@ export function DeckBuilder({
       const snapshot = buildDeckSnapshot(savedDeck);
       setLastSavedDeck(savedDeck);
       setUnsavedState(snapshot, snapshot);
-      toast.success(`Deck deleted`);
+      toast.success(i18n._(msg`Deck deleted`));
       onDeckDeleted?.();
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : `Failed to delete deck`);
+      toast.error(error instanceof Error ? error.message : i18n._(msg`Failed to delete deck`));
     } finally {
       setIsDeleting(false);
     }
@@ -1666,18 +1683,18 @@ export function DeckBuilder({
   const saving = isSaving || syncState === "saving";
   const canSave = hasUnsavedChanges || currentDeck.draft;
   const saveStatus = saving
-    ? "Saving…"
+    ? i18n._(msg`Saving…`)
     : hasUnsavedChanges
-      ? "Unsaved changes"
+      ? i18n._(msg`Unsaved changes`)
       : syncState === "local"
-        ? "Saved locally"
+        ? i18n._(msg`Saved locally`)
         : syncState === "synced"
-          ? "Synced"
+          ? i18n._(msg`Synced`)
           : syncState === "failed"
-            ? "Sync failed"
+            ? i18n._(msg`Sync failed`)
             : currentDeck.draft
-              ? "Draft"
-              : "Saved";
+              ? i18n._(msg`Draft`)
+              : i18n._(msg`Saved`);
   const commandZone = (
     <CommanderSlots
       key={`command-zone-${editorSessionId}`}
@@ -1762,7 +1779,9 @@ export function DeckBuilder({
         >
           <Bookmark className="h-3.5 w-3.5 text-warning shrink-0" />
           <span className="shrink-0 text-ui-meta font-semibold uppercase tracking-wide text-warning">
-            {readOnlySource === "hub" ? `Hub snapshot — read only` : `Starter deck — read only`}
+            {readOnlySource === "hub"
+              ? i18n._(msg`Hub snapshot — read only`)
+              : i18n._(msg`Starter deck — read only`)}
           </span>
           <span
             className={cn(
@@ -1770,7 +1789,7 @@ export function DeckBuilder({
               shortTouch && "sm:hidden",
             )}
           >
-            Browse the cards below. Editing is locked.
+            {i18n._(msg`Browse the cards below. Editing is locked.`)}
           </span>
           <div className="ml-auto flex shrink-0 items-center gap-2">
             {hubEnabled && readOnlySource === "preset" && currentDeck.id && (
@@ -1786,7 +1805,7 @@ export function DeckBuilder({
                 }}
               >
                 <LibraryBig className="mr-1 h-3.5 w-3.5" />
-                View in Community
+                {i18n._(msg`View in Community`)}
               </Button>
             )}
             <Button
@@ -1797,7 +1816,7 @@ export function DeckBuilder({
               onClick={handleImportReadOnlyDeck}
             >
               <Plus className="h-3.5 w-3.5 mr-1" />
-              Copy and edit
+              {i18n._(msg`Copy and edit`)}
             </Button>
           </div>
         </div>
@@ -1838,7 +1857,7 @@ export function DeckBuilder({
                     ) : (
                       <Save className="hidden size-3.5 @sm:block" />
                     )}
-                    Save
+                    {i18n._(msg`Save`)}
                   </Button>
                   <DeckActionsMenu
                     hasCards={hasDeckCards}
@@ -1873,9 +1892,11 @@ export function DeckBuilder({
                   <Input
                     ref={filterInputRef}
                     className="min-h-8 border-transparent bg-muted pl-8 pr-9 shadow-none touch:pr-11"
-                    aria-label="Filter deck"
-                    placeholder="Filter deck…"
-                    title="Filter by name or use tag:, type:, color:, section:, mv>=, is:owned, is:missing, is:partial, is:foil, is:combo, and - to negate"
+                    aria-label={i18n._(msg`Filter deck`)}
+                    placeholder={i18n._(msg`Filter deck…`)}
+                    title={i18n._(
+                      msg`Filter by name or use tag:, type:, color:, section:, mv>=, is:owned, is:missing, is:partial, is:foil, is:combo, and - to negate`,
+                    )}
                     value={deckFilter}
                     onChange={(event) => setDeckFilter(event.target.value)}
                   />
@@ -1884,7 +1905,7 @@ export function DeckBuilder({
                       type="button"
                       variant="ghost"
                       size="icon-sm"
-                      title="Clear deck filter"
+                      title={i18n._(msg`Clear deck filter`)}
                       className="absolute right-0 top-1/2 -translate-y-1/2"
                       onClick={() => setDeckFilter("")}
                     >
@@ -1908,10 +1929,10 @@ export function DeckBuilder({
                     type="button"
                     variant="selected"
                     size="sm"
-                    title="Clear mana value filter"
+                    title={i18n._(msg`Clear mana value filter`)}
                     onClick={() => setCmcFilter(null)}
                   >
-                    {CMC_BUCKET_LABELS[cmcFilter]} mana <X className="size-3" />
+                    {i18n._(msg`${CMC_BUCKET_LABELS[cmcFilter]} mana`)} <X className="size-3" />
                   </Button>
                 )}
                 {collectionFilter !== "all" && (
@@ -1919,10 +1940,11 @@ export function DeckBuilder({
                     type="button"
                     variant="selected"
                     size="sm"
-                    title="Clear collection filter"
+                    title={i18n._(msg`Clear collection filter`)}
                     onClick={() => setCollectionFilter("all")}
                   >
-                    Collection: {collectionFilter.replace("-", " ")} <X className="size-3" />
+                    {i18n._(msg`Collection: ${collectionFilter.replace("-", " ")}`)}{" "}
+                    <X className="size-3" />
                   </Button>
                 )}
               </div>
@@ -1943,7 +1965,7 @@ export function DeckBuilder({
                       searchOpen && "rotate-45",
                     )}
                   />
-                  {searchOpen ? "Close search" : "Add cards"}
+                  {searchOpen ? i18n._(msg`Close search`) : i18n._(msg`Add cards`)}
                 </Button>
               )}
             </div>
@@ -1965,7 +1987,11 @@ export function DeckBuilder({
               onPreviewCard={onTextPreviewCard}
               onImport={(...args) => {
                 if (exportEditableDeckList(useDeckStore.getState().currentDeck) !== editListText) {
-                  throw new Error("The deck list changed. Reopen Edit as text to review it again.");
+                  throw new Error(
+                    i18n._(
+                      msg`The deck list changed. Reopen Edit as text to review it again.`,
+                    ),
+                  );
                 }
                 return replaceCurrentDeckList(...args);
               }}
@@ -1980,16 +2006,18 @@ export function DeckBuilder({
               ref={editorScrollRef}
               hidden={editingText}
               tabIndex={-1}
-              aria-label="Deck and analysis"
+              aria-label={i18n._(msg`Deck and analysis`)}
               className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto xl:[scrollbar-gutter:stable]"
               onScroll={(event) => setShowBackToTop(event.currentTarget.scrollTop > 120)}
             >
               <div>
                 {!isReadOnly && !hasDeckCards && (
                   <div className="border-b bg-muted/15 px-4 py-5">
-                    <h2 className="font-serif text-xl font-bold">Start with a card or a list</h2>
+                    <h2 className="font-serif text-xl font-bold">
+                      {i18n._(msg`Start with a card or a list`)}
+                    </h2>
                     <p className="mb-3 text-ui-body text-muted-foreground">
-                      Use Add cards to browse or paste a list with any deck sections.
+                      {i18n._(msg`Use Add cards to browse or paste a list with any deck sections.`)}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       <Button
@@ -1998,14 +2026,14 @@ export function DeckBuilder({
                         size="sm"
                         onClick={() => setImportOpen(true)}
                       >
-                        Paste a list
+                        {i18n._(msg`Paste a list`)}
                       </Button>
                     </div>
                   </div>
                 )}
                 {currentDeck.companion && (
                   <section className="mx-4 mb-4 rounded-lg border p-3">
-                    <h3 className="mb-2 text-ui-label font-semibold">Companion</h3>
+                    <h3 className="mb-2 text-ui-label font-semibold">{i18n._(msg`Companion`)}</h3>
                     <CardContextMenu
                       card={currentDeck.companion}
                       count={1}
@@ -2173,7 +2201,7 @@ export function DeckBuilder({
                 className="space-y-4 px-3 pb-8 pt-3 @lg:px-4"
               >
                 <h2 id="deck-analysis-heading" className="font-serif text-xl font-bold">
-                  Deck analysis
+                  {i18n._(msg`Deck analysis`)}
                 </h2>
                 <DeckValidationPanel unsupportedNames={unsupportedNames} />
                 <DeckInsightsPanel
@@ -2231,8 +2259,8 @@ export function DeckBuilder({
             "touch:min-w-11 touch:min-h-11 absolute bottom-4 right-4 z-50 min-h-10 w-10 rounded-full border shadow-lg",
             selectedCards.size > 0 && "bottom-[calc(40%+1rem)]",
           )}
-          title={`Back to top`}
-          aria-label={`Back to top`}
+          title={i18n._(msg`Back to top`)}
+          aria-label={i18n._(msg`Back to top`)}
           onClick={() => editorScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" })}
         >
           <ArrowUp className="h-4 w-4" />
@@ -2384,10 +2412,11 @@ export function DeckBuilder({
         {confirmClear && (
           <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-overlay/50 backdrop-blur-sm">
             <div className="bg-card border rounded-xl shadow-xl p-6 max-w-sm space-y-4">
-              <h3 className="text-lg font-semibold">Clear Deck</h3>
+              <h3 className="text-lg font-semibold">{i18n._(msg`Clear Deck`)}</h3>
               <p className="text-ui-body text-muted-foreground">
-                Are you sure you want to clear &quot;{currentDeck.name}&quot;? This will remove all
-                cards and delete the saved deck.
+                {i18n._(
+                  msg`Are you sure you want to clear "${currentDeck.name}"? This will remove all cards and delete the saved deck.`,
+                )}
               </p>
               <div className="flex justify-end gap-2">
                 <Button
@@ -2396,7 +2425,7 @@ export function DeckBuilder({
                   disabled={isDeleting}
                   onClick={() => setConfirmClear(false)}
                 >
-                  Cancel
+                  {i18n._(msg`Cancel`)}
                 </Button>
                 <Button
                   variant="destructive"
@@ -2404,7 +2433,7 @@ export function DeckBuilder({
                   disabled={isDeleting}
                   onClick={() => void handleDeleteCurrentDeck()}
                 >
-                  {isDeleting ? `Deleting\u2026` : `Delete`}
+                  {isDeleting ? i18n._(msg`Deleting…`) : i18n._(msg`Delete`)}
                 </Button>
               </div>
             </div>

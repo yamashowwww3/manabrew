@@ -747,6 +747,7 @@ async fn establish_room(
                 password: config.room_password.clone(),
                 reconnect_timeout_s: config.reconnect_timeout_s,
                 table_style: config.table_style.clone(),
+                best_of: config.best_of,
             })
             .await?;
         info!(room_name = %config.room_name, "creating room");
@@ -971,6 +972,7 @@ fn resume_room_request(
             .map(|player| player.username.clone())
             .collect(),
         game_id: game.game_id.clone(),
+        match_info: room_info.match_info.clone(),
     }
 }
 
@@ -1525,6 +1527,7 @@ async fn handle_server_message(
             player_order,
             player_decks,
             starting_life,
+            play_draw_chooser,
         } => {
             info!(room_id, game_id, ?player_order, observer = %client.username, "game started");
             if snapshot.lock().ok().is_some_and(|snap| {
@@ -1577,6 +1580,7 @@ async fn handle_server_message(
                 player_order,
                 player_decks,
                 starting_life,
+                play_draw_chooser,
                 bot_usernames,
                 *forge_ai,
             );
@@ -1872,6 +1876,7 @@ fn maybe_start_hosted_engine(
     player_order: Vec<String>,
     player_decks: Vec<PlayerDeckInfo>,
     starting_life: i32,
+    play_draw_chooser: Option<String>,
     bot_usernames: &HashSet<String>,
     forge_ai: bool,
 ) {
@@ -1969,6 +1974,10 @@ fn maybe_start_hosted_engine(
         .ok()
         .and_then(|snap| snap.room_info.as_ref().map(|room| room.format.clone()))
         .unwrap_or(GameFormat::Any);
+    let play_draw_chooser_slot = play_draw_chooser
+        .as_ref()
+        .and_then(|chooser| player_names.iter().position(|name| name == chooser))
+        .map(|index| format!("player-{index}"));
     let commander_variant = is_commander_variant(room_format.clone());
     let game_variant = java_game_variant(room_format).to_string();
 
@@ -2119,6 +2128,7 @@ fn maybe_start_hosted_engine(
                         ai_player_indices,
                         bot_player_indices,
                         starting_life,
+                        play_draw_chooser_slot,
                         remote_prompt_tx,
                         remote_response_rxs,
                         game_over_tx,
@@ -3185,6 +3195,7 @@ mod local_bot_tests {
             "t".to_string(),
             GameFormat::Any,
             2,
+            None,
             None,
             None,
             None,

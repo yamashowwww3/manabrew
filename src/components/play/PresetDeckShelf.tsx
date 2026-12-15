@@ -2,6 +2,8 @@ import { DeckGridCard } from "@/components/deck/DeckGridCard";
 import { CollapsibleDeckShelf } from "@/components/play/CollapsibleDeckShelf";
 import { DECK_SHELF_CARD_CLASS, DeckShelfRow } from "@/components/play/DeckShelfRow";
 import type { PresetDeck } from "@/lib/presetDecks";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface PresetDeckShelfProps {
   decks: PresetDeck[];
   loaded: boolean;
@@ -22,13 +24,13 @@ export function PresetDeckShelf({
 }: PresetDeckShelfProps) {
   return (
     <CollapsibleDeckShelf
-      title={`Preset decks`}
-      count={loaded ? decks.length : "Loading…"}
+      title={i18n._(msg`Preset decks`)}
+      count={loaded ? decks.length : i18n._(msg`Loading…`)}
       open={open}
       onOpenChange={onOpenChange}
     >
       {decks.length > 0 ? (
-        <DeckShelfRow label={`Preset decks`}>
+        <DeckShelfRow label={i18n._(msg`Preset decks`)}>
           {decks.map((preset) => {
             const presetId = preset.id ?? preset.name;
             return (
@@ -37,7 +39,7 @@ export function PresetDeckShelf({
                   deck={{ id: presetId, deck: preset, savedAt: 0 }}
                   onOpen={() => onOpenDeck(preset)}
                   onPlay={() => onPlayDeck(preset)}
-                  badge="Official preset"
+                  badge={i18n._(msg`Official preset`)}
                   engines={preset.engines}
                   playing={pendingDeckId === presetId}
                   playDisabled={pendingDeckId !== null}
@@ -49,7 +51,7 @@ export function PresetDeckShelf({
         </DeckShelfRow>
       ) : (
         <p className="px-2 text-ui-meta italic text-muted-foreground">
-          {loaded ? `No preset decks are available.` : `Loading preset decks\u2026`}
+          {loaded ? i18n._(msg`No preset decks are available.`) : i18n._(msg`Loading preset decks…`)}
         </p>
       )}
     </CollapsibleDeckShelf>

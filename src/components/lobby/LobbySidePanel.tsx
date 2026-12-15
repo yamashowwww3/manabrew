@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 import { UserList, type ConnectionState } from "@/components/lobby/UserList";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import type { PlayerInfo, RoomInfo } from "@/types/server";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 interface LobbySidePanelProps {
   players: PlayerInfo[];
@@ -95,8 +97,8 @@ export function LobbySidePanel({
       <div className="flex h-full min-h-0 flex-col">
         {invites}
         <div className="flex shrink-0 border-b">
-          {renderTab("players", "Players", Users)}
-          {renderTab("chat", "Chat", MessageSquare)}
+          {renderTab("players", i18n._(msg`Players`), Users)}
+          {renderTab("chat", i18n._(msg`Chat`), MessageSquare)}
         </div>
         <div className="min-h-0 flex-1">{tab === "players" ? roster : chat}</div>
       </div>

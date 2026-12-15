@@ -8,6 +8,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 interface DeckPickerDialogProps {
   open: boolean;
@@ -68,7 +70,7 @@ export function DeckPickerDialog({
         <div className="max-h-[calc(var(--visual-viewport-height,100dvh)*0.35)] overflow-y-auto px-4 py-2 sm:px-6 sm:py-3 border-t flex flex-wrap items-center justify-between gap-2 bg-muted/10">
           <div className="flex min-w-0 flex-1 basis-56 flex-wrap items-center gap-2 text-ui-label">
             {selection ?? (
-              <span className="text-muted-foreground italic text-ui-meta">No deck selected</span>
+              <span className="text-muted-foreground italic text-ui-meta">{i18n._(msg`No deck selected`)}</span>
             )}
           </div>
           <div className="flex flex-wrap justify-end gap-2 shrink-0">

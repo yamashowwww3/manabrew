@@ -15,32 +15,32 @@ import { MANA_LETTERS, type ManaLetter } from "@/themes/gameTheme";
 import { manaSymbolUrl } from "@/api/scryfall";
 import { ScryfallImg } from "@/components/ScryfallImg";
 import { useIsTouch } from "@/hooks/useBreakpoints";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 type Color = ManaLetter;
-const COLOR_LABEL: Record<Color, string> = {
-  W: `White`,
-  U: `Blue`,
-  B: `Black`,
-  R: `Red`,
-  G: `Green`,
-  C: `Colorless`,
-};
-const SORT_OPTIONS: {
-  value: SortBy;
-  label: string;
-}[] = [
-  {
-    value: "name",
-    label: `A\u2192Z`,
-  },
-  {
-    value: "color",
-    label: `Color`,
-  },
-  {
-    value: "updated",
-    label: `Date`,
-  },
-];
+function colorLabel(color: Color): string {
+  switch (color) {
+    case "W":
+      return i18n._(msg`White`);
+    case "U":
+      return i18n._(msg`Blue`);
+    case "B":
+      return i18n._(msg`Black`);
+    case "R":
+      return i18n._(msg`Red`);
+    case "G":
+      return i18n._(msg`Green`);
+    case "C":
+      return i18n._(msg`Colorless`);
+  }
+}
+function sortOptions(): { value: SortBy; label: string }[] {
+  return [
+    { value: "name", label: "A→Z" },
+    { value: "color", label: i18n._(msg`Color`) },
+    { value: "updated", label: i18n._(msg`Date`) },
+  ];
+}
 const SELECT_CLS =
   "min-h-9 min-w-32 flex-1 cursor-pointer rounded border bg-background px-2 py-1 text-ui-label touch:min-h-11 touch:min-w-32";
 interface DeckListControlsProps {
@@ -85,8 +85,8 @@ export function DeckListControls({
       >
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <Input
-          aria-label="Search decks"
-          placeholder="Search decks…"
+          aria-label={i18n._(msg`Search decks`)}
+          placeholder={i18n._(msg`Search decks…`)}
           value={search}
           onChange={(event) => onSearchChange(event.target.value)}
           className="pl-9 pr-11"
@@ -94,7 +94,7 @@ export function DeckListControls({
         {search && (
           <button
             type="button"
-            aria-label="Clear deck search"
+            aria-label={i18n._(msg`Clear deck search`)}
             className="absolute right-0 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center text-muted-foreground hover:text-foreground touch:min-h-11 touch:min-w-11"
             onClick={() => onSearchChange("")}
           >
@@ -115,8 +115,8 @@ export function DeckListControls({
           <DropdownMenuTrigger asChild>
             <button
               type="button"
-              aria-label={`Filter by format`}
-              title={`Filter by format`}
+              aria-label={i18n._(msg`Filter by format`)}
+              title={i18n._(msg`Filter by format`)}
               className={cn(
                 SELECT_CLS,
                 "flex items-center justify-between gap-1 hover:bg-muted/40",
@@ -125,14 +125,14 @@ export function DeckListControls({
               {formatFilter ? (
                 <FormatBadge formatId={formatFilter} />
               ) : (
-                <span className="text-muted-foreground">All formats</span>
+                <span className="text-muted-foreground">{i18n._(msg`All formats`)}</span>
               )}
               <ChevronDown className="h-3 w-3 shrink-0 opacity-60" />
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start">
             <DropdownMenuItem onSelect={() => onFormatChange("")} className="gap-2">
-              <span>All formats</span>
+              <span>{i18n._(msg`All formats`)}</span>
               {!formatFilter && <Check className="ml-auto h-3 w-3 text-primary" />}
             </DropdownMenuItem>
             {GAME_FORMATS.filter((format) => !format.deckFormat).map((format) => (
@@ -151,12 +151,12 @@ export function DeckListControls({
 
         <AppSelect
           value={sortBy}
-          aria-label="Sort decks"
+          aria-label={i18n._(msg`Sort decks`)}
           onValueChange={(value) => onSortChange(value as SortBy)}
-          title="Sort order"
+          title={i18n._(msg`Sort order`)}
           className={SELECT_CLS}
         >
-          {SORT_OPTIONS.map((option) => (
+          {sortOptions().map((option) => (
             <AppSelectOption key={option.value} value={option.value}>
               {option.label}
             </AppSelectOption>
@@ -175,7 +175,7 @@ export function DeckListControls({
                 )}
               >
                 <Palette className="h-4 w-4" />
-                Colors{colorFilter.length > 0 ? ` · ${colorFilter.length}` : ""}
+                {i18n._(msg`Colors`)}{colorFilter.length > 0 ? ` · ${colorFilter.length}` : ""}
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -195,7 +195,7 @@ export function DeckListControls({
                       alt=""
                       className="h-5 w-5 rounded-full"
                     />
-                    {COLOR_LABEL[color]}
+                    {colorLabel(color)}
                     {active && <Check className="ml-auto h-4 w-4 text-selection-border" />}
                   </DropdownMenuItem>
                 );
@@ -209,8 +209,8 @@ export function DeckListControls({
               <button
                 key={color}
                 type="button"
-                aria-label={`Filter by ${COLOR_LABEL[color]}`}
-                title={`Filter by ${COLOR_LABEL[color]}`}
+                aria-label={i18n._(msg`Filter by ${colorLabel(color)}`)}
+                title={i18n._(msg`Filter by ${colorLabel(color)}`)}
                 onClick={() => onColorToggle(color)}
                 className={cn(
                   "flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 transition-all focus:outline-none touch:min-h-11 touch:min-w-11",
@@ -228,8 +228,8 @@ export function DeckListControls({
         {hasActiveFilters && (
           <button
             type="button"
-            aria-label={`Clear all filters`}
-            title={`Clear all filters`}
+            aria-label={i18n._(msg`Clear all filters`)}
+            title={i18n._(msg`Clear all filters`)}
             onClick={clearAll}
             className="inline-flex h-9 w-9 shrink-0 items-center justify-center text-muted-foreground hover:text-foreground touch:min-h-11 touch:min-w-11"
           >

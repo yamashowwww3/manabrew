@@ -117,6 +117,7 @@ public final class ManaBrewInteractiveSession {
     private final List<long[]> checkpointTimings = new ArrayList<>();
     private boolean priorityPromptOpen;
     private Set<Integer> botSeats = Set.of();
+    private volatile String playDrawChooserSlot;
     private ActionRepeat actionRepeat;
     private final List<JsonObject> outboundDirectives = new ArrayList<>();
 
@@ -193,6 +194,39 @@ public final class ManaBrewInteractiveSession {
 
     public String getSessionId() {
         return sessionId;
+    }
+
+    /**
+     * Best-of matches: the loser of the previous game chooses play/draw for
+     * this one. Set from the start request before {@link #start}; absent
+     * means the usual dice roll decides who chooses.
+     */
+    void setPlayDrawChooserSlot(final String slot) {
+        this.playDrawChooserSlot = slot;
+    }
+
+    /** The designated play/draw chooser, or null to roll dice. */
+    Player playDrawChooser(final List<Player> players) {
+        final String slot = playDrawChooserSlot;
+        if (slot == null || !slot.startsWith("player-")) {
+            return null;
+        }
+        final int index;
+        try {
+            index = Integer.parseInt(slot.substring("player-".length()));
+        } catch (NumberFormatException error) {
+            return null;
+        }
+        for (final Player candidate : players) {
+            if (SnapshotExtractor.playerIndex(game, candidate) == index) {
+                return candidate;
+            }
+        }
+        return null;
+    }
+
+    boolean isBotSeat(final Player player) {
+        return botSeats.contains(SnapshotExtractor.playerIndex(game, player));
     }
 
     public static void setBridge(final InteractiveBridge value) {

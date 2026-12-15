@@ -6,15 +6,17 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { GameLoadingTip } from "./GameLoadingTip";
 import { useIsShortTouchScreen, useIsTouch } from "@/hooks/useBreakpoints";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 const STUCK_HINT_AFTER_MS = 10_000;
 const STEP_MIN_MS = 200;
 const STEPS = [
-  `Start the game engine`,
-  `Take your seat`,
-  `Receive the first game state`,
-  `Load card images`,
-  `Render Manabrew cards`,
+  msg`Start the game engine`,
+  msg`Take your seat`,
+  msg`Receive the first game state`,
+  msg`Load card images`,
+  msg`Render Manabrew cards`,
 ];
 const LOAD_CARD_IMAGES_STEP = 3;
 const RENDER_CARDS_STEP = 4;
@@ -119,12 +121,12 @@ export function GameLoadingScreen({ debugInfo, onComplete }: GameLoadingScreenPr
               onClick={() => void copyLogs()}
             >
               {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              {copied ? "Copied" : "Copy logs"}
+              {copied ? i18n._(msg`Copied`) : i18n._(msg`Copy logs`)}
             </Button>
           </div>
           <ul className={cn("space-y-3", compactLandscape && "space-y-2")}>
             {STEPS.map((step, index) => {
-              const label = step;
+              const label = i18n._(step);
               const done = index < stage;
               const active = index === stage;
               return (
@@ -164,7 +166,7 @@ export function GameLoadingScreen({ debugInfo, onComplete }: GameLoadingScreenPr
                     </span>
                   </div>
                   {active && index === LOAD_CARD_IMAGES_STEP && cardPrefetchProgress && (
-                    <CardProgressBar label="Card images loaded" {...cardPrefetchProgress} />
+                    <CardProgressBar label={i18n._(msg`Card images loaded`)} {...cardPrefetchProgress} />
                   )}
                 </li>
               );

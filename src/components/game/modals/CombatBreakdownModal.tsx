@@ -8,6 +8,8 @@ import { withAlpha } from "@/themes/gameTheme";
 import { DialogCardInspector } from "./DialogCardInspector";
 import { useCardInspection } from "./cardInspection";
 import { Modal } from "./Modal";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 export interface CombatBreakdownModalProps {
   attackerIds: string[];
@@ -69,7 +71,7 @@ export function CombatBreakdownModal({
     <Modal maxWidth="max-w-5xl" className="h-[85dvh]" onClose={onClose}>
       <Modal.CloseShortcut keybinding="toggle-combat-breakdown" onClose={onClose} />
       <Modal.Header onClose={onClose}>
-        <h2 className="text-base font-semibold">Combat breakdown</h2>
+        <h2 className="text-base font-semibold">{i18n._(msg`Combat breakdown`)}</h2>
         <p className="text-ui-meta text-muted-foreground">
           {summary.attackerCount} attackers · {summary.blockedCount} blocked ·{" "}
           {summary.unblockedCount} unblocked
@@ -92,14 +94,14 @@ export function CombatBreakdownModal({
                 {inspectButton(id)}
                 <div className="ml-4 border-l border-border pl-2">
                   <p className="px-2 text-ui-meta text-muted-foreground">
-                    {blockers.length ? "Blocked by" : "Unblocked"}
+                    {blockers.length ? i18n._(msg`Blocked by`) : i18n._(msg`Unblocked`)}
                   </p>
                   {blockers.map((block) => inspectButton(block.blockerId))}
                 </div>
               </article>
             );
           })}
-          {!attackerIds.length && <Modal.EmptyState message="No current combat assignments." />}
+          {!attackerIds.length && <Modal.EmptyState message={i18n._(msg`No current combat assignments.`)} />}
         </div>
         <div>
           {inspected ? (

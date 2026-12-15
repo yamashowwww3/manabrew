@@ -7,6 +7,7 @@ import { useMultiplayerRematch } from "@/hooks/useMultiplayerRematch";
 import { useGameStore } from "@/stores/useGameStore";
 import { useServerStore } from "@/stores/useServerStore";
 import { RELAY_FEATURE, type PlayerDeckInfo } from "@/types/server";
+import type { SideboardDiff } from "@/lib/sideboard";
 
 const EMPTY_PLAYER_STATUSES: Readonly<Record<string, string>> = {};
 const EMPTY_REMATCH_REQUESTS: readonly string[] = [];
@@ -20,6 +21,7 @@ export function usePostGame(completed: boolean, managedReturn: boolean) {
   const username = useServerStore((state) => state.username);
   const connected = useServerStore((state) => state.connected);
   const playerOrder = useServerStore((state) => state.playerOrder);
+  const playerDecks = useServerStore((state) => state.playerDecks);
   const supportsRematch = useServerStore((state) =>
     state.hasRelayFeature(RELAY_FEATURE.GameRematch),
   );
@@ -27,10 +29,14 @@ export function usePostGame(completed: boolean, managedReturn: boolean) {
   const pending = useRef(false);
   const [error, setError] = useState<string | null>(null);
   const [deckPickerOpen, setDeckPickerOpen] = useState(false);
+  const [sideboardOpen, setSideboardOpen] = useState(false);
+  const [sideboardDiff, setSideboardDiff] = useState<SideboardDiff | null>(null);
   const [previousDeck, setPreviousDeck] = useState<PlayerDeckInfo | undefined>(() =>
     useServerStore.getState().playerDecks.find((player) => player.username === username),
   );
   const multiplayer = isMultiplayer && !singlePlayerSetup;
+  const match = multiplayer ? room?.match_info : undefined;
+  const matchDecided = Boolean(match?.winner);
   useMultiplayerRematch(completed && multiplayer && !managedReturn);
   const status = useMemo(
     () => postGameStatus(room, username, playerOrder, connected),
@@ -64,7 +70,7 @@ export function usePostGame(completed: boolean, managedReturn: boolean) {
         room?.status === "Finished" &&
         room.rematch?.players.some((player) => player.username === username)));
   const onPlayAgain =
-    canChoose && (!multiplayer || !room?.rematch?.cancelled)
+    canChoose && !matchDecided && (!multiplayer || !room?.rematch?.cancelled)
       ? () =>
           run(async () => {
             if (singlePlayerSetup) {
@@ -84,8 +90,11 @@ export function usePostGame(completed: boolean, managedReturn: boolean) {
               replace: true,
               state: { singlePlayerSetup },
             });
-          } else if (room?.rematch?.cancelled) {
+          } else if (room?.rematch?.cancelled || matchDecided) {
             await useServerStore.getState().returnToLobby();
+          } else if (match) {
+            await useServerStore.getState().setRematchIntent("ChoosingDeck");
+            setSideboardOpen(true);
           } else {
             await useServerStore.getState().setRematchIntent("ChoosingDeck");
             setDeckPickerOpen(true);
@@ -97,6 +106,47 @@ export function usePostGame(completed: boolean, managedReturn: boolean) {
       await useGameStore.getState().endGame();
       useGameStore.setState({ singlePlayerSetup: null });
       navigate("/play", { replace: true });
+    });
+  const onSideboardOpenChange = (open: boolean) => {
+    setSideboardOpen(open);
+    if (!open && useServerStore.getState().currentRoom?.status === "Finished") {
+      void useServerStore
+        .getState()
+        .setRematchIntent("Deciding")
+        .catch((failure: unknown) => {
+          toast.error(
+            failure instanceof Error ? failure.message : "Could not cancel sideboarding.",
+          );
+        });
+    }
+  };
+  const onSideboardConfirm = (deck: Deck, diff: SideboardDiff) =>
+    run(async () => {
+      const server = useServerStore.getState();
+      const changed = diff.cardsIn.length > 0 || diff.cardsOut.length > 0;
+      if (changed) {
+        await server.setDeckSelection(deck.name, deck, previousDeck?.commander_name);
+        setPreviousDeck({
+          username: server.username ?? "",
+          deck_name: deck.name,
+          deck,
+          commander_name: previousDeck?.commander_name,
+          published_deck_id: previousDeck?.published_deck_id,
+        });
+      }
+      setSideboardDiff(diff);
+      if (match) {
+        try {
+          localStorage.setItem(
+            `manabrew:sideboard-diff:${match.match_id}:${match.game_number}`,
+            JSON.stringify(diff),
+          );
+        } catch {
+          // Diff retention is best-effort until log export lands.
+        }
+      }
+      setSideboardOpen(false);
+      await server.setRematchIntent("Ready");
     });
   const onPickerOpenChange = (open: boolean) => {
     setDeckPickerOpen(open);
@@ -143,6 +193,12 @@ export function usePostGame(completed: boolean, managedReturn: boolean) {
     onHome,
     deckPickerOpen,
     onPickerOpenChange,
+    sideboardOpen,
+    onSideboardOpenChange,
+    onSideboardConfirm,
+    sideboardDiff,
+    match,
+    sideboardDeck: playerDecks.find((player) => player.username === username) ?? previousDeck,
     onDeckSelected,
     previousDeck,
     room,

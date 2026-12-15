@@ -1,6 +1,8 @@
 import { useRef, type ReactNode } from "react";
 import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 interface DeckPickerListProps {
   search: string;
@@ -23,8 +25,8 @@ export function DeckPickerList({
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <input
             type="search"
-            aria-label="Filter decks"
-            placeholder="Filter decks..."
+            aria-label={i18n._(msg`Filter decks`)}
+            placeholder={i18n._(msg`Filter decks...`)}
             value={search}
             onChange={(event) => onSearchChange(event.target.value)}
             className="min-h-9 w-full rounded-md border bg-background pl-9 pr-3 text-ui-input focus:outline-none focus:ring-1 focus:ring-primary touch:min-h-11 touch:min-w-11"
@@ -34,7 +36,7 @@ export function DeckPickerList({
             spellCheck={false}
           />
         </div>
-        <nav aria-label="Deck sections" className="mt-1 flex flex-wrap gap-1">
+        <nav aria-label={i18n._(msg`Deck sections`)} className="mt-1 flex flex-wrap gap-1">
           {sections.map((section) => (
             <Button
               key={section.id}

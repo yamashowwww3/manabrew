@@ -37,6 +37,7 @@ import {
   GAME_CARD_SIZES,
   PHASE_BAR_ENTRIES,
   PHASES,
+  phaseLabel,
 } from "@/components/game/game.constants";
 import { passPriorityLabel, usePhaseStopStore } from "@/stores/usePhaseStopStore";
 import { usePromptPreferencesStore } from "@/stores/usePromptPreferencesStore";
@@ -51,7 +52,7 @@ import {
   setVirtualTextInputActive,
 } from "@/lib/keybindings";
 import {
-  ATTACK_DRAG_HINT,
+  attackDragHint,
   getPromptContextLines,
 } from "@/components/game/panels/promptContextHints";
 import type { CardDto, StepKind } from "@/protocol";
@@ -79,6 +80,8 @@ import {
   samePromptPresentation,
 } from "./PromptLayerBase";
 import { PromptModalLayer } from "./PromptModalLayer";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 const ACTION_CARD_SIZE = GAME_CARD_SIZES.battlefield;
 const ACTION_CARD_GAP = 8;
@@ -591,7 +594,7 @@ export class PromptLayer extends PromptModalLayer {
     panel.eventMode = "static";
     panel.hitArea = new Rectangle(0, 0, width, height);
     panel.accessible = true;
-    panel.accessibleTitle = PHASES.find((phase) => phase.id === step)?.label ?? "Phase";
+    panel.accessibleTitle = phaseLabel(step);
     const background = this.makeActionPanelSurface(width, height, 8, false, false);
     const border = new Graphics()
       .roundRect(0, 0, width, height, 8)
@@ -710,7 +713,7 @@ export class PromptLayer extends PromptModalLayer {
           effectivePromptType,
           input && "presentation" in input ? input.presentation.title : undefined,
         )
-      : "Waiting";
+      : i18n._(msg`Waiting`);
     const sectionPaddingX = minimal ? 6 : PANEL_PAD_X;
     const sectionPaddingTop = minimal ? 4 : 0;
     const sectionPaddingBottom = minimal ? 4 : PANEL_PAD_X;
@@ -789,7 +792,7 @@ export class PromptLayer extends PromptModalLayer {
       ? null
       : new PromptButton(this.theme, {
           label: phase?.short ?? "",
-          title: `${phase?.label ?? "Phase"}: ${this.phaseControlsOpen ? "hide" : "show"} phase stops`,
+          title: this.phaseControlsOpen ? i18n._(msg`${phaseLabel(gameView.step)}: hide phase stops`) : i18n._(msg`${phaseLabel(gameView.step)}: show phase stops`),
           width: phaseTiles.phaseWidth,
           height: phaseTabHeight,
           fontSize: 11,
@@ -1147,7 +1150,7 @@ export class PromptLayer extends PromptModalLayer {
         if (!minimal) {
           const pending = action.pendingAttackers.length > 0;
           const hint = promptText(
-            pending ? "Pick a target — click an opponent or planeswalker" : ATTACK_DRAG_HINT,
+            pending ? i18n._(msg`Pick a target — click an opponent or planeswalker`) : attackDragHint(),
             11,
             pending ? this.theme.appTheme.foreground : muted,
             {
@@ -1185,7 +1188,7 @@ export class PromptLayer extends PromptModalLayer {
               );
         const buttons = [
           this.makeActionButton(
-            "Attack All",
+            i18n._(msg`Attack All`),
             "lucide-swords",
             attackAll,
             "attackAction",
@@ -1194,7 +1197,7 @@ export class PromptLayer extends PromptModalLayer {
             touch,
           ),
           this.makeActionButton(
-            !minimal && attackCount > 0 ? `Attack (${attackCount})` : "Attack",
+            !minimal && attackCount > 0 ? i18n._(msg`Attack (${attackCount})`) : i18n._(msg`Attack`),
             "lucide-sword",
             action.onSubmitAttack,
             "attackAction",
@@ -1204,7 +1207,7 @@ export class PromptLayer extends PromptModalLayer {
             { badge: minimal && attackCount > 0 ? String(attackCount) : undefined },
           ),
           this.makeActionButton(
-            "Pass",
+            i18n._(msg`Pass`),
             "lucide-ban",
             action.onPassPriority,
             "priority",
@@ -1290,7 +1293,7 @@ export class PromptLayer extends PromptModalLayer {
         }
         buttons.push(
           this.makeActionButton(
-            "No Blocks",
+            i18n._(msg`No Blocks`),
             "lucide-ban",
             action.onPassPriority,
             "cancel",
@@ -1332,7 +1335,7 @@ export class PromptLayer extends PromptModalLayer {
         container.addChild(instruction);
         let y = instruction.height + 6;
         const controls = [
-          this.makeButton("AUTO", action.onDefaultDamageOrder, {
+          this.makeButton(i18n._(msg`AUTO`), action.onDefaultDamageOrder, {
             action: "attackAction",
             flat: true,
             radius: ACTION_CONTROL_RADIUS,
@@ -1345,7 +1348,7 @@ export class PromptLayer extends PromptModalLayer {
         ];
         if (action.damageOrderCount > 0) {
           controls.push(
-            this.makeButton("UNDO", action.onUndoDamageOrder, {
+            this.makeButton(i18n._(msg`UNDO`), action.onUndoDamageOrder, {
               action: "attackAction",
               flat: true,
               radius: ACTION_CONTROL_RADIUS,
@@ -1363,7 +1366,7 @@ export class PromptLayer extends PromptModalLayer {
         y += row.height;
         if (complete) {
           y += 6;
-          const confirm = this.makeButton("CONFIRM ORDER", action.onConfirmDamageOrder, {
+          const confirm = this.makeButton(i18n._(msg`CONFIRM ORDER`), action.onConfirmDamageOrder, {
             action: "attackAction",
             flat: true,
             radius: ACTION_CONTROL_RADIUS,
@@ -1388,7 +1391,7 @@ export class PromptLayer extends PromptModalLayer {
           const cancel = action.targetCompletionKind === "cancel";
           buttons.push(
             this.makeActionButton(
-              action.targetCompletionLabel ?? "Done",
+              action.targetCompletionLabel ?? i18n._(msg`Done`),
               cancel ? "lucide-ban" : "lucide-check",
               action.onCompleteTargets,
               cancel ? "cancel" : "priority",
@@ -1405,10 +1408,10 @@ export class PromptLayer extends PromptModalLayer {
       case "promptRequired": {
         const hidden = this.spec!.modalHidden;
         const button = this.makeButton(
-          minimal ? "PROMPT" : hidden ? "Open prompt" : "Prompt open",
+          minimal ? i18n._(msg`PROMPT`) : hidden ? i18n._(msg`Open prompt`) : i18n._(msg`Prompt open`),
           this.spec!.onShowModal,
           {
-            title: hidden ? "Prompt required. Click to reopen." : "Prompt is open.",
+            title: hidden ? i18n._(msg`Prompt required. Click to reopen.`) : i18n._(msg`Prompt is open.`),
             action: "priority",
             flat: true,
             radius: minimal ? 20 : ACTION_CONTROL_RADIUS,
@@ -1432,7 +1435,7 @@ export class PromptLayer extends PromptModalLayer {
           return this.layoutActionRow(
             [
               this.makeActionButton(
-                "Keep",
+                i18n._(msg`Keep`),
                 "lucide-check-bold",
                 action.onMulliganKeep,
                 "priority",
@@ -1441,7 +1444,7 @@ export class PromptLayer extends PromptModalLayer {
                 touch,
               ),
               this.makeActionButton(
-                "Mulligan",
+                i18n._(msg`Mulligan`),
                 "lucide-rotate-cw-bold",
                 action.onMulliganDraw,
                 "secondary",
@@ -1459,7 +1462,7 @@ export class PromptLayer extends PromptModalLayer {
         const width = availableWidth;
         const row = this.layoutActionRow(
           [
-            this.makeButton("Keep", action.onMulliganKeep, {
+            this.makeButton(i18n._(msg`Keep`), action.onMulliganKeep, {
               action: "priority",
               flat: true,
               radius: ACTION_CONTROL_RADIUS,
@@ -1472,7 +1475,7 @@ export class PromptLayer extends PromptModalLayer {
               fontWeight: "900",
               letterSpacing: 1.12,
             }),
-            this.makeButton("Mulligan", action.onMulliganDraw, {
+            this.makeButton(i18n._(msg`Mulligan`), action.onMulliganDraw, {
               variant: "secondary",
               flat: true,
               radius: ACTION_CONTROL_RADIUS,
@@ -1547,12 +1550,12 @@ export class PromptLayer extends PromptModalLayer {
   ): ActionViewLayout {
     const action = this.spec!.action;
     const stackEmpty = this.spec!.gameView.stack.length === 0;
-    const endLabel = stackEmpty ? (action.isMyTurn ? "END TURN" : "NEXT TURN") : "RESOLVE STACK";
+    const endLabel = stackEmpty ? (action.isMyTurn ? i18n._(msg`END TURN`) : i18n._(msg`NEXT TURN`)) : i18n._(msg`RESOLVE STACK`);
     const endTitle = stackEmpty
       ? action.isMyTurn
-        ? "Pass until end of turn"
-        : "Pass until the next turn"
-      : "Pass until the stack is empty";
+        ? i18n._(msg`Pass until end of turn`)
+        : i18n._(msg`Pass until the next turn`)
+      : i18n._(msg`Pass until the stack is empty`);
     const endCombo = resolveCombo("pass-end-of-turn", useKeybindingsStore.getState().overrides);
     const passCombo = resolveCombo("pass-priority", useKeybindingsStore.getState().overrides);
     const morphed = this.endTurnModifiersHeld;
@@ -1561,8 +1564,8 @@ export class PromptLayer extends PromptModalLayer {
       ? endLabel
       : minimal
         ? counting
-          ? "PASSING"
-          : "PASS"
+          ? i18n._(msg`PASSING`)
+          : i18n._(msg`PASS`)
         : counting
           ? "AUTO-PASSING"
           : passPriorityLabel(
@@ -1607,7 +1610,7 @@ export class PromptLayer extends PromptModalLayer {
           fontSize: 12,
           fontWeight: "900",
           letterSpacing: 1.44,
-          title: morphed ? endTitle : "Pass priority",
+          title: morphed ? endTitle : i18n._(msg`Pass priority`),
         },
       );
       if (counting) {
@@ -1670,7 +1673,7 @@ export class PromptLayer extends PromptModalLayer {
         backgroundAlpha: morphed ? 0.15 : 0,
         hoverBackgroundAlpha: morphed ? 0.2 : 0.1,
         shortcut: !touch && combo ? comboSymbols(combo) : undefined,
-        title: morphed ? endTitle : "Pass priority",
+        title: morphed ? endTitle : i18n._(msg`Pass priority`),
       },
     );
     height = Math.max(height, pass.buttonHeight, end?.buttonHeight ?? 0);
@@ -1738,7 +1741,7 @@ export class PromptLayer extends PromptModalLayer {
       const waitingFor = this.spec?.action.waitingFor;
       const avatar = waitingFor ? this.makeWaitingAvatar(waitingFor) : null;
       const avatarWidth = avatar ? WAITING_AVATAR_DIAMETER + labelGap : 0;
-      const label = promptText(waitingFor ? "WAITING FOR" : "WAITING FOR OTHERS", 11, color, {
+      const label = promptText(waitingFor ? i18n._(msg`WAITING FOR`) : i18n._(msg`WAITING FOR OTHERS`), 11, color, {
         weight: "600",
         letterSpacing: 1.54,
         width: Math.max(1, width - hourglassWidth - labelGap - avatarWidth),
@@ -1930,18 +1933,18 @@ export class PromptLayer extends PromptModalLayer {
       input?.type === "chooseBoardTargets"
         ? input.presentation.title
         : action.promptType === "chooseBoardTargets"
-          ? "Choose a target"
+          ? i18n._(msg`Choose a target`)
           : action.promptType === "scry"
-            ? "Scry"
+            ? i18n._(msg`Scry`)
             : action.promptType === "chooseCards"
-              ? "Choose cards"
+              ? i18n._(msg`Choose cards`)
               : "Waiting...";
     const container = new Container();
     const sourceCard = this.promptSourceCard();
     const source = sourceCard ? this.makeActionCardThumbnail(sourceCard) : null;
     const completion = action.onCompleteTargets
       ? this.makeActionButton(
-          action.targetCompletionLabel ?? "Done",
+          action.targetCompletionLabel ?? i18n._(msg`Done`),
           action.targetCompletionKind === "cancel" ? "lucide-ban" : "lucide-check",
           action.onCompleteTargets,
           action.targetCompletionKind === "cancel" ? "cancel" : "priority",
@@ -2064,7 +2067,7 @@ export class PromptLayer extends PromptModalLayer {
     const container = new Container();
     const buttons = [
       this.makeActionButton(
-        info?.canConfirmFromPool ? "Confirm" : "Auto",
+        info?.canConfirmFromPool ? i18n._(msg`Confirm`) : i18n._(msg`Auto`),
         info?.canConfirmFromPool ? "lucide-check" : "lucide-wand-sparkles",
         info?.canConfirmFromPool ? action.onPayManaCost : action.onAutoManaCost,
         "priority",
@@ -2076,7 +2079,7 @@ export class PromptLayer extends PromptModalLayer {
     if (info?.delveAvailable && info.onOpenDelve) {
       buttons.push(
         this.makeActionButton(
-          "Delve",
+          i18n._(msg`Delve`),
           "exile",
           info.onOpenDelve,
           "defenseAction",
@@ -2102,7 +2105,7 @@ export class PromptLayer extends PromptModalLayer {
     if (info?.cancellable) {
       buttons.push(
         this.makeActionButton(
-          "Cancel",
+          i18n._(msg`Cancel`),
           "lucide-ban",
           action.onCancelManaCost,
           "cancel",
@@ -2148,7 +2151,7 @@ export class PromptLayer extends PromptModalLayer {
       );
       label.anchor.set(0, 0.5);
       const button = this.makeActionButton(
-        "Confirm",
+        i18n._(msg`Confirm`),
         "lucide-check",
         action.onMulliganPutBackConfirm,
         "primary",
@@ -2180,7 +2183,7 @@ export class PromptLayer extends PromptModalLayer {
     );
     label.anchor.set(0.5, 0);
     label.position.set(width / 2, 0);
-    const button = this.makeButton("CONFIRM", action.onMulliganPutBackConfirm, {
+    const button = this.makeButton(i18n._(msg`CONFIRM`), action.onMulliganPutBackConfirm, {
       flat: true,
       radius: ACTION_CONTROL_RADIUS,
       disabled: !canConfirm,
@@ -2347,7 +2350,7 @@ export class PromptLayer extends PromptModalLayer {
     button.cursor = "pointer";
     button.hitArea = new Rectangle(0, 0, width, touchHeight);
     button.accessible = true;
-    button.accessibleTitle = "Open phase stops";
+    button.accessibleTitle = i18n._(msg`Open phase stops`);
     button.tabIndex = 0;
     const setPressed = (pressed: boolean) => {
       background.alpha = pressed ? 0.82 : 1;
@@ -2395,7 +2398,7 @@ export class PromptLayer extends PromptModalLayer {
       icon.alpha = 1;
     });
     button.accessible = true;
-    button.accessibleTitle = "Open game menu";
+    button.accessibleTitle = i18n._(msg`Open game menu`);
     button.tabIndex = 0;
     let activatedPointerId: number | null = null;
     button.on("pointerdown", (event: FederatedPointerEvent) => {
@@ -2413,13 +2416,13 @@ export class PromptLayer extends PromptModalLayer {
   private makeActionContextButton(): PromptButton {
     const open = this.actionContextOpen;
     return this.makeButton(
-      "PROMPT INFO",
+      i18n._(msg`PROMPT INFO`),
       () => {
         this.actionContextOpen = !this.actionContextOpen;
         this.rebuild();
       },
       {
-        title: open ? "Hide prompt details" : "Show prompt details",
+        title: open ? i18n._(msg`Hide prompt details`) : i18n._(msg`Show prompt details`),
         icon: "lucide-info",
         iconSize: 14,
         labelPlacement: "hidden",
@@ -2455,7 +2458,7 @@ export class PromptLayer extends PromptModalLayer {
           ? `PAYMENT READY · ${manaInPool} MANA IN POOL`
           : manaInPool > 0
             ? `${manaInPool} MANA IN POOL · CHOOSE PAYMENT`
-            : "CHOOSE HOW TO PAY",
+            : i18n._(msg`CHOOSE HOW TO PAY`),
       );
     }
     return lines;
@@ -2480,7 +2483,7 @@ export class PromptLayer extends PromptModalLayer {
     const hint = combo ? ` (${formatCombo(combo)})` : "";
     const iconOnly = !minimal && getUiControlHeight() >= 44;
     const button = this.makeButton(
-      minimal ? (fullControl ? "FULL" : "AUTO") : fullControl ? "FULL CTRL" : "AUTOPASS",
+      minimal ? (fullControl ? i18n._(msg`FULL`) : i18n._(msg`AUTO`)) : fullControl ? i18n._(msg`FULL CTRL`) : i18n._(msg`AUTOPASS`),
       () => {
         const next = !usePromptPreferencesStore.getState().fullControl;
         usePromptPreferencesStore.getState().setFullControl(next);
@@ -2732,7 +2735,7 @@ export class PromptLayer extends PromptModalLayer {
             ]
           : []),
         promptText(
-          `${showIncoming ? "Est." : "Open"} ${incomingDamage}${lethal ? " · LETHAL?" : ""}`,
+          showIncoming ? i18n._(msg`Est. ${incomingDamage}${lethal ? " · LETHAL?" : ""}`) : i18n._(msg`Open ${incomingDamage}${lethal ? " · LETHAL?" : ""}`),
           12,
           lethal ? destructive : this.theme.appTheme.foreground,
           {
@@ -2742,7 +2745,7 @@ export class PromptLayer extends PromptModalLayer {
         ),
         ...(firstStrike
           ? [
-              promptText("First or double strike", 12, this.theme.appTheme.warning, {
+              promptText(i18n._(msg`First or double strike`), 12, this.theme.appTheme.warning, {
                 weight: "500",
                 width: availableWidth - 32,
               }),

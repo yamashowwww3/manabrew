@@ -48,6 +48,8 @@ import { useTableAutoStart } from "@/components/lobby/useTableAutoStart";
 import { tableController } from "@/components/lobby/tables.utils";
 import { commanderQueueDecks } from "@/lib/queueDecks";
 import { trackClientUiAction } from "@/lib/clientAnalyticsFunnel";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 const START_GAME_ACK_TIMEOUT_MS = 5000;
 function awaitGameStartedAck(roomId: string): Promise<void> {
@@ -111,6 +113,7 @@ export default function Lobby() {
     playerOrder,
     playerDecks,
     startingLife,
+    playDrawChooser,
     connect,
     connectPreferred,
     switchingRelay,
@@ -144,8 +147,10 @@ export default function Lobby() {
   const lanTried = useRef(false);
   const lanDetail = lanTarget
     ? lanTarget.hosting
-      ? "Hosting on your network"
-      : `On your network · ${lanTarget.name ?? "nearby host"}`
+      ? i18n._(msg`Hosting on your network`)
+      : lanTarget.name
+        ? i18n._(msg`On your network · ${lanTarget.name}`)
+        : i18n._(msg`On your network · nearby host`)
     : undefined;
   const [settingUp, setSettingUp] = useState(false);
   const [creatingLabel, setCreatingLabel] = useState<string | null>(null);
@@ -263,6 +268,7 @@ export default function Lobby() {
       player_order: playerOrder,
       player_decks: playerDecks,
       starting_life: startingLife,
+      play_draw_chooser: playDrawChooser ?? undefined,
     });
     if (limitedLaunch) {
       navigate(ROUTES.PLAY, { replace: true, state: limitedLaunch });
@@ -278,7 +284,7 @@ export default function Lobby() {
         const room = currentRoom;
         const amHost = room.host === username;
         void startMpSealed({ room, username }).catch((err) => {
-          toast.error(`Failed to open sealed pool: ${String(err)}`);
+          toast.error(i18n._(msg`Failed to open sealed pool: ${String(err)}`));
           if (amHost) {
             void useServerStore
               .getState()
@@ -295,6 +301,7 @@ export default function Lobby() {
       playerOrder,
       playerDecks,
       startingLife,
+      playDrawChooser,
     );
     if (launch.error) {
       useServerStore.setState({ gameStarted: false });
@@ -316,6 +323,7 @@ export default function Lobby() {
     playerDecks,
     playerOrder,
     startingLife,
+    playDrawChooser,
     username,
   ]);
   async function refreshLobbyData() {
@@ -355,7 +363,7 @@ export default function Lobby() {
       if (queued) await server.announceTable(queued.bracket);
     } catch {
       if (request === tableAnnouncement.current)
-        toast.error("Could not find queued players for your table. You can still invite friends.");
+        toast.error(i18n._(msg`Could not find queued players for your table. You can still invite friends.`));
     }
   }
   async function handleDeckSelection(
@@ -404,7 +412,7 @@ export default function Lobby() {
       await startGame();
       await ackPromise;
     } catch (e) {
-      toast.error(`Failed to start game: ${String(e)}`);
+      toast.error(i18n._(msg`Failed to start game: ${String(e)}`));
     } finally {
       setStartingGame(false);
     }
@@ -414,15 +422,15 @@ export default function Lobby() {
     if (!room || !username) return;
     const config: DraftConfig | undefined = room.draft_config;
     if (!config) {
-      toast.error(`This room has no draft config \u2014 recreate it as a Draft room.`);
+      toast.error(i18n._(msg`This room has no draft config — recreate it as a Draft room.`));
       return;
     }
     if (!relayFeatures.includes(RELAY_FEATURE.LimitedSessionRecovery)) {
-      toast.error("Update the relay before starting a recoverable Limited session.");
+      toast.error(i18n._(msg`Update the relay before starting a recoverable Limited session.`));
       return;
     }
     if (config.pick_seconds && !relayFeatures.includes(RELAY_FEATURE.LimitedDraftClocks)) {
-      toast.error("Update the relay before starting a timed draft.");
+      toast.error(i18n._(msg`Update the relay before starting a timed draft.`));
       return;
     }
     setStartingLimited(true);
@@ -436,7 +444,7 @@ export default function Lobby() {
         await startGame("Draft");
         await ackPromise;
       } catch (e) {
-        toast.error(`Failed to start draft: ${String(e)}`);
+        toast.error(i18n._(msg`Failed to start draft: ${String(e)}`));
         return;
       }
       const result = await startDraftAsHost({
@@ -457,7 +465,7 @@ export default function Lobby() {
         },
       });
       if (!result.ok) {
-        toast.error(`Failed to start draft: ${result.error}`);
+        toast.error(i18n._(msg`Failed to start draft: ${result.error}`));
         await useServerStore
           .getState()
           .endGame()
@@ -471,11 +479,11 @@ export default function Lobby() {
     const room = currentRoom;
     if (!room || !username) return;
     if (!room.sealed_config) {
-      toast.error(`This room has no sealed config \u2014 recreate it as a Sealed room.`);
+      toast.error(i18n._(msg`This room has no sealed config — recreate it as a Sealed room.`));
       return;
     }
     if (!relayFeatures.includes(RELAY_FEATURE.LimitedSessionRecovery)) {
-      toast.error("Update the relay before starting a recoverable Limited session.");
+      toast.error(i18n._(msg`Update the relay before starting a recoverable Limited session.`));
       return;
     }
     setStartingLimited(true);
@@ -486,7 +494,7 @@ export default function Lobby() {
         await startGame("Sealed");
         await ackPromise;
       } catch (e) {
-        toast.error(`Failed to start sealed: ${String(e)}`);
+        toast.error(i18n._(msg`Failed to start sealed: ${String(e)}`));
       }
     } finally {
       setStartingLimited(false);
@@ -497,7 +505,7 @@ export default function Lobby() {
     try {
       await setMaxPlayers(maxPlayers);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : `Failed to change player count.`);
+      toast.error(error instanceof Error ? error.message : i18n._(msg`Failed to change player count.`));
     }
   }
   useTableAutoStart({
@@ -515,7 +523,7 @@ export default function Lobby() {
           commanderName: deck.commanderName ?? null,
         });
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Failed to spawn bot.");
+        toast.error(error instanceof Error ? error.message : i18n._(msg`Failed to spawn bot.`));
       }
     },
     start: handleStartGame,
@@ -541,9 +549,9 @@ export default function Lobby() {
                 variant="ghost"
                 className="md:pointer-fine:hidden"
                 onClick={() => setPlayersDrawerOpen(true)}
-                title={`Show players and chat`}
+                title={i18n._(msg`Show players and chat`)}
               >
-                <Users /> {chatEnabled ? `Players & chat` : `Players`}
+                <Users /> {chatEnabled ? i18n._(msg`Players & chat`) : i18n._(msg`Players`)}
                 <span
                   className={cn(
                     "rounded-full px-1.5 py-0.5 text-ui-meta",
@@ -569,7 +577,7 @@ export default function Lobby() {
           ) : creatingLabel ? (
             <TableCreatingSplash label={creatingLabel} />
           ) : currentRoom?.matchmade_bracket && !currentRoom.table_bracket ? (
-            <TableCreatingSplash label="Starting your game" />
+            <TableCreatingSplash label={i18n._(msg`Starting your game`)} />
           ) : (
             <TablesList
               onWatchRoom={(roomId, password) =>
@@ -656,7 +664,7 @@ export default function Lobby() {
       {myUsername && (
         <Sheet open={playersDrawerOpen} onOpenChange={setPlayersDrawerOpen}>
           <SheetContent side="right" className="w-80 max-w-[88vw] p-0 sm:w-96">
-            <SheetTitle className="sr-only">Players and chat</SheetTitle>
+            <SheetTitle className="sr-only">{i18n._(msg`Players and chat`)}</SheetTitle>
             <LobbySidePanel
               players={players}
               rooms={rooms}

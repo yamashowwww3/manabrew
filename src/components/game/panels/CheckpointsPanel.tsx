@@ -5,6 +5,8 @@ import type { CheckpointDto, DecisionHistoryDto } from "@/protocol/game";
 import { stepLabel } from "../game.utils";
 import { CheckpointRow } from "./CheckpointRow";
 import { groupByTurn, journalEntries, type JournalEntry } from "./checkpointsPanel.utils";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 interface CheckpointsPanelProps {
   checkpoints: CheckpointDto[];
@@ -53,12 +55,12 @@ export function CheckpointsPanel({
         <span>
           {decisionHistory?.unavailableReason ??
             (decisionHistory?.rewinding
-              ? "Replaying the game…"
-              : "Select an entry to rewind the game to it.")}
+              ? i18n._(msg`Replaying the game…`)
+              : i18n._(msg`Select an entry to rewind the game to it.`))}
         </span>
       </div>
       {checkpoints.length === 0 ? (
-        <p className="px-1 text-ui-meta italic text-muted-foreground">Nothing recorded yet.</p>
+        <p className="px-1 text-ui-meta italic text-muted-foreground">{i18n._(msg`Nothing recorded yet.`)}</p>
       ) : (
         <div className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1">
           {groupByTurn(checkpoints).map(([turn, steps]) => {
@@ -70,7 +72,7 @@ export function CheckpointsPanel({
               <section key={turn} className="pb-2">
                 <header className="sticky top-0 z-10 flex items-center gap-2 bg-card py-1.5">
                   <span className="font-game text-ui-meta font-semibold tabular-nums lining-nums text-foreground">
-                    {`Turn ${turn}`}
+                    {i18n._(msg`Turn ${turn}`)}
                   </span>
                   <span className="flex min-w-0 items-center gap-1.5 text-ui-meta text-muted-foreground">
                     <span

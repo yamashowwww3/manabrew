@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { DESIGN_SYSTEM_ENABLED } from "@/config/designSystem";
 import { isFeatureEnabled } from "@/featureFlags";
 import {
+  APP_NAME,
   APP_VERSION,
   DISCORD_INVITE_URL,
   GITHUB_REPO_URL,
@@ -23,6 +24,8 @@ import {
 } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores/useAuthStore";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 const TOOL_GRID_BY_COUNT: Record<number, string> = {
   2: "sm:grid-cols-2",
   3: "sm:grid-cols-2 xl:grid-cols-3",
@@ -30,22 +33,24 @@ const TOOL_GRID_BY_COUNT: Record<number, string> = {
 };
 const UTILITY_ROW_CLASS =
   "flex min-w-0 items-center gap-3 px-4 py-3 text-ui-label hover:bg-muted/50 motion-safe:transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring";
-const TOOLS = [
+function playTools() {
+  return [
   {
     to: ROUTES.SEARCH,
-    label: `Card Search`,
-    desc: "Study a set for draft or prerelease. Explore cards, printings, and rulings.",
+    label: i18n._(msg`Card Search`),
+    desc: i18n._(msg`Study a set for draft or prerelease. Explore cards, printings, and rulings.`),
     icon: Search,
     tone: "blue",
   },
   {
     to: ROUTES.COMPANION,
-    label: `Life Tracker`,
-    desc: "Life, poison, and commander damage for paper nights.",
+    label: i18n._(msg`Life Tracker`),
+    desc: i18n._(msg`Life, poison, and commander damage for paper nights.`),
     icon: HeartPulse,
     tone: "rose",
   },
-];
+  ];
+}
 export function PlayHomeLinks() {
   const signedIn = useAuthStore((state) => state.status === "signedIn");
   const tools =
@@ -53,17 +58,17 @@ export function PlayHomeLinks() {
       ? [
           {
             to: ROUTES.MY_COLLECTION,
-            label: `My Collection`,
-            desc: "Track the cards you own and import or export your collection.",
+            label: i18n._(msg`My Collection`),
+            desc: i18n._(msg`Track the cards you own and import or export your collection.`),
             icon: PackageOpen,
             tone: "amber",
           },
-          ...TOOLS,
+          ...playTools(),
         ]
-      : TOOLS;
+      : playTools();
   return (
     <>
-      <section aria-label={`More ways to play and tools`}>
+      <section aria-label={i18n._(msg`More ways to play and tools`)}>
         <div
           className={cn(
             "grid gap-4",
@@ -87,27 +92,27 @@ export function PlayHomeLinks() {
       </section>
 
       <section
-        aria-label={`Utilities`}
+        aria-label={i18n._(msg`Utilities`)}
         className="overflow-hidden rounded-xl border border-border/60 bg-background/60 backdrop-blur-md"
       >
         <ul className="divide-y divide-border/50 pb-1">
           <li>
             <Link to={ROUTES.SETTINGS} className={UTILITY_ROW_CLASS}>
               <Settings className="h-4 w-4 shrink-0 text-muted-foreground" />
-              Preferences
+              {i18n._(msg`Preferences`)}
             </Link>
           </li>
           <li>
             <Link to={ROUTES.ABOUT} className={UTILITY_ROW_CLASS}>
               <Info className="h-4 w-4 shrink-0 text-muted-foreground" />
-              About Manabrew
+              {i18n._(msg`About this app`)}
             </Link>
           </li>
           {DESIGN_SYSTEM_ENABLED && (
             <li>
               <Link to={ROUTES.DESIGN_SYSTEM} className={UTILITY_ROW_CLASS}>
                 <Palette className="h-4 w-4 shrink-0 text-muted-foreground" />
-                Design System
+                {i18n._(msg`Design System`)}
               </Link>
             </li>
           )}
@@ -116,7 +121,7 @@ export function PlayHomeLinks() {
 
       <footer className="flex flex-col gap-3 border-t border-border/50 pt-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-ui-caption text-muted-foreground">Manabrew v{APP_VERSION}</span>
+          <span className="text-ui-caption text-muted-foreground">{APP_NAME} v{APP_VERSION}</span>
           <div className="flex items-center gap-1">
             <Button asChild variant="ghost" size="icon-sm" title={`Discord`}>
               <a href={DISCORD_INVITE_URL} target="_blank" rel="noreferrer">
@@ -130,14 +135,19 @@ export function PlayHomeLinks() {
                 <span className="sr-only">GitHub</span>
               </a>
             </Button>
-            <Button asChild variant="ghost" size="icon-sm" title={`Website`}>
+            <Button asChild variant="ghost" size="icon-sm" title={i18n._(msg`Website`)}>
               <a href={WEBSITE_URL} target="_blank" rel="noreferrer">
                 <Globe className="h-4 w-4" />
-                <span className="sr-only">Website</span>
+                <span className="sr-only">{i18n._(msg`Website`)}</span>
               </a>
             </Button>
           </div>
         </div>
+        <p className="text-ui-caption leading-relaxed text-muted-foreground">
+          {i18n._(
+            msg`Unofficial fan project, not affiliated with Wizards of the Coast. Built on Manabrew (AGPL-3.0) and the Forge engine; card images and data via Scryfall.`,
+          )}
+        </p>
       </footer>
     </>
   );

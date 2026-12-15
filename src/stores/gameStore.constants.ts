@@ -13,6 +13,7 @@ import { GAME_CARD_DEFAULTS, hiddenZoneCard } from "@/lib/gameCard";
 import { flashItemOf, gameViewTransitions } from "@/lib/gameViewTransitions";
 import { playSound, type SoundName } from "@/lib/soundRuntime";
 import { normalizeCardCosmetics } from "@/lib/cardCosmetics";
+import { usePlayLogStore } from "@/stores/usePlayLogStore";
 
 function visibleCardsOf(zone: ZoneDto): ClientCardDto[] {
   return zone.cards.flatMap((card) =>
@@ -200,6 +201,7 @@ export function applyState(
     });
   }
   const view = normalizeGameView(gameView, get().gameView);
+  usePlayLogStore.getState().recordView(view);
   route(
     {
       transitions: gameViewTransitions(latestRoutedView(get), view, get().myPlayerSlot),

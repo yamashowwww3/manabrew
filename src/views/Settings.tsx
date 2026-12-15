@@ -59,6 +59,8 @@ import { HelpCircle, Minus, Pencil, Plus, Server, Trash2 } from "lucide-react";
 import { KNOWN_RELAYS, type KnownRelay } from "@/config/knownRelays";
 import { cn } from "@/lib/utils";
 import { useIsShortScreen, useIsTouch } from "@/hooks/useBreakpoints";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 /**
  * Small `?` hover-help icon shown next to a picker label. Renders a
  * custom CSS tooltip below the icon on hover / focus — native `title`
@@ -140,15 +142,15 @@ export default function Settings() {
       : "preferences",
   );
   const settingsTabs: Array<{ value: SettingsTab; label: string }> = [
-    ...(isFeatureEnabled("accounts") ? [{ value: "account" as const, label: "Account" }] : []),
-    ...(assetsTabAvailable ? [{ value: "assets" as const, label: "My assets" }] : []),
-    { value: "preferences", label: "Preferences" },
-    { value: "theme", label: "Theme" },
-    { value: "prompts", label: "Prompts" },
-    { value: "keybindings", label: "Shortcuts" },
-    { value: "server", label: "Server" },
-    { value: "cache", label: "Cache" },
-    ...(isMaintainer ? [{ value: "relayListings" as const, label: "Relay listings" }] : []),
+    ...(isFeatureEnabled("accounts") ? [{ value: "account" as const, label: i18n._(msg`Account`) }] : []),
+    ...(assetsTabAvailable ? [{ value: "assets" as const, label: i18n._(msg`My assets`) }] : []),
+    { value: "preferences", label: i18n._(msg`Preferences`) },
+    { value: "theme", label: i18n._(msg`Theme`) },
+    { value: "prompts", label: i18n._(msg`Prompts`) },
+    { value: "keybindings", label: i18n._(msg`Shortcuts`) },
+    { value: "server", label: i18n._(msg`Server`) },
+    { value: "cache", label: i18n._(msg`Cache`) },
+    ...(isMaintainer ? [{ value: "relayListings" as const, label: i18n._(msg`Relay listings`) }] : []),
   ];
   const accountTabRequested =
     location.state?.settingsTab === "account" && isFeatureEnabled("accounts");
@@ -278,7 +280,7 @@ export default function Settings() {
         {isTouch ? (
           <div>
             <Label htmlFor="settings-section" className="sr-only">
-              Settings section
+              {i18n._(msg`Settings section`)}
             </Label>
             <AppSelect
               id="settings-section"
@@ -325,9 +327,9 @@ export default function Settings() {
 
       {activeTab === "cache" && (
         <section className="space-y-4">
-          <h2 className="text-lg font-semibold">Cache</h2>
+          <h2 className="text-lg font-semibold">{i18n._(msg`Cache`)}</h2>
           <div className="rounded-lg border bg-card/40 p-4 space-y-3 max-w-xl">
-            <Label>Card Image Cache</Label>
+            <Label>{i18n._(msg`Card Image Cache`)}</Label>
             <p className="text-ui-body text-muted-foreground">
               Drops Manabrew&apos;s in-memory card textures and image object URLs, clears the
               CacheStorage API, then reloads so every card image is fetched fresh. Use this if
@@ -340,7 +342,7 @@ export default function Settings() {
               onClick={() => void handleClearImageCache()}
               disabled={clearingCache}
             >
-              {clearingCache ? `Clearing\u2026` : `Clear image cache & reload`}
+              {clearingCache ? i18n._(msg`Clearing…`) : i18n._(msg`Clear image cache & reload`)}
             </Button>
           </div>
         </section>
@@ -352,11 +354,11 @@ export default function Settings() {
 
       {activeTab === "server" && (
         <section className="space-y-4">
-          <h2 className="text-lg font-semibold">Server</h2>
+          <h2 className="text-lg font-semibold">{i18n._(msg`Server`)}</h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
-              <Label htmlFor="server-host">Host</Label>
+              <Label htmlFor="server-host">{i18n._(msg`Host`)}</Label>
               <Input
                 id="server-host"
                 value={host}
@@ -365,7 +367,7 @@ export default function Settings() {
               />
             </div>
             <div className="space-y-1">
-              <Label htmlFor="server-port">Port</Label>
+              <Label htmlFor="server-port">{i18n._(msg`Port`)}</Label>
               <Input
                 id="server-port"
                 type="number"
@@ -375,7 +377,7 @@ export default function Settings() {
               />
             </div>
             <div className="space-y-1">
-              <Label htmlFor="server-password">Password</Label>
+              <Label htmlFor="server-password">{i18n._(msg`Password`)}</Label>
               <Input
                 id="server-password"
                 type="password"
@@ -387,17 +389,17 @@ export default function Settings() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Button variant="primary" onClick={handleSave} disabled={!hasChanges && !server.error}>
-              Save & Reconnect
+              {i18n._(msg`Save & Reconnect`)}
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline">
                   <Server className="h-4 w-4" />
-                  Saved servers
+                  {i18n._(msg`Saved servers`)}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="min-w-56">
-                <DropdownMenuLabel>Built-in</DropdownMenuLabel>
+                <DropdownMenuLabel>{i18n._(msg`Built-in`)}</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 {KNOWN_RELAYS.map((relay) => (
                   <DropdownMenuItem key={relay.name} onSelect={() => void applyKnownRelay(relay)}>
@@ -411,7 +413,7 @@ export default function Settings() {
                 ))}
                 {prefs.savedServers.length > 0 && (
                   <>
-                    <DropdownMenuLabel>Your servers</DropdownMenuLabel>
+                    <DropdownMenuLabel>{i18n._(msg`Your servers`)}</DropdownMenuLabel>
                     <DropdownMenuSeparator />
                     {prefs.savedServers.map((relay) => (
                       <DropdownMenuItem
@@ -427,7 +429,7 @@ export default function Settings() {
                         </div>
                         <button
                           type="button"
-                          aria-label={`Remove ${relay.name}`}
+                          aria-label={i18n._(msg`Remove ${relay.name}`)}
                           className="shrink-0 rounded p-1 text-muted-foreground hover:bg-destructive/10 hover:text-destructive touch:min-h-11 touch:min-w-11 text-ui-label whitespace-normal"
                           onPointerDown={(e) => e.stopPropagation()}
                           onClick={(e) => {
@@ -451,16 +453,16 @@ export default function Settings() {
                 setSavingServer((v) => !v);
               }}
             >
-              Save current server…
+              {i18n._(msg`Save current server…`)}
             </Button>
             {server.connected && (
               <span className="text-ui-meta text-success flex items-center gap-1">
                 <span className="h-2 w-2 rounded-full bg-success" />
-                Connected as {server.username}
+                {i18n._(msg`Connected as ${server.username}`)}
               </span>
             )}
             {server.connecting && (
-              <span className="text-ui-meta text-muted-foreground">Connecting...</span>
+              <span className="text-ui-meta text-muted-foreground">{i18n._(msg`Connecting...`)}</span>
             )}
             {server.error && <span className="text-ui-meta text-destructive">{server.error}</span>}
           </div>
@@ -474,7 +476,7 @@ export default function Settings() {
                   if (e.key === "Enter") saveCurrentServer();
                   if (e.key === "Escape") setSavingServer(false);
                 }}
-                placeholder={`Name this server`}
+                placeholder={i18n._(msg`Name this server`)}
                 className="max-w-xs"
               />
               <Button
@@ -483,19 +485,20 @@ export default function Settings() {
                 onClick={saveCurrentServer}
                 disabled={!newServerName.trim()}
               >
-                Save
+                {i18n._(msg`Save`)}
               </Button>
               <Button size="sm" variant="ghost" onClick={() => setSavingServer(false)}>
-                Cancel
+                {i18n._(msg`Cancel`)}
               </Button>
               <span className="text-ui-meta text-muted-foreground">
-                Saves the current host, port, and password so you can switch back later.
+                {i18n._(msg`Saves the current host, port, and password so you can switch back later.`)}
               </span>
             </div>
           )}
           <p className="text-ui-body text-muted-foreground">
-            Server connection settings. Saving will disconnect and reconnect with the new
-            credentials.
+            {i18n._(
+              msg`Server connection settings. Saving will disconnect and reconnect with the new credentials.`,
+            )}
           </p>
         </section>
       )}
@@ -508,19 +511,19 @@ export default function Settings() {
               shortTouch && "gap-3",
             )}
           >
-            <PreferenceCard title="Sounds" description="Mute or set the volume for all app sounds.">
+            <PreferenceCard title={i18n._(msg`Sounds`)} description={i18n._(msg`Mute or set the volume for all app sounds.`)}>
               <SoundControls />
             </PreferenceCard>
             <LanguagePreferenceCard />
             <PreferenceCard
-              title={`Default Playmat`}
-              description={`Used in games when the deck you're playing has no custom playmat of its own.`}
+              title={i18n._(msg`Default Playmat`)}
+              description={i18n._(msg`Used in games when the deck you're playing has no custom playmat of its own.`)}
             >
               <div className="group relative">
                 <button
                   type="button"
                   onClick={() => setPlaymatEditorOpen(true)}
-                  title={hasDefaultPlaymat ? `Customize playmat` : `Set playmat`}
+                  title={hasDefaultPlaymat ? i18n._(msg`Customize playmat`) : i18n._(msg`Set playmat`)}
                   className={cn(
                     "flex aspect-video w-full items-center justify-center overflow-hidden rounded-lg border bg-muted touch:min-h-11 touch:min-w-11 text-ui-label whitespace-normal",
                     "motion-safe:transition-[border-color,box-shadow] hover:border-primary/40 hover:shadow-sm",
@@ -556,7 +559,7 @@ export default function Settings() {
                 {hasDefaultPlaymat && (
                   <button
                     type="button"
-                    title={`Remove playmat`}
+                    title={i18n._(msg`Remove playmat`)}
                     onClick={() => {
                       void useAssetStore.getState().remove(prefs.defaultPlaymatAssetId);
                       prefs.setDefaultPlaymatAssetId(undefined);
@@ -571,8 +574,8 @@ export default function Settings() {
             </PreferenceCard>
 
             <PreferenceCard
-              title={`Battlefield Zone Column Order`}
-              description={`Controls placement of Library / Graveyard / Exile in the in-field zone column.`}
+              title={i18n._(msg`Battlefield Zone Column Order`)}
+              description={i18n._(msg`Controls placement of Library / Graveyard / Exile in the in-field zone column.`)}
             >
               <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-2">
                 {(["Top", "Middle", "Bottom"] as const).map((slot, index) => (
@@ -589,9 +592,9 @@ export default function Settings() {
                       onValueChange={(value) => setZoneSlot(index, value as ZonePanelItem)}
                       className="min-h-9 w-full rounded-md border border-input bg-background px-2 text-ui-label touch:min-h-11"
                     >
-                      <AppSelectOption value="library">Library</AppSelectOption>
-                      <AppSelectOption value="graveyard">Graveyard</AppSelectOption>
-                      <AppSelectOption value="exile">Exile</AppSelectOption>
+                      <AppSelectOption value="library">{i18n._(msg`Library`)}</AppSelectOption>
+                      <AppSelectOption value="graveyard">{i18n._(msg`Graveyard`)}</AppSelectOption>
+                      <AppSelectOption value="exile">{i18n._(msg`Exile`)}</AppSelectOption>
                     </AppSelect>
                   </div>
                 ))}
@@ -599,9 +602,9 @@ export default function Settings() {
             </PreferenceCard>
 
             <PreferenceCard
-              title={`Card Size`}
+              title={i18n._(msg`Card Size`)}
               value={`${Math.round(prefs.cardSizeMultiplier * 100)}%`}
-              description={`Scales cards on every battlefield and your hand fan. 100% is the largest board with three rows; 150% fills each battlefield with two rows of bigger cards.`}
+              description={i18n._(msg`Scales cards on every battlefield and your hand fan. 100% is the largest board with three rows; 150% fills each battlefield with two rows of bigger cards.`)}
             >
               <div className="flex flex-wrap items-start gap-4">
                 <div className="flex-1 space-y-3">
@@ -660,8 +663,8 @@ export default function Settings() {
               </div>
             </PreferenceCard>
             <PreferenceCard
-              title={`Hand Ordering`}
-              description={`Drag cards sideways for a custom order, or keep every hand sorted automatically by color or mana value.`}
+              title={i18n._(msg`Hand Ordering`)}
+              description={i18n._(msg`Drag cards sideways for a custom order, or keep every hand sorted automatically by color or mana value.`)}
             >
               <div className="flex flex-wrap gap-2">
                 {HAND_ORDER_OPTIONS.map((option) => (
@@ -678,8 +681,8 @@ export default function Settings() {
             </PreferenceCard>
 
             <PreferenceCard
-              title={`Battlefield Layout`}
-              description={`"Free placement" lets you drag cards anywhere. "Auto-arrange" keeps the battlefield tidy in rows (creatures, then others, then lands) and ignores manual placement.`}
+              title={i18n._(msg`Battlefield Layout`)}
+              description={i18n._(msg`"Free placement" lets you drag cards anywhere. "Auto-arrange" keeps the battlefield tidy in rows (creatures, then others, then lands) and ignores manual placement.`)}
             >
               <div className="flex flex-wrap gap-2">
                 <Button
@@ -700,8 +703,8 @@ export default function Settings() {
             </PreferenceCard>
 
             <PreferenceCard
-              title={`Zone Piles`}
-              description={`"Locked" keeps the deck, graveyard, exile, and command piles fixed on the battlefield so a drag can't move them. Tapping to open still works.`}
+              title={i18n._(msg`Zone Piles`)}
+              description={i18n._(msg`"Locked" keeps the deck, graveyard, exile, and command piles fixed on the battlefield so a drag can't move them. Tapping to open still works.`)}
             >
               <div className="flex flex-wrap gap-2">
                 <Button
@@ -722,8 +725,8 @@ export default function Settings() {
             </PreferenceCard>
 
             <PreferenceCard
-              title={`Usage Analytics`}
-              description={`Sends which screens you open and how many clicks it takes to reach your first game, under a pseudonymous ID. No deck contents, text or click positions. Browsers with Global Privacy Control never send it.`}
+              title={i18n._(msg`Usage Analytics`)}
+              description={i18n._(msg`Sends which screens you open and how many clicks it takes to reach your first game, under a pseudonymous ID. No deck contents, text or click positions. Browsers with Global Privacy Control never send it.`)}
             >
               <div className="flex flex-wrap gap-2">
                 <Button
@@ -744,8 +747,8 @@ export default function Settings() {
             </PreferenceCard>
 
             <PreferenceCard
-              title={`Battlefield Card Style`}
-              description={`Manabrew shows a composed card with current game information. Realistic shows the printed scan. Art-forward uses artwork with compact labels. This setting only affects battlefield cards.`}
+              title={i18n._(msg`Battlefield Card Style`)}
+              description={i18n._(msg`Manabrew shows a composed card with current game information. Realistic shows the printed scan. Art-forward uses artwork with compact labels. This setting only affects battlefield cards.`)}
             >
               <div className="flex flex-wrap items-start gap-4">
                 <div className="flex-1 flex flex-wrap content-start gap-2">
@@ -776,8 +779,8 @@ export default function Settings() {
             </PreferenceCard>
 
             <PreferenceCard
-              title={`In-game Animations`}
-              description={`Decorative board effects \u2014 creature entrance stomp + dust, stat and damage pops, glow pulses. Turn these off to save performance on weaker hardware; the board still works (cards move, state indicators and damage numbers stay).`}
+              title={i18n._(msg`In-game Animations`)}
+              description={i18n._(msg`Decorative board effects — creature entrance stomp + dust, stat and damage pops, glow pulses. Turn these off to save performance on weaker hardware; the board still works (cards move, state indicators and damage numbers stay).`)}
             >
               <div className="flex flex-wrap gap-2">
                 <Button
@@ -798,8 +801,8 @@ export default function Settings() {
             </PreferenceCard>
 
             <PreferenceCard
-              title={`Preload Card Images`}
-              description={`Loads every card image of every deck before the game starts, so cards never appear blank mid-game. On a slow connection, it might be worth turning this off.`}
+              title={i18n._(msg`Preload Card Images`)}
+              description={i18n._(msg`Loads every card image of every deck before the game starts, so cards never appear blank mid-game. On a slow connection, it might be worth turning this off.`)}
             >
               <div className="flex flex-wrap gap-2">
                 <Button
@@ -821,8 +824,8 @@ export default function Settings() {
 
             {isFeatureEnabled("ironsmithRuntime") && IRONSMITH_WASM_AVAILABLE && (
               <PreferenceCard
-                title={`Ironsmith engine (experimental)`}
-                description={`Adds the experimental Ironsmith trusted engine as a Create Room option. Card support is partial and games may be rough \u2014 off by default. Leave this off unless you're testing Ironsmith.`}
+                title={i18n._(msg`Ironsmith engine (experimental)`)}
+                description={i18n._(msg`Adds the experimental Ironsmith trusted engine as a Create Room option. Card support is partial and games may be rough — off by default. Leave this off unless you're testing Ironsmith.`)}
               >
                 <div className="flex flex-wrap gap-2">
                   <Button
@@ -844,8 +847,8 @@ export default function Settings() {
             )}
 
             <PreferenceCard
-              title={`AI opponent`}
-              description={`Choose who pilots computer opponents in Forge games. ManaBot is fast. Forge bot makes stronger decisions, but can take 10+ seconds per bot on large Commander boards.`}
+              title={i18n._(msg`AI opponent`)}
+              description={i18n._(msg`Choose who pilots computer opponents in Forge games. ManaBot is fast. Forge bot makes stronger decisions, but can take 10+ seconds per bot on large Commander boards.`)}
             >
               <div className="flex flex-wrap gap-2">
                 <Button
@@ -866,8 +869,8 @@ export default function Settings() {
             </PreferenceCard>
 
             <PreferenceCard
-              title={`Opponent layout`}
-              description={`Focus on one opponent, or keep every opponent field equally visible.`}
+              title={i18n._(msg`Opponent layout`)}
+              description={i18n._(msg`Focus on one opponent, or keep every opponent field equally visible.`)}
             >
               <div className="flex flex-wrap gap-2">
                 <Button
@@ -888,8 +891,8 @@ export default function Settings() {
             </PreferenceCard>
 
             <PreferenceCard
-              title={`Peer to Peer`}
-              description={`Skip manabrew servers and connect directly to the other players at the table. This shares your IP address with the people you play with, and only activates if every player in the game has it enabled.`}
+              title={i18n._(msg`Peer to Peer`)}
+              description={i18n._(msg`Skip manabrew servers and connect directly to the other players at the table. This shares your IP address with the people you play with, and only activates if every player in the game has it enabled.`)}
             >
               <div className="flex flex-wrap gap-2">
                 <Button
@@ -910,8 +913,8 @@ export default function Settings() {
             </PreferenceCard>
 
             <PreferenceCard
-              title={`Hand Card Style`}
-              description={`Manabrew cards show current game information. Realistic shows the printed scan. Each card can still be switched.`}
+              title={i18n._(msg`Hand Card Style`)}
+              description={i18n._(msg`Manabrew cards show current game information. Realistic shows the printed scan. Each card can still be switched.`)}
             >
               <div className="flex flex-wrap gap-2">
                 {INLINE_CARD_STYLE_OPTIONS.map((option) => (
@@ -928,8 +931,8 @@ export default function Settings() {
             </PreferenceCard>
 
             <PreferenceCard
-              title={`Default Stack Card View`}
-              description={`Choose the initial Manabrew or Realistic view for stack cards. Switching views does not flip the card's front/back face.`}
+              title={i18n._(msg`Default Stack Card View`)}
+              description={i18n._(msg`Choose the initial Manabrew or Realistic view for stack cards. Switching views does not flip the card's front/back face.`)}
             >
               <div className="flex flex-wrap gap-2">
                 {INLINE_CARD_STYLE_OPTIONS.map((option) => (
@@ -946,8 +949,8 @@ export default function Settings() {
             </PreferenceCard>
 
             <PreferenceCard
-              title={`Card Preview Style`}
-              description={`Manabrew shows current rules and game information. Realistic shows the printed scan. Front/back face selection stays independent.`}
+              title={i18n._(msg`Card Preview Style`)}
+              description={i18n._(msg`Manabrew shows current rules and game information. Realistic shows the printed scan. Front/back face selection stays independent.`)}
             >
               <div className="flex flex-wrap gap-2">
                 {IN_GAME_CARD_PREVIEW_STYLE_OPTIONS.map((option) => (
@@ -964,9 +967,9 @@ export default function Settings() {
             </PreferenceCard>
 
             <PreferenceCard
-              title={`Flash duration`}
+              title={i18n._(msg`Flash duration`)}
               value={`${flashDurationMs}ms`}
-              description={`Card-play flash duration.`}
+              description={i18n._(msg`Card-play flash duration.`)}
             >
               <input
                 type="range"
@@ -982,7 +985,7 @@ export default function Settings() {
           {playmatEditorOpen && (
             <PlaymatEditorModal
               onClose={() => setPlaymatEditorOpen(false)}
-              title={`Default Playmat`}
+              title={i18n._(msg`Default Playmat`)}
               playmat={defaultPlaymat}
               storedSettings={prefs.defaultPlaymatSettings}
               playmatAssetId={prefs.defaultPlaymatAssetId}
@@ -995,41 +998,41 @@ export default function Settings() {
 
       {activeTab === "theme" && (
         <section className="space-y-4">
-          <h2 className="text-lg font-semibold">Theme</h2>
+          <h2 className="text-lg font-semibold">{i18n._(msg`Theme`)}</h2>
 
           <div className="max-w-xl">
             <div className="rounded-lg border bg-card/40 p-4 space-y-2">
-              <Label>App Theme</Label>
+              <Label>{i18n._(msg`App Theme`)}</Label>
               <div className="flex items-center gap-2">
                 <Button
                   variant={theme === "light" ? "selected" : "outline"}
                   size="sm"
                   onClick={() => setTheme("light")}
                 >
-                  Light
+                  {i18n._(msg`Light`)}
                 </Button>
                 <Button
                   variant={theme === "dark" ? "selected" : "outline"}
                   size="sm"
                   onClick={() => setTheme("dark")}
                 >
-                  Dark
+                  {i18n._(msg`Dark`)}
                 </Button>
                 <Button
                   variant={theme === "system" ? "selected" : "outline"}
                   size="sm"
                   onClick={() => setTheme("system")}
                 >
-                  System
+                  {i18n._(msg`System`)}
                 </Button>
               </div>
-              <p className="text-ui-meta text-muted-foreground">Controls app theme preference.</p>
+              <p className="text-ui-meta text-muted-foreground">{i18n._(msg`Controls app theme preference.`)}</p>
             </div>
           </div>
 
           <div className="pt-2">
             <Input
-              placeholder={`Filter colors... (e.g. primary, counter, arrow)`}
+              placeholder={i18n._(msg`Filter colors... (e.g. primary, counter, arrow)`)}
               value={themeColorFilter}
               onChange={(e) => setThemeColorFilter(e.target.value)}
               className="max-w-sm"
@@ -1038,7 +1041,7 @@ export default function Settings() {
 
           <div className="space-y-3 pt-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <Label>App Theme Colors</Label>
+              <Label>{i18n._(msg`App Theme Colors`)}</Label>
               <Button
                 size="sm"
                 variant="outline"
@@ -1051,7 +1054,7 @@ export default function Settings() {
                   ).length === 0
                 }
               >
-                Reset Colors
+                {i18n._(msg`Reset Colors`)}
               </Button>
             </div>
             <div className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(100%,22rem),1fr))]">
@@ -1130,7 +1133,7 @@ export default function Settings() {
                                   type="button"
                                   className="flex-1 min-w-0 text-right text-ui-label font-mono text-muted-foreground hover:text-foreground underline-offset-2 hover:underline break-all touch:min-h-11 touch:min-w-11 whitespace-normal"
                                   onClick={() => beginThemeColorEdit(`app.${key}`, activeValue)}
-                                  title={`Click to edit color value`}
+                                  title={i18n._(msg`Click to edit color value`)}
                                 >
                                   {activeValue}
                                 </button>
@@ -1151,9 +1154,9 @@ export default function Settings() {
 
           <div className="space-y-3 pt-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <Label>Game Theme Colors</Label>
+              <Label>{i18n._(msg`Game Theme Colors`)}</Label>
               <Button size="sm" variant="outline" onClick={prefs.resetGameThemeColorOverrides}>
-                Reset Colors
+                {i18n._(msg`Reset Colors`)}
               </Button>
             </div>
             <div className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(100%,22rem),1fr))]">
@@ -1278,7 +1281,7 @@ export default function Settings() {
                                     type="button"
                                     className="flex-1 min-w-0 text-right text-ui-label font-mono text-muted-foreground hover:text-foreground underline-offset-2 hover:underline break-all touch:min-h-11 touch:min-w-11 whitespace-normal"
                                     onClick={() => beginThemeColorEdit(path, activeColor)}
-                                    title={`Click to edit color value`}
+                                    title={i18n._(msg`Click to edit color value`)}
                                   >
                                     {activeColor}
                                   </button>

@@ -1,5 +1,5 @@
 import { Container, Graphics } from "pixi.js";
-import { PHASE_BAR_ENTRIES } from "@/components/game/game.constants";
+import { PHASE_BAR_ENTRIES, phaseLabel } from "@/components/game/game.constants";
 import { togglePhaseStops } from "@/components/game/game.utils";
 import type { Theme } from "@/hooks/useTheme";
 import { hexToNum } from "@/pixi/colorUtils";
@@ -9,6 +9,8 @@ import { getUiControlHeight, getUiFontSize, isTouchUi } from "@/themes/typograph
 import { PromptButton } from "./PromptButton";
 import { promptText } from "./PromptLayerBase";
 import type { PromptOverlaySpec } from "./prompt.types";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 const GAP = 4;
 const ROW_GAP = 8;
@@ -75,7 +77,7 @@ export class PromptPlayerPhaseRows extends Container {
           player.id === spec.gameView.activePlayerId && entry.steps.includes(spec.gameView.step);
         const button = new PromptButton(theme, {
           label: entry.short,
-          title: `${player.name}: ${entry.label}, ${enabled ? "stop" : "skip"}`,
+          title: enabled ? i18n._(msg`${player.name}: ${phaseLabel(entry.id)}, stop`) : i18n._(msg`${player.name}: ${phaseLabel(entry.id)}, skip`),
           width: cellWidth,
           height: cellHeight,
           paddingX: 0,

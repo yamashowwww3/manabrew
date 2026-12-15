@@ -21,6 +21,8 @@ import { cn } from "@/lib/utils";
 import { useIsShortScreen, useIsTouch } from "@/hooks/useBreakpoints";
 const HIDDEN_ROOM_NAMES = new Set(["free room", "free pod"]);
 import type { TableRoomDeckSelection } from "./tableRoom.types";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface TablesListProps {
   rooms: RoomInfo[];
   currentRoom: RoomInfo | null;
@@ -96,7 +98,7 @@ export function TablesList({
     } catch (error) {
       const code = error instanceof Error ? error.message : "";
       const message = USER_FACING_ERROR_MESSAGES[code as ServerErrorCode];
-      toast.error(message ?? `Couldn't join the table.`);
+      toast.error(message ?? i18n._(msg`Couldn't join the table.`));
     } finally {
       setJoiningRoomId(null);
     }
@@ -207,7 +209,7 @@ export function TablesList({
                   shortTouch && "text-2xl sm:text-2xl",
                 )}
               >
-                Tables from other players
+                {i18n._(msg`Tables from other players`)}
               </h2>
               <p
                 className={cn(
@@ -215,7 +217,7 @@ export function TablesList({
                   shortTouch && "hidden",
                 )}
               >
-                Join an open table or watch a game in progress.
+                {i18n._(msg`Join an open table or watch a game in progress.`)}
               </p>
             </div>
 
@@ -225,8 +227,8 @@ export function TablesList({
                 <Input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  aria-label="Search tables"
-                  placeholder="Search tables…"
+                  aria-label={i18n._(msg`Search tables`)}
+                  placeholder={i18n._(msg`Search tables…`)}
                   className="min-h-8 pl-8 text-ui-input touch:min-h-11"
                 />
               </div>
@@ -234,7 +236,7 @@ export function TablesList({
                 variant="outline"
                 onClick={onRefresh}
                 disabled={refreshDisabled || refreshing}
-                title="Refresh tables"
+                title={i18n._(msg`Refresh tables`)}
                 className="min-h-8 w-8 shrink-0 touch:min-h-11 touch:w-11 touch:min-h-11 touch:min-w-11"
               >
                 <RefreshCw className={cn("h-4 w-4", refreshing && "animate-spin")} />
@@ -242,7 +244,7 @@ export function TablesList({
             </div>
 
             <p className="ml-2 text-ui-meta text-muted-foreground">
-              {visibleRooms.length} {visibleRooms.length === 1 ? `table` : `tables`}
+              {visibleRooms.length === 1 ? i18n._(msg`${visibleRooms.length} table`) : i18n._(msg`${visibleRooms.length} tables`)}
             </p>
 
             {visibleRooms.length > 0 ? (
@@ -260,7 +262,7 @@ export function TablesList({
             ) : (
               <div className="flex flex-col items-center gap-3 py-5 text-center">
                 <p className="text-ui-body text-muted-foreground">
-                  {hasTables ? "No tables match your search." : "No player tables are active."}
+                  {hasTables ? i18n._(msg`No tables match your search.`) : i18n._(msg`No player tables are active.`)}
                 </p>
                 {!hasTables && (
                   <Button
@@ -269,7 +271,7 @@ export function TablesList({
                     onClick={onNewGame}
                     disabled={disabled || !matchmakingIdle}
                   >
-                    Create a table
+                    {i18n._(msg`Create a table`)}
                   </Button>
                 )}
               </div>

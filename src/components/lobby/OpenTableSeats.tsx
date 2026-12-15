@@ -4,6 +4,8 @@ import { botAvatarUrls } from "@/lib/botAvatars";
 import { stripUsernameTag } from "@/lib/username";
 import type { RoomPlayerInfo } from "@/types/server";
 import { cn } from "@/lib/utils";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 const SEAT_CENTER_PERCENT = 50;
 const SEAT_X_RADIUS_PERCENT = 40;
 const SEAT_Y_RADIUS_PERCENT = 34;
@@ -60,7 +62,7 @@ export function OpenTableSeats({
   return (
     <div
       role="group"
-      aria-label={`Table seats: ${players.length} of ${maxPlayers} occupied`}
+      aria-label={i18n._(msg`Table seats: ${players.length} of ${maxPlayers} occupied`)}
       className={cn("relative mx-auto aspect-[8/5] w-full max-w-64", className)}
     >
       <div
@@ -101,11 +103,11 @@ export function OpenTableSeats({
           showSeatLabels && player
             ? openFormat
               ? isControllerSeat
-                ? `Host`
+                ? i18n._(msg`Host`)
                 : player.ready
-                  ? `Ready`
-                  : `Waiting`
-              : (player.selected_deck_name ?? `Choose deck`)
+                  ? i18n._(msg`Ready`)
+                  : i18n._(msg`Waiting`)
+              : (player.selected_deck_name ?? i18n._(msg`Choose deck`))
             : undefined;
         return (
           <TableSeatChip

@@ -12,17 +12,20 @@ import { isFeatureEnabled } from "@/featureFlags";
 import { useQuickPlay } from "@/hooks/useQuickPlay";
 import { useIsShortScreen } from "@/hooks/useBreakpoints";
 import { peekActiveGameSession } from "@/lib/activeGameSession";
-import { ROUTES } from "@/lib/constants";
+import { APP_NAME, ROUTES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { relayUsername } from "@/lib/relayUsername";
 import { usePreferencesStore } from "@/stores/usePreferencesStore";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { useServerStore } from "@/stores/useServerStore";
-const MODES = [
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
+function playModes() {
+  return [
   {
     to: ROUTES.PLAY_OFFLINE_CONSTRUCTED,
-    label: `Singleplayer`,
-    desc: "Choose your decks and play against the AI at your own pace.",
+    label: i18n._(msg`Singleplayer`),
+    desc: i18n._(msg`Choose your decks and play against the AI at your own pace.`),
     icon: Swords,
     image: singlePlayerArt,
     imageClassName: "h-52 w-52 -mr-3",
@@ -30,14 +33,15 @@ const MODES = [
   },
   {
     to: ROUTES.LOBBY,
-    label: `Multiplayer`,
-    desc: "Join an open table or create a room for your group.",
+    label: i18n._(msg`Multiplayer`),
+    desc: i18n._(msg`Join an open table or create a room for your group.`),
     icon: Users,
     image: multiplayerArt,
     imageClassName: "h-40 w-40 sm:h-82 sm:w-82 lg:h-80 lg:w-80 -mb-4",
     tone: "secondary",
   },
-];
+  ];
+}
 export function PlayHome() {
   const { quickPlay, quickPlayPreset, quickPlayCommunity, pendingDeckId } = useQuickPlay();
   const compact = useIsShortScreen();
@@ -63,9 +67,11 @@ export function PlayHome() {
   const lobbyTeaser =
     connected && (openTables > 0 || players.length > 0)
       ? [
-          `${openTables} ${openTables === 1 ? "table" : "tables"} open`,
-          `${players.length} online`,
-          ...(searching > 0 ? [`${searching} finding a match`] : []),
+          openTables === 1
+            ? i18n._(msg`${openTables} table open`)
+            : i18n._(msg`${openTables} tables open`),
+          i18n._(msg`${players.length} online`),
+          ...(searching > 0 ? [i18n._(msg`${searching} finding a match`)] : []),
         ].join(" · ")
       : null;
   const communityEnabled = isFeatureEnabled("deckHub");
@@ -103,6 +109,26 @@ export function PlayHome() {
   }, [connected, listPlayers, listRooms, resumePending]);
   return (
     <div className="relative h-full min-h-0 overflow-hidden">
+      {/* Seigaiha (青海波) wave pattern + hinomaru disc, purely decorative. */}
+      <svg
+        aria-hidden
+        className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 text-primary opacity-[0.13]"
+        viewBox="0 0 200 200"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      >
+        {[92, 74, 56, 38, 20].map((r) => (
+          <circle key={r} cx="150" cy="50" r={r} />
+        ))}
+        {[92, 74, 56, 38].map((r) => (
+          <circle key={`b${r}`} cx="60" cy="120" r={r} />
+        ))}
+      </svg>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute right-10 top-10 hidden h-16 w-16 rounded-full bg-[#C73E2E] opacity-90 shadow-[0_0_0_6px_rgba(201,162,39,0.35)] lg:block"
+      />
       <div className="relative z-10 h-full overflow-y-auto pb-[max(0px,calc(100dvh-var(--visual-viewport-height)-var(--visual-viewport-top)))]">
         <div
           className={cn(
@@ -111,13 +137,17 @@ export function PlayHome() {
           )}
         >
           <header className={cn("max-w-xl sm:pt-2", compact && "sm:pt-0")}>
+            <p className="mb-2 flex items-center gap-2 text-ui-label font-bold tracking-[0.2em] text-primary">
+              <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-[#C73E2E]" />
+              {APP_NAME}
+            </p>
             <h1
               className={cn(
                 "font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl",
                 compact && "text-2xl sm:text-2xl",
               )}
             >
-              Ready to play?
+              {i18n._(msg`Ready to play?`)}
             </h1>
             <p
               className={cn(
@@ -125,7 +155,7 @@ export function PlayHome() {
                 compact && "mt-1 text-ui-body",
               )}
             >
-              Start a match your way, or open a deck from your collection.
+              {i18n._(msg`Start a match your way, or open a deck from your collection.`)}
             </p>
           </header>
 
@@ -143,8 +173,8 @@ export function PlayHome() {
               resumePending && "hidden",
             )}
           >
-            <section aria-label={`Play modes`} className="grid gap-4 md:grid-cols-2">
-              {MODES.map(({ to, label, desc, icon, image, imageClassName, tone }) => (
+            <section aria-label={i18n._(msg`Play modes`)} className="grid gap-4 md:grid-cols-2">
+              {playModes().map(({ to, label, desc, icon, image, imageClassName, tone }) => (
                 <FeatureTile
                   key={to}
                   to={to}
@@ -191,8 +221,8 @@ export function PlayHome() {
             >
               <FeatureTile
                 to={ROUTES.HUB}
-                label={`Explore community decks`}
-                desc="Browse complete decklists, discover popular builds, and save a version to your collection."
+                label={i18n._(msg`Explore community decks`)}
+                desc={i18n._(msg`Browse complete decklists, discover popular builds, and save a version to your collection.`)}
                 icon={LibraryBig}
                 tone="community"
                 size="sm"

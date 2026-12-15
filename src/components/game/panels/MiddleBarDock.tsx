@@ -34,6 +34,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { useBrowserFullscreen } from "@/hooks/useBrowserFullscreen";
 import { cn } from "@/lib/utils";
 import type { RecordingStatus } from "@/protocol";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 interface MiddleBarDockProps {
   open: boolean;
@@ -90,10 +92,10 @@ export function MiddleBarDock({
   const repeatHint = canRepeat
     ? null
     : recording === "ready"
-      ? `You can replay when you have priority and the stack is empty.`
+      ? i18n._(msg`You can replay when you have priority and the stack is empty.`)
       : recording === "recording"
-        ? `Stop recording to replay the combo.`
-        : `Record a combo first.`;
+        ? i18n._(msg`Stop recording to replay the combo.`)
+        : i18n._(msg`Record a combo first.`);
   const repeatItem = (
     <DropdownMenuItem
       aria-disabled={!canRepeat}
@@ -119,12 +121,12 @@ export function MiddleBarDock({
         {isWeb && (
           <DropdownMenuItem onSelect={() => toggleFullscreen()}>
             <FullscreenIcon className="mr-2 h-4 w-4" />
-            {isFullscreen ? `Exit full screen` : `Full screen`}
+            {isFullscreen ? i18n._(msg`Exit full screen`) : i18n._(msg`Full screen`)}
           </DropdownMenuItem>
         )}
         <DropdownMenuItem onSelect={() => onToggleSidePanel()}>
           <PanelIcon className="mr-2 h-4 w-4" />
-          {sidePanelCollapsed ? `Show side panel` : `Hide side panel`}
+          {sidePanelCollapsed ? i18n._(msg`Show side panel`) : i18n._(msg`Hide side panel`)}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => onOpenSettings()}>
           <Settings2 className="mr-2 h-4 w-4" />
@@ -147,7 +149,7 @@ export function MiddleBarDock({
               Playmats
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent>
-              <DropdownMenuLabel>Hide playmat</DropdownMenuLabel>
+              <DropdownMenuLabel>{i18n._(msg`Hide playmat`)}</DropdownMenuLabel>
               {players.map((p) => (
                 <DropdownMenuCheckboxItem
                   key={p.id}
@@ -168,7 +170,7 @@ export function MiddleBarDock({
           Combo recorder
           <Tooltip>
             <TooltipTrigger asChild>
-              <span tabIndex={0} aria-label="About the combo recorder">
+              <span tabIndex={0} aria-label={i18n._(msg`About the combo recorder`)}>
                 <Info className="h-3.5 w-3.5 text-muted-foreground" />
               </span>
             </TooltipTrigger>
@@ -190,7 +192,7 @@ export function MiddleBarDock({
             ) : (
               <Circle className="mr-2 h-4 w-4 fill-current text-destructive" />
             )}
-            {recording === "recording" ? `Stop recording` : `Record combo`}
+            {recording === "recording" ? i18n._(msg`Stop recording`) : i18n._(msg`Record combo`)}
           </DropdownMenuItem>
         )}
         {repeatHint ? (
@@ -210,7 +212,7 @@ export function MiddleBarDock({
           }}
         >
           {eliminated ? <LogOut className="mr-2 h-4 w-4" /> : <Flag className="mr-2 h-4 w-4" />}
-          {eliminated ? `Leave` : `Concede`}
+          {eliminated ? i18n._(msg`Leave`) : i18n._(msg`Concede`)}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

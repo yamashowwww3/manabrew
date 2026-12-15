@@ -35,6 +35,7 @@ export interface StartMultiplayerGameParams {
   format?: GameFormat | null;
   hostPlayerSlot?: string | null;
   botPlayerSlots?: string[];
+  playDrawChooserSlot?: string | null;
 }
 
 export interface RespondParams {
@@ -68,6 +69,7 @@ export interface CreateRoomParams {
   reconnectTimeoutS?: number;
   password?: string;
   tableStyle?: string;
+  bestOf?: number;
 }
 
 export interface JoinRoomParams {

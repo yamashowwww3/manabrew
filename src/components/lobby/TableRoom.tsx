@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import { RELAY_FEATURE, type GameFormat, type RoomInfo } from "@/types/server";
 import { useServerStore } from "@/stores/useServerStore";
 import type { TableRoomDeckSelection } from "./tableRoom.types";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface TableRoomProps {
   room: RoomInfo;
   roomPassword?: string | null;
@@ -97,23 +99,23 @@ export function TableRoom({
     if (room.status !== "Lobby") {
       return (
         <div className="rounded-lg border border-primary/30 bg-primary/5 px-4 py-2.5 text-center sm:text-right">
-          <p className="text-ui-label font-medium text-primary">Game in progress</p>
-          <p className="text-ui-meta text-muted-foreground">Opening the game table...</p>
+          <p className="text-ui-label font-medium text-primary">{i18n._(msg`Game in progress`)}</p>
+          <p className="text-ui-meta text-muted-foreground">{i18n._(msg`Opening the game table...`)}</p>
         </div>
       );
     }
     if (needsFormat) {
       return (
         <div className="rounded-lg border border-border/60 bg-muted/30 px-4 py-2.5 text-center sm:text-right">
-          <p className="text-ui-label font-medium">Choose a format</p>
-          <p className="text-ui-meta text-muted-foreground">Select a format above to continue.</p>
+          <p className="text-ui-label font-medium">{i18n._(msg`Choose a format`)}</p>
+          <p className="text-ui-meta text-muted-foreground">{i18n._(msg`Select a format above to continue.`)}</p>
         </div>
       );
     }
     if (needsDeck) {
       return (
         <Button variant="primary" size="lg" disabled className="w-full sm:w-auto">
-          {isController ? "Start game" : "Ready up"}
+          {isController ? i18n._(msg`Start game`) : i18n._(msg`Ready up`)}
         </Button>
       );
     }
@@ -126,7 +128,7 @@ export function TableRoom({
           disabled={deckSelection?.busy}
           className="w-full sm:w-auto"
         >
-          Ready up
+          {i18n._(msg`Ready up`)}
         </Button>
       );
     }
@@ -134,11 +136,11 @@ export function TableRoom({
       return (
         <div className="flex items-center justify-between gap-4 rounded-lg border border-primary/30 bg-primary/5 px-4 py-2.5">
           <div>
-            <p className="text-ui-label font-medium text-primary">You're ready</p>
+            <p className="text-ui-label font-medium text-primary">{i18n._(msg`You're ready`)}</p>
             <p className="text-ui-meta text-muted-foreground">
               {autoStart
-                ? "Starting automatically once the table is full and everyone is ready."
-                : "Waiting for the host to start."}
+                ? i18n._(msg`Starting automatically once the table is full and everyone is ready.`)
+                : i18n._(msg`Waiting for the host to start.`)}
             </p>
           </div>
           <button
@@ -147,7 +149,7 @@ export function TableRoom({
             disabled={deckSelection?.busy}
             className="rounded-sm text-ui-meta text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default disabled:no-underline"
           >
-            Unready
+            {i18n._(msg`Unready`)}
           </button>
         </div>
       );
@@ -162,7 +164,7 @@ export function TableRoom({
             disabled={startingLimited}
             className="w-full sm:w-auto"
           >
-            <Swords /> {startingLimited ? `Starting...` : `Start draft`}
+            <Swords /> {startingLimited ? i18n._(msg`Starting...`) : i18n._(msg`Start draft`)}
           </Button>
         );
       }
@@ -175,7 +177,7 @@ export function TableRoom({
             disabled={startingLimited}
             className="w-full sm:w-auto"
           >
-            <Swords /> {startingLimited ? `Starting...` : `Start sealed`}
+            <Swords /> {startingLimited ? i18n._(msg`Starting...`) : i18n._(msg`Start sealed`)}
           </Button>
         );
       }
@@ -187,19 +189,19 @@ export function TableRoom({
           disabled={startingGame || deckSelection?.busy}
           className="w-full sm:w-auto"
         >
-          <Swords /> {startingGame ? `Starting...` : `Start game`}
+          <Swords /> {startingGame ? i18n._(msg`Starting...`) : i18n._(msg`Start game`)}
         </Button>
       );
     }
     return (
       <div className="rounded-lg border border-border/60 bg-muted/30 px-4 py-2.5 text-center sm:text-right">
         <p className="text-ui-label font-medium">
-          {requiredPlayers > 0 ? `Waiting for ${requiredPlayers} more` : `Waiting for players`}
+          {requiredPlayers > 0 ? i18n._(msg`Waiting for ${requiredPlayers} more`) : i18n._(msg`Waiting for players`)}
         </p>
         <p className="text-ui-meta text-muted-foreground">
           {requiredPlayers > 0
-            ? `Your table is open for others to join.`
-            : `Everyone at the table needs to be ready.`}
+            ? i18n._(msg`Your table is open for others to join.`)
+            : i18n._(msg`Everyone at the table needs to be ready.`)}
         </p>
       </div>
     );
@@ -243,7 +245,7 @@ export function TableRoom({
                     {modeLabel}
                   </span>
                   <span className="text-ui-meta font-medium text-muted-foreground">
-                    {readyCount}/{room.players.length} ready
+                    {i18n._(msg`${readyCount}/${room.players.length} ready`)}
                   </span>
                 </span>
               }
@@ -251,7 +253,7 @@ export function TableRoom({
           </div>
           {canChooseDeck && isController && (
             <p className="px-3 pb-3 text-center text-ui-meta text-muted-foreground">
-              Select a bot to choose its deck. Hover or tap + for seat actions.
+              {i18n._(msg`Select a bot to choose its deck. Hover or tap + for seat actions.`)}
             </p>
           )}
         </div>
@@ -265,15 +267,15 @@ export function TableRoom({
               className="w-full min-w-0 sm:w-auto sm:max-w-sm"
             >
               <LibraryBig />
-              <span className="truncate">{myPlayer?.selected_deck_name ?? "Choose deck"}</span>
+              <span className="truncate">{myPlayer?.selected_deck_name ?? i18n._(msg`Choose deck`)}</span>
             </Button>
           ) : (
             <div className="min-w-0 sm:flex-1">
-              <span className="block text-ui-meta text-muted-foreground">Your deck</span>
+              <span className="block text-ui-meta text-muted-foreground">{i18n._(msg`Your deck`)}</span>
               <span className="block truncate text-ui-label font-medium">
                 {isOpenFormat
-                  ? "Ready when you are"
-                  : (myPlayer?.selected_deck_name ?? "Choose your deck")}
+                  ? i18n._(msg`Ready when you are`)
+                  : (myPlayer?.selected_deck_name ?? i18n._(msg`Choose your deck`))}
               </span>
             </div>
           )}
@@ -284,7 +286,7 @@ export function TableRoom({
               onClick={onLeaveRoom}
               className="text-muted-foreground hover:text-destructive"
             >
-              <LogOut /> Leave table
+              <LogOut /> {i18n._(msg`Leave table`)}
             </Button>
             {renderPrimaryAction()}
           </div>

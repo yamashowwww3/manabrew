@@ -33,6 +33,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import type { EngineKind } from "@/protocol";
 import type { SavedDeck } from "@/stores/useDeckStore";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface DeckGridCardProps {
   deck: SavedDeck;
   onOpen: () => void;
@@ -75,7 +77,7 @@ export function DeckGridCard({
     <>
       <DeckCardSurface
         title={deck.deck.name}
-        ariaLabel={`Open ${deck.deck.name}`}
+        ariaLabel={i18n._(msg`Open ${deck.deck.name}`)}
         onOpen={onOpen}
         titleClassName={titleColorClass}
         cover={<DeckCoverImage cover={cover} alt={cover?.identity.name ?? deck.deck.name} />}
@@ -92,7 +94,7 @@ export function DeckGridCard({
                   variant="secondary"
                   size="icon-sm"
                   className="bg-background/80 backdrop-blur-sm hover:bg-background"
-                  aria-label={`Actions for ${deck.deck.name}`}
+                  aria-label={i18n._(msg`Actions for ${deck.deck.name}`)}
                 >
                   <MoreHorizontal className="h-4 w-4" />
                 </Button>
@@ -101,31 +103,31 @@ export function DeckGridCard({
                 {onPlaytest && (
                   <DropdownMenuItem onSelect={onPlaytest}>
                     <Swords className="h-4 w-4" />
-                    Playtest vs AI
+                    {i18n._(msg`Playtest vs AI`)}
                   </DropdownMenuItem>
                 )}
                 {onViewInHub && (
                   <DropdownMenuItem onSelect={onViewInHub}>
                     <LibraryBig className="h-4 w-4" />
-                    View in Community
+                    {i18n._(msg`View in Community`)}
                   </DropdownMenuItem>
                 )}
                 {!readOnly && onPublish && (
                   <DropdownMenuItem onSelect={onPublish}>
                     <Share2 className="h-4 w-4" />
-                    Publish to Community
+                    {i18n._(msg`Publish to Community`)}
                   </DropdownMenuItem>
                 )}
                 {!readOnly && onSaveToAccount && (
                   <DropdownMenuItem onSelect={onSaveToAccount}>
                     <CloudUpload className="h-4 w-4" />
-                    Save to account
+                    {i18n._(msg`Save to account`)}
                   </DropdownMenuItem>
                 )}
                 {!readOnly && onRename && (
                   <DropdownMenuItem onSelect={onRename}>
                     <Pencil className="h-4 w-4" />
-                    Rename
+                    {i18n._(msg`Rename`)}
                   </DropdownMenuItem>
                 )}
                 {!readOnly && onDelete && (
@@ -134,7 +136,7 @@ export function DeckGridCard({
                     onSelect={() => setConfirmDelete(true)}
                   >
                     <Trash2 className="h-4 w-4" />
-                    Delete
+                    {i18n._(msg`Delete`)}
                   </DropdownMenuItem>
                 )}
               </DropdownMenuContent>
@@ -158,11 +160,11 @@ export function DeckGridCard({
                 key={engine}
                 className="rounded-full border border-border/70 bg-background/80 px-1.5 py-0.5 text-ui-meta font-medium text-foreground backdrop-blur-sm"
               >
-                {engine} engine
+                {i18n._(msg`${engine} engine`)}
               </span>
             ))}
             <span className="ml-auto text-ui-meta text-text-on-tinted/85">
-              {displayCards.length} cards
+              {i18n._(msg`${displayCards.length} cards`)}
             </span>
           </>
         }
@@ -171,15 +173,16 @@ export function DeckGridCard({
       <Dialog open={confirmDelete} onOpenChange={setConfirmDelete}>
         <DialogContent className="max-w-sm">
           <DialogHeader>
-            <DialogTitle>Delete Deck</DialogTitle>
+            <DialogTitle>{i18n._(msg`Delete Deck`)}</DialogTitle>
             <DialogDescription>
-              Are you sure you want to delete &ldquo;{deck.deck.name}&rdquo;? This action cannot be
-              undone.
+              {i18n._(
+                msg`Are you sure you want to delete “${deck.deck.name}”? This action cannot be undone.`,
+              )}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2">
             <Button variant="ghost" size="sm" onClick={() => setConfirmDelete(false)}>
-              Cancel
+              {i18n._(msg`Cancel`)}
             </Button>
             <Button
               variant="destructive"
@@ -189,7 +192,7 @@ export function DeckGridCard({
                 onDelete?.();
               }}
             >
-              Delete
+              {i18n._(msg`Delete`)}
             </Button>
           </DialogFooter>
         </DialogContent>

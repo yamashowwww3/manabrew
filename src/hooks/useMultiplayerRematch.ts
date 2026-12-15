@@ -41,6 +41,7 @@ export function useMultiplayerRematch(enabled: boolean) {
           server.playerOrder,
           server.playerDecks,
           server.startingLife,
+          server.playDrawChooser,
         )
       : null;
     void (async () => {

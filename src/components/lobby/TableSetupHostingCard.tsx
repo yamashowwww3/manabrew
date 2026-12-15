@@ -4,6 +4,8 @@ import { Label } from "@/components/ui/label";
 import { EngineMark } from "@/components/lobby/EngineMark";
 import { RECONNECT_TIMEOUT_OPTIONS } from "@/components/lobby/tableSetup.constants";
 import { cn } from "@/lib/utils";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface TableSetupHostingCardProps {
   engine: "Forge" | "Ironsmith";
   onEngineChange: (engine: "Forge" | "Ironsmith") => void;
@@ -22,15 +24,15 @@ export function TableSetupHostingCard({
   reconnectTimeoutS,
   onReconnectTimeoutSChange,
 }: TableSetupHostingCardProps) {
-  const forgeLocation = hostedNode ? "on a node" : isTauri ? "on this device" : "in this browser";
+  const forgeLocation = hostedNode ? i18n._(msg`on a node`) : isTauri ? i18n._(msg`on this device`) : i18n._(msg`in this browser`);
   return (
     <section className="rounded-xl border bg-card/85 p-4 backdrop-blur-md">
-      <h2 className="text-ui-label font-semibold">Hosting</h2>
+      <h2 className="text-ui-label font-semibold">{i18n._(msg`Hosting`)}</h2>
       <div className="mt-3 space-y-4">
         {ironsmithEnabled ? (
           <details className="group rounded-lg border border-border/70 bg-muted/20">
             <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2.5 text-ui-label font-medium [&::-webkit-details-marker]:hidden touch:min-h-11 touch:min-w-11">
-              Engine
+              {i18n._(msg`Engine`)}
               <span className="flex items-center gap-1 font-normal text-muted-foreground">
                 <EngineMark engine={engine} className="h-3.5 w-3.5" />
                 {engine}
@@ -48,7 +50,7 @@ export function TableSetupHostingCard({
                     {forgeLocation}
                   </Badge>
                 }
-                description="Full card support. Other players join from the lobby."
+                description={i18n._(msg`Full card support. Other players join from the lobby.`)}
               />
               <EngineOption
                 selected={engine === "Ironsmith"}
@@ -58,17 +60,17 @@ export function TableSetupHostingCard({
                 badge={
                   <>
                     <Badge variant="outline" className="text-ui-meta">
-                      trusted
+                      {i18n._(msg`trusted`)}
                     </Badge>
                     <Badge
                       variant="outline"
                       className="border-warning/40 text-ui-meta text-warning"
                     >
-                      experimental
+                      {i18n._(msg`experimental`)}
                     </Badge>
                   </>
                 }
-                description="Ironsmith WASM hosted by the table creator. Partial card support."
+                description={i18n._(msg`Ironsmith WASM hosted by the table creator. Partial card support.`)}
               />
             </div>
           </details>
@@ -83,14 +85,13 @@ export function TableSetupHostingCard({
           <div className="flex items-start gap-2 rounded-md border border-warning/30 bg-warning/10 px-3 py-2 text-ui-meta text-warning">
             <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             <p>
-              Ironsmith has partial card support, so some decks may not run. The host browser runs
-              the game and sends each player only the information they can see.
+              {i18n._(msg`Ironsmith has partial card support, so some decks may not run. The host browser runs the game and sends each player only the information they can see.`)}
             </p>
           </div>
         )}
         {!(engine === "Forge" && hostedNode) && (
           <div className="space-y-1.5">
-            <Label className="text-ui-label font-medium">Reconnect timeout</Label>
+            <Label className="text-ui-label font-medium">{i18n._(msg`Reconnect timeout`)}</Label>
             <div className="flex items-center gap-2">
               {RECONNECT_TIMEOUT_OPTIONS.map((seconds) => (
                 <button
@@ -109,7 +110,7 @@ export function TableSetupHostingCard({
               ))}
             </div>
             <p className="text-ui-meta text-muted-foreground">
-              How long the game waits for a disconnected player before it is aborted.
+              {i18n._(msg`How long the game waits for a disconnected player before it is aborted.`)}
             </p>
           </div>
         )}

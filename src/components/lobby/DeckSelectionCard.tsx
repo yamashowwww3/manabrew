@@ -16,6 +16,8 @@ import { readableTextColor } from "@/themes/gameTheme";
 import type { DeckCard, DeckLabel } from "@/protocol/deck";
 import { ScryfallImg } from "@/components/ScryfallImg";
 import type { DeckAssignment } from "@/components/lobby/deckSelection.types";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface DeckSelectionCardProps {
   name: string;
   desc?: string;
@@ -48,14 +50,14 @@ function getDeckTypeBreakdown(
     types?: string[];
   }[],
 ): string {
-  if (cards.length === 0) return "Empty deck";
+  if (cards.length === 0) return i18n._(msg`Empty deck`);
   const creatures = cards.filter((card) => card.types?.includes("Creature")).length;
   const lands = cards.filter((card) => card.types?.includes("Land")).length;
   const spells = cards.length - creatures - lands;
   const parts: string[] = [];
-  if (creatures > 0) parts.push(`${creatures} creature${creatures === 1 ? "" : "s"}`);
-  if (spells > 0) parts.push(`${spells} spell${spells === 1 ? "" : "s"}`);
-  if (lands > 0) parts.push(`${lands} land${lands === 1 ? "" : "s"}`);
+  if (creatures > 0) parts.push(creatures === 1 ? i18n._(msg`${creatures} creature`) : i18n._(msg`${creatures} creatures`));
+  if (spells > 0) parts.push(spells === 1 ? i18n._(msg`${spells} spell`) : i18n._(msg`${spells} spells`));
+  if (lands > 0) parts.push(lands === 1 ? i18n._(msg`${lands} land`) : i18n._(msg`${lands} lands`));
   return parts.join(" ·");
 }
 export function DeckSelectionCard({
@@ -95,7 +97,7 @@ export function DeckSelectionCard({
   const titleColorClass = getDeckNameColorClass(cards, isPreset || isHub ? color : undefined);
   const breakdown = isHub
     ? author
-      ? `by ${author}`
+      ? i18n._(msg`by ${author}`)
       : desc
     : isPreset
       ? desc
@@ -105,9 +107,9 @@ export function DeckSelectionCard({
   const firstAssignment = assignments[0];
   const hasAssignments = firstAssignment !== undefined;
   const assignmentDescription = hasAssignments
-    ? `, assigned to ${assignments.map((assignment) => assignment.label).join(", ")}`
+    ? i18n._(msg`, assigned to ${assignments.map((assignment) => assignment.label).join(", ")}`)
     : isSelected
-      ? ", selected"
+      ? i18n._(msg`, selected`)
       : "";
   const assignmentStyle: React.CSSProperties | undefined = firstAssignment
     ? {
@@ -118,7 +120,7 @@ export function DeckSelectionCard({
   return (
     <DeckCardSurface
       title={name}
-      ariaLabel={`${name}${assignmentDescription}${isLegal ? "" : ", not legal"}`}
+      ariaLabel={`${name}${assignmentDescription}${isLegal ? "" : i18n._(msg`, not legal`)}`}
       onOpen={onSelect}
       onDoubleClick={() => {
         if (!isTouch) onActivate?.();
@@ -215,7 +217,7 @@ export function DeckSelectionCard({
                     cover ? "text-text-on-tinted/85" : "text-muted-foreground",
                   )}
                 >
-                  Colorless
+                  {i18n._(msg`Colorless`)}
                 </span>
               ) : null}
             </>
@@ -226,10 +228,10 @@ export function DeckSelectionCard({
           {!dense && (
             <span className="text-ui-meta text-text-on-tinted/85">
               {isHub
-                ? `Community · ${cardCount ?? cards.length} cards`
+                ? i18n._(msg`Community · ${cardCount ?? cards.length} cards`)
                 : isPreset
-                  ? `Preset deck`
-                  : `${cards.length} cards`}
+                  ? i18n._(msg`Preset deck`)
+                  : i18n._(msg`${cards.length} cards`)}
             </span>
           )}
           {badge && (

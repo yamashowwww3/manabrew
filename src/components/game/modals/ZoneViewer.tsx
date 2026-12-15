@@ -10,6 +10,8 @@ import { useGameStore } from "@/stores/useGameStore";
 import { zoneLocationKey, type ZoneLocation, type ZoneViewMode } from "@/lib/zoneView";
 import { Modal } from "./Modal";
 import { DialogCardBrowser } from "./DialogCardBrowser";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 export interface ZoneViewerProps {
   title: string;
@@ -29,11 +31,11 @@ export interface ZoneViewerProps {
   onLongPressCard?: (card: CardDto, anchor: DOMRect) => void;
 }
 const ACTION_LABELS: Record<ZoneViewMode, string> = {
-  browse: "Choose action",
-  cast: "Choose action",
-  target: "Choose this target",
-  cost: "Select for cost",
-  manual: "Put onto battlefield",
+  get browse() { return i18n._(msg`Choose action`); },
+  get cast() { return i18n._(msg`Choose action`); },
+  get target() { return i18n._(msg`Choose this target`); },
+  get cost() { return i18n._(msg`Select for cost`); },
+  get manual() { return i18n._(msg`Put onto battlefield`); },
 };
 
 export function ZoneViewer({
@@ -121,7 +123,7 @@ export function ZoneViewer({
         }
         defaultActionLabel={clickLabel ?? ACTION_LABELS[mode]}
         actionLabel={(item) =>
-          item.selected ? (selectedLabel ?? "Undo selection") : (clickLabel ?? ACTION_LABELS[mode])
+          item.selected ? (selectedLabel ?? i18n._(msg`Undo selection`)) : (clickLabel ?? ACTION_LABELS[mode])
         }
         onLongPressCard={onLongPressCard}
         onToggleIgnored={ignorable ? (item) => toggleCardIgnored(item.id) : undefined}

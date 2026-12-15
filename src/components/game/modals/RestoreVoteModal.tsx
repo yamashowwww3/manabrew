@@ -3,6 +3,8 @@ import { Modal } from "./Modal";
 import { Button } from "@/components/ui/button";
 import type { RestoreVoteDto } from "@/protocol/game";
 import { checkpointLabel } from "../game.utils";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface RestoreVoteModalProps {
   restoreVote: RestoreVoteDto;
   resolvePlayerName: (playerId: string) => string;
@@ -29,26 +31,22 @@ export function RestoreVoteModal({
     <Modal maxWidth="max-w-md">
       <Modal.Header>
         <h2 className="text-base font-semibold">
-          {restoreVote.checkpoint.decision ? "Rewind the game?" : "Restore the game?"}
+          {restoreVote.checkpoint.decision ? i18n._(msg`Rewind the game?`) : i18n._(msg`Restore the game?`)}
         </h2>
       </Modal.Header>
       <Modal.Body className="space-y-3">
         <p>
-          {`${resolvePlayerName(restoreVote.requestedByPlayerId)} asks to go back to ${checkpointLabel(restoreVote.checkpoint)}.`}
+          {i18n._(msg`${resolvePlayerName(restoreVote.requestedByPlayerId)} asks to go back to ${checkpointLabel(restoreVote.checkpoint)}.`)}
         </p>
         {error && (
           <p role="alert" className="rounded-lg border border-destructive p-3 text-destructive">
-            Your vote could not be sent: {error}
+            {i18n._(msg`Your vote could not be sent: ${error}`)}
           </p>
         )}
       </Modal.Body>
       <Modal.Footer className="justify-between">
-        <Button variant="ghost" disabled={voted} onClick={() => void vote(false)}>
-          No
-        </Button>
-        <Button variant="primary" disabled={voted} onClick={() => void vote(true)}>
-          Yes
-        </Button>
+        <Button variant="ghost" disabled={voted} onClick={() => void vote(false)}>{i18n._(msg`No`)}</Button>
+        <Button variant="primary" disabled={voted} onClick={() => void vote(true)}>{i18n._(msg`Yes`)}</Button>
       </Modal.Footer>
     </Modal>
   );

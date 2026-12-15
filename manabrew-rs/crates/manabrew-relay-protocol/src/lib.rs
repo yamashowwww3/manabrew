@@ -274,6 +274,8 @@ pub enum ClientMessage {
         reconnect_timeout_s: Option<u32>,
         #[serde(default)]
         table_style: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        best_of: Option<u8>,
     },
 
     JoinRoom {
@@ -541,6 +543,11 @@ pub enum ServerMessage {
         player_order: Vec<String>,
         player_decks: Vec<PlayerDeckInfo>,
         starting_life: i32,
+        /// Username of the player who chooses play/draw for this game (the
+        /// loser of the previous game in a best-of match). Absent means the
+        /// engine rolls dice as usual.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        play_draw_chooser: Option<String>,
     },
 
     StateUpdate {
@@ -729,6 +736,9 @@ pub struct ResumeRoomRequest {
     #[serde(default)]
     pub bot_players: Vec<String>,
     pub game_id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub match_info: Option<MatchInfo>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -774,6 +784,8 @@ pub struct RoomInfo {
     pub auto_start: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rematch: Option<RematchInfo>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub match_info: Option<MatchInfo>,
 }
 
 pub const DEFAULT_RECONNECT_TIMEOUT_S: u32 = 60;
@@ -876,6 +888,9 @@ pub const FEATURE_LIMITED_SESSIONS: &str = "limited_sessions";
 pub const FEATURE_LIMITED_DRAFT_CLOCKS: &str = "limited_draft_clocks";
 pub const FEATURE_LIMITED_SESSION_RECOVERY: &str = "limited_session_recovery";
 pub const FEATURE_GAME_REMATCH: &str = "game_rematch";
+/// Names best-of match scoring (`CreateRoom.best_of`, `RoomInfo.match_info`)
+/// in `AuthResult::features`.
+pub const FEATURE_MATCH_BO3: &str = "match_bo3";
 pub const FEATURE_ROOM_SEATS: &str = "room_seats";
 
 /// Names [`ClientMessage::AnnounceTransport`] in `AuthResult::features`.
@@ -911,6 +926,7 @@ pub const FEATURES: &[&str] = &[
     FEATURE_ROOM_INVITES,
     FEATURE_GAME_OUTCOME,
     FEATURE_GAME_REMATCH,
+    FEATURE_MATCH_BO3,
     FEATURE_ROOM_SEATS,
     FEATURE_CARD_COSMETICS,
     FEATURE_CARD_COSMETICS_V2,
@@ -988,4 +1004,129 @@ pub struct RematchInfo {
     pub game_id: String,
     pub players: Vec<RematchPlayerInfo>,
     pub cancelled: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export, export_to = "lobby/index.ts")]
+pub struct MatchScore {
+    pub username: String,
+    pub wins: u8,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export, export_to = "lobby/index.ts")]
+pub struct MatchGameRecord {
+    pub game_number: u8,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub winner: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub play_draw_chooser: Option<String>,
+}
+
+/// Relay-authoritative best-of match state, carried on `RoomInfo` so a
+/// reconnect restores the score with the rest of the room.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export, export_to = "lobby/index.ts")]
+pub struct MatchInfo {
+    pub match_id: String,
+    pub best_of: u8,
+    pub game_number: u8,
+    pub scores: Vec<MatchScore>,
+    #[serde(default)]
+    pub draws: u8,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub winner: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub play_draw_chooser: Option<String>,
+    #[serde(default)]
+    pub games: Vec<MatchGameRecord>,
+}
+
+impl MatchInfo {
+    pub fn wins_needed(&self) -> u8 {
+        self.best_of / 2 + 1
+    }
+
+    pub fn is_decided(&self) -> bool {
+        self.winner.is_some()
+    }
+}
+
+#[cfg(test)]
+mod match_bo3_tests {
+    use super::*;
+
+    #[test]
+    fn create_room_without_best_of_still_parses() {
+        let message: ClientMessage = serde_json::from_str(
+            r#"{"type":"CreateRoom","room_name":"table","max_players":2,"format":"Standard"}"#,
+        )
+        .expect("legacy CreateRoom parses");
+        match message {
+            ClientMessage::CreateRoom { best_of, .. } => assert_eq!(best_of, None),
+            other => panic!("unexpected message: {other:?}"),
+        }
+    }
+
+    #[test]
+    fn room_info_without_match_info_still_parses() {
+        let room: RoomInfo = serde_json::from_str(
+            r#"{"room_id":"r1","room_name":"table","host":"alice","players":[],"max_players":2,"format":"Standard","status":"Lobby"}"#,
+        )
+        .expect("legacy RoomInfo parses");
+        assert!(room.match_info.is_none());
+        assert!(room.rematch.is_none());
+    }
+
+    #[test]
+    fn match_bo3_feature_is_advertised() {
+        assert!(FEATURES.contains(&FEATURE_MATCH_BO3));
+        assert_eq!(FEATURE_MATCH_BO3, "match_bo3");
+    }
+
+    #[test]
+    fn game_started_without_play_draw_chooser_still_parses() {
+        let message: ServerMessage = serde_json::from_str(
+            r#"{"type":"GameStarted","room_id":"r1","game_id":"g1","player_order":["alice","bob"],"player_decks":[],"starting_life":20}"#,
+        )
+        .expect("legacy GameStarted parses");
+        match message {
+            ServerMessage::GameStarted {
+                play_draw_chooser, ..
+            } => assert_eq!(play_draw_chooser, None),
+            other => panic!("unexpected message: {other:?}"),
+        }
+    }
+
+    #[test]
+    fn game_started_carries_play_draw_chooser() {
+        let message: ServerMessage = serde_json::from_str(
+            r#"{"type":"GameStarted","room_id":"r1","game_id":"g2","player_order":["alice","bob"],"player_decks":[],"starting_life":20,"play_draw_chooser":"bob"}"#,
+        )
+        .expect("GameStarted with chooser parses");
+        let json = serde_json::to_string(&message).expect("serializes");
+        match message {
+            ServerMessage::GameStarted {
+                play_draw_chooser, ..
+            } => assert_eq!(play_draw_chooser.as_deref(), Some("bob")),
+            other => panic!("unexpected message: {other:?}"),
+        }
+        assert!(json.contains("\"play_draw_chooser\":\"bob\""));
+    }
+
+    #[test]
+    fn match_info_defaults_fill_new_fields() {
+        let info: MatchInfo = serde_json::from_str(
+            r#"{"match_id":"m1","best_of":3,"game_number":1,"scores":[{"username":"alice","wins":0},{"username":"bob","wins":0}]}"#,
+        )
+        .expect("minimal MatchInfo parses");
+        assert_eq!(info.wins_needed(), 2);
+        assert!(!info.is_decided());
+        assert_eq!(info.draws, 0);
+        assert!(info.games.is_empty());
+    }
 }

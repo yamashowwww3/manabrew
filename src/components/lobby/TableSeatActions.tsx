@@ -4,6 +4,8 @@ import { flushSync } from "react-dom";
 import * as Popover from "@radix-ui/react-popover";
 import { Bot, UserPlus } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 const BUBBLE_CLASS =
   "flex h-20 w-20 cursor-pointer flex-col items-center justify-center gap-1 rounded-full border border-border bg-popover p-2 text-center text-ui-meta font-medium text-popover-foreground shadow-md outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground [--seat-action-shift-y:24px] group-data-[side=bottom]/seat-actions:[--seat-action-shift-y:-24px] group-data-[state=open]/seat-actions:animate-seat-bubble-in group-data-[state=closed]/seat-actions:animate-seat-bubble-out motion-reduce:animate-none!";
@@ -122,7 +124,7 @@ export function TableSeatActions({
       <Popover.Portal>
         <Popover.Content
           ref={contentRef}
-          aria-label={`Seat ${seatIndex + 1} actions`}
+          aria-label={i18n._(msg`Seat ${seatIndex + 1} actions`)}
           side="top"
           align="center"
           sideOffset={0}
@@ -187,7 +189,7 @@ export function TableSeatActions({
               disabled={!open}
             >
               <Bot aria-hidden="true" className="h-5 w-5" />
-              <span>Add bot</span>
+              <span>{i18n._(msg`Add bot`)}</span>
             </button>
           )}
           {onInvitePlayer && (
@@ -201,7 +203,7 @@ export function TableSeatActions({
               disabled={!open}
             >
               <UserPlus aria-hidden="true" className="h-5 w-5" />
-              <span>Invite player</span>
+              <span>{i18n._(msg`Invite player`)}</span>
             </button>
           )}
         </Popover.Content>

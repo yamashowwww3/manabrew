@@ -985,6 +985,7 @@ class WebGameApi implements IGameApi {
         ...(journalRewind && hasForgeBots && FORGE_AI_REWIND_OPTIONS),
         startingLife: params.startingLife,
         engine: params.engine,
+        playDrawChooserSlot: params.playDrawChooserSlot ?? undefined,
       });
       this.bridge.setEnginePlayerNames(params.playerNames);
     }
@@ -1590,6 +1591,7 @@ class WebServerApi implements IServerApi {
       reconnect_timeout_s: params.reconnectTimeoutS ?? null,
       password: params.password ?? null,
       table_style: params.tableStyle ?? null,
+      best_of: params.bestOf ?? null,
     });
     return null;
   }

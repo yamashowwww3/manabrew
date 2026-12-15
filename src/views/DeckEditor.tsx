@@ -80,6 +80,8 @@ import {
   undoDeckEdit,
 } from "@/components/editor/deckEditor.history";
 import { moveCardCopies, moveSelectedCards } from "@/components/editor/deckEditor.actions";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 const DRAG_TRAY_MAIN = "drag-tray-main";
 const DRAG_TRAY_SIDE = "drag-tray-side";
 const DRAG_TRAY_MAYBE = "drag-tray-maybe";
@@ -692,16 +694,16 @@ export default function DeckEditor() {
         }
         badge={
           presetKey
-            ? "Preset copy"
+            ? i18n._(msg`Preset copy`)
             : accountDecksSignedIn && !accountDeck
-              ? "Sync pending"
+              ? i18n._(msg`Sync pending`)
               : undefined
         }
       />
     );
   }
   useTopBarOverride({
-    title: view === "editor" ? "Deck Editor" : undefined,
+    title: view === "editor" ? i18n._(msg`Deck Editor`) : undefined,
   });
   function changeTextEdit(initialText: string | null) {
     previewController.dismiss();
@@ -851,7 +853,7 @@ export default function DeckEditor() {
       executeDeckEdit(`Set ${card.identity.name} in the command zone`, () => setCommander(card));
       toast.success(`Set ${card.identity.name} in the command zone`, {
         action: {
-          label: `Undo`,
+          label: i18n._(msg`Undo`),
           onClick: undoDeckEdit,
         },
       });
@@ -878,7 +880,7 @@ export default function DeckEditor() {
       });
       toast.success(`Tagged ${draggedNames.length} cards with ${destTag}`, {
         action: {
-          label: `Undo`,
+          label: i18n._(msg`Undo`),
           onClick: undoDeckEdit,
         },
       });
@@ -924,7 +926,7 @@ export default function DeckEditor() {
         });
         toast.success(`Moved ${draggedNames.length} cards to ${dest}`, {
           action: {
-            label: `Undo`,
+            label: i18n._(msg`Undo`),
             onClick: undoDeckEdit,
           },
         });
@@ -936,7 +938,7 @@ export default function DeckEditor() {
       });
       toast.success(`Moved ${cardName} to ${dest}`, {
         action: {
-          label: `Undo`,
+          label: i18n._(msg`Undo`),
           onClick: undoDeckEdit,
         },
       });
@@ -971,7 +973,7 @@ export default function DeckEditor() {
             <div className={cn("p-4 sm:px-6 lg:px-8", shortTouch && "py-2 sm:py-2")}>
               <div className="mb-3 flex flex-wrap items-center gap-2">
                 <span className="text-ui-label font-semibold uppercase tracking-wide text-muted-foreground">
-                  My decks
+                  {i18n._(msg`My decks`)}
                 </span>
                 <span className="text-ui-meta text-muted-foreground">
                   ({collectionDecks.length})
@@ -984,7 +986,7 @@ export default function DeckEditor() {
                     disabled={accountDecksLoading}
                     onClick={() => void refreshAccountDecks()}
                   >
-                    Refresh
+                    {i18n._(msg`Refresh`)}
                   </Button>
                 )}
               </div>
@@ -1000,7 +1002,7 @@ export default function DeckEditor() {
                   collectionDecks.length === 0)) && (
                 <div
                   className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))] gap-3"
-                  aria-label={`Loading your decks`}
+                  aria-label={i18n._(msg`Loading your decks`)}
                   aria-busy="true"
                 >
                   {Array.from({ length: 5 }, (_, index) => (
@@ -1029,7 +1031,7 @@ export default function DeckEditor() {
                       )}
                     >
                       <Plus className={cn("h-6 w-6", compactAddDeck && "h-5 w-5")} />
-                      <span className="text-ui-label font-medium">Add deck</span>
+                      <span className="text-ui-label font-medium">{i18n._(msg`Add deck`)}</span>
                     </button>
                   </div>
 
@@ -1041,7 +1043,7 @@ export default function DeckEditor() {
                 <div className={cn("mt-4", filteredCollectionDecks.length > 0 && "border-t pt-4")}>
                   <div className="mb-3 flex flex-wrap items-center gap-2">
                     <span className="text-ui-label font-semibold text-muted-foreground uppercase tracking-wide">
-                      Drafts
+                      {i18n._(msg`Drafts`)}
                     </span>
                     <span className="text-ui-meta text-muted-foreground">
                       ({filteredCollectionDrafts.length})
@@ -1057,7 +1059,7 @@ export default function DeckEditor() {
                 <div className="mt-4 border-t pt-4">
                   <div className="mb-3 flex flex-wrap items-center gap-2">
                     <span className="text-ui-label font-semibold uppercase tracking-wide text-muted-foreground">
-                      Published in Community
+                      {i18n._(msg`Published in Community`)}
                     </span>
                     {!publishedDecksLoading && (
                       <span className="text-ui-meta text-muted-foreground">
@@ -1073,18 +1075,20 @@ export default function DeckEditor() {
                         size="sm"
                         onClick={() => void refreshPublishedDecks()}
                       >
-                        Retry
+                        {i18n._(msg`Retry`)}
                       </Button>
                     </div>
                   ) : publishedDecksLoading && publishedDecks.length === 0 ? (
-                    <p className="text-ui-meta text-muted-foreground">Loading published decks…</p>
+                    <p className="text-ui-meta text-muted-foreground">{i18n._(msg`Loading published decks…`)}</p>
                   ) : publishedDecks.length === 0 ? (
                     <div className="flex flex-wrap items-center gap-2 text-ui-body text-muted-foreground">
                       <span>
-                        You haven’t published a deck yet. Use the share action on any deck.
+                        {i18n._(
+                          msg`You haven’t published a deck yet. Use the share action on any deck.`,
+                        )}
                       </span>
                       <Button variant="outline" size="sm" onClick={() => navigate(ROUTES.HUB)}>
-                        Browse Community
+                        {i18n._(msg`Browse Community`)}
                       </Button>
                     </div>
                   ) : filteredPublishedDecks.length > 0 ? (
@@ -1099,7 +1103,7 @@ export default function DeckEditor() {
                     </div>
                   ) : (
                     <p className="text-ui-body text-muted-foreground">
-                      No published decks match your filters.
+                      {i18n._(msg`No published decks match your filters.`)}
                     </p>
                   )}
                 </div>
@@ -1118,7 +1122,7 @@ export default function DeckEditor() {
                     className={cn("mb-3 flex flex-wrap items-center gap-2", shortTouch && "mb-2")}
                   >
                     <span className="text-ui-label font-semibold uppercase tracking-wide text-muted-foreground">
-                      Starter Decks
+                      {i18n._(msg`Starter Decks`)}
                     </span>
                     <span className="text-ui-meta text-muted-foreground">
                       ({presetSavedDecks.length})
@@ -1141,7 +1145,7 @@ export default function DeckEditor() {
                                 )
                             : undefined
                         }
-                        badge="Official preset"
+                        badge={i18n._(msg`Official preset`)}
                         engines={presetEnginesBySavedId.get(s.id)}
                       />
                     ))}
@@ -1155,7 +1159,7 @@ export default function DeckEditor() {
                 presetSavedDecks.length === 0 &&
                 collectionDecks.length > 0 && (
                   <p className="col-span-full pt-6 text-center text-ui-body text-muted-foreground">
-                    No decks match your filters.
+                    {i18n._(msg`No decks match your filters.`)}
                   </p>
                 )}
             </div>
@@ -1213,7 +1217,7 @@ export default function DeckEditor() {
         >
           <DialogContent className="max-w-sm overflow-y-auto">
             <DialogHeader>
-              <DialogTitle>Rename Deck</DialogTitle>
+              <DialogTitle>{i18n._(msg`Rename Deck`)}</DialogTitle>
             </DialogHeader>
             <Input
               value={renameInput}
@@ -1221,12 +1225,12 @@ export default function DeckEditor() {
               onKeyDown={(e) => {
                 if (e.key === "Enter") confirmRename();
               }}
-              placeholder={`Deck name`}
+              placeholder={i18n._(msg`Deck name`)}
               autoFocus
             />
             <DialogFooter className="gap-2">
               <Button variant="ghost" size="sm" onClick={() => setRenamingId(null)}>
-                Cancel
+                {i18n._(msg`Cancel`)}
               </Button>
               <Button
                 variant="primary"
@@ -1234,7 +1238,7 @@ export default function DeckEditor() {
                 onClick={confirmRename}
                 disabled={!renameInput.trim()}
               >
-                Rename
+                {i18n._(msg`Rename`)}
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -1248,10 +1252,11 @@ export default function DeckEditor() {
         >
           <DialogContent className="max-w-sm overflow-y-auto">
             <DialogHeader>
-              <DialogTitle>Remove account deck</DialogTitle>
+              <DialogTitle>{i18n._(msg`Remove account deck`)}</DialogTitle>
               <DialogDescription>
-                “{deletingAccountDeck?.deck.name}” and all its versions will be permanently removed
-                from your account on every device. Publications of it in Community stay online.
+                {i18n._(
+                  msg`“${deletingAccountDeck?.deck.name}” and all its versions will be permanently removed from your account on every device. Publications of it in Community stay online.`,
+                )}
               </DialogDescription>
             </DialogHeader>
             <DialogFooter className="gap-2">
@@ -1261,7 +1266,7 @@ export default function DeckEditor() {
                 disabled={deletingAccountBusy}
                 onClick={() => setDeletingAccountDeck(null)}
               >
-                Keep deck
+                {i18n._(msg`Keep deck`)}
               </Button>
               <Button
                 variant="destructive"
@@ -1269,7 +1274,7 @@ export default function DeckEditor() {
                 disabled={deletingAccountBusy}
                 onClick={() => void confirmDeleteAccountDeck()}
               >
-                {deletingAccountBusy ? `Removing\u2026` : `Remove deck`}
+                {deletingAccountBusy ? i18n._(msg`Removing…`) : i18n._(msg`Remove deck`)}
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -1385,7 +1390,7 @@ export default function DeckEditor() {
                 comboOpen && "lg:max-w-[calc(100cqw-20rem)]",
               )}
               emptyMessage={
-                activeTextEdit ? "Move the cursor to a card line to preview" : undefined
+                activeTextEdit ? i18n._(msg`Move the cursor to a card line to preview`) : undefined
               }
               content={
                 activeComboPreview
@@ -1410,9 +1415,9 @@ export default function DeckEditor() {
         {draggedCards.length > 0 && (
           <div className="pointer-events-none fixed inset-x-0 top-[calc(var(--safe-area-inset-top)+4rem)] z-[80] flex justify-center px-4">
             <div className="pointer-events-auto flex max-h-[50dvh] min-w-0 max-w-5xl flex-wrap gap-2 overflow-y-auto rounded-xl border bg-popover/95 p-3 shadow-2xl backdrop-blur-md">
-              <DragTrayTarget id={DRAG_TRAY_MAIN} label={`Main deck`} icon={Layers} />
-              <DragTrayTarget id={DRAG_TRAY_SIDE} label={`Sideboard`} icon={Layers} />
-              <DragTrayTarget id={DRAG_TRAY_MAYBE} label={`Maybeboard`} icon={HelpCircle} />
+              <DragTrayTarget id={DRAG_TRAY_MAIN} label={i18n._(msg`Main deck`)} icon={Layers} />
+              <DragTrayTarget id={DRAG_TRAY_SIDE} label={i18n._(msg`Sideboard`)} icon={Layers} />
+              <DragTrayTarget id={DRAG_TRAY_MAYBE} label={i18n._(msg`Maybeboard`)} icon={HelpCircle} />
               {(currentDeck.customTags ?? []).map((tag) => (
                 <DragTrayTarget
                   key={tag}
@@ -1421,7 +1426,7 @@ export default function DeckEditor() {
                   icon={Bookmark}
                 />
               ))}
-              <DragTrayTarget id={DRAG_TRAY_NEW_TAG} label={`New tag`} icon={Plus} />
+              <DragTrayTarget id={DRAG_TRAY_NEW_TAG} label={i18n._(msg`New tag`)} icon={Plus} />
             </div>
           </div>
         )}
@@ -1451,7 +1456,9 @@ export default function DeckEditor() {
                 </div>
               )}
               <div className="absolute -bottom-2 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-full border bg-popover/95 px-2 py-1 text-ui-meta font-medium shadow">
-                Moving {draggedCards.length} card{draggedCards.length === 1 ? "" : "s"}
+                {draggedCards.length === 1
+                  ? i18n._(msg`Moving ${draggedCards.length} card`)
+                  : i18n._(msg`Moving ${draggedCards.length} cards`)}
               </div>
             </div>
           )}
@@ -1461,15 +1468,15 @@ export default function DeckEditor() {
       <Dialog open={newTagDropOpen} onOpenChange={setNewTagDropOpen}>
         <DialogContent className="max-w-sm overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>Create tag</DialogTitle>
+            <DialogTitle>{i18n._(msg`Create tag`)}</DialogTitle>
             <DialogDescription>
-              Create a reusable tag and add the dropped cards to it.
+              {i18n._(msg`Create a reusable tag and add the dropped cards to it.`)}
             </DialogDescription>
           </DialogHeader>
           <Input
             autoFocus
             value={newTagName}
-            placeholder={`Ramp, removal, combo\u2026`}
+            placeholder={i18n._(msg`Ramp, removal, combo…`)}
             onChange={(event) => setNewTagName(event.target.value)}
             onKeyDown={(event) => {
               if (event.key !== "Enter" || !newTagName.trim()) return;
@@ -1478,10 +1485,10 @@ export default function DeckEditor() {
           />
           <DialogFooter>
             <Button variant="ghost" onClick={() => setNewTagDropOpen(false)}>
-              Cancel
+              {i18n._(msg`Cancel`)}
             </Button>
             <Button variant="primary" disabled={!newTagName.trim()} onClick={createDroppedTag}>
-              Create tag
+              {i18n._(msg`Create tag`)}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -1490,15 +1497,19 @@ export default function DeckEditor() {
       {showBackConfirm && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-overlay/50 p-4 backdrop-blur-sm">
           <div className="max-h-full min-w-0 max-w-sm space-y-4 overflow-y-auto rounded-xl border bg-card p-6 shadow-xl">
-            <h3 className="text-lg font-semibold">Unsaved Changes</h3>
+            <h3 className="text-lg font-semibold">{i18n._(msg`Unsaved Changes`)}</h3>
             <p className="text-ui-body text-muted-foreground">
               {textDraftDirty
-                ? "You have unapplied changes to the deck list. Do you want to go back without saving?"
-                : "You have unsaved changes to your deck. Do you want to go back without saving?"}
+                ? i18n._(
+                    msg`You have unapplied changes to the deck list. Do you want to go back without saving?`,
+                  )
+                : i18n._(
+                    msg`You have unsaved changes to your deck. Do you want to go back without saving?`,
+                  )}
             </p>
             <div className="flex flex-wrap justify-end gap-2">
               <Button variant="outline" size="sm" onClick={() => setShowBackConfirm(false)}>
-                Stay
+                {i18n._(msg`Stay`)}
               </Button>
               <Button
                 variant="destructive"
@@ -1509,7 +1520,7 @@ export default function DeckEditor() {
                   returnToDeckList();
                 }}
               >
-                Leave Without Saving
+                {i18n._(msg`Leave Without Saving`)}
               </Button>
             </div>
           </div>
@@ -1519,15 +1530,19 @@ export default function DeckEditor() {
       {blocker.state === "blocked" && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-overlay/50 p-4 backdrop-blur-sm">
           <div className="max-h-full min-w-0 max-w-sm space-y-4 overflow-y-auto rounded-xl border bg-card p-6 shadow-xl">
-            <h3 className="text-lg font-semibold">Unsaved Changes</h3>
+            <h3 className="text-lg font-semibold">{i18n._(msg`Unsaved Changes`)}</h3>
             <p className="text-ui-body text-muted-foreground">
               {textDraftDirty
-                ? "You have unapplied changes to the deck list. Do you want to leave without saving?"
-                : "You have unsaved changes to your deck. Do you want to leave without saving?"}
+                ? i18n._(
+                    msg`You have unapplied changes to the deck list. Do you want to leave without saving?`,
+                  )
+                : i18n._(
+                    msg`You have unsaved changes to your deck. Do you want to leave without saving?`,
+                  )}
             </p>
             <div className="flex flex-wrap justify-end gap-2">
               <Button variant="outline" size="sm" onClick={() => blocker.reset()}>
-                Stay
+                {i18n._(msg`Stay`)}
               </Button>
               <Button
                 variant="destructive"
@@ -1538,7 +1553,7 @@ export default function DeckEditor() {
                   blocker.proceed();
                 }}
               >
-                Leave Without Saving
+                {i18n._(msg`Leave Without Saving`)}
               </Button>
             </div>
           </div>

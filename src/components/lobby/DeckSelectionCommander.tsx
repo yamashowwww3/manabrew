@@ -3,6 +3,8 @@ import { Label } from "@/components/ui/label";
 import { PartnerBadge } from "@/components/deck/PartnerBadge";
 import { cn } from "@/lib/utils";
 import type { DeckSelectionModel } from "./useDeckSelection";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 export function DeckSelectionCommander({
   model,
@@ -25,7 +27,7 @@ export function DeckSelectionCommander({
   return (
     <div className={cn(compact && "flex min-w-0 items-center gap-2")}>
       <Label className={cn("font-semibold", compact ? "shrink-0 text-ui-meta" : "text-ui-label")}>
-        Commander
+        {i18n._(msg`Commander`)}
       </Label>
       <div className={cn("min-w-0", compact ? "flex-1" : "mt-2 space-y-1.5")}>
         {selectedPartnerLabel ? (
@@ -42,7 +44,7 @@ export function DeckSelectionCommander({
           <>
             {commanderCandidates.length === 0 && (
               <p className={cn("text-ui-meta text-muted-foreground italic", compact && "sr-only")}>
-                No commander candidates in this deck. Enter a commander name.
+                {i18n._(msg`No commander candidates in this deck. Enter a commander name.`)}
               </p>
             )}
             {commanderCandidates.length > 0 ? (
@@ -51,9 +53,9 @@ export function DeckSelectionCommander({
                 value={selectedCommander}
                 onValueChange={chooseCommander}
                 disabled={disabled}
-                aria-label="Commander"
+                aria-label={i18n._(msg`Commander`)}
               >
-                <AppSelectOption value="">— Choose —</AppSelectOption>
+                <AppSelectOption value="">{i18n._(msg`— Choose —`)}</AppSelectOption>
                 {commanderCandidates.map((name) => (
                   <AppSelectOption key={name} value={name}>
                     {name}
@@ -63,8 +65,8 @@ export function DeckSelectionCommander({
             ) : (
               <input
                 className="w-full rounded border border-border bg-background px-2 py-1.5 text-ui-input touch:min-h-11 touch:min-w-11"
-                placeholder={`Card name`}
-                aria-label="Commander"
+                placeholder={i18n._(msg`Card name`)}
+                aria-label={i18n._(msg`Commander`)}
                 value={selectedCommander}
                 onChange={(event) => chooseCommander(event.target.value)}
                 disabled={disabled}

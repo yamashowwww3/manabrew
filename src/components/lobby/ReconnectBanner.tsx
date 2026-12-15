@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { useGameStore } from "@/stores/useGameStore";
 import { useServerStore } from "@/stores/useServerStore";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface ReconnectBannerProps {
   className?: string;
 }
@@ -38,14 +40,14 @@ export function ReconnectBanner({ className }: ReconnectBannerProps) {
       ? `Your ${currentPrompt.input.type.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase()} decision is ready.`
       : activePlayer
         ? `${activePlayer.id === myPlayerSlot ? "Your" : `${activePlayer.name}'s`} turn is restored.`
-        : "Game state restored.";
+        : i18n._(msg`Game state restored.`);
   const message =
     reconnect.phase === "failed"
-      ? "Connection could not be restored."
+      ? i18n._(msg`Connection could not be restored.`)
       : reconnect.phase === "reconnecting"
         ? reconnect.reason === "server-shutdown"
-          ? "Server updating, reconnecting…"
-          : `Reconnecting… (attempt ${reconnect.attempt})`
+          ? i18n._(msg`Server updating, reconnecting…`)
+          : i18n._(msg`Reconnecting… (attempt ${reconnect.attempt})`)
         : context;
   const Icon =
     reconnect.phase === "reconnecting"

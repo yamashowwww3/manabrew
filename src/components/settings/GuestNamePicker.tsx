@@ -6,6 +6,8 @@ import { Label } from "@/components/ui/label";
 import { isNameClaimedError, reserveGuestName } from "@/lib/guestName";
 import { stripUsernameTag } from "@/lib/username";
 import { usePreferencesStore } from "@/stores/usePreferencesStore";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 export function GuestNamePicker() {
   const serverUsername = usePreferencesStore((s) => s.serverUsername);
   const [name, setName] = useState(stripUsernameTag(serverUsername));
@@ -19,14 +21,14 @@ export function GuestNamePicker() {
     setError(null);
     try {
       await reserveGuestName(base);
-      toast.success(`Username updated`);
+      toast.success(i18n._(msg`Username updated`));
     } catch (err) {
       setError(
         isNameClaimedError(err)
-          ? "That name is already claimed. Pick another."
+          ? i18n._(msg`That name is already claimed. Pick another.`)
           : err instanceof Error
             ? err.message
-            : "Could not update username",
+            : i18n._(msg`Could not update username`),
       );
     } finally {
       setBusy(false);
@@ -34,7 +36,7 @@ export function GuestNamePicker() {
   }
   return (
     <div className="space-y-2">
-      <Label htmlFor="guest-username">Username</Label>
+      <Label htmlFor="guest-username">{i18n._(msg`Username`)}</Label>
       <div className="flex flex-wrap items-center [&>input]:min-w-0 [&>input]:flex-1 gap-2">
         <Input
           id="guest-username"
@@ -49,11 +51,11 @@ export function GuestNamePicker() {
           placeholder={`Player1`}
         />
         <Button variant="primary" size="sm" disabled={busy || !dirty} onClick={() => void save()}>
-          {busy ? `Saving\u2026` : `Save`}
+          {busy ? i18n._(msg`Saving…`) : i18n._(msg`Save`)}
         </Button>
       </div>
       {error && <p className="text-ui-meta text-destructive">{error}</p>}
-      <p className="text-ui-meta text-muted-foreground">Playing as a guest.</p>
+      <p className="text-ui-meta text-muted-foreground">{i18n._(msg`Playing as a guest.`)}</p>
     </div>
   );
 }

@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { DynamicTextRender } from "@/components/game/DynamicTextRender";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { REPEAT_LIMIT, REPEAT_QUICK_PICKS } from "../game.constants";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface RepeatRequestModalProps {
   actions: string[];
   multiplayer: boolean;
@@ -44,13 +46,13 @@ export function RepeatRequestModal({
     <Modal maxWidth="max-w-md" onClose={pending ? undefined : onClose}>
       <Modal.Header>
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-base font-semibold">Repeat recorded actions (experimental)</h2>
+          <h2 className="text-base font-semibold">{i18n._(msg`Repeat recorded actions (experimental)`)}</h2>
           <Tooltip open={infoOpen} onOpenChange={setInfoOpen}>
             <TooltipTrigger asChild>
               <Button
                 size="icon-sm"
                 variant="ghost"
-                aria-label="How does this work?"
+                aria-label={i18n._(msg`How does this work?`)}
                 onClick={() => setInfoOpen(true)}
               >
                 <Info className="h-4 w-4" />
@@ -87,7 +89,7 @@ export function RepeatRequestModal({
             <Button
               variant="outline"
               size="icon"
-              aria-label="Fewer times"
+              aria-label={i18n._(msg`Fewer times`)}
               disabled={pending || iterations <= 1}
               onClick={() => setIterations(clamp(iterations - 1))}
             >
@@ -102,7 +104,7 @@ export function RepeatRequestModal({
             <Button
               variant="outline"
               size="icon"
-              aria-label="More times"
+              aria-label={i18n._(msg`More times`)}
               disabled={pending || iterations >= REPEAT_LIMIT}
               onClick={() => setIterations(clamp(iterations + 1))}
             >
@@ -112,7 +114,7 @@ export function RepeatRequestModal({
           <input
             id={`${id}-iterations`}
             type="range"
-            aria-label="Times to repeat"
+            aria-label={i18n._(msg`Times to repeat`)}
             min={1}
             max={REPEAT_LIMIT}
             value={iterations}
@@ -129,13 +131,13 @@ export function RepeatRequestModal({
                 disabled={pending}
                 onClick={() => setIterations(n)}
               >
-                {n === REPEAT_LIMIT ? `Max ${n}` : n}
+                {n === REPEAT_LIMIT ? i18n._(msg`Max ${n}`) : n}
               </Button>
             ))}
           </div>
         </div>
         {multiplayer && (
-          <p className="text-muted-foreground">Every other player must accept the repeat.</p>
+          <p className="text-muted-foreground">{i18n._(msg`Every other player must accept the repeat.`)}</p>
         )}
         {error && (
           <p role="alert" className="rounded-lg border border-destructive p-3 text-destructive">
@@ -148,7 +150,7 @@ export function RepeatRequestModal({
           Cancel
         </Modal.Close>
         <Button variant="primary" disabled={pending} onClick={() => void confirm()}>
-          {`Repeat ${iterations} ${iterations === 1 ? "time" : "times"}`}
+          {i18n._(msg`Repeat ${iterations} times`)}
         </Button>
       </Modal.Footer>
     </Modal>

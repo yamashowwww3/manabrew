@@ -76,6 +76,8 @@ import { useIsUnsupported } from "@/stores/useCardSupportStore";
 import { useIsComboCard, useIsGameChangerCard } from "@/stores/useDeckAnalysisStore";
 import { useCardCollectionOwnership, useDeckCardOwnership } from "./useCardCollectionOwnership";
 import { CollectionOwnershipTooltip } from "./CollectionOwnershipTooltip";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 function ownershipHighlight(ownership: "exact" | "other" | "none", surface: "stack" | "grid") {
   return cn(
     ownership === "exact" && "outline outline-2 outline-legality-legal/60",
@@ -84,6 +86,32 @@ function ownershipHighlight(ownership: "exact" | "other" | "none", surface: "sta
   );
 }
 export type CardLocation = "main" | "side" | "maybe";
+
+function sectionLabel(label: string): string {
+  switch (label) {
+    case "Creatures":
+      return i18n._(msg`Creatures`);
+    case "Planeswalkers":
+      return i18n._(msg`Planeswalkers`);
+    case "Instants":
+      return i18n._(msg`Instants`);
+    case "Sorceries":
+      return i18n._(msg`Sorceries`);
+    case "Enchantments":
+      return i18n._(msg`Enchantments`);
+    case "Artifacts":
+      return i18n._(msg`Artifacts`);
+    case "Lands":
+      return i18n._(msg`Lands`);
+    case "Other":
+      return i18n._(msg`Other`);
+    case "Untagged":
+      return i18n._(msg`Untagged`);
+    default:
+      return label;
+  }
+}
+
 const LocalizedCardDetailsContext = createContext<{
   locale: ScryfallLanguage;
   details: ReadonlyMap<string, LocalizedCardDetails | null>;
@@ -1509,7 +1537,7 @@ function CardSection({
       />
 
       {!open ? null : groups.length === 0 ? (
-        <EmptyDropZone message={`Drag cards here`} />
+        <EmptyDropZone message={i18n._(msg`Drag cards here`)} />
       ) : viewMode === "list" ? (
         <div className="space-y-0.5">
           {groups.map((g) => {
@@ -1669,7 +1697,9 @@ function DroppableStackTag({
             </Button>
           </div>
           <div className="border-2 border-dashed border-border/40 rounded-lg flex-1 flex items-center justify-center">
-            <p className="text-ui-meta text-muted-foreground/40 text-center">Drop cards here</p>
+            <p className="text-ui-meta text-muted-foreground/40 text-center">
+              {i18n._(msg`Drop cards here`)}
+            </p>
           </div>
         </div>
       )}
@@ -1859,7 +1889,7 @@ export function DeckListView({
       className="h-7 shrink-0 text-ui-meta"
       onClick={onOpenSideboardPlans}
     >
-      Sideboard plans
+      {i18n._(msg`Sideboard plans`)}
     </Button>
   ) : undefined;
   const containerRef = useRef<HTMLDivElement>(null);
@@ -2026,7 +2056,7 @@ export function DeckListView({
     (selectedCards?.size ?? 0) > 0 ? (
       <div className="absolute top-1 right-1 z-40">
         <span className="text-ui-meta px-1.5 py-0.5 rounded bg-card/90 border text-selection-border">
-          {selectedCards!.size} selected
+          {i18n._(msg`${selectedCards!.size} selected`)}
         </span>
       </div>
     ) : null;
@@ -2201,7 +2231,7 @@ export function DeckListView({
         >
           {sideboardGroups.length > 0 ? (
             <StackColumn
-              label={`Sideboard`}
+              label={i18n._(msg`Sideboard`)}
               sectionId="sideboard"
               groups={sideboardGroups}
               cardWidth={cardWidth}
@@ -2245,7 +2275,7 @@ export function DeckListView({
             />
           ) : (
             <EmptyStackBoard
-              label={`Sideboard`}
+              label={i18n._(msg`Sideboard`)}
               cardWidth={cardWidth}
               dragHandleProps={dhProps}
               extraContent={sideboardPlansAction}
@@ -2269,7 +2299,7 @@ export function DeckListView({
         >
           {maybeboardGroups.length > 0 ? (
             <StackColumn
-              label={`Maybeboard`}
+              label={i18n._(msg`Maybeboard`)}
               sectionId="maybeboard"
               groups={maybeboardGroups}
               cardWidth={cardWidth}
@@ -2311,7 +2341,7 @@ export function DeckListView({
               })}
             />
           ) : (
-            <EmptyStackBoard label={`Maybeboard`} cardWidth={cardWidth} dragHandleProps={dhProps} />
+            <EmptyStackBoard label={i18n._(msg`Maybeboard`)} cardWidth={cardWidth} dragHandleProps={dhProps} />
           )}
         </div>
       );
@@ -2355,7 +2385,7 @@ export function DeckListView({
       return (
         <div key={id} data-stack-id={id} className={wrapperClass}>
           <StackColumn
-            label={section.label}
+            label={sectionLabel(section.label)}
             sectionId={section.id}
             groups={section.groups}
             cardWidth={cardWidth}
@@ -2382,7 +2412,7 @@ export function DeckListView({
     return (
       <div key={id} data-stack-id={id} className={wrapperClass}>
         <StackColumn
-          label={col.label}
+          label={sectionLabel(col.label)}
           sectionId={col.id}
           groups={col.groups}
           cardWidth={cardWidth}
@@ -2467,10 +2497,10 @@ export function DeckListView({
             <div className="flex flex-col items-center justify-center py-16 text-center">
               <div className="text-4xl mb-3 opacity-20">🃏</div>
               <p className="text-ui-body text-muted-foreground">
-                Drag cards here from the search panel
+                {i18n._(msg`Drag cards here from the search panel`)}
               </p>
               <p className="text-ui-meta text-muted-foreground/60 mt-1">
-                or use the + buttons on hover
+                {i18n._(msg`or use the + buttons on hover`)}
               </p>
             </div>
           )}
@@ -2482,7 +2512,7 @@ export function DeckListView({
                 {mainSections.map((s) => (
                   <div key={s.id} className="break-inside-avoid">
                     <CardSection
-                      label={s.label}
+                      label={sectionLabel(s.label)}
                       groups={s.groups}
                       sectionId={s.id}
                       {...sharedSectionProps}
@@ -2492,7 +2522,7 @@ export function DeckListView({
                 {otherGroups.length > 0 && (
                   <div className="break-inside-avoid">
                     <CardSection
-                      label={`Other`}
+                      label={i18n._(msg`Other`)}
                       groups={otherGroups}
                       sectionId="other"
                       {...sharedSectionProps}
@@ -2531,7 +2561,7 @@ export function DeckListView({
               {mainSections.map((s) => (
                 <CardSection
                   key={s.id}
-                  label={s.label}
+                  label={sectionLabel(s.label)}
                   groups={s.groups}
                   sectionId={s.id}
                   {...sharedSectionProps}
@@ -2540,7 +2570,7 @@ export function DeckListView({
 
               {otherGroups.length > 0 && (
                 <CardSection
-                  label={`Other`}
+                  label={i18n._(msg`Other`)}
                   groups={otherGroups}
                   sectionId="other"
                   {...sharedSectionProps}
@@ -2581,7 +2611,7 @@ export function DeckListView({
           >
             <div className="px-2 pt-2 pb-1">
               <SectionHeader
-                label={`Sideboard`}
+                label={i18n._(msg`Sideboard`)}
                 count={sideboardCount}
                 open={sideboardOpen}
                 onToggle={() => setSideboardOpen((value) => !value)}
@@ -2589,7 +2619,9 @@ export function DeckListView({
               />
               {!sideboardOpen ? null : sideboardGroups.length === 0 ? (
                 <div className="py-3 text-center">
-                  <p className="text-ui-meta text-muted-foreground/40">Drop cards here</p>
+                  <p className="text-ui-meta text-muted-foreground/40">
+                    {i18n._(msg`Drop cards here`)}
+                  </p>
                 </div>
               ) : viewMode === "list" ? (
                 <div className="space-y-0.5 pb-1">
@@ -2708,7 +2740,7 @@ export function DeckListView({
           >
             <div className="px-2 pt-2 pb-1">
               <SectionHeader
-                label={`Maybeboard`}
+                label={i18n._(msg`Maybeboard`)}
                 count={maybeboardCount}
                 open={maybeboardOpen}
                 onToggle={() => setMaybeboardOpen((value) => !value)}
@@ -2844,7 +2876,7 @@ export function DeckListView({
               >
                 <div className="px-2 pt-2 pb-1">
                   <SectionHeader
-                    label={section.label}
+                    label={sectionLabel(section.label)}
                     count={count}
                     open={open}
                     onToggle={() =>

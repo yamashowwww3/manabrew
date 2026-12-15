@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import { Modal } from "./Modal";
 import { Button } from "@/components/ui/button";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface ConcedeGameModalProps {
   onConfirm: () => void | Promise<void>;
   onCancel: () => void;
@@ -27,24 +29,23 @@ export function ConcedeGameModal({ onConfirm, onCancel, hosting = false }: Conce
   return (
     <Modal maxWidth="max-w-md" onClose={pending ? undefined : onCancel}>
       <Modal.Header>
-        <h2 className="text-base font-semibold">Concede the game?</h2>
+        <h2 className="text-base font-semibold">{i18n._(msg`Concede the game?`)}</h2>
       </Modal.Header>
       <Modal.Body className="space-y-3">
-        <p>You forfeit the game. This cannot be undone.</p>
+        <p>{i18n._(msg`You forfeit the game. This cannot be undone.`)}</p>
         {hosting && (
           <p className="text-muted-foreground">
-            This app hosts the table. After conceding, stay connected so the remaining players can
-            finish. Leaving later will end their game.
+            {i18n._(msg`This app hosts the table. After conceding, stay connected so the remaining players can finish. Leaving later will end their game.`)}
           </p>
         )}
         {error && (
           <p role="alert" className="rounded-lg border border-destructive p-3 text-destructive">
-            Concession could not be delivered: {error}. You can retry or cancel.
+            {i18n._(msg`Concession could not be delivered: ${error}. You can retry or cancel.`)}
           </p>
         )}
         {pending && (
           <p role="status" className="text-muted-foreground">
-            Sending concession…
+            {i18n._(msg`Sending concession…`)}
           </p>
         )}
       </Modal.Body>
@@ -53,7 +54,7 @@ export function ConcedeGameModal({ onConfirm, onCancel, hosting = false }: Conce
           Cancel
         </Modal.Close>
         <Button variant="destructive" disabled={pending} onClick={() => void confirm()}>
-          {pending ? `Conceding…` : `Concede`}
+          {pending ? i18n._(msg`Conceding…`) : i18n._(msg`Concede`)}
         </Button>
       </Modal.Footer>
     </Modal>

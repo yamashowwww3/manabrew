@@ -10,6 +10,8 @@ import { Modal } from "./Modal";
 import { DialogCardInspector } from "./DialogCardInspector";
 import type { CardInspectionState } from "./cardInspection";
 import { gameCardFaceIndex } from "@/lib/gameCard";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 export interface ActionPickerModalProps {
   card: DeckCard;
@@ -72,7 +74,7 @@ export function ActionPickerModal({
           )}
           <div
             role="group"
-            aria-label="Available actions"
+            aria-label={i18n._(msg`Available actions`)}
             className="flex flex-col gap-2"
             onKeyDown={(event) => {
               if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
@@ -155,8 +157,8 @@ export function AbilityPickerModal({
       sourceCard={liveCard}
       title={
         abilities.some((ability) => ability.kind === "cast")
-          ? "Choose an action"
-          : "Activate an ability"
+          ? i18n._(msg`Choose an action`)
+          : i18n._(msg`Activate an ability`)
       }
       options={abilities}
       pending={pending}

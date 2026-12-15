@@ -679,6 +679,7 @@ export function limitedGameLaunch(payload: GameStartedPayload): EngineGameRouteS
     payload.player_order,
     payload.player_decks,
     payload.starting_life,
+    payload.play_draw_chooser ?? null,
   );
   if (result.error) {
     local.setError(result.error);

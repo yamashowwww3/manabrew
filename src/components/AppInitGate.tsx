@@ -93,7 +93,7 @@ export function AppInitGate({ children }: { children: ReactNode }) {
       </p>
       <h1 className="max-w-full">
         <ManaBrewLogo decorative height={shortTouch ? 120 : 200} />
-        <span className="sr-only">Manabrew</span>
+        <span className="sr-only">れっつごーPT東京</span>
       </h1>
     </div>
   );

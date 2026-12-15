@@ -8,6 +8,8 @@ import { cachedAvatarTexture } from "@/pixi/hud/avatarTextureCache";
 import { readableTextColor } from "@/themes/gameTheme";
 import { DISPLAY_FONT_FAMILY } from "@/themes/typography";
 import type { TurnHandoffSpec } from "./prompt.types";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 export const TURN_IMPACT_SECONDS = 0.55;
 
@@ -66,7 +68,7 @@ export class PromptTurnBanner {
       },
     });
     const turnText = new Text({
-      text: `Turn ${round}`,
+      text: i18n._(msg`Turn ${round}`),
       style: new TextStyle({
         fontFamily: DISPLAY_FONT_FAMILY,
         fontSize: Math.round(fontSize * TURN_FONT_RATIO),

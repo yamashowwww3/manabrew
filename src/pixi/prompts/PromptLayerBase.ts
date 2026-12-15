@@ -63,6 +63,8 @@ import type { PromptLayerCallbacks, PromptOverlaySpec } from "./prompt.types";
 import type { PromptLayerPresentation } from "./PromptLayerPresentation";
 import { type RollTokenVisual } from "./dice/DiceGeometry";
 import { type RollTrajectory } from "./dice/DiceAnimation";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 export const MODAL_TYPES = new Set([
   "chooseBoolean",
@@ -321,22 +323,22 @@ export function actionTitle(
 ): string {
   switch (promptType) {
     case "chooseAction":
-      return "Priority";
+      return i18n._(msg`Priority`);
     case "chooseAttackers":
-      return "Declare Attackers";
+      return i18n._(msg`Declare Attackers`);
     case "chooseBlockers":
-      return "Declare Blockers";
+      return i18n._(msg`Declare Blockers`);
     case "chooseBoardTargets":
-      return "Choose Targets";
+      return i18n._(msg`Choose Targets`);
     case "chooseDamageAssignmentOrder":
-      return "Damage Order";
+      return i18n._(msg`Damage Order`);
     case "payManaCost":
-      return "Pay Mana";
+      return i18n._(msg`Pay Mana`);
     case "mulligan":
     case "mulliganPutBack":
-      return "Mulligan";
+      return i18n._(msg`Mulligan`);
     default:
-      return presentationTitle || "Action Required";
+      return presentationTitle || i18n._(msg`Action Required`);
   }
 }
 export function isAutopassWindow(spec: PromptOverlaySpec | null): boolean {

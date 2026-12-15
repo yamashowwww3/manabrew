@@ -12,6 +12,8 @@ import { MatchmakingStatus } from "@/components/lobby/MatchmakingStatus";
 import { useServerStore } from "@/stores/useServerStore";
 import { RELAY_FEATURE } from "@/types/server";
 import { GameDevPanel } from "@/components/dev/GameDevPanel";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 export function RightActionPanel({
   showChat = false,
   collapsed,
@@ -71,7 +73,7 @@ export function RightActionPanel({
           <button
             type="button"
             className="flex touch:min-h-11 touch:min-w-11 items-center gap-2 rounded-full border border-border/80 bg-card/95 px-3 py-2 font-game text-ui-label font-semibold text-foreground shadow-lg backdrop-blur-sm transition-colors hover:bg-accent"
-            aria-label={`Open journal with ${checkpoints.length} entries`}
+            aria-label={i18n._(msg`Open journal with ${checkpoints.length} entries`)}
             onClick={() => {
               setActiveTab("journal");
               rawToggle();
@@ -92,7 +94,7 @@ export function RightActionPanel({
     <aside
       ref={panelRef}
       aria-label={
-        activeTab === "chat" ? "Chat" : activeTab === "journal" ? "Journal" : "Developer tools"
+        activeTab === "chat" ? i18n._(msg`Chat`) : activeTab === "journal" ? i18n._(msg`Journal`) : i18n._(msg`Developer tools`)
       }
       className={cn(
         "absolute right-[calc(0.375rem+var(--safe-area-inset-right))] top-[calc(0.375rem+var(--safe-area-inset-top))] bottom-[calc(0.375rem+var(--safe-area-inset-bottom))] z-[9001] rounded-lg bg-card/95 backdrop-blur-sm transition-[width,background-color,border-color] overflow-visible border border-border/70 shadow-[0_20px_60px_rgba(0,0,0,0.45)]",
@@ -128,7 +130,7 @@ export function RightActionPanel({
               variant="ghost"
               className="h-8 w-8 touch:min-h-11 touch:min-w-11 text-muted-foreground hover:text-foreground"
               onClick={rawToggle}
-              title={`Close right panel`}
+              title={i18n._(msg`Close right panel`)}
             >
               <PanelRightClose className="h-3.5 w-3.5" />
             </Button>

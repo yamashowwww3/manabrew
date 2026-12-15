@@ -8,6 +8,8 @@ import { Modal } from "./Modal";
 import { PhaseStopCompactDiagram } from "./PhaseStopCompactDiagram";
 import { PhaseStopRowsDiagram } from "./PhaseStopRowsDiagram";
 import type { PhaseStopPlayer } from "./phaseStopDiagram.utils";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 interface PhaseStopsHelpModalProps {
   gameView: ClientGameView;
@@ -32,7 +34,7 @@ export function PhaseStopsHelpModal({
   const players: PhaseStopPlayer[] = [
     {
       id: localPlayerId,
-      name: "You",
+      name: i18n._(msg`You`),
       color: playerColors.self,
       stops: selfStops,
       toggle: toggleSelfStop,
@@ -50,11 +52,11 @@ export function PhaseStopsHelpModal({
   return (
     <Modal onClose={onClose} maxWidth={perPlayer ? "max-w-4xl" : "max-w-2xl"}>
       <Modal.Header onClose={onClose}>
-        <h2 className="text-base font-semibold">Phase stops</h2>
+        <h2 className="text-base font-semibold">{i18n._(msg`Phase stops`)}</h2>
         <p className="text-xs text-muted-foreground">
           {perPlayer
-            ? "Select a tile to set or clear a stop. Changes apply immediately."
-            : "Select above or below a tile to set or clear a stop. Changes apply immediately."}
+            ? i18n._(msg`Select a tile to set or clear a stop. Changes apply immediately.`)
+            : i18n._(msg`Select above or below a tile to set or clear a stop. Changes apply immediately.`)}
         </p>
       </Modal.Header>
       <Modal.Body className="space-y-4">

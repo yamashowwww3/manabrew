@@ -3,6 +3,8 @@ import { Modal } from "./Modal";
 import { Button } from "@/components/ui/button";
 import type { CheckpointDto, RestoreVoteDto } from "@/protocol/game";
 import { checkpointLabel } from "../game.utils";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface RestoreRequestModalProps {
   checkpoint: CheckpointDto;
   localPlayerId: string;
@@ -36,16 +38,16 @@ export function RestoreRequestModal({
         ? `${resolvePlayerName(status.playerId)} declined.`
         : status?.type === "unavailable"
           ? checkpoint.decision
-            ? "The game could not be rewound. Your current game has been kept."
-            : `The snapshot for ${target} is no longer available.`
+            ? i18n._(msg`The game could not be rewound. Your current game has been kept.`)
+            : i18n._(msg`The snapshot for ${target} is no longer available.`)
           : null;
   const awaiting = ownVote ? vote.awaitingPlayerIds.map(resolvePlayerName) : [];
   const waiting =
     awaiting.length > 0
-      ? `Waiting for ${awaiting.join(", ")}…`
+      ? i18n._(msg`Waiting for ${awaiting.join(", ")}…`)
       : multiplayer && !ownVote
-        ? `Waiting for the other players…`
-        : `Restoring…`;
+        ? i18n._(msg`Waiting for the other players…`)
+        : i18n._(msg`Restoring…`);
   useEffect(() => {
     if (status?.type === "approved") onClose();
   }, [status?.type, onClose]);
@@ -63,7 +65,7 @@ export function RestoreRequestModal({
     <Modal maxWidth="max-w-md" onClose={onClose}>
       <Modal.Header>
         <h2 className="text-base font-semibold">
-          {checkpoint.decision ? "Rewind the game?" : "Restore the game?"}
+          {checkpoint.decision ? i18n._(msg`Rewind the game?`) : i18n._(msg`Restore the game?`)}
         </h2>
       </Modal.Header>
       <Modal.Body className="space-y-3">
@@ -76,8 +78,8 @@ export function RestoreRequestModal({
         ) : (
           <p>
             {multiplayer
-              ? `This will ask the other players to go back to ${target}. Are you sure?`
-              : `This will take the game back to ${target}. Are you sure?`}
+              ? i18n._(msg`This will ask the other players to go back to ${target}. Are you sure?`)
+              : i18n._(msg`This will take the game back to ${target}. Are you sure?`)}
           </p>
         )}
         {error && (
@@ -88,11 +90,11 @@ export function RestoreRequestModal({
       </Modal.Body>
       <Modal.Footer className="justify-between">
         <Modal.Close data-autofocus variant="ghost" onClose={onClose}>
-          {outcome ? `Close` : sent ? `Hide` : `Cancel`}
+          {outcome ? i18n._(msg`Close`) : sent ? i18n._(msg`Hide`) : i18n._(msg`Cancel`)}
         </Modal.Close>
         {!sent && (
           <Button variant="primary" onClick={() => void confirm()}>
-            {checkpoint.decision ? "Rewind" : "Restore"}
+            {checkpoint.decision ? i18n._(msg`Rewind`) : i18n._(msg`Restore`)}
           </Button>
         )}
       </Modal.Footer>

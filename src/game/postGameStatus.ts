@@ -1,10 +1,13 @@
 import { stripUsernameTag } from "@/lib/username";
+import { matchScoreLabel } from "@/lib/matchScore";
 import type { RoomInfo } from "@/types/server";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 const PLAYER_STATUS = {
-  Deciding: "Deciding",
-  ChoosingDeck: "Choosing a deck",
-  Ready: "Ready",
+  get Deciding() { return i18n._(msg`Deciding`); },
+  get ChoosingDeck() { return i18n._(msg`Choosing a deck`); },
+  get Ready() { return i18n._(msg`Ready`); },
 } as const;
 
 export function postGameStatus(
@@ -24,25 +27,25 @@ export function postGameStatus(
       !rematch?.cancelled &&
       seat?.connected &&
       name !== username &&
-      choice?.intent === "Ready"
+      choice?.intent === i18n._(msg`Ready`)
     ) {
       rematchRequests.push(`player-${index}`);
     }
     playerStatuses[`player-${index}`] = !seat
-      ? "Left"
+      ? i18n._(msg`Left`)
       : !seat.connected
-        ? "Disconnected"
+        ? i18n._(msg`Disconnected`)
         : seat.is_bot
-          ? "Ready"
+          ? i18n._(msg`Ready`)
           : choice
             ? PLAYER_STATUS[choice.intent]
-            : "Deciding";
+            : i18n._(msg`Deciding`);
   }
   if (!connected) {
     return {
       playerStatuses,
       rematchRequests: [],
-      statusMessage: "Reconnecting to the table…",
+      statusMessage: i18n._(msg`Reconnecting to the table…`),
       ready: false,
     };
   }
@@ -50,13 +53,22 @@ export function postGameStatus(
     return {
       playerStatuses,
       rematchRequests,
-      statusMessage: "The table closed. Return Home to start a new game.",
+      statusMessage: i18n._(msg`The table closed. Return Home to start a new game.`),
       ready: false,
     };
   }
   const ready =
-    rematch?.players.some((player) => player.username === username && player.intent === "Ready") ??
+    rematch?.players.some((player) => player.username === username && player.intent === i18n._(msg`Ready`)) ??
     false;
+  const match = room.match_info;
+  if (match?.winner && room.status === "Finished") {
+    return {
+      playerStatuses,
+      rematchRequests: [],
+      statusMessage: matchScoreLabel(match),
+      ready: false,
+    };
+  }
   if (rematch?.cancelled) {
     const left = rematch.players
       .filter((player) => !room.players.some((seat) => seat.username === player.username))
@@ -64,7 +76,7 @@ export function postGameStatus(
     return {
       playerStatuses,
       rematchRequests,
-      statusMessage: `${left.length ? `${new Intl.ListFormat("en").format(left)} left the table. ` : "The roster changed. "}Choose another deck to return to table setup and agree on the next game.`,
+      statusMessage: left.length ? i18n._(msg`${new Intl.ListFormat("en").format(left)} left the table. Choose another deck to return to table setup and agree on the next game.`) : i18n._(msg`The roster changed. Choose another deck to return to table setup and agree on the next game.`),
       ready: false,
     };
   }
@@ -74,8 +86,8 @@ export function postGameStatus(
       rematchRequests,
       statusMessage:
         room.status === "InGame"
-          ? "Waiting for the host to finish the game…"
-          : "Rematches are unavailable at this table. Update the host and server to play again.",
+          ? i18n._(msg`Waiting for the host to finish the game…`)
+          : i18n._(msg`Rematches are unavailable at this table. Update the host and server to play again.`),
       ready: false,
     };
   }
@@ -83,7 +95,7 @@ export function postGameStatus(
   const waiting = others
     .filter((player) => {
       const seat = room.players.find((candidate) => candidate.username === player.username);
-      return player.intent !== "Ready" || !seat?.connected;
+      return player.intent !== i18n._(msg`Ready`) || !seat?.connected;
     })
     .map((player) => player.username);
   for (const seat of room.players) {
@@ -93,11 +105,16 @@ export function postGameStatus(
   return {
     playerStatuses,
     rematchRequests,
-    statusMessage: waitingNames
-      ? `Waiting on ${waitingNames}`
-      : ready
-        ? "Everyone is ready. Waiting for the host to start the next game…"
-        : "Everyone else is ready. Choose how you want to play again.",
+    statusMessage: [
+      match ? matchScoreLabel(match) : null,
+      waitingNames
+        ? i18n._(msg`Waiting on ${waitingNames}`)
+        : ready
+          ? i18n._(msg`Everyone is ready. Waiting for the host to start the next game…`)
+          : i18n._(msg`Everyone else is ready. Choose how you want to play again.`),
+    ]
+      .filter(Boolean)
+      .join(" · "),
     ready,
   };
 }

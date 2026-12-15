@@ -5,6 +5,8 @@ import { DeckSelectionCard } from "./DeckSelectionCard";
 import { SavedDeckPickerSection } from "./SavedDeckPickerSection";
 import { cn } from "@/lib/utils";
 import type { DeckSelectionModel } from "./useDeckSelection";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 export function DeckSelectionList({ model }: { model: DeckSelectionModel }) {
   const {
@@ -39,14 +41,14 @@ export function DeckSelectionList({ model }: { model: DeckSelectionModel }) {
         search={deckSearch}
         onSearchChange={setDeckSearch}
         sections={[
-          { id: myDecksId, label: "My Decks" },
-          ...(hubDecks.enabled ? [{ id: communityId, label: "Community" }] : []),
-          { id: presetsId, label: "Presets" },
+          { id: myDecksId, label: i18n._(msg`My Decks`) },
+          ...(hubDecks.enabled ? [{ id: communityId, label: i18n._(msg`Community`) }] : []),
+          { id: presetsId, label: i18n._(msg`Presets`) },
         ]}
       >
         {previousDeckEntry && previousDeckValidation && (
           <div className="p-4 pb-0 pt-2">
-            <SectionLabel>Assigned deck</SectionLabel>
+            <SectionLabel>{i18n._(msg`Assigned deck`)}</SectionLabel>
             <div className="mt-3 grid gap-3 grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))]">
               <DeckSelectionCard
                 name={previousDeckEntry.name}
@@ -75,8 +77,8 @@ export function DeckSelectionList({ model }: { model: DeckSelectionModel }) {
             filteredUserDecks.length
               ? undefined
               : searchLower
-                ? "No saved decks match your search."
-                : "No saved decks. Build one in the Deck Editor."
+                ? i18n._(msg`No saved decks match your search.`)
+                : i18n._(msg`No saved decks. Build one in the Deck Editor.`)
           }
         >
           {filteredUserDecks.map((d) => {
@@ -106,24 +108,24 @@ export function DeckSelectionList({ model }: { model: DeckSelectionModel }) {
 
         {hubDecks.enabled && (
           <div className="p-4">
-            <SectionLabel id={communityId}>Community</SectionLabel>
+            <SectionLabel id={communityId}>{i18n._(msg`Community`)}</SectionLabel>
             <p className="text-ui-meta text-muted-foreground mt-0.5 mb-3">
-              Community decks are downloaded when selected.
+              {i18n._(msg`Community decks are downloaded when selected.`)}
             </p>
             {hubDecks.error ? (
               <div className="flex flex-wrap items-center gap-2 text-ui-meta text-destructive">
                 <span className="min-w-0 break-words">{hubDecks.error}</span>
                 <Button variant="outline" size="sm" onClick={hubDecks.retry}>
-                  Retry
+                  {i18n._(msg`Retry`)}
                 </Button>
               </div>
             ) : hubDecks.loading && hubSearchResults.length === 0 ? (
               <p role="status" className="py-2 text-ui-meta text-muted-foreground">
-                Loading Community decks…
+                {i18n._(msg`Loading Community decks…`)}
               </p>
             ) : hubSearchResults.length === 0 ? (
               <p className="text-ui-meta text-muted-foreground italic">
-                No Community decks match your search.
+                {i18n._(msg`No Community decks match your search.`)}
               </p>
             ) : (
               <div
@@ -140,11 +142,11 @@ export function DeckSelectionList({ model }: { model: DeckSelectionModel }) {
                   return (
                     <DeckSelectionCard
                       key={deck.id}
-                      name={loadingHubDeckId === deck.id ? `Loading ${deck.title}…` : deck.title}
+                      name={loadingHubDeckId === deck.id ? i18n._(msg`Loading ${deck.title}…`) : deck.title}
                       color={deck.colors}
                       author={deck.author}
                       cardCount={deck.cardCount + deck.commanders.length}
-                      badge="Community"
+                      badge={i18n._(msg`Community`)}
                       cards={[]}
                       cover={undefined}
                       coverImageUrl={deck.coverImageUrl}
@@ -169,13 +171,13 @@ export function DeckSelectionList({ model }: { model: DeckSelectionModel }) {
 
         <div className="mx-4 border-t" />
         <div className="p-4">
-          <SectionLabel id={presetsId}>Presets</SectionLabel>
+          <SectionLabel id={presetsId}>{i18n._(msg`Presets`)}</SectionLabel>
           <p className="text-ui-meta text-muted-foreground mt-0.5 mb-3">
-            Pre-built themed decks — always legal, great for testing mechanics.
+            {i18n._(msg`Pre-built themed decks — always legal, great for testing mechanics.`)}
           </p>
           {filteredPresetEntries.length === 0 ? (
             <p className="text-ui-meta text-muted-foreground italic">
-              No preset decks match your search.
+              {i18n._(msg`No preset decks match your search.`)}
             </p>
           ) : (
             <div

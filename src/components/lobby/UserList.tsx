@@ -12,6 +12,8 @@ import type { LocalGameKind, PlayerInfo, RoomInfo, ServerErrorCode } from "@/typ
 import { cn } from "@/lib/utils";
 import { stripUsernameTag } from "@/lib/username";
 import { toast } from "sonner";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 export type ConnectionState = "connected" | "connecting" | "disconnected";
 interface UserListProps {
   players: PlayerInfo[];
@@ -25,7 +27,7 @@ interface UserListProps {
   onJoinRoom: (roomId: string, password?: string) => Promise<void>;
   invitesEnabled?: boolean;
 }
-const CONNECTION_STATUS: Record<
+function connectionStatus(): Record<
   ConnectionState,
   {
     dot: string;
@@ -33,38 +35,42 @@ const CONNECTION_STATUS: Record<
     label: string;
     Icon: typeof Wifi;
   }
-> = {
+> {
+  return {
   connected: {
     dot: "bg-success",
     text: "text-success",
-    label: `Connected`,
+    label: i18n._(msg`Connected`),
     Icon: Wifi,
   },
   connecting: {
     dot: "bg-format-badge-amber",
     text: "text-muted-foreground",
-    label: `Connecting\u2026`,
+    label: i18n._(msg`Connecting…`),
     Icon: Loader2,
   },
   disconnected: {
     dot: "bg-destructive",
     text: "text-destructive",
-    label: `Disconnected`,
+    label: i18n._(msg`Disconnected`),
     Icon: WifiOff,
   },
-};
-const LOCAL_GAME_LABEL: Record<LocalGameKind, string> = {
-  Singleplayer: `Playing solo`,
-};
+  };
+}
+function localGameLabel(kind: LocalGameKind): string {
+  return { Singleplayer: i18n._(msg`Playing solo`) }[kind];
+}
 function playerStatus(
   room: RoomInfo | undefined,
   localGame?: LocalGameKind,
   searching: number[] = [],
 ): string {
-  if (!room && searching.length > 0)
-    return `Finding a match · ${searching.map((bracket) => `B${bracket}`).join(", ")}`;
-  if (!room) return localGame ? LOCAL_GAME_LABEL[localGame] : "Available";
-  return room.status === "InGame" ? "In game" : "At a table";
+  if (!room && searching.length > 0) {
+    const brackets = searching.map((bracket) => `B${bracket}`).join(", ");
+    return i18n._(msg`Finding a match · ${brackets}`);
+  }
+  if (!room) return localGame ? localGameLabel(localGame) : i18n._(msg`Available`);
+  return room.status === "InGame" ? i18n._(msg`In game`) : i18n._(msg`At a table`);
 }
 // The relay should never surface one username twice, but a stale disconnected
 // session can briefly linger alongside a live reconnect; collapse them here,
@@ -107,7 +113,7 @@ export function UserList({
       (currentUsername == null || p.username !== currentUsername),
   );
   const myUsername = myEntry?.username ?? currentUsername;
-  const status = CONNECTION_STATUS[connectionState];
+  const status = connectionStatus()[connectionState];
   const normalizedSearch = search.trim().toLowerCase();
   const filteredOthers =
     normalizedSearch === ""
@@ -138,7 +144,7 @@ export function UserList({
       if (password) throw error;
       const code = error instanceof Error ? error.message : "";
       const message = USER_FACING_ERROR_MESSAGES[code as ServerErrorCode];
-      toast.error(message ?? `Couldn't join the table.`);
+      toast.error(message ?? i18n._(msg`Couldn't join the table.`));
     } finally {
       setJoiningRoomId(null);
     }
@@ -184,9 +190,9 @@ export function UserList({
         className={PLAYER_ROW_ACTION_CLASS}
         disabled={joiningRoomId === room.room_id}
         onClick={() => requestJoin(room)}
-        title={`Join ${room.room_name}`}
+        title={i18n._(msg`Join ${room.room_name}`)}
       >
-        {joiningRoomId === room.room_id ? `Joining\u2026` : `Join`}
+        {joiningRoomId === room.room_id ? i18n._(msg`Joining…`) : i18n._(msg`Join`)}
       </Button>
     ) : invitable ? (
       <Button
@@ -195,10 +201,10 @@ export function UserList({
         className={PLAYER_ROW_ACTION_CLASS}
         disabled={invited.has(player.username)}
         onClick={() => void sendInvite(player.username)}
-        title={`Invite to your table`}
+        title={i18n._(msg`Invite to your table`)}
       >
         <UserPlus className="h-3 w-3" />
-        {invited.has(player.username) ? `Invited` : `Invite`}
+        {invited.has(player.username) ? i18n._(msg`Invited`) : i18n._(msg`Invite`)}
       </Button>
     ) : null;
     return (
@@ -242,7 +248,7 @@ export function UserList({
           </TooltipTrigger>
           <TooltipContent>{status.label}</TooltipContent>
         </Tooltip>
-        <h3 className="font-semibold text-ui-label">Players</h3>
+        <h3 className="font-semibold text-ui-label">{i18n._(msg`Players`)}</h3>
         <span className="text-ui-meta text-muted-foreground bg-muted px-1.5 py-0.5 rounded-full">
           {uniquePlayers.length}
         </span>
@@ -253,7 +259,7 @@ export function UserList({
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder={`Search players\u2026`}
+            placeholder={i18n._(msg`Search players…`)}
             className="min-h-8 pl-8 text-ui-input touch:min-h-11"
           />
         </div>
@@ -269,19 +275,19 @@ export function UserList({
               },
               true,
             )}
-          {renderSection("Finding a match", searching.length, searching)}
-          {renderSection("Playing", playing.length, playing)}
-          {renderSection("At a table", atTable.length, atTable)}
-          {renderSection("Available", available.length, available)}
+          {renderSection(i18n._(msg`Finding a match`), searching.length, searching)}
+          {renderSection(i18n._(msg`Playing`), playing.length, playing)}
+          {renderSection(i18n._(msg`At a table`), atTable.length, atTable)}
+          {renderSection(i18n._(msg`Available`), available.length, available)}
 
           {!myUsername && others.length === 0 && (
             <p className="text-ui-meta text-muted-foreground italic text-center py-6">
-              No players online
+              {i18n._(msg`No players online`)}
             </p>
           )}
           {myUsername && filteredOthers.length === 0 && normalizedSearch !== "" && (
             <p className="text-ui-meta text-muted-foreground italic text-center py-6">
-              No players match “{search.trim()}”
+              {i18n._(msg`No players match “${search.trim()}”`)}
             </p>
           )}
         </div>

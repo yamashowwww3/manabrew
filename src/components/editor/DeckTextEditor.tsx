@@ -19,6 +19,8 @@ import { TOUCH_CAPABLE_QUERY } from "@/lib/responsive";
 import { useScryfallStore } from "@/stores/useScryfallStore";
 import type { CardDto } from "@/protocol/game";
 import { createDeckSetIcon, deckTextCompletion, deckTextPreviewActive } from "./deckTextCompletion";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 export interface DeckTextEditorHandle {
   focus: (issue?: { from: number }) => void;
@@ -71,7 +73,7 @@ const errorMark = Decoration.mark({ class: "cm-deck-error" });
 const warningMark = Decoration.mark({ class: "cm-deck-warning" });
 const unknownCardMark = Decoration.mark({
   class: "cm-deck-warning",
-  attributes: { title: "No exact card name found." },
+  attributes: { title: i18n._(msg`No exact card name found.`) },
 });
 
 class SetIconWidget extends WidgetType {
@@ -91,17 +93,19 @@ class SetIconWidget extends WidgetType {
   }
 }
 
-const searchPhrases = EditorState.phrases.of({
-  next: "Next",
-  previous: "Previous",
-  all: "Select all",
-  "match case": "Match case",
-  regexp: "Regex",
-  "by word": "Whole word",
-  replace: "Replace",
-  "replace all": "Replace all",
-  close: "Close find and replace",
-});
+function searchPhrases() {
+  return EditorState.phrases.of({
+    next: i18n._(msg`Next`),
+    previous: i18n._(msg`Previous`),
+    all: i18n._(msg`Select all`),
+    "match case": i18n._(msg`Match case`),
+    regexp: i18n._(msg`Regex`),
+    "by word": i18n._(msg`Whole word`),
+    replace: i18n._(msg`Replace`),
+    "replace all": i18n._(msg`Replace all`),
+    close: i18n._(msg`Close find and replace`),
+  });
+}
 
 const deckTheme = EditorView.theme({
   // CodeMirror also applies theme classes to its external tooltip container.
@@ -278,7 +282,7 @@ export default function DeckTextEditor({
         highlightActiveLine(),
         EditorView.lineWrapping,
         history(),
-        workspace ? [search({ top: true }), keymap.of(searchKeymap), searchPhrases] : [],
+        workspace ? [search({ top: true }), keymap.of(searchKeymap), searchPhrases()] : [],
         keymap.of([...defaultKeymap, ...historyKeymap]),
         placeholder("4 Lightning Bolt\n2 Counterspell"),
         EditorView.contentAttributes.of({

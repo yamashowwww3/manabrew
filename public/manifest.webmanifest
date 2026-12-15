@@ -1,12 +1,12 @@
 {
-  "name": "Manabrew",
-  "short_name": "Manabrew",
+  "name": "れっつごーPT東京",
+  "short_name": "れっつごーPT東京",
   "description": "Magic: The Gathering client and paper-play life tracker.",
   "start_url": "/companion",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#1C191D",
-  "theme_color": "#1C191D",
+  "background_color": "#101C2C",
+  "theme_color": "#12263F",
   "categories": ["games"],
   "icons": [
     {

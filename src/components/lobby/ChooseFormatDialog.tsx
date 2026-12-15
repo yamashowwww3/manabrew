@@ -2,6 +2,8 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { FormatPicker } from "@/components/lobby/FormatPicker";
 import { GAME_FORMATS } from "@/lib/formats";
 import type { GameFormat, RoomInfo } from "@/types/server";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 const SELECTABLE_FORMATS: GameFormat[] = [
   "Standard",
   "Pioneer",
@@ -25,7 +27,7 @@ const PICKER_FORMATS = GAME_FORMATS.filter((f) =>
     ? {
         ...format,
         name: `${format.name} — use saved decks`,
-        description: "Play with an existing deck. To open packs, create a Limited table.",
+        description: i18n._(msg`Play with an existing deck. To open packs, create a Limited table.`),
       }
     : format,
 );
@@ -45,7 +47,7 @@ export function ChooseFormatDialog({ room, onClose, onSelect }: ChooseFormatDial
   return (
     <Dialog open={room != null} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-4xl p-0 overflow-hidden">
-        <DialogTitle className="sr-only">Choose a format</DialogTitle>
+        <DialogTitle className="sr-only">{i18n._(msg`Choose a format`)}</DialogTitle>
         <div className="h-[min(42rem,calc(var(--visual-viewport-height,100dvh)-2rem-var(--safe-area-inset-top)-var(--safe-area-inset-bottom)))]">
           <FormatPicker formats={PICKER_FORMATS} onSelect={handleSelect} />
         </div>

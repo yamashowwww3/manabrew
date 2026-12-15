@@ -2,7 +2,7 @@ import { ArrowDownToLine, Loader2 } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { installDesktopUpdate } from "@/hooks/useDesktopUpdater";
-import { ROUTES } from "@/lib/constants";
+import { APP_NAME, ROUTES } from "@/lib/constants";
 import { MatchmakingStatus } from "@/components/lobby/MatchmakingStatus";
 import { useDesktopUpdateStore } from "@/stores/useDesktopUpdateStore";
 import { AccountMenu } from "./AccountMenu";
@@ -69,7 +69,7 @@ function getRouteTitle(pathname: string, search: string): string | null {
     return `Preferences`;
   }
   if (pathname === ROUTES.ABOUT) {
-    return `About Manabrew`;
+    return `About ${APP_NAME}`;
   }
   if (pathname === ROUTES.DESIGN_SYSTEM) {
     return `Design System`;
@@ -113,10 +113,10 @@ export function TopBar({ override }: TopBarProps) {
       <button
         type="button"
         onClick={goHome}
-        aria-label={`Manabrew Home`}
+        aria-label={`${APP_NAME} Home`}
         className="group relative flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl border border-transparent px-0.5 py-0 motion-safe:transition-[background-color,border-color,box-shadow] hover:border-primary/30 hover:bg-primary/10 hover:shadow-sm focus-visible:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring touch:min-w-11 text-ui-label whitespace-normal"
       >
-        <ManaBrewLogo decorative height={60} className="-my-2 hidden shrink-0 sm:block" />
+        <ManaBrewLogo decorative height={44} className="hidden shrink-0 sm:inline-flex" />
         <ManaBrewLogo decorative variant="symbol" height={40} className="shrink-0 sm:hidden" />
       </button>
       {title && (

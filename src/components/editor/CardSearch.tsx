@@ -65,6 +65,120 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { REDUCED_MOTION_QUERY } from "@/lib/responsive";
 import { useDeckEditorPane } from "./useDeckEditorPane";
 import type { ManaCode } from "@/types/scryfall";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
+
+function filterLabel(label: string): string {
+  switch (label) {
+    case "Creature":
+      return i18n._(msg`Creature`);
+    case "Land":
+      return i18n._(msg`Land`);
+    case "Instant":
+      return i18n._(msg`Instant`);
+    case "Sorcery":
+      return i18n._(msg`Sorcery`);
+    case "Enchant.":
+      return i18n._(msg`Enchant.`);
+    case "Artifact":
+      return i18n._(msg`Artifact`);
+    case "Any":
+      return i18n._(msg`Any`);
+    case "Old":
+      return i18n._(msg`Old`);
+    case "Modern":
+      return i18n._(msg`Modern`);
+    case "Future":
+      return i18n._(msg`Future`);
+    case "Black":
+      return i18n._(msg`Black`);
+    case "White":
+      return i18n._(msg`White`);
+    case "Borderless":
+      return i18n._(msg`Borderless`);
+    case "Gold":
+      return i18n._(msg`Gold`);
+    case "Paper":
+      return i18n._(msg`Paper`);
+    case "Mana Value":
+      return i18n._(msg`Mana Value`);
+    case "Name":
+      return i18n._(msg`Name`);
+    case "Set":
+      return i18n._(msg`Set`);
+    case "Release Date":
+      return i18n._(msg`Release Date`);
+    case "Rarity":
+      return i18n._(msg`Rarity`);
+    case "Color":
+      return i18n._(msg`Color`);
+    case "Power":
+      return i18n._(msg`Power`);
+    case "Toughness":
+      return i18n._(msg`Toughness`);
+    case "EDHREC Rank":
+      return i18n._(msg`EDHREC Rank`);
+    case "Price (USD)":
+      return i18n._(msg`Price (USD)`);
+    case "Price (EUR)":
+      return i18n._(msg`Price (EUR)`);
+    case "Artist":
+      return i18n._(msg`Artist`);
+    case "Transform":
+      return i18n._(msg`Transform`);
+    case "Modal DFC":
+      return i18n._(msg`Modal DFC`);
+    case "Split":
+      return i18n._(msg`Split`);
+    case "Flip":
+      return i18n._(msg`Flip`);
+    case "Adventure":
+      return i18n._(msg`Adventure`);
+    case "Meld":
+      return i18n._(msg`Meld`);
+    case "Saga":
+      return i18n._(msg`Saga`);
+    case "Level Up":
+      return i18n._(msg`Level Up`);
+    case "Vanilla":
+      return i18n._(msg`Vanilla`);
+    case "Token":
+      return i18n._(msg`Token`);
+    case "Spell":
+      return i18n._(msg`Spell`);
+    case "Permanent":
+      return i18n._(msg`Permanent`);
+    case "Foil":
+      return i18n._(msg`Foil`);
+    case "Non-Foil":
+      return i18n._(msg`Non-Foil`);
+    case "Promo":
+      return i18n._(msg`Promo`);
+    case "Digital Only":
+      return i18n._(msg`Digital Only`);
+    case "Textless":
+      return i18n._(msg`Textless`);
+    case "Full Art":
+      return i18n._(msg`Full Art`);
+    case "Un-cards":
+      return i18n._(msg`Un-cards`);
+    case "In Boosters":
+      return i18n._(msg`In Boosters`);
+    case "Reserved List":
+      return i18n._(msg`Reserved List`);
+    case "Reprint":
+      return i18n._(msg`Reprint`);
+    case "First Print":
+      return i18n._(msg`First Print`);
+    case "Unique Art":
+      return i18n._(msg`Unique Art`);
+    case "Fetchland":
+      return i18n._(msg`Fetchland`);
+    default:
+      return label;
+  }
+}
+
 const COLOR_FILTERS = [
   {
     id: "W",
@@ -1261,7 +1375,7 @@ export function CardSearch({
     <div className="flex shrink-0 overflow-hidden rounded-md border">
       <button
         type="button"
-        title="Grid view"
+        title={i18n._(msg`Grid view`)}
         aria-pressed={viewMode === "grid"}
         onClick={() => setViewMode("grid")}
         className={cn(
@@ -1275,7 +1389,7 @@ export function CardSearch({
       </button>
       <button
         type="button"
-        title="List view"
+        title={i18n._(msg`List view`)}
         aria-pressed={viewMode === "list"}
         onClick={() => setViewMode("list")}
         className={cn(
@@ -1304,7 +1418,7 @@ export function CardSearch({
       }
     >
       <SlidersHorizontal className="h-3.5 w-3.5" />
-      <span className="text-ui-label">Filters</span>
+      <span className="text-ui-label">{i18n._(msg`Filters`)}</span>
       {hasActiveFilters && (
         <span className="bg-selection text-selection-foreground text-ui-meta rounded-full min-w-5 min-h-5 px-1 flex items-center justify-center">
           {basicCount + advCount}
@@ -1329,7 +1443,7 @@ export function CardSearch({
               onClick={onClose}
             >
               <Plus aria-hidden="true" className="size-4 rotate-45" />
-              Close search
+              {i18n._(msg`Close search`)}
             </Button>
           </div>
         )}
@@ -1337,7 +1451,7 @@ export function CardSearch({
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="min-w-0 break-words text-ui-label font-semibold">
-                Replace {replacement.identity.name}
+                {i18n._(msg`Replace ${replacement.identity.name}`)}
               </h3>
               <Button
                 ref={cancelReplacementRef}
@@ -1346,18 +1460,18 @@ export function CardSearch({
                 variant="ghost"
                 onClick={onCancelReplacement}
               >
-                Cancel
+                {i18n._(msg`Cancel`)}
               </Button>
             </div>
             <div className="space-y-1">
               <span aria-hidden="true" className="block text-ui-label">
-                Search query
+                {i18n._(msg`Search query`)}
               </span>
               <ScryfallQueryEditor
                 key={focusSignal}
-                label="Search query"
+                label={i18n._(msg`Search query`)}
                 value={replacementDraft}
-                placeholderText="Card name or Scryfall query"
+                placeholderText={i18n._(msg`Card name or Scryfall query`)}
                 className="font-mono [--query-min-height:calc(3lh+1rem+2px)] [--query-padding-y:0.5rem]"
                 onChange={(draft) =>
                   setReplacementSearch({
@@ -1378,7 +1492,7 @@ export function CardSearch({
                 }
                 onClick={() => setReplacementSearch(null)}
               >
-                Reset query
+                {i18n._(msg`Reset query`)}
               </Button>
             </div>
           </div>
@@ -1411,9 +1525,11 @@ export function CardSearch({
                     <path d="m47 41 10 10" />
                   </svg>
                   <div className="space-y-1">
-                    <h1 className="text-2xl font-semibold">Find a card</h1>
+                    <h1 className="text-2xl font-semibold">{i18n._(msg`Find a card`)}</h1>
                     <p className="text-ui-body text-muted-foreground">
-                      Look up a name, use a Scryfall query, or narrow with filters.
+                      {i18n._(
+                        msg`Look up a name, use a Scryfall query, or narrow with filters.`,
+                      )}
                     </p>
                   </div>
                 </div>
@@ -1448,12 +1564,12 @@ export function CardSearch({
                   ref={searchInputRef}
                   label={
                     printingSelection
-                      ? "Browse paper cards"
+                      ? i18n._(msg`Browse paper cards`)
                       : standalone
-                        ? "Search cards"
-                        : "Search for cards to add"
+                        ? i18n._(msg`Search cards`)
+                        : i18n._(msg`Search for cards to add`)
                   }
-                  placeholderText="Search cards…"
+                  placeholderText={i18n._(msg`Search cards…`)}
                   value={text}
                   onChange={setText}
                   className={cn(
@@ -1478,7 +1594,7 @@ export function CardSearch({
                         checked={ownedOnly}
                         onChange={(event) => setOwnedOnly(event.target.checked)}
                       />
-                      Owned only
+                      {i18n._(msg`Owned only`)}
                     </label>
                   )}
                 </>
@@ -1516,9 +1632,9 @@ export function CardSearch({
             {landing && (
               <div className="col-span-full flex flex-wrap items-center justify-between gap-2 border-t pt-3">
                 <div>
-                  <h2 className="text-ui-label font-semibold">Study a set</h2>
+                  <h2 className="text-ui-label font-semibold">{i18n._(msg`Study a set`)}</h2>
                   <p className="text-ui-meta text-muted-foreground">
-                    Browse cards before a draft or prerelease.
+                    {i18n._(msg`Browse cards before a draft or prerelease.`)}
                   </p>
                 </div>
                 <SetStudyPicker
@@ -1533,10 +1649,10 @@ export function CardSearch({
 
         {showFilters && (
           <div className="space-y-1 pt-1">
-            <FilterSeparator label={`Colors & Mana`} />
+            <FilterSeparator label={i18n._(msg`Colors & Mana`)} />
 
             <FilterRow>
-              <FilterLabel>Color</FilterLabel>
+              <FilterLabel>{i18n._(msg`Color`)}</FilterLabel>
               <div className="flex flex-wrap items-center gap-0.5">
                 {COLOR_FILTERS.map((f) =>
                   f.id === "M" ? (
@@ -1562,7 +1678,7 @@ export function CardSearch({
             </FilterRow>
 
             <FilterRow>
-              <FilterLabel>Identity</FilterLabel>
+              <FilterLabel>{i18n._(msg`Identity`)}</FilterLabel>
               <div className="flex flex-wrap items-center gap-0.5">
                 {COLOR_IDENTITY_FILTERS.map((f) => (
                   <ManaFilterBtn
@@ -1570,14 +1686,14 @@ export function CardSearch({
                     symbol={f.id}
                     active={advanced.colorIdentity.has(f.id)}
                     onClick={() => toggleAdvSet("colorIdentity", f.id)}
-                    title={`Color Identity: ${f.title}`}
+                    title={i18n._(msg`Color Identity: ${f.title}`)}
                   />
                 ))}
               </div>
             </FilterRow>
 
             <FilterRow>
-              <FilterLabel>Produces</FilterLabel>
+              <FilterLabel>{i18n._(msg`Produces`)}</FilterLabel>
               <div className="flex flex-wrap items-center gap-0.5">
                 {PRODUCES_FILTERS.map((f) => (
                   <ManaFilterBtn
@@ -1585,14 +1701,14 @@ export function CardSearch({
                     symbol={f.id}
                     active={advanced.produces.has(f.id)}
                     onClick={() => toggleAdvSet("produces", f.id)}
-                    title={`Produces ${f.title} mana`}
+                    title={i18n._(msg`Produces ${f.title} mana`)}
                   />
                 ))}
               </div>
             </FilterRow>
 
             <FilterRow>
-              <FilterLabel>Mana</FilterLabel>
+              <FilterLabel>{i18n._(msg`Mana`)}</FilterLabel>
               <Input
                 className="touch:min-h-11 min-h-7 text-ui-input w-40"
                 placeholder={`e.g. {2}{W}{W}`}
@@ -1601,17 +1717,17 @@ export function CardSearch({
               />
             </FilterRow>
 
-            <FilterSeparator label={`Card Properties`} />
+            <FilterSeparator label={i18n._(msg`Card Properties`)} />
 
             <FilterRow className="flex-wrap">
-              <FilterLabel>Type</FilterLabel>
+              <FilterLabel>{i18n._(msg`Type`)}</FilterLabel>
               {TYPE_FILTERS.map((f) => (
                 <FilterBtn
                   key={f.id}
                   active={activeTypes.has(f.id)}
                   onClick={() => toggleBasicFilter("activeTypes", f.id)}
                 >
-                  {f.label}
+                  {filterLabel(f.label)}
                 </FilterBtn>
               ))}
             </FilterRow>
@@ -1630,7 +1746,7 @@ export function CardSearch({
             </FilterRow>
 
             <FilterRow className="flex-wrap">
-              <FilterLabel>Rarity</FilterLabel>
+              <FilterLabel>{i18n._(msg`Rarity`)}</FilterLabel>
               {RARITY_FILTERS.map((f) => (
                 <FilterBtn
                   key={f.id}
@@ -1638,18 +1754,18 @@ export function CardSearch({
                   onClick={() => toggleAdvSet("rarity", f.id)}
                   title={f.title}
                 >
-                  {f.label}
+                  {filterLabel(f.label)}
                 </FilterBtn>
               ))}
             </FilterRow>
 
             <FilterRow className="flex-wrap">
-              <FilterLabel>Stats</FilterLabel>
+              <FilterLabel>{i18n._(msg`Stats`)}</FilterLabel>
               <div className="flex items-center gap-1">
                 <span className="text-ui-label text-muted-foreground/60 uppercase">pow</span>
                 <AppSelect
                   className="min-h-6 text-ui-label touch:min-h-11 bg-background border rounded px-1"
-                  aria-label="Power comparison"
+                  aria-label={i18n._(msg`Power comparison`)}
                   value={advanced.powerOp}
                   onValueChange={(value) => setAdv("powerOp", value)}
                 >
@@ -1670,7 +1786,7 @@ export function CardSearch({
                 <span className="text-ui-label text-muted-foreground/60 uppercase">tou</span>
                 <AppSelect
                   className="min-h-6 text-ui-label touch:min-h-11 bg-background border rounded px-1"
-                  aria-label="Toughness comparison"
+                  aria-label={i18n._(msg`Toughness comparison`)}
                   value={advanced.toughnessOp}
                   onValueChange={(value) => setAdv("toughnessOp", value)}
                 >
@@ -1691,7 +1807,7 @@ export function CardSearch({
                 <span className="text-ui-label text-muted-foreground/60 uppercase">loy</span>
                 <AppSelect
                   className="min-h-6 text-ui-label touch:min-h-11 bg-background border rounded px-1"
-                  aria-label="Loyalty comparison"
+                  aria-label={i18n._(msg`Loyalty comparison`)}
                   value={advanced.loyaltyOp}
                   onValueChange={(value) => setAdv("loyaltyOp", value)}
                 >
@@ -1710,42 +1826,42 @@ export function CardSearch({
               </div>
             </FilterRow>
 
-            <FilterSeparator label={`Text Search`} />
+            <FilterSeparator label={i18n._(msg`Text Search`)} />
 
             <FilterRow>
-              <FilterLabel>Oracle</FilterLabel>
+              <FilterLabel>{i18n._(msg`Oracle`)}</FilterLabel>
               <Input
                 className="touch:min-h-11 min-h-7 text-ui-input flex-1"
-                placeholder={`Card text contains\u2026`}
+                placeholder={i18n._(msg`Card text contains…`)}
                 value={advanced.oracleText}
                 onChange={(e) => setAdv("oracleText", e.target.value)}
               />
             </FilterRow>
 
             <FilterRow>
-              <FilterLabel>Flavor</FilterLabel>
+              <FilterLabel>{i18n._(msg`Flavor`)}</FilterLabel>
               <Input
                 className="touch:min-h-11 min-h-7 text-ui-input flex-1"
-                placeholder={`Flavor text contains\u2026`}
+                placeholder={i18n._(msg`Flavor text contains…`)}
                 value={advanced.flavorText}
                 onChange={(e) => setAdv("flavorText", e.target.value)}
               />
             </FilterRow>
 
             <FilterRow>
-              <FilterLabel>Keyword</FilterLabel>
+              <FilterLabel>{i18n._(msg`Keyword`)}</FilterLabel>
               <Input
                 className="touch:min-h-11 min-h-7 text-ui-input flex-1"
-                placeholder={`e.g. flying, haste, deathtouch`}
+                placeholder={i18n._(msg`e.g. flying, haste, deathtouch`)}
                 value={advanced.keyword}
                 onChange={(e) => setAdv("keyword", e.target.value)}
               />
             </FilterRow>
 
-            <FilterSeparator label={`Format & Legality`} />
+            <FilterSeparator label={i18n._(msg`Format & Legality`)} />
 
             <FilterRow className="flex-wrap">
-              <FilterLabel>Format</FilterLabel>
+              <FilterLabel>{i18n._(msg`Format`)}</FilterLabel>
               {FORMAT_FILTERS.map((f) => (
                 <FilterBtn
                   key={f.id}
@@ -1757,19 +1873,19 @@ export function CardSearch({
               ))}
             </FilterRow>
 
-            <FilterSeparator label={`Printing & Availability`} />
+            <FilterSeparator label={i18n._(msg`Printing & Availability`)} />
 
             <FilterRow className="flex-wrap">
-              <FilterLabel>Set</FilterLabel>
+              <FilterLabel>{i18n._(msg`Set`)}</FilterLabel>
               <SetSelect value={advanced.set} onChange={(v) => setAdv("set", v)} className="w-48" />
-              <FilterLabel>Artist</FilterLabel>
+              <FilterLabel>{i18n._(msg`Artist`)}</FilterLabel>
               <Input
                 className="touch:min-h-11 min-h-7 text-ui-input flex-1"
-                placeholder={`Artist name\u2026`}
+                placeholder={i18n._(msg`Artist name…`)}
                 value={advanced.artist}
                 onChange={(e) => setAdv("artist", e.target.value)}
               />
-              <FilterLabel>Year</FilterLabel>
+              <FilterLabel>{i18n._(msg`Year`)}</FilterLabel>
               <Input
                 className="touch:min-h-11 min-h-7 text-ui-input w-20"
                 placeholder="2024"
@@ -1781,7 +1897,7 @@ export function CardSearch({
             <FilterRow className="flex-wrap gap-3">
               <div className="flex flex-wrap items-center gap-1">
                 <span className="text-ui-label text-muted-foreground/60 uppercase shrink-0">
-                  Frame
+                  {i18n._(msg`Frame`)}
                 </span>
                 {FRAME_FILTERS.map((f) => (
                   <FilterBtn
@@ -1789,13 +1905,13 @@ export function CardSearch({
                     active={advanced.frame === f.id}
                     onClick={() => toggleAdvString("frame", f.id)}
                   >
-                    {f.label}
+                    {filterLabel(f.label)}
                   </FilterBtn>
                 ))}
               </div>
               <div className="flex flex-wrap items-center gap-1">
                 <span className="text-ui-label text-muted-foreground/60 uppercase shrink-0">
-                  Border
+                  {i18n._(msg`Border`)}
                 </span>
                 {BORDER_FILTERS.map((f) => (
                   <FilterBtn
@@ -1803,14 +1919,14 @@ export function CardSearch({
                     active={advanced.border === f.id}
                     onClick={() => toggleAdvString("border", f.id)}
                   >
-                    {f.label}
+                    {filterLabel(f.label)}
                   </FilterBtn>
                 ))}
               </div>
               {!paperOnly && (
                 <div className="flex flex-wrap items-center gap-1">
                   <span className="text-ui-label text-muted-foreground/60 uppercase shrink-0">
-                    Game
+                    {i18n._(msg`Game`)}
                   </span>
                   {GAME_FILTERS.map((f) => (
                     <FilterBtn
@@ -1818,14 +1934,14 @@ export function CardSearch({
                       active={advanced.game === f.id}
                       onClick={() => toggleAdvString("game", f.id)}
                     >
-                      {f.label}
+                      {filterLabel(f.label)}
                     </FilterBtn>
                   ))}
                 </div>
               )}
               <div className="flex flex-wrap items-center gap-1">
                 <span className="text-ui-label text-muted-foreground/60 uppercase shrink-0">
-                  Lang
+                  {i18n._(msg`Lang`)}
                 </span>
                 <Input
                   className="touch:min-h-11 min-h-6 text-ui-input w-20"
@@ -1836,49 +1952,49 @@ export function CardSearch({
               </div>
             </FilterRow>
 
-            <FilterSeparator label={`Card Modifiers`} />
+            <FilterSeparator label={i18n._(msg`Card Modifiers`)} />
 
             <FilterRow className="flex-wrap">
-              <FilterLabel>Is</FilterLabel>
+              <FilterLabel>{i18n._(msg`Is`)}</FilterLabel>
               {IS_FILTERS.map((f) => (
                 <FilterBtn
                   key={f.id}
                   active={advanced.is.has(f.id)}
                   onClick={() => toggleAdvSet("is", f.id)}
                 >
-                  {f.label}
+                  {filterLabel(f.label)}
                 </FilterBtn>
               ))}
             </FilterRow>
 
-            <FilterSeparator label={`Sort & Order`} />
+            <FilterSeparator label={i18n._(msg`Sort & Order`)} />
 
             <FilterRow>
-              <FilterLabel>Sort by</FilterLabel>
+              <FilterLabel>{i18n._(msg`Sort by`)}</FilterLabel>
               <AppSelect
                 className="min-h-7 text-ui-label touch:min-h-11 bg-background border rounded px-2"
-                aria-label="Sort cards by"
+                aria-label={i18n._(msg`Sort cards by`)}
                 value={advanced.sort}
                 onValueChange={(value) => setAdv("sort", value)}
               >
                 <AppSelectOption value="">
-                  {replacement ? "Default (EDHREC)" : "Default (CMC)"}
+                  {replacement ? i18n._(msg`Default (EDHREC)`) : i18n._(msg`Default (CMC)`)}
                 </AppSelectOption>
                 {SORT_OPTIONS.map((s) => (
                   <AppSelectOption key={s.id} value={s.id}>
-                    {s.label}
+                    {filterLabel(s.label)}
                   </AppSelectOption>
                 ))}
               </AppSelect>
               <AppSelect
                 className="min-h-7 text-ui-label touch:min-h-11 bg-background border rounded px-2"
-                aria-label="Sort direction"
+                aria-label={i18n._(msg`Sort direction`)}
                 value={advanced.sortDir}
                 onValueChange={(value) => setAdv("sortDir", value)}
               >
-                <AppSelectOption value="auto">Auto</AppSelectOption>
-                <AppSelectOption value="asc">Ascending</AppSelectOption>
-                <AppSelectOption value="desc">Descending</AppSelectOption>
+                <AppSelectOption value="auto">{i18n._(msg`Auto`)}</AppSelectOption>
+                <AppSelectOption value="asc">{i18n._(msg`Ascending`)}</AppSelectOption>
+                <AppSelectOption value="desc">{i18n._(msg`Descending`)}</AppSelectOption>
               </AppSelect>
             </FilterRow>
           </div>
@@ -1891,10 +2007,10 @@ export function CardSearch({
           {data && (
             <p className="mb-3 text-ui-meta text-muted-foreground">
               {ownedMatchesOnly
-                ? `${rawCards.length} owned matches loaded`
+                ? i18n._(msg`${rawCards.length} owned matches loaded`)
                 : paperOnly
-                  ? `${rawCards.length} paper cards loaded`
-                  : `${rawCards.length} of ${data.pages[0].total_cards} cards`}
+                  ? i18n._(msg`${rawCards.length} paper cards loaded`)
+                  : i18n._(msg`${rawCards.length} of ${data.pages[0].total_cards} cards`)}
             </p>
           )}
           {((status === "pending" && effectiveQuery) || enteringSearch) && (
@@ -1904,16 +2020,18 @@ export function CardSearch({
           )}
           {status === "error" && (!standalone || effectiveQuery) && (
             <div className="text-center p-8 text-destructive">
-              Error fetching cards. Please try again.
+              {i18n._(msg`Error fetching cards. Please try again.`)}
             </div>
           )}
           {!standalone && !effectiveQuery && (
             <p className="text-center text-ui-body text-muted-foreground py-12">
               {replacement
-                ? "Enter a card name or Scryfall query to find a replacement."
+                ? i18n._(msg`Enter a card name or Scryfall query to find a replacement.`)
                 : printingSelection
-                  ? "Enter a card name or a set code and collector number, such as TDC #8."
-                  : "Enter a card name or select filters to search."}
+                  ? i18n._(
+                      msg`Enter a card name or a set code and collector number, such as TDC #8.`,
+                    )
+                  : i18n._(msg`Enter a card name or select filters to search.`)}
             </p>
           )}
           {status === "success" &&
@@ -1922,7 +2040,7 @@ export function CardSearch({
             (standalone ? (
               <div className="space-y-2 py-8 text-center">
                 <p role="status" className="text-ui-body text-muted-foreground">
-                  No cards match this search.
+                  {i18n._(msg`No cards match this search.`)}
                 </p>
                 {hasClearableFilters && (
                   <Button
@@ -1932,7 +2050,7 @@ export function CardSearch({
                       focusSearchInput();
                     }}
                   >
-                    Clear filters
+                    {i18n._(msg`Clear filters`)}
                   </Button>
                 )}
               </div>
@@ -1940,11 +2058,13 @@ export function CardSearch({
               <p className="py-12 text-center text-ui-body text-muted-foreground">
                 {replacement
                   ? ownedMatchesOnly
-                    ? "No owned replacements in the results loaded so far."
-                    : "No matching replacements found."
+                    ? i18n._(msg`No owned replacements in the results loaded so far.`)
+                    : i18n._(msg`No matching replacements found.`)
                   : paperOnly
-                    ? "No paper cards match this search."
-                    : "No cards match these filters. Try another color or reset your filters."}
+                    ? i18n._(msg`No paper cards match this search.`)
+                    : i18n._(
+                        msg`No cards match these filters. Try another color or reset your filters.`,
+                      )}
               </p>
             ))}
 
@@ -2043,7 +2163,7 @@ export function CardSearch({
                 variant="outline"
                 onClick={() => void fetchNextPage()}
               >
-                Load more matches
+                {i18n._(msg`Load more matches`)}
               </Button>
             )}
           </div>

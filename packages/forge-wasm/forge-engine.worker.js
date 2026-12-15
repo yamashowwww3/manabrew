@@ -415,6 +415,7 @@ async function startMultiplayerGame(requestId, args) {
     decisionJournal: args?.decisionJournal === true,
     journalRewind: args?.journalRewind === true,
     forgeAiPolicy: args?.forgeAiPolicy,
+    playDrawChooserSlot: (args && args.playDrawChooserSlot) || undefined,
     players: decks.map((deck, index) => ({
       name: playerNames[index] || `Player ${index + 1}`,
       ai: forgeAiSeats.has(index),

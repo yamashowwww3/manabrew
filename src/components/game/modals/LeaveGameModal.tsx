@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import { Modal } from "./Modal";
 import { Button } from "@/components/ui/button";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 export type LeaveGameMode = "engineOwner" | "seat" | "solo" | "spectator";
 
@@ -13,35 +15,31 @@ interface LeaveGameModalProps {
 
 const COPY: Record<LeaveGameMode, { heading: string; body: string; leave: string }> = {
   spectator: {
-    heading: "Stop watching?",
-    body: "The game continues. You can watch again from the lobby.",
-    leave: "Stop watching",
+    get heading() { return i18n._(msg`Stop watching?`); },
+    get body() { return i18n._(msg`The game continues. You can watch again from the lobby.`); },
+    get leave() { return i18n._(msg`Stop watching`); },
   },
   engineOwner: {
-    heading: "End the game for everyone?",
-    body:
-      "This app is hosting the game engine. Leaving shuts it down and ends the game for every " +
-      "player still in it, with no result for anyone.",
-    leave: "Leave and end game",
+    get heading() { return i18n._(msg`End the game for everyone?`); },
+    get body() { return i18n._(msg`This app is hosting the game engine. Leaving shuts it down and ends the game for every player still in it, with no result for anyone.`); },
+    get leave() { return i18n._(msg`Leave and end game`); },
   },
   seat: {
-    heading: "Leave the table?",
-    body: "You give up your seat and the game goes on without you. There is no way back in.",
-    leave: "Leave table",
+    get heading() { return i18n._(msg`Leave the table?`); },
+    get body() { return i18n._(msg`You give up your seat and the game goes on without you. There is no way back in.`); },
+    get leave() { return i18n._(msg`Leave table`); },
   },
   solo: {
-    heading: "Leave the game?",
-    body: "The game ends here. There is nothing to come back to.",
-    leave: "Leave game",
+    get heading() { return i18n._(msg`Leave the game?`); },
+    get body() { return i18n._(msg`The game ends here. There is nothing to come back to.`); },
+    get leave() { return i18n._(msg`Leave game`); },
   },
 };
 
 const CONCEDE_COPY = {
-  heading: "Concede the game?",
-  body:
-    "This app is hosting the game engine, so it has to stay until the game ends. Conceding " +
-    "ends it now: your opponent wins and everyone sees the result.",
-  leave: "Concede",
+  get heading() { return i18n._(msg`Concede the game?`); },
+  get body() { return i18n._(msg`This app is hosting the game engine, so it has to stay until the game ends. Conceding ends it now: your opponent wins and everyone sees the result.`); },
+  get leave() { return i18n._(msg`Concede`); },
 };
 
 export function LeaveGameModal({
@@ -77,10 +75,10 @@ export function LeaveGameModal({
       <Modal.Instructions>{copy.body}</Modal.Instructions>
       {(pending || error) && (
         <Modal.Body className="space-y-3">
-          {pending && <p role="status">{concedes ? "Conceding…" : "Leaving…"}</p>}
+          {pending && <p role="status">{concedes ? i18n._(msg`Conceding…`) : i18n._(msg`Leaving…`)}</p>}
           {error && (
             <p role="alert" className="text-destructive">
-              {concedes ? "Could not concede" : "Could not leave"}: {error}
+              {concedes ? i18n._(msg`Could not concede`) : i18n._(msg`Could not leave`)}: {error}
             </p>
           )}
         </Modal.Body>

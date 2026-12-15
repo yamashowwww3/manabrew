@@ -8,6 +8,8 @@ import { ROUTES } from "@/lib/constants";
 import { getFormat } from "@/lib/formats";
 import { useOwnedDecks } from "@/hooks/useOwnedDecks";
 import { useAccountDecks } from "@/hooks/useAccountDecks";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface DeckPlayActionsProps {
   savedDeckId: string;
 }
@@ -16,7 +18,7 @@ export function DeckPlayActions({ savedDeckId }: DeckPlayActionsProps) {
   const { resolved: accountDecksResolved } = useAccountDecks();
   if (!savedDeck && !accountDecksResolved) {
     return (
-      <div className="flex h-full items-center justify-center" aria-label={`Loading deck`}>
+      <div className="flex h-full items-center justify-center" aria-label={i18n._(msg`Loading deck`)}>
         <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
       </div>
     );
@@ -26,14 +28,14 @@ export function DeckPlayActions({ savedDeckId }: DeckPlayActionsProps) {
       <div className="relative h-full min-h-0 overflow-hidden">
         <div className="relative z-10 flex h-full items-center justify-center overflow-y-auto px-4 py-4">
           <div className="w-full max-w-md rounded-2xl border border-border/70 bg-card/90 p-6 text-center shadow-xl backdrop-blur-md">
-            <h2 className="font-serif text-3xl font-semibold">Deck not found</h2>
+            <h2 className="font-serif text-3xl font-semibold">{i18n._(msg`Deck not found`)}</h2>
             <p className="mt-2 text-ui-body text-muted-foreground">
-              This saved deck may have been renamed or removed.
+              {i18n._(msg`This saved deck may have been renamed or removed.`)}
             </p>
             <Button asChild variant="outline" className="mt-5">
               <Link to={ROUTES.PLAY}>
                 <ArrowLeft className="h-4 w-4" />
-                Back to Play
+                {i18n._(msg`Back to Play`)}
               </Link>
             </Button>
           </div>
@@ -63,7 +65,7 @@ export function DeckPlayActions({ savedDeckId }: DeckPlayActionsProps) {
             <div className="flex min-w-0 flex-col justify-center p-5 sm:p-8 lg:p-10">
               <div className="flex flex-wrap items-center gap-2">
                 <FormatBadge formatId={formatId} />
-                <span className="text-ui-meta text-muted-foreground">{cardCount} cards</span>
+                <span className="text-ui-meta text-muted-foreground">{i18n._(msg`${cardCount} cards`)}</span>
               </div>
               <h2 className="mt-3 break-words font-serif text-4xl font-bold leading-none tracking-tight sm:text-5xl">
                 {deck.name}
@@ -79,13 +81,13 @@ export function DeckPlayActions({ savedDeckId }: DeckPlayActionsProps) {
                     state={{ preSelectedDeckId: savedDeck.id }}
                   >
                     <Bot className="h-5 w-5" />
-                    Singleplayer
+                    {i18n._(msg`Singleplayer`)}
                   </Link>
                 </Button>
                 <Button size="lg" variant="secondary" asChild className="w-full justify-start">
                   <Link to={ROUTES.LOBBY} state={{ preferredSavedDeckId: savedDeck.id }}>
                     <Users className="h-5 w-5" />
-                    Multiplayer
+                    {i18n._(msg`Multiplayer`)}
                   </Link>
                 </Button>
                 <Button
@@ -102,7 +104,7 @@ export function DeckPlayActions({ savedDeckId }: DeckPlayActionsProps) {
                     state={{ deckEditorFromList: true }}
                   >
                     <Pencil className="h-5 w-5" />
-                    Edit Deck
+                    {i18n._(msg`Edit Deck`)}
                   </Link>
                 </Button>
               </div>

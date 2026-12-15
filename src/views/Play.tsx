@@ -206,6 +206,7 @@ export default function Play() {
       format,
       hostPlayerSlot,
       botPlayerSlots,
+      playDrawChooserSlot,
     } = mpState;
     const recoverFromFailedStart = async () => {
       if (
@@ -262,6 +263,7 @@ export default function Play() {
       format,
       hostPlayerSlot,
       botPlayerSlots,
+      playDrawChooserSlot,
     ).then((started) => {
       if (!started) void recoverFromFailedStart();
     });

@@ -110,7 +110,7 @@ msgstr "出来事中 · 可能なアクションは呪文側に表示されま�
 
 #: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1304
 msgid "Original printing · generated frame unavailable"
-msgstr ""
+msgstr "元の印刷 · 生成フレームは利用できません"
 
 #: src/pixi/cardPreview/previewMechanics.ts:108
 msgid "Printed alternative"
@@ -159,3 +159,3368 @@ msgstr "開放"
 #: src/components/game/RulesPreviewAccessibility.tsx:143
 msgid "Unsolved · inactive"
 msgstr "未解明 · 無効"
+
+msgid "Singleplayer"
+msgstr "シングルプレイヤー"
+
+msgid "Multiplayer"
+msgstr "マルチプレイヤー"
+
+msgid "Choose your decks and play against the AI at your own pace."
+msgstr "デッキを選んで、自分のペースでAIと対戦できます。"
+
+msgid "Join an open table or create a room for your group."
+msgstr "公開テーブルに参加するか、仲間用の部屋を作成できます。"
+
+msgid "Ready to play?"
+msgstr "対戦の準備はいいですか？"
+
+msgid "Start a match your way, or open a deck from your collection."
+msgstr "好きな形式で対戦を始めるか、コレクションからデッキを開いてください。"
+
+msgid "Play modes"
+msgstr "対戦モード"
+
+msgid "Explore community decks"
+msgstr "コミュニティデッキを探す"
+
+msgid "Browse complete decklists, discover popular builds, and save a version to your collection."
+msgstr "完成したデッキリストを見て、人気の構築を発見し、自分のコレクションに保存できます。"
+
+msgid "{openTables} tables open"
+msgstr "公開テーブル {openTables} 件"
+
+msgid "{openTables} table open"
+msgstr "公開テーブル {openTables} 件"
+
+msgid "{0} online"
+msgstr "オンライン {0} 人"
+
+msgid "{searching} finding a match"
+msgstr "対戦相手を探している人 {searching} 人"
+
+msgid "Guest profile"
+msgstr "ゲストプロフィール"
+
+msgid "Dismiss"
+msgstr "閉じる"
+
+msgid "Create a free account to claim your name and keep your decks on every device."
+msgstr "無料アカウントを作成すると、名前を確保して、すべての端末でデッキを保持できます。"
+
+msgid "Other players see this name at the table."
+msgstr "テーブルでは、他のプレイヤーにこの名前が表示されます。"
+
+msgid "Create account"
+msgstr "アカウントを作成"
+
+msgid "Change name"
+msgstr "名前を変更"
+
+msgid "You are playing as {0}."
+msgstr "{0} としてプレイ中です。"
+
+msgid "Card Search"
+msgstr "カード検索"
+
+msgid "Study a set for draft or prerelease. Explore cards, printings, and rulings."
+msgstr "ドラフトやプレリリースに向けてセットを調べられます。カード、印刷、裁定を確認できます。"
+
+msgid "Life Tracker"
+msgstr "ライフカウンター"
+
+msgid "Life, poison, and commander damage for paper nights."
+msgstr "紙の対戦用に、ライフ、毒、統率者ダメージを記録できます。"
+
+msgid "My Collection"
+msgstr "マイコレクション"
+
+msgid "Track the cards you own and import or export your collection."
+msgstr "所持カードを管理し、コレクションをインポート／エクスポートできます。"
+
+msgid "More ways to play and tools"
+msgstr "その他の対戦方法とツール"
+
+msgid "Utilities"
+msgstr "ユーティリティ"
+
+msgid "Preferences"
+msgstr "設定"
+
+msgid "About Manabrew"
+msgstr "Manabrewについて"
+
+msgid "Design System"
+msgstr "デザインシステム"
+
+msgid "Website"
+msgstr "ウェブサイト"
+
+msgid "My Decks"
+msgstr "マイデッキ"
+
+msgid "My decks"
+msgstr "マイデッキ"
+
+msgid "Build / Import"
+msgstr "作成／インポート"
+
+msgid "View All"
+msgstr "すべて表示"
+
+msgid "Retry"
+msgstr "再試行"
+
+msgid "Your first deck is waiting to be brewed."
+msgstr "最初のデッキを作りましょう。"
+
+msgid "Build from scratch, import a decklist, or start with a preset below."
+msgstr "ゼロから作成、デッキリストのインポート、下のプリセットから開始のいずれかができます。"
+
+msgid "Last played"
+msgstr "前回プレイ"
+
+msgid "Preset copy"
+msgstr "プリセットのコピー"
+
+msgid "Preset decks"
+msgstr "プリセットデッキ"
+
+msgid "Loading…"
+msgstr "読み込み中…"
+
+msgid "Official preset"
+msgstr "公式プリセット"
+
+msgid "No preset decks are available."
+msgstr "利用できるプリセットデッキがありません。"
+
+msgid "Loading preset decks…"
+msgstr "プリセットデッキを読み込み中…"
+
+msgid "Community decks"
+msgstr "コミュニティデッキ"
+
+msgid "No Community decks are available."
+msgstr "利用できるコミュニティデッキがありません。"
+
+msgid "Scroll {label} left"
+msgstr "{label}を左へスクロール"
+
+msgid "Scroll {label} right"
+msgstr "{label}を右へスクロール"
+
+msgid "Loading deck"
+msgstr "デッキを読み込み中"
+
+msgid "Deck not found"
+msgstr "デッキが見つかりません"
+
+msgid "This saved deck may have been renamed or removed."
+msgstr "この保存済みデッキは名前変更または削除された可能性があります。"
+
+msgid "Back to Play"
+msgstr "プレイに戻る"
+
+msgid "{cardCount} cards"
+msgstr "{cardCount} 枚"
+
+msgid "Edit Deck"
+msgstr "デッキを編集"
+
+msgid "Match in progress"
+msgstr "対戦中"
+
+msgid "You're still seated at {0}."
+msgstr "{0} にまだ着席しています。"
+
+msgid "You're still seated in an online match."
+msgstr "オンライン対戦にまだ着席しています。"
+
+msgid "Abandon match"
+msgstr "対戦を放棄"
+
+msgid "Rejoin"
+msgstr "再参加"
+
+msgid "Abandon match?"
+msgstr "対戦を放棄しますか？"
+
+msgid "The relay could not be reached. You can remove this match from this device, but your seat may remain until the relay times it out."
+msgstr "リレーに接続できませんでした。この端末から対戦を削除できますが、リレーがタイムアウトするまで席は残る場合があります。"
+
+msgid "You will leave your seat and will not be able to rejoin this match."
+msgstr "席を離れ、この対戦には再参加できなくなります。"
+
+msgid "Keep playing"
+msgstr "対戦を続ける"
+
+msgid "Abandoning…"
+msgstr "放棄中…"
+
+msgid "Remove from this device"
+msgstr "この端末から削除"
+
+msgid "Couldn't reach the previous match relay."
+msgstr "前の対戦のリレーに接続できませんでした。"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Changes menus and card printings when a translation is available."
+msgstr "翻訳がある場合、メニューとカードの印刷言語を変更します。"
+
+msgid "Application language"
+msgstr "アプリの言語"
+
+msgid "Use system language"
+msgstr "システムの言語を使用"
+
+msgid "Currently using {0}"
+msgstr "現在 {0} を使用中"
+
+msgid "Username"
+msgstr "ユーザー名"
+
+msgid "Username updated"
+msgstr "ユーザー名を更新しました"
+
+msgid "That name is already claimed. Pick another."
+msgstr "その名前は既に使用されています。別の名前を選んでください。"
+
+msgid "Could not update username"
+msgstr "ユーザー名を更新できませんでした"
+
+msgid "Saving…"
+msgstr "保存中…"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Playing as a guest."
+msgstr "ゲストとしてプレイ中です。"
+
+msgid "Sync your decks on every device"
+msgstr "すべての端末でデッキを同期"
+
+msgid "An account keeps your decks and Community publications yours wherever you play. Playing never requires one."
+msgstr "アカウントがあれば、どこでプレイしてもデッキとコミュニティ投稿を保持できます。プレイにアカウントは必須ではありません。"
+
+msgid "Sign in"
+msgstr "サインイン"
+
+msgid "Change handle"
+msgstr "ハンドルを変更"
+
+msgid "Member since {memberSince}"
+msgstr "{memberSince} から利用中"
+
+msgid "This handle was generated for you — pick your own."
+msgstr "このハンドルは自動生成されました。自分のハンドルを選んでください。"
+
+msgid "Default Playmat"
+msgstr "デフォルトのプレイマット"
+
+msgid "Used in games when the deck you're playing has no custom playmat of its own."
+msgstr "使用中のデッキに専用プレイマットがない対戦で使われます。"
+
+msgid "Remove playmat"
+msgstr "プレイマットを削除"
+
+msgid "Battlefield Zone Column Order"
+msgstr "戦場の領域カラムの順序"
+
+msgid "Controls placement of Library / Graveyard / Exile in the in-field zone column."
+msgstr "戦場内の領域カラムにおけるライブラリー／墓地／追放の配置を制御します。"
+
+msgid "Card Size"
+msgstr "カードサイズ"
+
+msgid "Scales cards on every battlefield and your hand fan. 100% is the largest board with three rows; 150% fills each battlefield with two rows of bigger cards."
+msgstr "すべての戦場と手札のカードを拡大・縮小します。100%は3行表示で最大、150%は大きなカード2行で戦場を埋めます。"
+
+msgid "Hand Ordering"
+msgstr "手札の並び順"
+
+msgid "Drag cards sideways for a custom order, or keep every hand sorted automatically by color or mana value."
+msgstr "カードを横にドラッグして自由に並べるか、色やマナ総量で自動整列できます。"
+
+msgid "Battlefield Layout"
+msgstr "戦場のレイアウト"
+
+msgid "\"Free placement\" lets you drag cards anywhere. \"Auto-arrange\" keeps the battlefield tidy in rows (creatures, then others, then lands) and ignores manual placement."
+msgstr "「自由配置」ではカードをどこへでもドラッグできます。「自動整列」では手動配置を無視し、クリーチャー、その他、土地の順に行へ整列します。"
+
+msgid "Zone Piles"
+msgstr "領域の山札"
+
+msgid "\"Locked\" keeps the deck, graveyard, exile, and command piles fixed on the battlefield so a drag can't move them. Tapping to open still works."
+msgstr "「固定」ではデッキ、墓地、追放、統率領域の山札が戦場に固定され、ドラッグで動かせません。タップして開く操作は可能です。"
+
+msgid "Usage Analytics"
+msgstr "利用状況の分析"
+
+msgid "Sends which screens you open and how many clicks it takes to reach your first game, under a pseudonymous ID. No deck contents, text or click positions. Browsers with Global Privacy Control never send it."
+msgstr "仮名IDで、開いた画面と最初の対戦までのクリック数を送信します。デッキ内容、テキスト、クリック位置は含みません。Global Privacy Control有効のブラウザでは送信されません。"
+
+msgid "Battlefield Card Style"
+msgstr "戦場カードのスタイル"
+
+msgid "Manabrew shows a composed card with current game information. Realistic shows the printed scan. Art-forward uses artwork with compact labels. This setting only affects battlefield cards."
+msgstr "Manabrew表示は現在のゲーム情報を合成したカード、リアル表示は印刷スキャン、アート重視表示は簡潔なラベル付きアートワークです。この設定は戦場のカードにのみ影響します。"
+
+msgid "In-game Animations"
+msgstr "対戦中のアニメーション"
+
+msgid "Decorative board effects — creature entrance stomp + dust, stat and damage pops, glow pulses. Turn these off to save performance on weaker hardware; the board still works (cards move, state indicators and damage numbers stay)."
+msgstr "クリーチャー登場、ステータスやダメージのポップ、発光などの演出です。低性能な端末ではオフにすると軽くなります。盤面の動作や状態・ダメージ表示は残ります。"
+
+msgid "Preload Card Images"
+msgstr "カード画像を事前読み込み"
+
+msgid "Loads every card image of every deck before the game starts, so cards never appear blank mid-game. On a slow connection, it might be worth turning this off."
+msgstr "対戦開始前にすべてのデッキのカード画像を読み込み、対戦中に空白にならないようにします。低速回線ではオフがよい場合があります。"
+
+msgid "Ironsmith engine (experimental)"
+msgstr "Ironsmithエンジン（実験的）"
+
+msgid "Adds the experimental Ironsmith trusted engine as a Create Room option. Card support is partial and games may be rough — off by default. Leave this off unless you're testing Ironsmith."
+msgstr "実験的なIronsmithエンジンを部屋作成の選択肢に追加します。カード対応は部分的で、対戦が不安定な場合があります。既定はオフです。テスト目的以外ではオフのままにしてください。"
+
+msgid "AI opponent"
+msgstr "AI対戦相手"
+
+msgid "Choose who pilots computer opponents in Forge games. ManaBot is fast. Forge bot makes stronger decisions, but can take 10+ seconds per bot on large Commander boards."
+msgstr "Forge対戦でコンピューターを操作するAIを選びます。ManaBotは高速です。Forge botはより強い判断をしますが、大きな統率者戦の盤面では1体あたり10秒以上かかる場合があります。"
+
+msgid "Opponent layout"
+msgstr "対戦相手のレイアウト"
+
+msgid "Focus on one opponent, or keep every opponent field equally visible."
+msgstr "1人の対戦相手に集中するか、すべての対戦相手の戦場を均等に表示します。"
+
+msgid "Peer to Peer"
+msgstr "ピアツーピア接続"
+
+msgid "Skip manabrew servers and connect directly to the other players at the table. This shares your IP address with the people you play with, and only activates if every player in the game has it enabled."
+msgstr "Manabrewサーバーを介さず、テーブルの他のプレイヤーと直接接続します。IPアドレスが対戦相手と共有され、全プレイヤーが有効にした場合のみ動作します。"
+
+msgid "Hand Card Style"
+msgstr "手札カードのスタイル"
+
+msgid "Manabrew cards show current game information. Realistic shows the printed scan. Each card can still be switched."
+msgstr "Manabrew表示は現在のゲーム情報、リアル表示は印刷スキャンを表示します。カードごとに切り替えも可能です。"
+
+msgid "Default Stack Card View"
+msgstr "スタックカードの既定表示"
+
+msgid "Choose the initial Manabrew or Realistic view for stack cards. Switching views does not flip the card's front/back face."
+msgstr "スタック上のカードの初期表示をManabrew表示かリアル表示か選びます。表示切替でカードの表裏は反転しません。"
+
+msgid "Card Preview Style"
+msgstr "カードプレビューのスタイル"
+
+msgid "Manabrew shows current rules and game information. Realistic shows the printed scan. Front/back face selection stays independent."
+msgstr "Manabrew表示は現在のルールとゲーム情報、リアル表示は印刷スキャンを表示します。表裏の選択は独立しています。"
+
+msgid "Flash duration"
+msgstr "フラッシュ表示時間"
+
+msgid "Card-play flash duration."
+msgstr "カードプレイ時のフラッシュ表示時間です。"
+
+msgid "Click to edit color value"
+msgstr "クリックして色の値を編集"
+
+msgid "Account"
+msgstr "アカウント"
+
+msgid "My assets"
+msgstr "マイアセット"
+
+msgid "Theme"
+msgstr "テーマ"
+
+msgid "Prompts"
+msgstr "プロンプト"
+
+msgid "Shortcuts"
+msgstr "ショートカット"
+
+msgid "Server"
+msgstr "サーバー"
+
+msgid "Cache"
+msgstr "キャッシュ"
+
+msgid "Relay listings"
+msgstr "リレー一覧"
+
+msgid "Sounds"
+msgstr "サウンド"
+
+msgid "Mute or set the volume for all app sounds."
+msgstr "アプリのすべてのサウンドをミュートするか、音量を設定します。"
+
+msgid "Settings section"
+msgstr "設定セクション"
+
+msgid "Card Image Cache"
+msgstr "カード画像キャッシュ"
+
+msgid "Clearing…"
+msgstr "削除中…"
+
+msgid "Clear image cache & reload"
+msgstr "画像キャッシュを削除して再読み込み"
+
+msgid "Host"
+msgstr "ホスト"
+
+msgid "Port"
+msgstr "ポート"
+
+msgid "Password"
+msgstr "パスワード"
+
+msgid "Save & Reconnect"
+msgstr "保存して再接続"
+
+msgid "Saved servers"
+msgstr "保存済みサーバー"
+
+msgid "Built-in"
+msgstr "組み込み"
+
+msgid "Your servers"
+msgstr "あなたのサーバー"
+
+msgid "Remove {0}"
+msgstr "{0} を削除"
+
+msgid "Save current server…"
+msgstr "現在のサーバーを保存…"
+
+msgid "Connected as {0}"
+msgstr "{0} として接続中"
+
+msgid "Connecting..."
+msgstr "接続中..."
+
+msgid "Name this server"
+msgstr "サーバー名"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Saves the current host, port, and password so you can switch back later."
+msgstr "現在のホスト、ポート、パスワードを保存し、後で切り替えられるようにします。"
+
+msgid "Server connection settings. Saving will disconnect and reconnect with the new credentials."
+msgstr "サーバー接続設定です。保存すると切断し、新しい認証情報で再接続します。"
+
+msgid "App Theme"
+msgstr "アプリのテーマ"
+
+msgid "App Theme Colors"
+msgstr "アプリのテーマカラー"
+
+msgid "Game Theme Colors"
+msgstr "ゲームのテーマカラー"
+
+msgid "Library"
+msgstr "ライブラリー"
+
+msgid "Graveyard"
+msgstr "墓地"
+
+msgid "Exile"
+msgstr "追放"
+
+msgid "Customize playmat"
+msgstr "プレイマットをカスタマイズ"
+
+msgid "Set playmat"
+msgstr "プレイマットを設定"
+
+msgid "Light"
+msgstr "ライト"
+
+msgid "Dark"
+msgstr "ダーク"
+
+msgid "System"
+msgstr "システム"
+
+msgid "Controls app theme preference."
+msgstr "アプリのテーマ設定を制御します。"
+
+msgid "Filter colors... (e.g. primary, counter, arrow)"
+msgstr "色を絞り込み...（例: primary、counter、arrow）"
+
+msgid "Reset Colors"
+msgstr "色をリセット"
+
+msgid " cards"
+msgstr "枚"
+
+msgid "(Not available in \"{0}\")"
+msgstr "（「{0}」では利用不可）"
+
+msgid ", assigned to {0}"
+msgstr "、割り当て先：{0}"
+
+msgid ", not legal"
+msgstr "、不適法"
+
+msgid ", selected"
+msgstr "、選択中"
+
+msgid "100-card singleton, 25 life, Lesson sideboard"
+msgstr "100枚シングルトン、ライフ25、講義サイドボード"
+
+msgid "100-card singleton, 30 life, commons"
+msgstr "100枚シングルトン、ライフ30、コモン"
+
+msgid "100-card singleton, 40 life"
+msgstr "100枚シングルトン、ライフ40"
+
+msgid "1v1 Commander, 20 life"
+msgstr "1対1統率者、ライフ20"
+
+msgid "60-card constructed, rotating sets"
+msgstr "60枚構築、ローテーション対象セット"
+
+msgid "60-card singleton, 25 life"
+msgstr "60枚シングルトン、ライフ25"
+
+msgid "60-card singleton, planeswalker cmdr"
+msgstr "60枚シングルトン、プレインズウォーカー統率者"
+
+msgid "60-card, 8th Edition forward"
+msgstr "60枚、第8版以降"
+
+msgid "60-card, Fourth Edition through Scourge"
+msgstr "60枚、第4版から『スカージ』まで"
+
+msgid "60-card, Return to Ravnica forward"
+msgstr "60枚、『ラヴニカへの回帰』以降"
+
+msgid "60-card, all sets, banned list"
+msgstr "60枚、全セット、禁止リストあり"
+
+msgid "60-card, all sets, restricted list"
+msgstr "60枚、全セット、制限リストあり"
+
+msgid "60-card, commons only"
+msgstr "60枚、コモンのみ"
+
+msgid "A Manabrew node hosts this table, under its own name. Anyone in the lobby can take a seat."
+msgstr "Manabrewノードがこのテーブルをホストします。ロビーの誰でも席に着けます。"
+
+msgid "Add a player"
+msgstr "プレイヤーを追加"
+
+msgid "Add bot"
+msgstr "Botを追加"
+
+msgid "Allow spectators"
+msgstr "観戦を許可"
+
+msgid "Anyone in the lobby can take a seat."
+msgstr "ロビーの誰でも席に着けます。"
+
+msgid "Assigned deck"
+msgstr "割り当て済みデッキ"
+
+msgid "At a table"
+msgstr "テーブル着席中"
+
+msgid "Available"
+msgstr "参加可能"
+
+msgid "Bracket {0}"
+msgstr "ブラケット {0}"
+
+msgid "Cancel search"
+msgstr "検索をキャンセル"
+
+msgid "Change format"
+msgstr "フォーマットを変更"
+
+msgid "Chat"
+msgstr "チャット"
+
+msgid "Checking brackets"
+msgstr "ブラケットを確認中"
+
+msgid "Checking browser engine support…"
+msgstr "ブラウザのエンジン対応を確認しています…"
+
+msgid "Choose Bot Deck"
+msgstr "Botのデッキを選択"
+
+msgid "Choose Deck"
+msgstr "デッキを選択"
+
+msgid "Choose a deck for your seat"
+msgstr "自分の席のデッキを選択"
+
+msgid "Choose a deck for {name}"
+msgstr "{name}のデッキを選択"
+
+msgid "Choose a deck to fill the commander slots."
+msgstr "統率者スロットを埋めるデッキを選んでください。"
+
+msgid "Choose a format"
+msgstr "フォーマットを選択"
+
+msgid "Choose deck"
+msgstr "デッキを選択"
+
+msgid "Choose your deck"
+msgstr "デッキを選んでください"
+
+msgid "Choose your deck for the next game. Other players keep their own selections."
+msgstr "次のゲームのデッキを選んでください。他のプレイヤーの選択はそのままです。"
+
+msgid "Colorless"
+msgstr "無色"
+
+msgid "Community"
+msgstr "コミュニティ"
+
+msgid "Community decks are downloaded when selected."
+msgstr "コミュニティデッキは選択時にダウンロードされます。"
+
+msgid "Community · {0} cards"
+msgstr "コミュニティ · {0}枚"
+
+msgid "Connect to multiplayer to open a table."
+msgstr "テーブルを開くにはマルチプレイに接続してください。"
+
+msgid "Connected"
+msgstr "接続済み"
+
+msgid "Connecting…"
+msgstr "接続中…"
+
+msgid "Copies"
+msgstr "同名カード"
+
+msgid "Copy password"
+msgstr "パスワードをコピー"
+
+msgid "Could not cancel the search."
+msgstr "検索をキャンセルできませんでした。"
+
+msgid "Could not find queued players for your table. You can still invite friends."
+msgstr "テーブルの待機プレイヤーが見つかりませんでした。友達を招待することもできます。"
+
+msgid "Could not update spectators."
+msgstr "観戦設定を更新できませんでした。"
+
+msgid "Couldn't copy the password"
+msgstr "パスワードをコピーできませんでした"
+
+msgid "Couldn't create the table."
+msgstr "テーブルを作成できませんでした。"
+
+msgid "Couldn't join the table."
+msgstr "テーブルに参加できませんでした。"
+
+msgid "Couldn't join — try again"
+msgstr "参加できませんでした。もう一度お試しください"
+
+msgid "Create a table"
+msgstr "テーブルを作成"
+
+msgid "Create a table for your group."
+msgstr "グループ用のテーブルを作成しましょう。"
+
+msgid "Create table"
+msgstr "テーブルを作成"
+
+msgid "Creating…"
+msgstr "作成中…"
+
+msgid "Deck"
+msgstr "デッキ"
+
+msgid "Deck not shared"
+msgstr "デッキ未共有"
+
+msgid "Deck sections"
+msgstr "デッキセクション"
+
+msgid "Disconnected"
+msgstr "切断"
+
+msgid "Empty deck"
+msgstr "空のデッキ"
+
+msgid "Empty seats"
+msgstr "空席"
+
+msgid "Engine"
+msgstr "エンジン"
+
+msgid "Enter password"
+msgstr "パスワードを入力"
+
+msgid "Enter the password to join {0}."
+msgstr "{0}に参加するパスワードを入力してください。"
+
+msgid "Everyone at the table needs to be ready."
+msgstr "テーブルの全員が準備完了する必要があります。"
+
+msgid "Failed to change player count."
+msgstr "プレイヤー数を変更できませんでした。"
+
+msgid "Failed to open sealed pool: {0}"
+msgstr "シールドプールを開けませんでした：{0}"
+
+msgid "Failed to spawn bot."
+msgstr "Botを追加できませんでした。"
+
+msgid "Failed to start draft: {0}"
+msgstr "ドラフトを開始できませんでした：{0}"
+
+msgid "Failed to start game: {0}"
+msgstr "ゲームを開始できませんでした：{0}"
+
+msgid "Failed to start sealed: {0}"
+msgstr "シールドを開始できませんでした：{0}"
+
+msgid "Fill with bots"
+msgstr "Botで埋める"
+
+msgid "Filter decks"
+msgstr "デッキを絞り込み"
+
+msgid "Filter decks..."
+msgstr "デッキを絞り込み..."
+
+msgid "Find a game"
+msgstr "対戦を探す"
+
+msgid "Finding a match"
+msgstr "対戦相手を探し中"
+
+msgid "Finding a match · {brackets}"
+msgstr "対戦相手を探し中 · {brackets}"
+
+msgid "Finding you a table…"
+msgstr "テーブルを探しています…"
+
+msgid "Format"
+msgstr "フォーマット"
+
+msgid "Full"
+msgstr "満席"
+
+msgid "Full card support. Other players join from the lobby."
+msgstr "全カード対応。他のプレイヤーはロビーから参加します。"
+
+msgid "Game in progress"
+msgstr "ゲーム進行中"
+
+msgid "Hosted by {0}"
+msgstr "ホスト：{0}"
+
+msgid "Hosting"
+msgstr "ホスティング"
+
+msgid "Hosting on your network"
+msgstr "あなたのネットワークでホスト中"
+
+msgid "How long the game waits for a disconnected player before it is aborted."
+msgstr "切断したプレイヤーを待つ時間。これを過ぎるとゲームは中止されます。"
+
+msgid "Humans only"
+msgstr "人間のみ"
+
+msgid "Ignore"
+msgstr "無視"
+
+msgid "In game"
+msgstr "対戦中"
+
+msgid "Incompatible"
+msgstr "互換性なし"
+
+msgid "Invite"
+msgstr "招待"
+
+msgid "Invite player"
+msgstr "プレイヤーを招待"
+
+msgid "Invite players"
+msgstr "プレイヤーを招待"
+
+msgid "Invite to your table"
+msgstr "自分のテーブルに招待"
+
+msgid "Invited"
+msgstr "招待済み"
+
+msgid "Ironsmith WASM hosted by the table creator. Partial card support."
+msgstr "テーブル作成者のブラウザで動くIronsmith WASM。カード対応は一部のみです。"
+
+msgid "Ironsmith has partial card support, so some decks may not run. The host browser runs the game and sends each player only the information they can see."
+msgstr "Ironsmithはカード対応が一部のため、動かないデッキがあります。ホストのブラウザがゲームを実行し、各プレイヤーには見える情報だけを送ります。"
+
+msgid "Join"
+msgstr "参加"
+
+msgid "Join an open table or watch a game in progress."
+msgstr "公開テーブルに参加するか、進行中のゲームを観戦できます。"
+
+msgid "Join table"
+msgstr "テーブルに参加"
+
+msgid "Join {0}"
+msgstr "{0}に参加"
+
+msgid "Joining…"
+msgstr "参加中…"
+
+msgid "Leave table"
+msgstr "テーブルを離れる"
+
+msgid "Life"
+msgstr "ライフ"
+
+msgid "Loading Community decks…"
+msgstr "コミュニティデッキを読み込み中…"
+
+msgid "Loading {0}…"
+msgstr "{0}を読み込み中…"
+
+msgid "Max {0}"
+msgstr "最大{0}枚"
+
+msgid "New Game"
+msgstr "新しいゲーム"
+
+msgid "No Community decks match your search."
+msgstr "検索に一致するコミュニティデッキがありません。"
+
+msgid "No deck selected"
+msgstr "デッキ未選択"
+
+msgid "No player tables are active."
+msgstr "プレイヤーのテーブルはまだありません。"
+
+msgid "No players match “{0}”"
+msgstr "「{0}」に一致するプレイヤーがいません"
+
+msgid "No players online"
+msgstr "オンラインのプレイヤーがいません"
+
+msgid "No preset decks match your search."
+msgstr "検索に一致するプリセットデッキがありません。"
+
+msgid "No saved decks match your search."
+msgstr "検索に一致する保存デッキがありません。"
+
+msgid "No saved decks. Build one in the Deck Editor."
+msgstr "保存デッキがありません。デッキエディタで作りましょう。"
+
+msgid "No tables match your search."
+msgstr "検索に一致するテーブルがありません。"
+
+msgid "Nobody is free right now"
+msgstr "今は空いているプレイヤーがいません"
+
+msgid "Not watchable"
+msgstr "観戦不可"
+
+msgid "Official table"
+msgstr "公式テーブル"
+
+msgid "On your network · nearby host"
+msgstr "あなたのネットワーク上 · 近くのホスト"
+
+msgid "On your network · {0}"
+msgstr "あなたのネットワーク上 · {0}"
+
+msgid "Open seat"
+msgstr "空席"
+
+msgid "Open table"
+msgstr "公開テーブル"
+
+msgid "Opening the game table..."
+msgstr "ゲームテーブルを開いています..."
+
+msgid "Opponents"
+msgstr "対戦相手"
+
+msgid "Packs"
+msgstr "パック数"
+
+msgid "Packs per player"
+msgstr "1人あたりのパック数"
+
+msgid "Password (optional)"
+msgstr "パスワード（任意）"
+
+msgid "Password copied to clipboard"
+msgstr "パスワードをコピーしました"
+
+msgid "Password protected"
+msgstr "パスワード保護"
+
+msgid "Password-Protected Table"
+msgstr "パスワード保護テーブル"
+
+msgid "Password-protected table"
+msgstr "パスワード保護テーブル"
+
+msgid "People with the password can join."
+msgstr "パスワードを知っている人が参加できます。"
+
+msgid "Pick a deck and battle a random AI opponent"
+msgstr "デッキを選んでランダムなAIと対戦"
+
+msgid "Pick clock"
+msgstr "ピック制限時間"
+
+msgid "Picks per pass"
+msgstr "1周のピック数"
+
+msgid "Play"
+msgstr "プレイ"
+
+msgid "Play with an existing deck. To open packs, create a Limited table."
+msgstr "既存のデッキで対戦。パックを開けるにはリミテッドテーブルを作成してください。"
+
+msgid "Play with saved draft decks. Draft new decks in offline play."
+msgstr "保存済みドラフトデッキで対戦。新しいドラフトはオフラインで。"
+
+msgid "Play with saved sealed decks. Open new pools in offline play."
+msgstr "保存済みシールドデッキで対戦。新しいプールはオフラインで開封。"
+
+msgid "Player's Table"
+msgstr "プレイヤーのテーブル"
+
+msgid "Players"
+msgstr "プレイヤー"
+
+msgid "Players & chat"
+msgstr "プレイヤーとチャット"
+
+msgid "Players and chat"
+msgstr "プレイヤーとチャット"
+
+msgid "Players in the lobby who aren't at a table."
+msgstr "ロビーにいて、まだテーブルに着いていないプレイヤーです。"
+
+msgid "Playing"
+msgstr "プレイ中"
+
+msgid "Playing solo"
+msgstr "ソロプレイ中"
+
+msgid "Playing · {modeLabel}"
+msgstr "対戦中 · {modeLabel}"
+
+msgid "Pre-built themed decks — always legal, great for testing mechanics."
+msgstr "構築済みのテーマデッキ。常に適法で、メカニズムのテストに最適です。"
+
+msgid "Preset deck"
+msgstr "プリセットデッキ"
+
+msgid "Presets"
+msgstr "プリセット"
+
+msgid "Privacy"
+msgstr "公開設定"
+
+msgid "Pull up a chair."
+msgstr "席にどうぞ。"
+
+msgid "Random AI"
+msgstr "ランダムAI"
+
+msgid "Ready"
+msgstr "準備完了"
+
+msgid "Ready up"
+msgstr "準備完了"
+
+msgid "Ready when you are"
+msgstr "準備できたらどうぞ"
+
+msgid "Ready with this deck"
+msgstr "このデッキで準備完了"
+
+msgid "Reconnect timeout"
+msgstr "再接続タイムアウト"
+
+msgid "Refresh tables"
+msgstr "テーブルを更新"
+
+msgid "Remove bot"
+msgstr "Botを外す"
+
+msgid "Remove {name}"
+msgstr "{name}を外す"
+
+msgid "Rules"
+msgstr "ルール"
+
+msgid "Search players…"
+msgstr "プレイヤーを検索…"
+
+msgid "Search tables"
+msgstr "テーブルを検索"
+
+msgid "Search tables…"
+msgstr "テーブルを検索…"
+
+msgid "Seat {0} actions"
+msgstr "席{0}の操作"
+
+msgid "Seat {0}: open"
+msgstr "席{0}：空席"
+
+msgid "Seat {0}: {accessibleLabel}"
+msgstr "席{0}：{accessibleLabel}"
+
+msgid "Seated"
+msgstr "着席中"
+
+msgid "Seats"
+msgstr "席数"
+
+msgid "Select Deck"
+msgstr "デッキを選択"
+
+msgid "Select a bot to choose its deck. Hover or tap + for seat actions."
+msgstr "Botを選んでデッキを選択できます。席の操作はホバーまたは＋をタップ。"
+
+msgid "Select a format above to continue."
+msgstr "続けるには上でフォーマットを選んでください。"
+
+msgid "Select the deck the AI will play in this lobby."
+msgstr "このロビーでAIが使うデッキを選んでください。"
+
+msgid "Select the deck you will play in this lobby."
+msgstr "このロビーで使うデッキを選んでください。"
+
+msgid "Selected:"
+msgstr "選択中："
+
+msgid "Selecting…"
+msgstr "選択中…"
+
+msgid "Setting the table…"
+msgstr "テーブルを準備しています…"
+
+msgid "Show players and chat"
+msgstr "プレイヤーとチャットを表示"
+
+msgid "Singleton"
+msgstr "シングルトン"
+
+msgid "Start draft"
+msgstr "ドラフト開始"
+
+msgid "Start game"
+msgstr "ゲーム開始"
+
+msgid "Start sealed"
+msgstr "シールド開始"
+
+msgid "Starting automatically once the table is full and everyone is ready."
+msgstr "テーブルが満席になり全員準備完了すると自動で開始します。"
+
+msgid "Starting your game"
+msgstr "ゲームを開始しています"
+
+msgid "Starting..."
+msgstr "開始中..."
+
+msgid "Table name"
+msgstr "テーブル名"
+
+msgid "Table seats: {0} of {maxPlayers} occupied"
+msgstr "テーブルの席：{maxPlayers}席中{0}席が埋まっています"
+
+msgid "Tables from other players"
+msgstr "他のプレイヤーのテーブル"
+
+msgid "Take seat {0}"
+msgstr "席{0}に着く"
+
+msgid "Take this seat"
+msgstr "この席に着く"
+
+msgid "The game"
+msgstr "ゲーム"
+
+msgid "This deck is not legal in the room format."
+msgstr "このデッキはルームのフォーマットでは適法ではありません。"
+
+msgid "This room has no draft config — recreate it as a Draft room."
+msgstr "このルームにはドラフト設定がありません。ドラフトルームとして作り直してください。"
+
+msgid "This room has no sealed config — recreate it as a Sealed room."
+msgstr "このルームにはシールド設定がありません。シールドルームとして作り直してください。"
+
+msgid "Unready"
+msgstr "準備を取り消す"
+
+msgid "Untimed"
+msgstr "制限なし"
+
+msgid "Update the relay before starting a recoverable Limited session."
+msgstr "復旧可能なリミテッドセッションを開始する前にリレーを更新してください。"
+
+msgid "Update the relay before starting a timed draft."
+msgstr "制限時間付きドラフトを開始する前にリレーを更新してください。"
+
+msgid "Use deck’s commanders"
+msgstr "このデッキの統率者を使う"
+
+msgid "Waiting"
+msgstr "待機中"
+
+msgid "Waiting for players"
+msgstr "プレイヤーを待っています"
+
+msgid "Waiting for the host to start."
+msgstr "ホストの開始を待っています。"
+
+msgid "Waiting for {requiredPlayers} more"
+msgstr "あと{requiredPlayers}人を待っています"
+
+msgid "Watch"
+msgstr "観戦"
+
+msgid "Wrong password"
+msgstr "パスワードが違います"
+
+msgid "You"
+msgstr "あなた"
+
+msgid "You're ready"
+msgstr "準備完了です"
+
+msgid "Your deck"
+msgstr "あなたのデッキ"
+
+msgid "Your table is open for others to join."
+msgstr "あなたのテーブルは他の人が参加できます。"
+
+msgid "by {author}"
+msgstr "作者：{author}"
+
+msgid "experimental"
+msgstr "実験的"
+
+msgid "in this browser"
+msgstr "このブラウザ内"
+
+msgid "on a node"
+msgstr "ノード上"
+
+msgid "on this device"
+msgstr "このデバイス上"
+
+msgid "trusted"
+msgstr "信頼済み"
+
+msgid "{0} cards"
+msgstr "{0}枚"
+
+msgid "{0} table"
+msgstr "{0}テーブル"
+
+msgid "{0} tables"
+msgstr "{0}テーブル"
+
+msgid "{0} watching"
+msgstr "{0}人が観戦中"
+
+msgid "{0}/{1} seated"
+msgstr "{0}/{1} 着席"
+
+msgid "{count} players"
+msgstr "{count}人"
+
+msgid "{creatures} creature"
+msgstr "クリーチャー{creatures}枚"
+
+msgid "{creatures} creatures"
+msgstr "クリーチャー{creatures}枚"
+
+msgid "{engine} · {maxPlayers} seats"
+msgstr "{engine} · {maxPlayers}席"
+
+msgid "{lands} land"
+msgstr "土地{lands}枚"
+
+msgid "{lands} lands"
+msgstr "土地{lands}枚"
+
+msgid "{name} (bot)"
+msgstr "{name}（Bot）"
+
+msgid "{name} (table host)"
+msgstr "{name}（テーブルホスト）"
+
+msgid "{name} invited you to a draft"
+msgstr "{name}がドラフトに招待しています"
+
+msgid "{name} invited you to a game"
+msgstr "{name}が対戦に招待しています"
+
+msgid "{name} invited you to a sealed game"
+msgstr "{name}がシールドに招待しています"
+
+msgid "{name} invited you to a {0} game"
+msgstr "{name}が{0}の対戦に招待しています"
+
+msgid "{name} invited you to a {pool} draft"
+msgstr "{name}が{pool}ドラフトに招待しています"
+
+msgid "{name} invited you to a {pool} sealed game"
+msgstr "{name}が{pool}シールドに招待しています"
+
+msgid "{readyCount}/{0} ready"
+msgstr "{readyCount}/{0} 準備完了"
+
+msgid "{spells} spell"
+msgstr "呪文{spells}枚"
+
+msgid "{spells} spells"
+msgstr "呪文{spells}枚"
+
+msgid "{username}'s Table"
+msgstr "{username}のテーブル"
+
+msgid "Commander"
+msgstr "統率者"
+
+msgid "No commander candidates in this deck. Enter a commander name."
+msgstr "このデッキに統率者候補がありません。統率者名を入力してください。"
+
+msgid "— Choose —"
+msgstr "— 選択 —"
+
+msgid "Card name"
+msgstr "カード名"
+
+msgid "Finding players for your table"
+msgstr "テーブルに合うプレイヤーを探しています"
+
+msgid "Inviting queued players at bracket {0}. You can invite friends too."
+msgstr "ブラケット{0}の待機プレイヤーを招待中です。友達を招待することもできます。"
+
+msgid "Game state restored."
+msgstr "ゲーム状態を復元しました。"
+
+msgid "Connection could not be restored."
+msgstr "接続を復元できませんでした。"
+
+msgid "Server updating, reconnecting…"
+msgstr "サーバー更新中、再接続しています…"
+
+msgid "Reconnecting… (attempt {0})"
+msgstr "再接続中…（{0}回目）"
+
+msgid "1st Strike"
+msgstr "先制攻撃ダメージ"
+
+msgid "ASSIGN DAMAGE"
+msgstr "ダメージを割り振る"
+
+msgid "AUTO"
+msgstr "自動"
+
+msgid "AUTOPASS"
+msgstr "自動パス"
+
+msgid "About the combo recorder"
+msgstr "コンボ記録について"
+
+msgid "Action Required"
+msgstr "操作が必要です"
+
+msgid "Activate"
+msgstr "起動"
+
+msgid "Activate an ability"
+msgstr "能力を起動"
+
+msgid "Activate to deselect this card"
+msgstr "選択を解除"
+
+msgid "Activate to select this card"
+msgstr "このカードを選択"
+
+msgid "Add mana"
+msgstr "マナを加える"
+
+msgid "An Enduring Story"
+msgstr "永劫の物語"
+
+msgid "An opponent disconnected. Waiting for them to reconnect…"
+msgstr "対戦相手の接続が切れました。再接続を待っています…"
+
+msgid "Assign Combat Damage"
+msgstr "戦闘ダメージの割り振り"
+
+msgid "Assign combat damage"
+msgstr "戦闘ダメージの割り振り"
+
+msgid "Attack"
+msgstr "攻撃"
+
+msgid "Attack ({attackCount})"
+msgstr "攻撃（{attackCount}体）"
+
+msgid "Attack All"
+msgstr "全員で攻撃"
+
+msgid "Attackers"
+msgstr "攻撃クリーチャー宣言"
+
+msgid "Attraction deck"
+msgstr "アトラクション・デッキ"
+
+msgid "Auto"
+msgstr "自動"
+
+msgid "Automatically distribute combat damage"
+msgstr "戦闘ダメージを自動で割り振る"
+
+msgid "Available actions"
+msgstr "可能なアクション"
+
+msgid "BOTTOM OF LIBRARY"
+msgstr "ライブラリーの一番下"
+
+msgid "Begin Combat"
+msgstr "戦闘開始"
+
+msgid "Blocked by"
+msgstr "ブロック："
+
+msgid "Blockers"
+msgstr "ブロック・クリーチャー宣言"
+
+msgid "CARDS TO PLACE"
+msgstr "配置するカード"
+
+msgid "CHOOSE HOW TO PAY"
+msgstr "支払い方法を選択"
+
+msgid "CONFIRM"
+msgstr "確定"
+
+msgid "CONFIRM ORDER"
+msgstr "順序を確定"
+
+msgid "CONTINUE"
+msgstr "続ける"
+
+msgid "Card images loaded"
+msgstr "カード画像の読み込み"
+
+msgid "Cards in Hand"
+msgstr "手札"
+
+msgid "Cast {0} for {1}"
+msgstr "{1}で{0}を唱える"
+
+msgid "Choose Targets"
+msgstr "対象の選択"
+
+msgid "Choose a color"
+msgstr "色を選んでください"
+
+msgid "Choose a number"
+msgstr "数を選んでください"
+
+msgid "Choose a target"
+msgstr "対象を選んでください"
+
+msgid "Choose action"
+msgstr "アクションを選んでください"
+
+msgid "Choose an action"
+msgstr "アクションを選んでください"
+
+msgid "Choose cards"
+msgstr "カードを選んでください"
+
+msgid "Choose cards to put on bottom"
+msgstr "ライブラリーの一番下に置くカードを選んでください"
+
+msgid "Choose from options"
+msgstr "選択肢から選んでください"
+
+msgid "Choose the first blocker"
+msgstr "最初のブロック・クリーチャーを選んでください"
+
+msgid "Choose this target"
+msgstr "この対象を選ぶ"
+
+msgid "Choose who plays first"
+msgstr "先手・後手の選択"
+
+msgid "Choosing a deck"
+msgstr "デッキ選択中"
+
+msgid "City's Blessing"
+msgstr "都市の承認"
+
+msgid "Cleanup"
+msgstr "クリンナップ"
+
+msgid "Clear filter"
+msgstr "フィルターをクリア"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Close phase stops"
+msgstr "フェイズ・ストップを閉じる"
+
+msgid "Close right panel"
+msgstr "右パネルを閉じる"
+
+msgid "Collapse"
+msgstr "折りたたむ"
+
+msgid "Combat"
+msgstr "戦闘"
+
+msgid "Combat breakdown"
+msgstr "戦闘の内訳"
+
+msgid "Command zone"
+msgstr "統率領域"
+
+msgid "Concede"
+msgstr "投了"
+
+msgid "Concede the game?"
+msgstr "投了しますか？"
+
+msgid "Conceding…"
+msgstr "投了を送信中…"
+
+msgid "Concession could not be delivered: {error}. You can retry or cancel."
+msgstr "投了を送信できませんでした：{error}。再試行するかキャンセルしてください。"
+
+msgid "Confirm"
+msgstr "確定"
+
+msgid "Connection lost"
+msgstr "接続が切れました"
+
+msgid "Copied"
+msgstr "コピーしました"
+
+msgid "Copy logs"
+msgstr "ログをコピー"
+
+msgid "Could not concede"
+msgstr "投了できませんでした"
+
+msgid "Could not leave"
+msgstr "退出できませんでした"
+
+msgid "Damage"
+msgstr "戦闘ダメージ"
+
+msgid "Damage Order"
+msgstr "ダメージの順序"
+
+msgid "Deciding"
+msgstr "選択中"
+
+msgid "Decision #{0}, {1} (turn {2}, {3})"
+msgstr "決定 #{0}、{1}（ターン{2}、{3}）"
+
+msgid "Declare Attackers"
+msgstr "攻撃クリーチャーの宣言"
+
+msgid "Declare Blockers"
+msgstr "ブロック・クリーチャーの宣言"
+
+msgid "Declare attackers"
+msgstr "攻撃クリーチャーの宣言"
+
+msgid "Declare blockers"
+msgstr "ブロック・クリーチャーの宣言"
+
+msgid "Decrease value"
+msgstr "値を減らす"
+
+msgid "Delve"
+msgstr "探査"
+
+msgid "Delved for {{0}}"
+msgstr "探査で{{{0}}}を支払い"
+
+msgid "Deselect"
+msgstr "選択解除"
+
+msgid "Developer tools"
+msgstr "開発者ツール"
+
+msgid "Dice roll"
+msgstr "ダイス"
+
+msgid "Disable your {0} stop"
+msgstr "自分の{0}ストップを無効化"
+
+msgid "Disable {0} {1} stop"
+msgstr "{0}の{1}ストップを無効化"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "Drag a creature onto a target — or tap the creature, then its target — to attack."
+msgstr "クリーチャーを攻撃先へドラッグするか、クリーチャー→攻撃先の順にタップして攻撃してください。"
+
+msgid "Draw"
+msgstr "ドロー"
+
+msgid "END TURN"
+msgstr "ターン終了"
+
+msgid "EXILE"
+msgstr "追放"
+
+msgid "Enable your {0} stop"
+msgstr "自分の{0}ストップを有効化"
+
+msgid "Enable {0} {1} stop"
+msgstr "{0}の{1}ストップを有効化"
+
+msgid "End"
+msgstr "終了"
+
+msgid "End Combat"
+msgstr "戦闘終了"
+
+msgid "End the game for everyone?"
+msgstr "全員のゲームを終了しますか？"
+
+msgid "End turn anyway"
+msgstr "このままターン終了"
+
+msgid "End turn with unspent mana?"
+msgstr "未使用のマナを残してターンを終了しますか？"
+
+msgid "Energy Counters"
+msgstr "エネルギー・カウンター"
+
+msgid "Est. {incomingDamage}{0}"
+msgstr "推定 {incomingDamage}{0}"
+
+msgid "Every other player must accept the repeat."
+msgstr "他の全プレイヤーの承認が必要です。"
+
+msgid "Everyone else is ready. Choose how you want to play again."
+msgstr "他の全員が準備完了です。再戦方法を選んでください。"
+
+msgid "Everyone is ready. Waiting for the host to start the next game…"
+msgstr "全員準備完了。ホストが次のゲームを始めるのを待っています…"
+
+msgid "Exit full screen"
+msgstr "全画面を終了"
+
+msgid "Expand"
+msgstr "展開"
+
+msgid "Experience Counters"
+msgstr "経験カウンター"
+
+msgid "FULL"
+msgstr "フル"
+
+msgid "FULL CTRL"
+msgstr "フルコントロール"
+
+msgid "Fewer times"
+msgstr "回数を減らす"
+
+msgid "First or double strike"
+msgstr "先制攻撃／二段攻撃"
+
+msgid "Floating mana"
+msgstr "浮いているマナ"
+
+msgid "Full screen"
+msgstr "全画面"
+
+msgid "GO TO {0}"
+msgstr "{0}へ"
+
+msgid "GRAVEYARD"
+msgstr "墓地"
+
+msgid "GRID"
+msgstr "グリッド"
+
+msgid "Game Over"
+msgstr "ゲーム終了"
+
+msgid "Game board controls"
+msgstr "盤面コントロール"
+
+msgid "Game will be aborted in"
+msgstr "ゲームが中止されるまで"
+
+msgid "HAND"
+msgstr "手札"
+
+msgid "Hide"
+msgstr "隠す"
+
+msgid "Hide playmat"
+msgstr "プレイマットを隠す"
+
+msgid "Hide prompt details"
+msgstr "詳細を隠す"
+
+msgid "Hide prompt to inspect battlefield"
+msgstr "選択画面を隠して盤面を見る"
+
+msgid "Hide side panel"
+msgstr "サイドパネルを隠す"
+
+msgid "How does this work?"
+msgstr "仕組みについて"
+
+msgid "Increase value"
+msgstr "値を増やす"
+
+msgid "Initiative"
+msgstr "イニシアチブ"
+
+msgid "Inspect"
+msgstr "確認"
+
+msgid "Journal"
+msgstr "ジャーナル"
+
+msgid "Junkyard"
+msgstr "ジャンクヤード"
+
+msgid "Keep"
+msgstr "キープ"
+
+msgid "Keep observing"
+msgstr "観戦を続ける"
+
+msgid "Keep this hand, or mulligan to draw a new one."
+msgstr "この手札をキープするか、マリガンして引き直してください。"
+
+msgid "Keep this hand?"
+msgstr "この手札をキープしますか？"
+
+msgid "Leave"
+msgstr "退出"
+
+msgid "Leave and end game"
+msgstr "退出してゲームを終了"
+
+msgid "Leave game"
+msgstr "ゲームを退出"
+
+msgid "Leave the game?"
+msgstr "ゲームを退出しますか？"
+
+msgid "Leave the table?"
+msgstr "テーブルを退出しますか？"
+
+msgid "Leaving…"
+msgstr "退出中…"
+
+msgid "Left"
+msgstr "退出"
+
+msgid "Load card images"
+msgstr "カード画像を読み込む"
+
+msgid "Look at cards"
+msgstr "カードを確認"
+
+msgid "MAX"
+msgstr "最大"
+
+msgid "MIN"
+msgstr "最小"
+
+msgid "Main 1"
+msgstr "メイン・フェイズ1"
+
+msgid "Main 2"
+msgstr "メイン・フェイズ2"
+
+msgid "Make a choice"
+msgstr "選択してください"
+
+msgid "Max {n}"
+msgstr "最大{n}回"
+
+msgid "Monarch"
+msgstr "君主"
+
+msgid "More times"
+msgstr "回数を増やす"
+
+msgid "Move earlier"
+msgstr "前へ移動"
+
+msgid "Move later"
+msgstr "後へ移動"
+
+msgid "Mulligan"
+msgstr "マリガン"
+
+msgid "Mulligan {0} — keeping puts {1} back."
+msgstr "マリガン{0}回 — キープする場合は{1}枚を戻します。"
+
+msgid "NEXT TURN"
+msgstr "次のターンへ"
+
+msgid "No"
+msgstr "いいえ"
+
+msgid "No Blocks"
+msgstr "ブロックなし"
+
+msgid "No cards match your search"
+msgstr "検索に一致するカードがありません"
+
+msgid "No choices match your search"
+msgstr "検索に一致する選択肢がありません"
+
+msgid "No current combat assignments."
+msgstr "現在の戦闘の割り当てはありません。"
+
+msgid "Not selected"
+msgstr "未選択"
+
+msgid "Nothing recorded yet."
+msgstr "まだ記録がありません。"
+
+msgid "ORDER {0}"
+msgstr "順序 {0}"
+
+msgid "Open board settings to turn off this prompt"
+msgstr "盤面設定を開いてこの確認をオフにする"
+
+msgid "Open chat"
+msgstr "チャットを開く"
+
+msgid "Open chat, {unread} unread messages"
+msgstr "チャットを開く（未読{unread}件）"
+
+msgid "Open game menu"
+msgstr "ゲームメニューを開く"
+
+msgid "Open journal with {0} entries"
+msgstr "ジャーナルを開く（{0}件）"
+
+msgid "Open phase stops"
+msgstr "フェイズ・ストップを開く"
+
+msgid "Open prompt"
+msgstr "選択画面を開く"
+
+msgid "Open {incomingDamage}{0}"
+msgstr "受けるダメージ {incomingDamage}{0}"
+
+msgid "Order Combat Damage"
+msgstr "戦闘ダメージの順序"
+
+msgid "Order blockers for damage assignment"
+msgstr "ダメージ割り振りの順序"
+
+msgid "Order complete"
+msgstr "順序が確定しました"
+
+msgid "PASS"
+msgstr "パス"
+
+msgid "PASSING"
+msgstr "パス中"
+
+msgid "PROMPT"
+msgstr "選択"
+
+msgid "PROMPT INFO"
+msgstr "選択の詳細"
+
+msgid "Pass"
+msgstr "パス"
+
+msgid "Pass anyway"
+msgstr "このままパス"
+
+msgid "Pass priority"
+msgstr "優先権をパス"
+
+msgid "Pass until end of turn"
+msgstr "ターン終了までパス"
+
+msgid "Pass until the next turn"
+msgstr "次のターンまでパス"
+
+msgid "Pass until the stack is empty"
+msgstr "スタックが空になるまでパス"
+
+msgid "Pass with unspent mana?"
+msgstr "未使用のマナを残してパスしますか？"
+
+msgid "Pay Mana"
+msgstr "マナの支払い"
+
+msgid "Pay mana cost"
+msgstr "マナ・コストの支払い"
+
+msgid "Phase stops"
+msgstr "フェイズ・ストップ"
+
+msgid "Pick a target — click an opponent or planeswalker"
+msgstr "攻撃先を選んでください — 対戦相手かプレインズウォーカーをクリック"
+
+msgid "Play a card or pass priority"
+msgstr "カードをプレイするか、優先権をパスしてください"
+
+msgid "Poison Counters"
+msgstr "毒カウンター"
+
+msgid "Priority"
+msgstr "優先権"
+
+msgid "Prompt is open."
+msgstr "選択画面を表示中。"
+
+msgid "Prompt open"
+msgstr "選択画面を表示中"
+
+msgid "Prompt required. Click to reopen."
+msgstr "選択が必要です。クリックして再表示。"
+
+msgid "Put on top"
+msgstr "一番上に置く"
+
+msgid "Put onto battlefield"
+msgstr "戦場に出す"
+
+msgid "RESOLUTION ORDER"
+msgstr "解決の順序"
+
+msgid "RESOLVE STACK"
+msgstr "スタックを解決"
+
+msgid "RESULT"
+msgstr "結果"
+
+msgid "Radiation Counters"
+msgstr "放射能カウンター"
+
+msgid "Receive the first game state"
+msgstr "最初のゲーム状態を受信"
+
+msgid "Reconnecting to the game…"
+msgstr "ゲームに再接続中…"
+
+msgid "Reconnecting to the table…"
+msgstr "テーブルに再接続中…"
+
+msgid "Record a combo first."
+msgstr "まずコンボを記録してください。"
+
+msgid "Record combo"
+msgstr "コンボを記録"
+
+msgid "Rematches are unavailable at this table. Update the host and server to play again."
+msgstr "このテーブルでは再戦できません。ホストとサーバーを更新してください。"
+
+msgid "Render Manabrew cards"
+msgstr "カードを描画"
+
+msgid "Reorder the cards"
+msgstr "カードの順序を変更"
+
+msgid "Repeat recorded actions (experimental)"
+msgstr "記録したアクションを繰り返す（実験的）"
+
+msgid "Repeat these actions?"
+msgstr "これらのアクションを繰り返しますか？"
+
+msgid "Repeat {iterations} times"
+msgstr "{iterations}回繰り返す"
+
+msgid "Replaying the game…"
+msgstr "ゲームを再生中…"
+
+msgid "Restore"
+msgstr "復元"
+
+msgid "Restore the game?"
+msgstr "ゲームを復元しますか？"
+
+msgid "Restoring…"
+msgstr "復元中…"
+
+msgid "Rewind"
+msgstr "巻き戻す"
+
+msgid "Rewind the game?"
+msgstr "ゲームを巻き戻しますか？"
+
+msgid "SELECT"
+msgstr "選択"
+
+msgid "SKIP"
+msgstr "スキップ"
+
+msgid "Scry"
+msgstr "占術"
+
+msgid "Scry: choose cards to put on the bottom"
+msgstr "占術：ライブラリーの一番下に置くカードを選んでください"
+
+msgid "Search cards by name"
+msgstr "カード名で検索"
+
+msgid "Search choices"
+msgstr "選択肢を検索"
+
+msgid "Select"
+msgstr "選択"
+
+msgid "Select a tile to set or clear a stop. Changes apply immediately."
+msgstr "タイルを選んでストップを設定／解除できます。変更はすぐに反映されます。"
+
+msgid "Select above or below a tile to set or clear a stop. Changes apply immediately."
+msgstr "タイルの上か下を選んでストップを設定／解除できます。変更はすぐに反映されます。"
+
+msgid "Select an entry to rewind the game to it."
+msgstr "項目を選ぶと、その時点まで巻き戻せます。"
+
+msgid "Select for cost"
+msgstr "コストとして選ぶ"
+
+msgid "Send to bottom"
+msgstr "一番下に置く"
+
+msgid "Sending concession…"
+msgstr "投了を送信中…"
+
+msgid "Show prompt details"
+msgstr "詳細を表示"
+
+msgid "Show side panel"
+msgstr "サイドパネルを表示"
+
+msgid "Something went wrong and the game can't continue. Please contact the developer."
+msgstr "問題が発生し、ゲームを続けられません。開発者に連絡してください。"
+
+msgid "Speed"
+msgstr "速度"
+
+msgid "Start the game engine"
+msgstr "ゲームエンジンを起動"
+
+msgid "Stop recording"
+msgstr "記録を停止"
+
+msgid "Stop recording to replay the combo."
+msgstr "記録を停止するとコンボを再生できます。"
+
+msgid "Stop watching"
+msgstr "観戦をやめる"
+
+msgid "Stop watching?"
+msgstr "観戦をやめますか？"
+
+msgid "TOP OF LIBRARY"
+msgstr "ライブラリーの一番上"
+
+msgid "Take your seat"
+msgstr "席に着く"
+
+msgid "Tap PASS to pass priority."
+msgstr "「パス」をタップして優先権を渡してください。"
+
+msgid "Tap an attacker, then your blocker, to assign a block."
+msgstr "攻撃クリーチャー→ブロックするクリーチャーの順にタップしてブロックを指定してください。"
+
+msgid "Tap {0} Life to pay with life"
+msgstr "ライフ{0}点を支払う"
+
+msgid "Target"
+msgstr "対象にする"
+
+msgid "The Ring tempts you"
+msgstr "指輪があなたを誘惑する"
+
+msgid "The game continues. You can watch again from the lobby."
+msgstr "ゲームは続きます。ロビーから再び観戦できます。"
+
+msgid "The game could not be rewound. Your current game has been kept."
+msgstr "ゲームを巻き戻せませんでした。現在のゲームを維持しています。"
+
+msgid "The game ends here. There is nothing to come back to."
+msgstr "ゲームはここで終了します。戻ることはできません。"
+
+msgid "The game failed to start"
+msgstr "ゲームを開始できませんでした"
+
+msgid "The game will continue from the same turn and prompt after they reconnect."
+msgstr "再接続後、同じターンと選択画面からゲームが続きます。"
+
+msgid "The roster changed. Choose another deck to return to table setup and agree on the next game."
+msgstr "メンバーが変わりました。別のデッキを選んでテーブル設定に戻り、次のゲームを決めてください。"
+
+msgid "The snapshot for {target} is no longer available."
+msgstr "{target} のスナップショットはもう利用できません。"
+
+msgid "The table closed. Return Home to start a new game."
+msgstr "テーブルが閉じました。ホームに戻って新しいゲームを始めてください。"
+
+msgid "This app hosts the table. After conceding, stay connected so the remaining players can finish. Leaving later will end their game."
+msgstr "このアプリがテーブルをホストしています。投了後も、残りのプレイヤーが終えられるよう接続を維持してください。後で退出すると彼らのゲームが終了します。"
+
+msgid "This app is hosting the game engine, so it has to stay until the game ends. Conceding ends it now: your opponent wins and everyone sees the result."
+msgstr "このアプリがゲームエンジンをホストしているため、ゲーム終了まで接続が必要です。投了すると今すぐ終了し、対戦相手の勝利として全員に結果が表示されます。"
+
+msgid "This app is hosting the game engine. Leaving shuts it down and ends the game for every player still in it, with no result for anyone."
+msgstr "このアプリがゲームエンジンをホストしています。退出するとエンジンが停止し、参加中の全員のゲームが結果なしで終了します。"
+
+msgid "This card is not currently available"
+msgstr "このカードは現在選べません"
+
+msgid "This will ask the other players to go back to {target}. Are you sure?"
+msgstr "他のプレイヤーに {target} まで戻るよう依頼します。よろしいですか？"
+
+msgid "This will take the game back to {target}. Are you sure?"
+msgstr "ゲームを {target} まで戻します。よろしいですか？"
+
+msgid "Ticket Counters"
+msgstr "チケット・カウンター"
+
+msgid "Times to repeat"
+msgstr "繰り返し回数"
+
+msgid "To graveyard"
+msgstr "墓地へ"
+
+msgid "To hand"
+msgstr "手札へ"
+
+msgid "Turn off"
+msgstr "オフにする"
+
+msgid "Turn {0}, {1}"
+msgstr "ターン{0}、{1}"
+
+msgid "Turn {round}"
+msgstr "ターン{round}"
+
+msgid "Turn {turn}"
+msgstr "ターン{turn}"
+
+msgid "UNDO"
+msgstr "元に戻す"
+
+msgid "Unblocked"
+msgstr "ブロックなし"
+
+msgid "Undo selection"
+msgstr "選択を取り消す"
+
+msgid "Unspent mana empties when the current step or phase ends."
+msgstr "未使用のマナは、現在のステップやフェイズが終わると消えます。"
+
+msgid "Untap"
+msgstr "アンタップ"
+
+msgid "Untap {name}"
+msgstr "{name}をアンタップ"
+
+msgid "Upkeep"
+msgstr "アップキープ"
+
+msgid "WAITING FOR"
+msgstr "待機中："
+
+msgid "WAITING FOR OTHERS"
+msgstr "他のプレイヤーを待っています"
+
+msgid "Waiting for player…"
+msgstr "プレイヤーを待っています…"
+
+msgid "Waiting for the host to finish the game…"
+msgstr "ホストがゲームを終えるのを待っています…"
+
+msgid "Waiting for the other players…"
+msgstr "他のプレイヤーを待っています…"
+
+msgid "Waiting for your next decision"
+msgstr "次の決定を待っています"
+
+msgid "Waiting for {0}…"
+msgstr "{0} を待っています…"
+
+msgid "Waiting on {waitingNames}"
+msgstr "{waitingNames} を待っています"
+
+msgid "Yes"
+msgstr "はい"
+
+msgid "You can replay when you have priority and the stack is empty."
+msgstr "優先権を持ち、スタックが空のときに再生できます。"
+
+msgid "You forfeit the game. This cannot be undone."
+msgstr "このゲームに敗北します。取り消せません。"
+
+msgid "You give up your seat and the game goes on without you. There is no way back in."
+msgstr "席を離れ、ゲームはあなたなしで続きます。戻ることはできません。"
+
+msgid "You pass priority each time it comes to you."
+msgstr "優先権が来るたびにパスします。"
+
+msgid "Your choices are paused. We’ll restore the current turn and prompt automatically."
+msgstr "操作は一時停止中です。現在のターンと選択画面は自動で復元されます。"
+
+msgid "Your seat is out, but this app still hosts the table. Stay connected so the other players can finish. You can leave through the game menu, which will warn you before ending their game."
+msgstr "あなたは脱落しましたが、このアプリがテーブルをホストしています。他のプレイヤーが終えられるよう接続を維持してください。退出はゲームメニューから行え、その際に警告が表示されます。"
+
+msgid "Your seat is out. Keep watching the table, or explicitly leave when you are ready."
+msgstr "あなたは脱落しました。このまま観戦するか、準備ができたら退出してください。"
+
+msgid "Your vote could not be sent: {error}"
+msgstr "投票を送信できませんでした：{error}"
+
+msgid "{0} asks to go back to {1}."
+msgstr "{0} が {1} まで戻ることを提案しています。"
+
+msgid "{0} disconnected. Waiting for them to reconnect…"
+msgstr "{0} の接続が切れました。再接続を待っています…"
+
+msgid "{0} left"
+msgstr "あと{0}"
+
+msgid "{0} left the table. Choose another deck to return to table setup and agree on the next game."
+msgstr "{0} がテーブルを退出しました。別のデッキを選んでテーブル設定に戻り、次のゲームを決めてください。"
+
+msgid "{0}/{1} to library bottom"
+msgstr "ライブラリーの一番下へ {0}/{1} 枚"
+
+msgid "{0}: hide phase stops"
+msgstr "{0}：フェイズ・ストップを隠す"
+
+msgid "{0}: show phase stops"
+msgstr "{0}：フェイズ・ストップを表示"
+
+msgid "{0}: {1}, skip"
+msgstr "{0}：{1}をスキップ"
+
+msgid "{0}: {1}, stop"
+msgstr "{0}：{1}でストップ"
+
+msgid "{count} selected"
+msgstr "{count}枚を選択中"
+
+msgid "{label}: {0} stop"
+msgstr "{label}：{0}でストップ"
+
+msgid "Decision #{checkpointId}, {0} (turn {turn}, {1})"
+msgstr "決定 #{checkpointId}、{0}（ターン{turn}、{1}）"
+
+msgid "Turn {turn}, {0}"
+msgstr "ターン{turn}、{0}"
+
+msgid "Mulligan {0} — keeping puts {0} back."
+msgstr "マリガン{0}回 — キープする場合は{0}枚を戻します。"
+
+msgid "Cast {cardName} for {manaCost}"
+msgstr "{manaCost}で{cardName}を唱える"
+
+msgid "Delved for {{delveCount}}"
+msgstr "探査で{{{delveCount}}}を支払い"
+
+msgid "Tap {lifeToPay} Life to pay with life"
+msgstr "ライフ{lifeToPay}点を支払う"
+
+msgid "{name}: {0}, stop"
+msgstr "{name}：{0}でストップ"
+
+msgid "{name}: {0}, skip"
+msgstr "{name}：{0}をスキップ"
+
+msgid "Disable {name} {0} stop"
+msgstr "{name}の{0}ストップを無効化"
+
+msgid "Enable {name} {0} stop"
+msgstr "{name}の{0}ストップを有効化"
+
+msgid "Add a deck"
+msgstr "デッキを追加"
+
+msgid "How would you like to start?"
+msgstr "どのように始めますか？"
+
+msgid "Import from text"
+msgstr "テキストからインポート"
+
+msgid "Paste a decklist copied from Moxfield or elsewhere."
+msgstr "Moxfieldなどからコピーしたデッキリストを貼り付けます。"
+
+msgid "From scratch"
+msgstr "一から作成"
+
+msgid "Start with an empty deck and add cards yourself."
+msgstr "空のデッキから始めて、自分でカードを追加します。"
+
+msgid "Deck actions"
+msgstr "デッキ操作"
+
+msgid "Edit as text"
+msgstr "テキストで編集"
+
+msgid "Import list"
+msgstr "リストをインポート"
+
+msgid "Copy deck list"
+msgstr "デッキリストをコピー"
+
+msgid "Copy exact printings"
+msgstr "印刷版指定付きでコピー"
+
+msgid "Deck labels"
+msgstr "デッキラベル"
+
+msgid "Manage card tags"
+msgstr "カードタグを管理"
+
+msgid "Edit playmat"
+msgstr "プレイマットを編集"
+
+msgid "Change deck printings"
+msgstr "デッキの印刷版を変更"
+
+msgid "Optimize deck printings"
+msgstr "デッキの印刷版を最適化"
+
+msgid "Save as draft"
+msgstr "下書きとして保存"
+
+msgid "Local checkpoints"
+msgstr "ローカルチェックポイント"
+
+msgid "Publish to Community"
+msgstr "Communityに公開"
+
+msgid "Command palette"
+msgstr "コマンドパレット"
+
+msgid "Deck editor guide"
+msgstr "デッキエディタガイド"
+
+msgid "Delete deck"
+msgstr "デッキを削除"
+
+msgid "This deck changed on another device"
+msgstr "このデッキは別のデバイスで変更されています"
+
+msgid "Your edits are saved locally. Choose which account version should be kept."
+msgstr "編集内容はローカルに保存されています。アカウント側に残すバージョンを選んでください。"
+
+msgid "Account version {0} · updated {1}"
+msgstr "アカウント版 {0} · 更新 {1}"
+
+msgid "Keep my changes"
+msgstr "自分の変更を残す"
+
+msgid "Save this device’s deck as the next account version."
+msgstr "このデバイスのデッキをアカウントの次のバージョンとして保存します。"
+
+msgid "Use the account version"
+msgstr "アカウント版を使う"
+
+msgid "Replace this device’s working deck with the latest account copy."
+msgstr "このデバイスの作業中デッキを最新のアカウント版に置き換えます。"
+
+msgid "Save mine as a copy"
+msgstr "自分の版をコピーとして保存"
+
+msgid "Keep both decks without overwriting either version."
+msgstr "どちらも上書きせず、両方のデッキを残します。"
+
+msgid "Deck checks"
+msgstr "デッキチェック"
+
+msgid "Format legality"
+msgstr "フォーマット適合性"
+
+msgid "Legal"
+msgstr "適合"
+
+
+
+msgid "Engine support"
+msgstr "エンジン対応"
+
+
+msgid "None flagged"
+msgstr "問題なし"
+
+msgid "Collection"
+msgstr "コレクション"
+
+
+msgid "Complete"
+msgstr "揃っています"
+
+msgid "Budget"
+msgstr "予算"
+
+msgid "Tracked"
+msgstr "設定済み"
+
+msgid "Not set"
+msgstr "未設定"
+
+msgid "Undo {0}"
+msgstr "{0}を元に戻す"
+
+msgid "Nothing to undo"
+msgstr "元に戻す操作はありません"
+
+msgid "Redo {0}"
+msgstr "{0}をやり直す"
+
+msgid "Nothing to redo"
+msgstr "やり直す操作はありません"
+
+msgid "Deck view"
+msgstr "デッキ表示"
+
+msgid "List"
+msgstr "リスト"
+
+msgid "Grid"
+msgstr "グリッド"
+
+msgid "Stacks"
+msgstr "スタック"
+
+msgid "List view"
+msgstr "リスト表示"
+
+msgid "Grid view"
+msgstr "グリッド表示"
+
+msgid "Stacks view"
+msgstr "スタック表示"
+
+msgid "Group"
+msgstr "グループ"
+
+msgid "Sort"
+msgstr "並び替え"
+
+msgid "Group by: {0}"
+msgstr "グループ：{0}"
+
+msgid "Sort by: {0}"
+msgstr "並び替え：{0}"
+
+msgid "Type"
+msgstr "タイプ"
+
+msgid "Mana Value"
+msgstr "マナ総量"
+
+msgid "Color"
+msgstr "色"
+
+msgid "Custom Tags"
+msgstr "カスタムタグ"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Quantity"
+msgstr "枚数"
+
+msgid "Owned First"
+msgstr "所持を先に"
+
+msgid "Not Owned First"
+msgstr "未所持を先に"
+
+msgid "White"
+msgstr "白"
+
+msgid "Blue"
+msgstr "青"
+
+msgid "Black"
+msgstr "黒"
+
+msgid "Red"
+msgstr "赤"
+
+msgid "Green"
+msgstr "緑"
+
+msgid "Date"
+msgstr "日付"
+
+msgid "Search decks"
+msgstr "デッキを検索"
+
+msgid "Search decks…"
+msgstr "デッキを検索…"
+
+msgid "Clear deck search"
+msgstr "デッキ検索をクリア"
+
+msgid "Filter by format"
+msgstr "フォーマットで絞り込み"
+
+msgid "All formats"
+msgstr "すべてのフォーマット"
+
+msgid "Sort decks"
+msgstr "デッキを並び替え"
+
+msgid "Sort order"
+msgstr "並び順"
+
+msgid "Colors"
+msgstr "色"
+
+msgid "Filter by {0}"
+msgstr "{0}で絞り込み"
+
+msgid "Clear all filters"
+msgstr "すべてのフィルタをクリア"
+
+msgid "Open {0}"
+msgstr "{0}を開く"
+
+msgid "Actions for {0}"
+msgstr "{0}の操作"
+
+msgid "Playtest vs AI"
+msgstr "AIと対戦テスト"
+
+msgid "View in Community"
+msgstr "Communityで見る"
+
+msgid "Save to account"
+msgstr "アカウントに保存"
+
+msgid "Rename"
+msgstr "名前を変更"
+
+msgid "Delete"
+msgstr "削除"
+
+
+msgid "Delete Deck"
+msgstr "デッキを削除"
+
+msgid "Are you sure you want to delete “{0}”? This action cannot be undone."
+msgstr "「{0}」を削除しますか？この操作は取り消せません。"
+
+msgid "Open your deck on Moxfield."
+msgstr "Moxfieldでデッキを開きます。"
+
+msgid "Click the ••• menu, then Export."
+msgstr "•••メニューをクリックし、Exportを選びます。"
+
+msgid "Choose \"Copy Plain Text\" and copy it to your clipboard."
+msgstr "「Copy Plain Text」を選んでクリップボードにコピーします。"
+
+msgid "Auto-detect"
+msgstr "自動判定"
+
+msgid "Couldn't read the clipboard. Paste manually instead."
+msgstr "クリップボードを読み取れませんでした。手動で貼り付けてください。"
+
+msgid "Import failed"
+msgstr "インポートに失敗しました"
+
+msgid "Import a deck"
+msgstr "デッキをインポート"
+
+msgid "Building \"{0}\"…"
+msgstr "「{0}」を作成中…"
+
+msgid "Review import"
+msgstr "インポート内容を確認"
+
+msgid "Confirm import"
+msgstr "インポートを確定"
+
+msgid "Add cards from a list"
+msgstr "リストからカードを追加"
+
+msgid "Adding cards to this deck…"
+msgstr "このデッキにカードを追加中…"
+
+msgid "Paste a deck list to merge its cards into this deck."
+msgstr "デッキリストを貼り付けると、そのカードがこのデッキに統合されます。"
+
+msgid "Review addition"
+msgstr "追加内容を確認"
+
+msgid "Confirm addition"
+msgstr "追加を確定"
+
+msgid "Edit deck as text"
+msgstr "デッキをテキストで編集"
+
+msgid "Updating this deck…"
+msgstr "このデッキを更新中…"
+
+msgid "Review changes"
+msgstr "変更内容を確認"
+
+msgid "Apply changes"
+msgstr "変更を適用"
+
+msgid "Edit list"
+msgstr "リストを編集"
+
+
+msgid "{0} cards · {1} entries"
+msgstr "{0}枚 · {1}件"
+
+msgid "This clears the command zone, main deck, sideboard, and maybeboard. Other supplementary zones stay unchanged."
+msgstr "統率領域、メインデッキ、サイドボード、メイビーボードがすべて空になります。その他の補助ゾーンは変わりません。"
+
+msgid "The list matches the current deck."
+msgstr "リストは現在のデッキと一致しています。"
+
+msgid "Change"
+msgstr "変更"
+
+msgid "Qty"
+msgstr "枚数"
+
+msgid "Card"
+msgstr "カード"
+
+msgid "Destination"
+msgstr "追加先"
+
+msgid "Printing"
+msgstr "印刷版"
+
+msgid "Sideboard"
+msgstr "サイドボード"
+
+msgid "Maybeboard"
+msgstr "メイビーボード"
+
+msgid "Main deck"
+msgstr "メインデッキ"
+
+msgid "foil"
+msgstr "foil"
+
+msgid "Foil · default printing"
+msgstr "foil · 既定の印刷版"
+
+msgid "Default printing"
+msgstr "既定の印刷版"
+
+msgid "One line was not recognized and will be skipped."
+msgstr "認識できない行が1行あり、スキップされます。"
+
+msgid "{0} lines were not recognized and will be skipped."
+msgstr "認識できない行が{0}行あり、スキップされます。"
+
+msgid "Cards and requested printings must all resolve before changes are applied. Unchanged copies keep their printing, finish, and custom appearance."
+msgstr "変更を適用する前に、すべてのカードと指定印刷版が解決される必要があります。変更のないカードは印刷版、仕上げ、カスタム外観を保持します。"
+
+msgid "Exact set, collector number, and foil finish are preserved when supplied. Unavailable printings are reported after verification."
+msgstr "指定されたセット、コレクター番号、foil仕上げは保持されます。入手できない印刷版は確認後に報告されます。"
+
+msgid "How to export from Moxfield"
+msgstr "Moxfieldからのエクスポート方法"
+
+msgid "Deck name"
+msgstr "デッキ名"
+
+msgid "Empty list"
+msgstr "空のリスト"
+
+
+
+
+
+msgid "No recognizable card entries yet"
+msgstr "認識できるカードがまだありません"
+
+msgid "Commander entries fill an empty command zone. If it already has a commander, they are added to the main deck instead."
+msgstr "統率者として指定されたカードは、空の統率領域に入ります。すでに統率者がいる場合は、代わりにメインデッキに追加されます。"
+
+msgid " {0} cards"
+msgstr " {0}枚"
+
+msgid "1 unknown card name"
+msgstr "不明なカード名が1件"
+
+msgid "{0} unknown card names"
+msgstr "不明なカード名が{0}件"
+
+msgid "Deck list"
+msgstr "デッキリスト"
+
+msgid "Paste"
+msgstr "貼り付け"
+
+msgid "1 unrecognized line"
+msgstr "認識できない行が1行"
+
+msgid "{0} unrecognized lines"
+msgstr "認識できない行が{0}行"
+
+msgid " to fix before review"
+msgstr "（確認前に修正が必要）"
+
+msgid " will be skipped"
+msgstr "（スキップされます）"
+
+msgid "Line {0}: "
+msgstr "{0}行目："
+
+msgid "No exact match for \"{0}\"."
+msgstr "「{0}」に完全一致するカードがありません。"
+
+msgid "Use a positive whole number for the quantity."
+msgstr "枚数には正の整数を使ってください。"
+
+msgid "Enter a quantity followed by a card name."
+msgstr "枚数の後にカード名を入力してください。"
+
+msgid "Next"
+msgstr "次へ"
+
+msgid "Previous"
+msgstr "前へ"
+
+msgid "Select all"
+msgstr "すべて選択"
+
+msgid "Match case"
+msgstr "大文字・小文字を区別"
+
+msgid "Regex"
+msgstr "正規表現"
+
+msgid "Whole word"
+msgstr "単語全体"
+
+msgid "Replace"
+msgstr "置換"
+
+msgid "Replace all"
+msgstr "すべて置換"
+
+msgid "Close find and replace"
+msgstr "検索と置換を閉じる"
+
+msgid "No exact card name found."
+msgstr "完全一致するカード名が見つかりません。"
+
+msgid "Sync pending"
+msgstr "同期待ち"
+
+msgid "Deck Editor"
+msgstr "デッキエディタ"
+
+msgid "Refresh"
+msgstr "更新"
+
+msgid "Loading your decks"
+msgstr "デッキを読み込み中"
+
+msgid "Add deck"
+msgstr "デッキを追加"
+
+msgid "Drafts"
+msgstr "下書き"
+
+msgid "Published in Community"
+msgstr "Communityに公開中"
+
+msgid "Loading published decks…"
+msgstr "公開デッキを読み込み中…"
+
+msgid "You haven’t published a deck yet. Use the share action on any deck."
+msgstr "まだデッキを公開していません。デッキの共有アクションを使ってください。"
+
+msgid "Browse Community"
+msgstr "Communityを見る"
+
+msgid "No published decks match your filters."
+msgstr "フィルタに一致する公開デッキがありません。"
+
+msgid "Starter Decks"
+msgstr "スターターデッキ"
+
+msgid "No decks match your filters."
+msgstr "フィルタに一致するデッキがありません。"
+
+msgid "Rename Deck"
+msgstr "デッキ名を変更"
+
+msgid "Remove account deck"
+msgstr "アカウントのデッキを削除"
+
+msgid "“{0}” and all its versions will be permanently removed from your account on every device. Publications of it in Community stay online."
+msgstr "「{0}」とそのすべてのバージョンが、すべてのデバイスのアカウントから完全に削除されます。Communityへの公開は残ります。"
+
+msgid "Keep deck"
+msgstr "デッキを残す"
+
+msgid "Removing…"
+msgstr "削除中…"
+
+msgid "Remove deck"
+msgstr "デッキを削除"
+
+msgid "Move the cursor to a card line to preview"
+msgstr "プレビューするにはカーソルをカードの行に移動してください"
+
+msgid "New tag"
+msgstr "新しいタグ"
+
+msgid "Create tag"
+msgstr "タグを作成"
+
+msgid "Create a reusable tag and add the dropped cards to it."
+msgstr "再利用できるタグを作成し、ドロップしたカードを追加します。"
+
+msgid "Ramp, removal, combo…"
+msgstr "マナ加速、除去、コンボ…"
+
+msgid "Unsaved Changes"
+msgstr "未保存の変更"
+
+msgid "You have unapplied changes to the deck list. Do you want to go back without saving?"
+msgstr "デッキリストに未適用の変更があります。保存せずに戻りますか？"
+
+msgid "You have unsaved changes to your deck. Do you want to go back without saving?"
+msgstr "デッキに未保存の変更があります。保存せずに戻りますか？"
+
+msgid "You have unapplied changes to the deck list. Do you want to leave without saving?"
+msgstr "デッキリストに未適用の変更があります。保存せずに離れますか？"
+
+msgid "You have unsaved changes to your deck. Do you want to leave without saving?"
+msgstr "デッキに未保存の変更があります。保存せずに離れますか？"
+
+msgid "Stay"
+msgstr "とどまる"
+
+msgid "Leave Without Saving"
+msgstr "保存せずに離れる"
+
+msgid "Moving {0} card"
+msgstr "{0}枚を移動中"
+
+msgid "Moving {0} cards"
+msgstr "{0}枚を移動中"
+
+msgid "Undo"
+msgstr "元に戻す"
+
+msgid "Deck copied to clipboard"
+msgstr "デッキをクリップボードにコピーしました"
+
+msgid "Exact printings copied to clipboard"
+msgstr "印刷版指定付きリストをクリップボードにコピーしました"
+
+msgid "Could not write to the clipboard"
+msgstr "クリップボードに書き込めませんでした"
+
+msgid "Give this deck a name before saving"
+msgstr "保存する前にデッキ名を入力してください"
+
+msgid "Saved to your account"
+msgstr "アカウントに保存しました"
+
+msgid "Saved \"{0}\" — one card is unsupported by the Manabrew and Forge engines"
+msgstr "「{0}」を保存しました — ManabrewとForgeエンジンで未対応のカードが1枚あります"
+
+msgid "Saved \"{0}\" — {1} cards are unsupported by the Manabrew and Forge engines"
+msgstr "「{0}」を保存しました — ManabrewとForgeエンジンで未対応のカードが{1}枚あります"
+
+msgid "deck is not legal in this format"
+msgstr "デッキはこのフォーマットで使用できません"
+
+
+msgid "The account version could not be loaded. Your local copy is still saved."
+msgstr "アカウント版を読み込めませんでした。ローカルのコピーは保存されています。"
+
+msgid "{0} Your local copy is still saved."
+msgstr "{0} ローカルのコピーは保存されています。"
+
+msgid "Account save failed. Your local copy is still saved."
+msgstr "アカウントへの保存に失敗しました。ローカルのコピーは保存されています。"
+
+msgid "Saved as a separate account deck"
+msgstr "別のアカウントデッキとして保存しました"
+
+msgid "Deck conflict resolved"
+msgstr "デッキの競合を解決しました"
+
+msgid "Could not resolve the deck conflict"
+msgstr "デッキの競合を解決できませんでした"
+
+msgid "Saved \"{0}\" as draft — one card is unsupported by the Manabrew and Forge engines"
+msgstr "「{0}」を下書きとして保存しました — ManabrewとForgeエンジンで未対応のカードが1枚あります"
+
+msgid "Saved \"{0}\" as draft — {1} cards are unsupported by the Manabrew and Forge engines"
+msgstr "「{0}」を下書きとして保存しました — ManabrewとForgeエンジンで未対応のカードが{1}枚あります"
+
+msgid "Draft \"{0}\" saved"
+msgstr "下書き「{0}」を保存しました"
+
+msgid "Deck deleted"
+msgstr "デッキを削除しました"
+
+msgid "Failed to delete deck"
+msgstr "デッキの削除に失敗しました"
+
+msgid "Unsaved changes"
+msgstr "未保存の変更"
+
+msgid "Saved locally"
+msgstr "ローカルに保存済み"
+
+msgid "Synced"
+msgstr "同期済み"
+
+msgid "Sync failed"
+msgstr "同期に失敗"
+
+msgid "Draft"
+msgstr "下書き"
+
+msgid "Saved"
+msgstr "保存済み"
+
+msgid "Hub snapshot — read only"
+msgstr "Hubスナップショット — 読み取り専用"
+
+msgid "Starter deck — read only"
+msgstr "スターターデッキ — 読み取り専用"
+
+msgid "Browse the cards below. Editing is locked."
+msgstr "下のカードを閲覧できます。編集はロックされています。"
+
+msgid "Copy and edit"
+msgstr "コピーして編集"
+
+msgid "Filter deck"
+msgstr "デッキ内を絞り込み"
+
+msgid "Filter deck…"
+msgstr "デッキ内を絞り込み…"
+
+msgid "Filter by name or use tag:, type:, color:, section:, mv>=, is:owned, is:missing, is:partial, is:foil, is:combo, and - to negate"
+msgstr "名前で絞り込むか、tag:、type:、color:、section:、mv>=、is:owned、is:missing、is:partial、is:foil、is:combo、否定の - を使えます"
+
+msgid "Clear deck filter"
+msgstr "デッキのフィルタをクリア"
+
+msgid "Clear mana value filter"
+msgstr "マナ総量フィルタをクリア"
+
+msgid "{0} mana"
+msgstr "マナ総量{0}"
+
+msgid "Clear collection filter"
+msgstr "コレクションフィルタをクリア"
+
+msgid "Collection: {0}"
+msgstr "コレクション：{0}"
+
+msgid "Close search"
+msgstr "検索を閉じる"
+
+msgid "Add cards"
+msgstr "カードを追加"
+
+msgid "Deck and analysis"
+msgstr "デッキと分析"
+
+msgid "Start with a card or a list"
+msgstr "カードかリストから始める"
+
+msgid "Use Add cards to browse or paste a list with any deck sections."
+msgstr "「カードを追加」から探すか、セクション付きのリストを貼り付けてください。"
+
+msgid "Paste a list"
+msgstr "リストを貼り付け"
+
+msgid "Companion"
+msgstr "相棒"
+
+msgid "Deck analysis"
+msgstr "デッキ分析"
+
+msgid "Back to top"
+msgstr "トップに戻る"
+
+msgid "Clear Deck"
+msgstr "デッキをクリア"
+
+msgid "Are you sure you want to clear \"{0}\"? This will remove all cards and delete the saved deck."
+msgstr "「{0}」をクリアしますか？すべてのカードが取り除かれ、保存済みデッキも削除されます。"
+
+msgid "Deleting…"
+msgstr "削除中…"
+
+msgid "The deck list changed. Reopen Edit as text to review it again."
+msgstr "デッキリストが変更されています。「テキストで編集」を開き直して確認してください。"
+
+msgid "Sideboard plans"
+msgstr "サイドボードプラン"
+
+msgid "{0} selected"
+msgstr "{0}枚選択中"
+
+msgid "Drag cards here"
+msgstr "ここにカードをドラッグ"
+
+msgid "Drag cards here from the search panel"
+msgstr "検索パネルからここにカードをドラッグ"
+
+msgid "or use the + buttons on hover"
+msgstr "またはホバー時の+ボタンを使ってください"
+
+msgid "Other"
+msgstr "その他"
+
+msgid "Drop cards here"
+msgstr "ここにカードをドロップ"
+
+msgid "Creatures"
+msgstr "クリーチャー"
+
+msgid "Planeswalkers"
+msgstr "プレインズウォーカー"
+
+msgid "Instants"
+msgstr "インスタント"
+
+msgid "Sorceries"
+msgstr "ソーサリー"
+
+msgid "Enchantments"
+msgstr "エンチャント"
+
+msgid "Artifacts"
+msgstr "アーティファクト"
+
+msgid "Lands"
+msgstr "土地"
+
+msgid "Battles"
+msgstr "バトル"
+
+msgid "Commanders"
+msgstr "統率者"
+
+msgid "Companions"
+msgstr "相棒"
+
+msgid "Untagged"
+msgstr "タグなし"
+
+msgid "Filters"
+msgstr "フィルタ"
+
+msgid "Replace {0}"
+msgstr "{0}を置き換え"
+
+msgid "Search query"
+msgstr "検索クエリ"
+
+msgid "Card name or Scryfall query"
+msgstr "カード名またはScryfallクエリ"
+
+msgid "Reset query"
+msgstr "クエリをリセット"
+
+msgid "Find a card"
+msgstr "カードを探す"
+
+msgid "Look up a name, use a Scryfall query, or narrow with filters."
+msgstr "名前で調べる、Scryfallクエリを使う、またはフィルタで絞り込めます。"
+
+msgid "Browse paper cards"
+msgstr "紙のカードを見る"
+
+msgid "Search cards"
+msgstr "カードを検索"
+
+msgid "Search for cards to add"
+msgstr "追加するカードを検索"
+
+msgid "Search cards…"
+msgstr "カードを検索…"
+
+msgid "Owned only"
+msgstr "所持のみ"
+
+msgid "Study a set"
+msgstr "セットを調べる"
+
+msgid "Browse cards before a draft or prerelease."
+msgstr "ドラフトやプレリリースの前にカードを見られます。"
+
+msgid "Colors & Mana"
+msgstr "色とマナ"
+
+msgid "Identity"
+msgstr "固有色"
+
+msgid "Produces"
+msgstr "生成"
+
+msgid "Mana"
+msgstr "マナ"
+
+msgid "Color Identity: {0}"
+msgstr "固有色：{0}"
+
+msgid "Produces {0} mana"
+msgstr "{0}マナを生成"
+
+msgid "Card Properties"
+msgstr "カードの特性"
+
+msgid "Rarity"
+msgstr "レアリティ"
+
+msgid "Stats"
+msgstr "ステータス"
+
+msgid "Power comparison"
+msgstr "パワーの比較"
+
+msgid "Toughness comparison"
+msgstr "タフネスの比較"
+
+msgid "Loyalty comparison"
+msgstr "忠誠度の比較"
+
+msgid "Text Search"
+msgstr "テキスト検索"
+
+msgid "Oracle"
+msgstr "オラクル"
+
+msgid "Card text contains…"
+msgstr "カードテキストに含む…"
+
+msgid "Flavor"
+msgstr "フレーバー"
+
+msgid "Flavor text contains…"
+msgstr "フレーバーテキストに含む…"
+
+msgid "Keyword"
+msgstr "キーワード"
+
+msgid "e.g. flying, haste, deathtouch"
+msgstr "例：飛行、速攻、接死"
+
+msgid "Format & Legality"
+msgstr "フォーマットと合法性"
+
+msgid "Printing & Availability"
+msgstr "印刷版と入手可否"
+
+msgid "Set"
+msgstr "セット"
+
+msgid "Artist"
+msgstr "アーティスト"
+
+msgid "Artist name…"
+msgstr "アーティスト名…"
+
+msgid "Year"
+msgstr "年"
+
+msgid "Frame"
+msgstr "フレーム"
+
+msgid "Border"
+msgstr "枠"
+
+msgid "Game"
+msgstr "ゲーム"
+
+msgid "Lang"
+msgstr "言語"
+
+msgid "Card Modifiers"
+msgstr "カードの修飾"
+
+msgid "Is"
+msgstr "条件"
+
+msgid "Sort & Order"
+msgstr "並び替えと順序"
+
+msgid "Sort by"
+msgstr "並び替え"
+
+msgid "Sort cards by"
+msgstr "カードの並び替え"
+
+msgid "Default (EDHREC)"
+msgstr "既定（EDHREC）"
+
+msgid "Default (CMC)"
+msgstr "既定（マナ総量）"
+
+msgid "Sort direction"
+msgstr "並び順の方向"
+
+msgid "Ascending"
+msgstr "昇順"
+
+msgid "Descending"
+msgstr "降順"
+
+msgid "{0} owned matches loaded"
+msgstr "所持カードの一致{0}件を読み込み済み"
+
+msgid "{0} paper cards loaded"
+msgstr "紙のカード{0}件を読み込み済み"
+
+msgid "{0} of {1} cards"
+msgstr "{1}枚中{0}枚"
+
+msgid "Error fetching cards. Please try again."
+msgstr "カードの取得に失敗しました。もう一度お試しください。"
+
+msgid "Enter a card name or Scryfall query to find a replacement."
+msgstr "置き換え先を探すには、カード名またはScryfallクエリを入力してください。"
+
+msgid "Enter a card name or a set code and collector number, such as TDC #8."
+msgstr "カード名、またはTDC #8のようなセットコードとコレクター番号を入力してください。"
+
+msgid "Enter a card name or select filters to search."
+msgstr "カード名を入力するか、フィルタを選んで検索してください。"
+
+msgid "No cards match this search."
+msgstr "この検索に一致するカードがありません。"
+
+msgid "Clear filters"
+msgstr "フィルタをクリア"
+
+msgid "No owned replacements in the results loaded so far."
+msgstr "読み込み済みの結果に、所持している置き換え先がありません。"
+
+msgid "No matching replacements found."
+msgstr "一致する置き換え先が見つかりませんでした。"
+
+msgid "No paper cards match this search."
+msgstr "この検索に一致する紙のカードがありません。"
+
+msgid "No cards match these filters. Try another color or reset your filters."
+msgstr "このフィルタに一致するカードがありません。別の色を試すか、フィルタをリセットしてください。"
+
+msgid "Creature"
+msgstr "クリーチャー"
+
+msgid "Land"
+msgstr "土地"
+
+msgid "Instant"
+msgstr "インスタント"
+
+msgid "Sorcery"
+msgstr "ソーサリー"
+
+msgid "Enchant."
+msgstr "エンチャント"
+
+msgid "Artifact"
+msgstr "アーティファクト"
+
+msgid "Any"
+msgstr "すべて"
+
+msgid "Old"
+msgstr "旧枠"
+
+msgid "Modern"
+msgstr "モダン枠"
+
+msgid "Future"
+msgstr "未来枠"
+
+msgid "Borderless"
+msgstr "ボーダーレス"
+
+msgid "Gold"
+msgstr "金枠"
+
+msgid "Paper"
+msgstr "紙"
+
+msgid "Release Date"
+msgstr "発売日"
+
+msgid "Power"
+msgstr "パワー"
+
+msgid "Toughness"
+msgstr "タフネス"
+
+msgid "EDHREC Rank"
+msgstr "EDHRECランク"
+
+msgid "Price (USD)"
+msgstr "価格（USD）"
+
+msgid "Price (EUR)"
+msgstr "価格（EUR）"
+
+msgid "Transform"
+msgstr "変身"
+
+msgid "Modal DFC"
+msgstr "両面"
+
+msgid "Split"
+msgstr "分割"
+
+msgid "Flip"
+msgstr "反転"
+
+msgid "Adventure"
+msgstr "出来事"
+
+msgid "Meld"
+msgstr "合体"
+
+msgid "Saga"
+msgstr "英雄譚"
+
+msgid "Level Up"
+msgstr "レベルアップ"
+
+msgid "Vanilla"
+msgstr "バニラ"
+
+msgid "Token"
+msgstr "トークン"
+
+msgid "Spell"
+msgstr "呪文"
+
+msgid "Permanent"
+msgstr "パーマネント"
+
+msgid "Foil"
+msgstr "foil"
+
+msgid "Non-Foil"
+msgstr "非foil"
+
+msgid "Promo"
+msgstr "プロモ"
+
+msgid "Digital Only"
+msgstr "デジタル限定"
+
+msgid "Textless"
+msgstr "テキストなし"
+
+msgid "Full Art"
+msgstr "フルアート"
+
+msgid "Un-cards"
+msgstr "Unカード"
+
+msgid "In Boosters"
+msgstr "ブースター収録"
+
+msgid "Reserved List"
+msgstr "再録禁止リスト"
+
+msgid "Reprint"
+msgstr "再録"
+
+msgid "First Print"
+msgstr "初版"
+
+msgid "Unique Art"
+msgstr "固有アート"
+
+msgid "Fetchland"
+msgstr "フェッチランド"
+
+msgid "Load more matches"
+msgstr "さらに読み込む"
+
+msgid " · {maybeCount} maybeboard"
+msgstr " · メイビーボード{maybeCount}枚"
+
+msgid " · {sideCount} sideboard"
+msgstr " · サイドボード{sideCount}枚"
+
+msgid "Saved \"{0}\" — {validationError}"
+msgstr "「{0}」を保存しました — {validationError}"
+
+msgid "{addedCount} added · {removedCount} removed"
+msgstr "追加{addedCount}枚 · 削除{removedCount}枚"
+
+msgid "{collectionGaps} gaps"
+msgstr "不足{collectionGaps}件"
+
+msgid "{commanderCount} command zone · "
+msgstr "統率領域{commanderCount}枚 · "
+
+msgid "{engine} engine"
+msgstr "{engine}エンジン"
+
+msgid "{legalityErrors} error"
+msgstr "エラー{legalityErrors}件"
+
+msgid "{legalityErrors} errors"
+msgstr "エラー{legalityErrors}件"
+
+msgid "{mainCount} main"
+msgstr "メイン{mainCount}枚"
+
+msgid "{unsupportedCards} unsupported"
+msgstr "未対応{unsupportedCards}枚"
+
+msgid "About this app"
+msgstr "このアプリについて"
+
+msgid "Unofficial fan project, not affiliated with Wizards of the Coast. Built on Manabrew (AGPL-3.0) and the Forge engine; card images and data via Scryfall."
+msgstr "Wizards of the Coastとは無関係の非公式ファンプロジェクトです。Manabrew（AGPL-3.0）とForgeエンジンを土台に構築し、カード画像・データはScryfallを利用しています。"

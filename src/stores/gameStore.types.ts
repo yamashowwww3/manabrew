@@ -147,6 +147,7 @@ export interface GameState {
     format?: GameFormat,
     hostPlayerSlot?: string | null,
     botPlayerSlots?: string[],
+    playDrawChooserSlot?: string | null,
   ) => Promise<boolean>;
   respond: (output: PromptOutput["output"]) => Promise<void>;
   concede: () => Promise<void>;

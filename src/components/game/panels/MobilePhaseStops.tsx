@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
-import { PHASES, STOP_PHASES } from "@/components/game/game.constants";
+import { PHASES, STOP_PHASES, phaseLabel } from "@/components/game/game.constants";
 import { useTheme } from "@/hooks/useTheme";
 import { cn } from "@/lib/utils";
 import { readableTextColor } from "@/themes/gameTheme";
@@ -47,7 +49,7 @@ export function MobilePhaseStops({
   if (!open) return null;
 
   const currentPhase = PHASES.find((phase) => phase.id === currentStep);
-  const currentLabel = currentPhase?.label ?? currentStep;
+  const currentLabel = currentPhase ? phaseLabel(currentPhase.id) : currentStep;
   const currentShort = currentPhase?.combat ? "ATK" : (currentPhase?.short ?? currentStep);
 
   return (
@@ -55,11 +57,11 @@ export function MobilePhaseStops({
       <button
         type="button"
         className="absolute inset-0 bg-background/70 backdrop-blur-[2px]"
-        aria-label="Close phase stops"
+        aria-label={i18n._(msg`Close phase stops`)}
         onClick={onClose}
       />
       <section
-        aria-label="Phase stops"
+        aria-label={i18n._(msg`Phase stops`)}
         className="absolute inset-x-2 bottom-2 max-h-[calc(100%-1rem)] overflow-y-auto rounded-xl border border-border/80 bg-card/95 p-3 shadow-2xl backdrop-blur-md"
       >
         <div className="mb-3 flex items-center justify-between gap-3">
@@ -164,9 +166,9 @@ function StopRow({
           <button
             key={phase.id}
             type="button"
-            aria-label={`${label}: ${phase.label} stop`}
+            aria-label={i18n._(msg`${label}: ${phaseLabel(phase.id)} stop`)}
             aria-pressed={enabled}
-            title={phase.label}
+            title={phaseLabel(phase.id)}
             className={cn(
               "relative flex min-h-12 min-w-11 items-center justify-center rounded-md border px-1 pb-2 font-game text-ui-label font-bold motion-safe:transition-[scale,background-color,border-color] active:scale-95",
               current || enabled ? "text-foreground" : "text-muted-foreground",

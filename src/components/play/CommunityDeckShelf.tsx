@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { useHubDeckSearch } from "@/hooks/useHubDeckSearch";
 import { availableEngines } from "@/lib/engines";
 import { cn } from "@/lib/utils";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface CommunityDeckShelfProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -30,8 +32,8 @@ export function CommunityDeckShelf({
   );
   return (
     <CollapsibleDeckShelf
-      title={`Community decks`}
-      count={loading ? "Loading…" : decks.length}
+      title={i18n._(msg`Community decks`)}
+      count={loading ? i18n._(msg`Loading…`) : decks.length}
       open={open}
       onOpenChange={onOpenChange}
     >
@@ -39,11 +41,11 @@ export function CommunityDeckShelf({
         <div className="flex flex-wrap items-center gap-2 px-2 text-ui-meta text-destructive">
           <span className="min-w-0 flex-1">{error}</span>
           <Button variant="outline" size="sm" onClick={retry}>
-            Retry
+            {i18n._(msg`Retry`)}
           </Button>
         </div>
       ) : decks.length > 0 ? (
-        <DeckShelfRow label={`Community decks`}>
+        <DeckShelfRow label={i18n._(msg`Community decks`)}>
           {decks.map((entry) => (
             <div key={entry.id} className={DECK_SHELF_CARD_CLASS}>
               <DeckHubEntryCard
@@ -58,7 +60,7 @@ export function CommunityDeckShelf({
           ))}
         </DeckShelfRow>
       ) : loading ? (
-        <DeckShelfRow label="Community decks">
+        <DeckShelfRow label={i18n._(msg`Community decks`)}>
           {Array.from({ length: 10 }, (_, index) => (
             <div
               key={index}
@@ -71,7 +73,7 @@ export function CommunityDeckShelf({
         </DeckShelfRow>
       ) : (
         <p className="px-2 text-ui-meta italic text-muted-foreground">
-          No Community decks are available.
+          {i18n._(msg`No Community decks are available.`)}
         </p>
       )}
     </CollapsibleDeckShelf>

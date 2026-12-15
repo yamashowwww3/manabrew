@@ -667,6 +667,7 @@ export const useGameStore = create<GameState>()(
         format,
         hostPlayerSlot,
         botPlayerSlots,
+        playDrawChooserSlot,
       ) => {
         if (gameTeardownInFlight) await gameTeardownInFlight;
         // Guard against re-entry — a second start while one is already in
@@ -777,6 +778,7 @@ export const useGameStore = create<GameState>()(
             format,
             hostPlayerSlot,
             botPlayerSlots,
+            playDrawChooserSlot: playDrawChooserSlot ?? null,
           });
           if (launchGeneration !== gameLaunchGeneration) {
             await runtime.api.endGame();

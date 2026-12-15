@@ -7,7 +7,9 @@
 import { create } from "zustand";
 import type { StepKind } from "@/protocol";
 import type { GameViewDto } from "@/protocol/game";
-import { PHASES, STOP_PHASES } from "@/components/game/game.constants";
+import { STOP_PHASES, phaseLabel } from "@/components/game/game.constants";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 const DEFAULT_SELF_STOPS = new Set<string>([
   "main1",
@@ -116,7 +118,7 @@ export function getPassStop(
 }
 
 function goToLabel(step: StepKind): string {
-  return `GO TO ${PHASES.find((phase) => phase.id === step)!.label.toUpperCase()}`;
+  return i18n._(msg`GO TO ${phaseLabel(step)}`);
 }
 
 export function passPriorityLabel(
@@ -124,12 +126,12 @@ export function passPriorityLabel(
   myId: string,
   hasAttackers: boolean,
 ): string {
-  if (gameView.activePlayerId !== myId || gameView.stack.length > 0) return "PASS";
+  if (gameView.activePlayerId !== myId || gameView.stack.length > 0) return i18n._(msg`PASS`);
   const combatStep = hasAttackers ? NEXT_COMBAT_STEP[gameView.step] : undefined;
   if (combatStep) return goToLabel(combatStep);
   const stop = getPassStop(gameView, myId);
-  if (!stop) return "PASS";
-  return stop.playerId === myId ? goToLabel(stop.phase) : "END TURN";
+  if (!stop) return i18n._(msg`PASS`);
+  return stop.playerId === myId ? goToLabel(stop.phase) : i18n._(msg`END TURN`);
 }
 
 /**

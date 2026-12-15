@@ -1,5 +1,7 @@
 import { Modal } from "./Modal";
 import { Button } from "@/components/ui/button";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface EliminatedModalProps {
   heading: string;
   hosting: boolean;
@@ -15,18 +17,14 @@ export function EliminatedModal({ heading, hosting, onObserve, onLeave }: Elimin
       <Modal.Body>
         <p>
           {hosting
-            ? `Your seat is out, but this app still hosts the table. Stay connected so the other players can finish. You can leave through the game menu, which will warn you before ending their game.`
-            : `Your seat is out. Keep watching the table, or explicitly leave when you are ready.`}
+            ? i18n._(msg`Your seat is out, but this app still hosts the table. Stay connected so the other players can finish. You can leave through the game menu, which will warn you before ending their game.`)
+            : i18n._(msg`Your seat is out. Keep watching the table, or explicitly leave when you are ready.`)}
         </p>
       </Modal.Body>
       <Modal.Footer>
-        <Modal.Close data-autofocus variant="primary" onClose={onObserve}>
-          Keep observing
-        </Modal.Close>
+        <Modal.Close data-autofocus variant="primary" onClose={onObserve}>{i18n._(msg`Keep observing`)}</Modal.Close>
         {!hosting && (
-          <Button variant="outline" onClick={onLeave}>
-            Leave game
-          </Button>
+          <Button variant="outline" onClick={onLeave}>{i18n._(msg`Leave game`)}</Button>
         )}
       </Modal.Footer>
     </Modal>

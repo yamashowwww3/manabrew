@@ -33,7 +33,20 @@ pub fn create_room_sync(
     password: Option<String>,
     reconnect_timeout_s: Option<u32>,
     table_style: Option<String>,
+    best_of: Option<u8>,
 ) -> Result<(RoomInfo, String), ServerError> {
+    if let Some(best_of) = best_of {
+        if best_of != 3 {
+            return Err(ServerError::InvalidMatchConfig(
+                "best_of must be 3".into(),
+            ));
+        }
+        if max_players != 2 || draft_config.is_some() || sealed_config.is_some() {
+            return Err(ServerError::InvalidMatchConfig(
+                "best_of matches need a two-player constructed table".into(),
+            ));
+        }
+    }
     if let Some(cfg) = &draft_config {
         if cfg
             .pick_seconds
@@ -99,7 +112,7 @@ pub fn create_room_sync(
     };
 
     let room_id = uuid::Uuid::new_v4().to_string();
-    let room = Room::new(
+    let mut room = Room::new(
         room_id.clone(),
         room_name,
         protocol_version,
@@ -118,6 +131,7 @@ pub fn create_room_sync(
             .clamp(MIN_RECONNECT_TIMEOUT_S, MAX_RECONNECT_TIMEOUT_S),
         table_style,
     );
+    room.best_of = best_of;
     let info = room.to_room_info();
     let resume_token = room.resume_token.clone();
 
@@ -227,6 +241,19 @@ pub fn resume_room_sync(
             ));
         }
 
+        if room.match_state.is_none() {
+            if let Some(match_info) = &spec.match_info {
+                room.best_of = Some(match_info.best_of);
+                room.match_state = Some(match_info.clone());
+                // The resumed decks are the current game's arrangement of
+                // the registered cards, so their multiset is the registry.
+                room.match_registered_decks = spec
+                    .player_decks
+                    .iter()
+                    .map(|entry| (entry.username.clone(), entry.deck.clone()))
+                    .collect();
+            }
+        }
         let old_host_pid = room.host_player_id.clone();
         room.host_player_id = player_id.to_string();
         room.host_username = username.clone();
@@ -303,6 +330,15 @@ pub fn resume_room_sync(
         spec.table_style,
     );
     room.allow_spectators = spec.allow_spectators.unwrap_or(false);
+    if let Some(match_info) = spec.match_info {
+        room.best_of = Some(match_info.best_of);
+        room.match_state = Some(match_info);
+        room.match_registered_decks = spec
+            .player_decks
+            .iter()
+            .map(|entry| (entry.username.clone(), entry.deck.clone()))
+            .collect();
+    }
     room.resume_token = spec.resume_token;
     room.status = RoomStatus::InGame;
     room.game_started = true;
@@ -676,6 +712,17 @@ pub fn set_deck_selection_sync(
             return Err(ServerError::NotInRoom);
         }
 
+        if room.status == RoomStatus::Finished && room.sideboard_validation_active() {
+            let username = room
+                .players
+                .iter()
+                .find(|p| p.player_id == player_id)
+                .map(|p| p.username.clone())
+                .ok_or(ServerError::NotInRoom)?;
+            room.validate_sideboard_change(&username, &deck)
+                .map_err(ServerError::InvalidSideboard)?;
+        }
+
         room.set_deck_selection(
             player_id,
             deck_name,
@@ -696,6 +743,7 @@ pub struct StartedGame {
     pub player_order: Vec<String>,
     pub player_decks: Vec<PlayerDeckInfo>,
     pub starting_life: i32,
+    pub play_draw_chooser: Option<String>,
     pub room_info: RoomInfo,
 }
 
@@ -868,6 +916,12 @@ fn launch_game(room: &mut Room) -> StartedGame {
         GameFormat::Any => unreachable!("Any resolved to concrete format before launch"),
     };
     let player_order = room.player_usernames();
+    room.begin_match_if_configured(&player_order);
+    // Set by the previous game's result; absent for game 1 (dice roll).
+    let play_draw_chooser = room
+        .match_state
+        .as_ref()
+        .and_then(|state| state.play_draw_chooser.clone());
     let player_decks = room.player_decks();
     let game_id = uuid::Uuid::new_v4().to_string();
     room.status = RoomStatus::InGame;
@@ -888,6 +942,7 @@ fn launch_game(room: &mut Room) -> StartedGame {
         player_order,
         player_decks,
         starting_life,
+        play_draw_chooser,
         room_info: room.to_room_info(),
     }
 }
@@ -939,7 +994,13 @@ pub fn finish_game_sync(
         .player_order
         .iter()
         .any(|username| !room.players.iter().any(|seat| seat.username == *username));
+    let match_winner = replay
+        .outcome
+        .winner_slot
+        .as_deref()
+        .and_then(|slot| replay.username_for_slot(slot));
     analytics::emit_game_ended(&state.analytics, &room, replay, GameEndReason::GameOver);
+    room.record_match_game(match_winner.as_deref());
     room.rematch = Some(RematchInfo {
         game_id: game_id.to_string(),
         players,
@@ -999,7 +1060,7 @@ pub fn set_rematch_intent_sync(
 }
 
 fn start_ready_rematch(room: &mut Room) -> Option<StartedGame> {
-    if room.status != RoomStatus::Finished || !room.host_connected() {
+    if room.status != RoomStatus::Finished || !room.host_connected() || room.match_decided() {
         return None;
     }
     let rematch = room.rematch.as_ref()?;
@@ -1041,10 +1102,9 @@ pub fn return_to_lobby_sync(
         .get_mut(&room_id)
         .ok_or_else(|| ServerError::RoomNotFound(room_id.clone()))?;
     if room.status != RoomStatus::Finished
-        || !room
-            .rematch
-            .as_ref()
-            .is_some_and(|r| r.game_id == game_id && r.cancelled)
+        || !room.rematch.as_ref().is_some_and(|r| {
+            r.game_id == game_id && (r.cancelled || room.match_decided())
+        })
     {
         return Err(ServerError::GameNotInProgress);
     }
@@ -1058,6 +1118,7 @@ pub fn return_to_lobby_sync(
     room.status = RoomStatus::Lobby;
     room.rematch = None;
     room.replay = None;
+    room.clear_match();
     for seat in &mut room.players {
         seat.ready = false;
     }
@@ -1120,6 +1181,7 @@ pub fn reset_room_to_lobby(
         });
         room.status = RoomStatus::Lobby;
         room.rematch = None;
+        room.clear_match();
         let paired_limited = room.parent_limited_room.is_some();
         let children = if paired_limited {
             for seat in &mut room.players {

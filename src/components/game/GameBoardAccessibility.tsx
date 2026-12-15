@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 import type { CardDto } from "@/protocol/game";
 import type { HandActionOption } from "@/stores/useGameUIStore";
-import { PHASES, STOP_PHASES, ZONE_BADGES, ZONE_TILE_KEY } from "@/components/game/game.constants";
+import { STOP_PHASES, phaseLabel, zoneLabel } from "@/components/game/game.constants";
 import type { ZoneTileSpec } from "@/pixi/board/BoardZoneTiles";
 import type { StackSpec } from "@/pixi/stack/stack.types";
 import { DEFAULT_OPPONENT_STOPS } from "@/stores/usePhaseStopStore";
@@ -121,7 +123,7 @@ export function GameBoardAccessibility({
 
   return (
     <nav
-      aria-label="Game board controls"
+      aria-label={i18n._(msg`Game board controls`)}
       className={
         focused
           ? "absolute top-2 left-2 z-[70] flex max-h-[calc(100%-1rem)] w-[min(28rem,calc(100%-1rem))] flex-col gap-3 overflow-y-auto rounded-lg border border-border bg-background p-3 shadow-xl"
@@ -132,7 +134,7 @@ export function GameBoardAccessibility({
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
       }}
     >
-      <h2 className="text-base font-semibold text-foreground">Game board controls</h2>
+      <h2 className="text-base font-semibold text-foreground">{i18n._(msg`Game board controls`)}</h2>
 
       <section aria-labelledby="accessible-players-heading" className="space-y-1.5">
         <h3
@@ -150,7 +152,7 @@ export function GameBoardAccessibility({
                 player.isTargetable ? onTargetPlayer(player.id) : onInspectPlayer(player.id)
               }
             >
-              {player.isTargetable ? "Target" : "Inspect"} {player.isSelf ? "you" : player.name},{" "}
+              {player.isTargetable ? i18n._(msg`Target`) : i18n._(msg`Inspect`)} {player.isSelf ? "you" : player.name},{" "}
               {player.life} life
             </button>
             {player.isTargetable && (
@@ -190,7 +192,7 @@ export function GameBoardAccessibility({
                     else onInspectCard(card, event.currentTarget.getBoundingClientRect());
                   }}
                 >
-                  {handSelectionMode ? (selected ? "Deselect" : "Select") : "Inspect"}{" "}
+                  {handSelectionMode ? (selected ? i18n._(msg`Deselect`) : i18n._(msg`Select`)) : i18n._(msg`Inspect`)}{" "}
                   {card.isFaceDown ? "face-down card" : card.identity.name}
                 </button>
                 {actions.map((action, index) => (
@@ -235,7 +237,7 @@ export function GameBoardAccessibility({
                     else onInspectCard(card, event.currentTarget.getBoundingClientRect());
                   }}
                 >
-                  {actionable ? "Activate" : "Inspect"} {name}
+                  {actionable ? i18n._(msg`Activate`) : i18n._(msg`Inspect`)} {name}
                 </button>
                 {manaActions.map((action, index) => (
                   <button
@@ -247,7 +249,7 @@ export function GameBoardAccessibility({
                       else onTapLand?.(card);
                     }}
                   >
-                    {action.description || "Add mana"} with {name}
+                    {action.description || i18n._(msg`Add mana`)} with {name}
                   </button>
                 ))}
                 {canTap && manaActions.length === 0 && (
@@ -261,7 +263,7 @@ export function GameBoardAccessibility({
                     className={controlClass}
                     onClick={() => onUntapLand?.(card)}
                   >
-                    Untap {name}
+                    {i18n._(msg`Untap ${name}`)}
                   </button>
                 )}
               </div>
@@ -279,7 +281,7 @@ export function GameBoardAccessibility({
             Stack, {stack.cards.length} object{stack.cards.length === 1 ? "" : "s"}
           </h3>
           <button type="button" className={controlClass} onClick={onToggleStack}>
-            {stack.collapsed ? "Expand" : "Collapse"} stack
+            {stack.collapsed ? i18n._(msg`Expand`) : i18n._(msg`Collapse`)} stack
           </button>
         </div>
         {stack.cards.map((item, index) => {
@@ -315,7 +317,7 @@ export function GameBoardAccessibility({
         {players.flatMap((player) =>
           (zonesByPlayer[player.id] ?? []).map((zone) => {
             const zoneName =
-              zone.key === ZONE_TILE_KEY.command ? "Command zone" : ZONE_BADGES[zone.key]?.label;
+              zoneLabel(zone.key);
             return zone.onOpen ? (
               <button
                 key={`${player.id}:${zone.key}`}
@@ -339,7 +341,7 @@ export function GameBoardAccessibility({
       <details className="space-y-1.5">
         <summary className={controlClass}>
           Turn stops, current step{" "}
-          {PHASES.find((phase) => phase.id === currentStep)?.label ?? currentStep}
+          {phaseLabel(currentStep)}
         </summary>
         <div className="mt-1.5 space-y-1.5">
           {STOP_PHASES.map((phase) => (
@@ -350,7 +352,7 @@ export function GameBoardAccessibility({
               aria-pressed={selfStops.has(phase.id)}
               onClick={() => onToggleSelfPhase(phase.id)}
             >
-              {selfStops.has(phase.id) ? "Disable" : "Enable"} your {phase.label} stop
+              {selfStops.has(phase.id) ? i18n._(msg`Disable your ${phaseLabel(phase.id)} stop`) : i18n._(msg`Enable your ${phaseLabel(phase.id)} stop`)}
             </button>
           ))}
           {players
@@ -368,7 +370,7 @@ export function GameBoardAccessibility({
                     aria-pressed={enabled}
                     onClick={() => onToggleOpponentPhase(player.id, phase.id)}
                   >
-                    {enabled ? "Disable" : "Enable"} {player.name} {phase.label} stop
+                    {enabled ? i18n._(msg`Disable ${player.name} ${phaseLabel(phase.id)} stop`) : i18n._(msg`Enable ${player.name} ${phaseLabel(phase.id)} stop`)}
                   </button>
                 );
               }),

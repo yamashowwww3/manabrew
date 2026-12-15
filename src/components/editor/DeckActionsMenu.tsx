@@ -23,6 +23,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 interface DeckActionsMenuProps {
   hasCards: boolean;
@@ -66,60 +68,60 @@ export function DeckActionsMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Deck actions" title="Deck actions">
+        <Button variant="ghost" size="icon" aria-label={i18n._(msg`Deck actions`)} title={i18n._(msg`Deck actions`)}>
           <EllipsisVertical className="size-4" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">
         <DropdownMenuItem onSelect={onEditText}>
-          <FilePenLine /> Edit as text
+          <FilePenLine /> {i18n._(msg`Edit as text`)}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={onImport}>
-          <ListPlus /> Import list
+          <ListPlus /> {i18n._(msg`Import list`)}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={onExport} disabled={!hasCards}>
-          <ClipboardCopy /> Copy deck list
+          <ClipboardCopy /> {i18n._(msg`Copy deck list`)}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={onExactExport} disabled={!hasCards}>
-          <Images /> Copy exact printings
+          <Images /> {i18n._(msg`Copy exact printings`)}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={onLabels}>
-          <Palette /> Deck labels
+          <Palette /> {i18n._(msg`Deck labels`)}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={onTags}>
-          <Bookmark /> Manage card tags
+          <Bookmark /> {i18n._(msg`Manage card tags`)}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={onPlaymat}>
-          <ImagePlus /> Edit playmat
+          <ImagePlus /> {i18n._(msg`Edit playmat`)}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={onPrintings}>
-          <Images /> Change deck printings
+          <Images /> {i18n._(msg`Change deck printings`)}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={onOptimizePrintings}>
-          <Sparkles /> Optimize deck printings
+          <Sparkles /> {i18n._(msg`Optimize deck printings`)}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={onDraft}>
-          <FileBox /> Save as draft
+          <FileBox /> {i18n._(msg`Save as draft`)}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={onCheckpoints}>
-          <History /> Local checkpoints
+          <History /> {i18n._(msg`Local checkpoints`)}
         </DropdownMenuItem>
         {onPublish && (
           <DropdownMenuItem onSelect={onPublish} disabled={!canPublish}>
-            <Share2 /> Publish to Community
+            <Share2 /> {i18n._(msg`Publish to Community`)}
           </DropdownMenuItem>
         )}
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={onCommands}>
-          <Command /> Command palette
+          <Command /> {i18n._(msg`Command palette`)}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={onGuide}>
-          <BookOpen /> Deck editor guide
+          <BookOpen /> {i18n._(msg`Deck editor guide`)}
         </DropdownMenuItem>
         <DropdownMenuItem className="text-destructive" onSelect={onDelete}>
-          <Trash2 /> Delete deck
+          <Trash2 /> {i18n._(msg`Delete deck`)}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

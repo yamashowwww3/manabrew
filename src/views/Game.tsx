@@ -23,6 +23,9 @@ import { GameModals } from "@/components/game/GameModals";
 import { LandscapeGate } from "@/components/LandscapeGate";
 import { GameLoadingScreen } from "@/components/game/GameLoadingScreen";
 import { CreateGameDialog } from "@/components/lobby/CreateGameDialog";
+import { SideboardDialog } from "@/components/lobby/SideboardDialog";
+import { PlayLogExportBar } from "@/components/game/PlayLogExportBar";
+import { usePlayLogStore } from "@/stores/usePlayLogStore";
 import { usePostGame } from "@/hooks/usePostGame";
 import { GameFailedScreen } from "@/components/game/GameFailedScreen";
 import { WaitingForPlayerScreen } from "@/components/game/WaitingForPlayerScreen";
@@ -2242,6 +2245,10 @@ export default function Game({ exitTo }: GameProps = {}) {
   const completed = (gameView?.gameOver ?? false) || activePrompt?.input.type === "gameOver";
   const managedReturn = !!peekGauntletMatch(gauntletId) || !!peekLimitedMatchReturn();
   const postGame = usePostGame(completed, managedReturn);
+  const setPlayLogMatchContext = usePlayLogStore((state) => state.setMatchContext);
+  useEffect(() => {
+    setPlayLogMatchContext(postGame.match?.match_id, postGame.match?.game_number);
+  }, [postGame.match?.match_id, postGame.match?.game_number, setPlayLogMatchContext]);
   const limitedReturn = useLimitedGameReturn({
     gauntletId,
     gameOver: (gameView?.gameOver ?? false) || activePrompt?.input.type === "gameOver",
@@ -2908,6 +2915,16 @@ export default function Game({ exitTo }: GameProps = {}) {
           forcedFormatId={postGame.room?.format.toLowerCase()}
           preSelectedDeck={postGame.previousDeck}
           onStart={postGame.onDeckSelected}
+        />
+      )}
+      {completed && !isSpectator && <PlayLogExportBar match={postGame.match} />}
+      {postGame.sideboardOpen && postGame.sideboardDeck && (
+        <SideboardDialog
+          open
+          deck={postGame.sideboardDeck.deck}
+          formatId={postGame.room?.format.toLowerCase() ?? "standard"}
+          onOpenChange={postGame.onSideboardOpenChange}
+          onConfirm={postGame.onSideboardConfirm}
         />
       )}
       {gameSettingsOpen && (
