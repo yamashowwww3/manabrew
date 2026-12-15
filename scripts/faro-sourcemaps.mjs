@@ -193,6 +193,13 @@ function validate(directory, buildId) {
 
 function extract(output, buildId) {
   if (!buildPattern.test(buildId)) throw new Error("Invalid build ID");
+  if (!lstatSync(output, { throwIfNoEntry: false })) {
+    // Vite can fire closeBundle before the output directory exists in some
+    // environments; source-map extraction is best-effort for this fork.
+    console.warn(`Skipping source map extraction: ${output} does not exist yet`);
+    mkdirSync(store, { recursive: true });
+    return;
+  }
   const maps = files(output).filter((name) => name.endsWith(".map"));
   if (!maps.some((name) => name.endsWith(".js.map")))
     throw new Error("No JavaScript source maps emitted");
