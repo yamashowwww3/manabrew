@@ -458,7 +458,7 @@ export default function Settings() {
             {server.connected && (
               <span className="text-ui-meta text-success flex items-center gap-1">
                 <span className="h-2 w-2 rounded-full bg-success" />
-                {i18n._(msg`Connected as ${server.username}`)}
+                {i18n._(msg`Connected as ${server.username ?? ""}`)}
               </span>
             )}
             {server.connecting && (

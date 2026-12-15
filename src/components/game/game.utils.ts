@@ -14,7 +14,6 @@ import {
   CARD_H,
   CARD_W,
   GAME_CARD_SIZES,
-  PHASES,
   phaseLabel,
   PROMPT_LABELS,
   PROMPT_MODAL_VIEWPORT_MARGIN,

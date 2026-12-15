@@ -1255,7 +1255,7 @@ export default function DeckEditor() {
               <DialogTitle>{i18n._(msg`Remove account deck`)}</DialogTitle>
               <DialogDescription>
                 {i18n._(
-                  msg`“${deletingAccountDeck?.deck.name}” and all its versions will be permanently removed from your account on every device. Publications of it in Community stay online.`,
+                  msg`“${deletingAccountDeck?.deck.name ?? ""}” and all its versions will be permanently removed from your account on every device. Publications of it in Community stay online.`,
                 )}
               </DialogDescription>
             </DialogHeader>
