@@ -40,7 +40,6 @@ jobs:
   build:
     name: Build & push ${{ matrix.image }}
     # Skip on forks: they can't push to this repo's package namespace.
-    if: github.repository == 'witchesofthehill/manabrew'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:
