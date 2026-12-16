@@ -46,10 +46,24 @@ function ensureDirectory(directory) {
 }
 
 function seal(output) {
+  // Forks have no deploy secret and may skip map extraction entirely; that
+  // must not turn an otherwise pushed web image into a failed job. Write a
+  // placeholder so the artifact upload step still has a file.
+  if (!process.env.FARO_MAPS_KEY?.trim()) {
+    console.warn("Skipping source map sealing: FARO_MAPS_KEY is not set");
+    ensureDirectory(path.dirname(output));
+    writeFileSync(output, "no source maps sealed (fork build)\n");
+    return;
+  }
   const key = artifactKey();
   ensureDirectory(store);
   const builds = readdirSync(store);
-  if (!builds.length) throw new Error("No source maps to seal");
+  if (!builds.length) {
+    console.warn("Skipping source map sealing: no source maps were extracted");
+    ensureDirectory(path.dirname(output));
+    writeFileSync(output, "no source maps sealed (none extracted)\n");
+    return;
+  }
   for (const buildId of builds) validate(path.join(store, buildId), buildId);
   const contents = files(store).map((name) => ({
     name,

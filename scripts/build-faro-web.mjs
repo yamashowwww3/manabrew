@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 
 const metadata = JSON.parse(process.env.DOCKER_METADATA || "{}");
 const commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
@@ -50,7 +50,40 @@ const bake = {
     },
   },
 };
-execFileSync("docker", ["buildx", "bake", "--file", "-"], {
-  input: JSON.stringify(bake),
-  stdio: ["pipe", "inherit", "inherit"],
+// Stream the build output as before, but keep a tail of it. On failure the
+// tail is re-emitted as GitHub Actions error annotations, which are readable
+// through the public check-runs API even when the full log needs sign-in.
+// That keeps a failed fork build diagnosable without log screenshots.
+const tail = [];
+const remember = (chunk) => {
+  for (const line of chunk.toString().split(/\r?\n/)) {
+    if (line.trim()) tail.push(line);
+  }
+  if (tail.length > 400) tail.splice(0, tail.length - 400);
+};
+const child = spawn("docker", ["buildx", "bake", "--file", "-"], {
+  stdio: ["pipe", "pipe", "pipe"],
 });
+child.stdout.on("data", (chunk) => {
+  process.stdout.write(chunk);
+  remember(chunk);
+});
+child.stderr.on("data", (chunk) => {
+  process.stderr.write(chunk);
+  remember(chunk);
+});
+child.stdin.end(JSON.stringify(bake));
+const status = await new Promise((resolve) => {
+  child.on("error", () => resolve(1));
+  child.on("close", (code) => resolve(code ?? 1));
+});
+if (status !== 0) {
+  if (process.env.GITHUB_ACTIONS === "true") {
+    const escape = (line) =>
+      line.replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");
+    for (const line of tail.slice(-40)) {
+      console.log(`::error title=web build tail::${escape(line.slice(0, 500))}`);
+    }
+  }
+  process.exit(status);
+}
