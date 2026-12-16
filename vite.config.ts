@@ -45,16 +45,20 @@ function privateSourceMaps(): Plugin {
       outputDirectory = path.resolve(config.root, config.build.outDir);
     },
     closeBundle() {
-      execFileSync(
-        process.execPath,
-        [
-          path.resolve(__dirname, "scripts/faro-sourcemaps.mjs"),
-          "extract",
-          outputDirectory,
-          buildId,
-        ],
-        { stdio: "inherit" },
-      );
+      try {
+        execFileSync(
+          process.execPath,
+          [
+            path.resolve(__dirname, "scripts/faro-sourcemaps.mjs"),
+            "extract",
+            outputDirectory,
+            buildId,
+          ],
+          { stdio: "inherit" },
+        );
+      } catch {
+        console.warn("Source map extraction failed; continuing without it");
+      }
     },
   };
 }

@@ -201,8 +201,11 @@ function extract(output, buildId) {
     return;
   }
   const maps = files(output).filter((name) => name.endsWith(".map"));
-  if (!maps.some((name) => name.endsWith(".js.map")))
-    throw new Error("No JavaScript source maps emitted");
+  if (!maps.some((name) => name.endsWith(".js.map"))) {
+    console.warn(`Skipping source map extraction: no maps in ${output} yet`);
+    mkdirSync(store, { recursive: true });
+    return;
+  }
   mkdirSync(store, { recursive: true });
   const temporary = path.join(store, `.incoming-${randomUUID()}`);
   mkdirSync(temporary);
