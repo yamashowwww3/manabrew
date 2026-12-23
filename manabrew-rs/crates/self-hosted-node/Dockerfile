@@ -16,7 +16,8 @@ ARG GRAALVM_IMAGE=container-registry.oracle.com/graalvm/native-image:24
 # have. That breaks the link here and would break dlopen in the runtime stage
 # too, so both move together. Keep them on the same glibc as the native builder.
 FROM rust:1.88-trixie AS chef
-RUN cargo install cargo-chef --locked
+# Pinned: cargo-chef 0.1.79's locked deps require rustc 1.91; 0.1.78 builds on 1.88.
+RUN cargo install cargo-chef --version 0.1.78 --locked
 WORKDIR /build
 
 FROM chef AS planner

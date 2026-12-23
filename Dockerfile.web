@@ -24,10 +24,12 @@ RUN apt-get update && \
     node --version | grep -q '^v24\.' && command -v corepack && \
     rm -rf /var/lib/apt/lists/*
 
-# Install wasm32 target and wasm-pack (pinned; newer versions track latest rustc)
+# Install wasm32 target and wasm-pack (pinned; newer versions track latest rustc).
+# cargo-chef is pinned too: 0.1.79's locked deps require rustc 1.91, above the
+# 1.88 base; 0.1.78's locked deps build on 1.88.
 RUN rustup target add wasm32-unknown-unknown && \
     cargo install wasm-pack --version 0.13.1 --locked && \
-    cargo install cargo-chef --locked
+    cargo install cargo-chef --version 0.1.78 --locked
 
 WORKDIR /build
 

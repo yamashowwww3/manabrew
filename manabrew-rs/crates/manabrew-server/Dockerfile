@@ -7,7 +7,8 @@
 # workspace-member versions, so the per-merge release bumps don't invalidate
 # the cooked layer; only a real dependency change does.
 FROM rust:1.88-bookworm AS chef
-RUN cargo install cargo-chef --locked
+# Pinned: cargo-chef 0.1.79's locked deps require rustc 1.91; 0.1.78 builds on 1.88.
+RUN cargo install cargo-chef --version 0.1.78 --locked
 WORKDIR /build
 
 # Workspace manifests + lockfile. manabrew-server only compiles
