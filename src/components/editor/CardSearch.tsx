@@ -290,6 +290,10 @@ const RARITY_FILTERS = [
 ] as const;
 const FORMAT_FILTERS = [
   {
+    id: "future",
+    label: `New Standard`,
+  },
+  {
     id: "standard",
     label: `Standard`,
   },
@@ -1143,10 +1147,16 @@ export function CardSearch({
   const [cardSize, setCardSize] = useState(DEFAULT_CARD_SIZE);
   const [detailCard, setDetailCard] = useState<ScryfallCard | null>(null);
   const [previewCollapsed, setPreviewCollapsed] = useState(false);
+  const deckFormat = useDeckStore((s) => s.currentDeck.format);
+  const defaultFormat =
+    !standalone && !collection && !printingSelection && (!deckFormat || deckFormat === "standard")
+      ? "future"
+      : "";
   const [browseFilters, setBrowseFilters] = useState<SearchFilters>(() => ({
     ...INITIAL_FILTERS,
     advanced: {
       ...INITIAL_ADVANCED,
+      format: defaultFormat,
       set: initialSet,
       sort: initialSet ? "color" : "",
     },
@@ -1585,6 +1595,20 @@ export function CardSearch({
               </div>
               {!standalone && (
                 <>
+                  {!collection && !printingSelection && !replacement && (
+                    <Button
+                      size="sm"
+                      variant={advanced.format === "future" ? "secondary" : "outline"}
+                      aria-pressed={advanced.format === "future"}
+                      className={cn(
+                        "touch:min-w-11 touch:min-h-11 min-h-8 px-2 shrink-0",
+                        advanced.format === "future" && "border-primary",
+                      )}
+                      onClick={() => toggleAdvString("format", "future")}
+                    >
+                      <span className="text-ui-label">{i18n._(msg`New Standard only`)}</span>
+                    </Button>
+                  )}
                   {filtersToggle}
                   {viewToggle}
                   {replacement && (
@@ -1740,7 +1764,7 @@ export function CardSearch({
                   active={activeCmc === f.id}
                   onClick={() => updateFilters((filters) => ({ ...filters, activeCmc: f.id }))}
                 >
-                  {f.label}
+                  {f.id === "future" ? i18n._(msg`New Standard`) : f.label}
                 </FilterBtn>
               ))}
             </FilterRow>

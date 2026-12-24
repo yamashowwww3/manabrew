@@ -3524,3 +3524,9 @@ msgstr "このアプリについて"
 
 msgid "Unofficial fan project, not affiliated with Wizards of the Coast. Built on Manabrew (AGPL-3.0) and the Forge engine; card images and data via Scryfall."
 msgstr "Wizards of the Coastとは無関係の非公式ファンプロジェクトです。Manabrew（AGPL-3.0）とForgeエンジンを土台に構築し、カード画像・データはScryfallを利用しています。"
+
+msgid "New Standard"
+msgstr "新スタン"
+
+msgid "New Standard only"
+msgstr "新スタンのみ"
