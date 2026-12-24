@@ -240,6 +240,7 @@ export default defineConfig({
   },
   worker: {
     format: "es",
+    plugins: () => [lingui()],
     rollupOptions: {
       output: {
         chunkFileNames: "assets/worker-[name]-[hash].js",
