@@ -678,6 +678,10 @@ export class PromptLayer extends PromptModalLayer {
     const contentWidth = fixedWidth == null ? rowWidth : fixedContentWidth;
     const width = fixedWidth ?? Math.min(this.viewportWidth - 12, Math.max(40, contentWidth + 12));
     const modeButton = !minimal && showPriorityMode ? this.makePriorityModePill(preview) : null;
+    const undoButton =
+      !minimal && action.onUndoLastAction && !action.spectator
+        ? this.makeUndoButton(preview)
+        : null;
     const menuButton = !minimal ? this.makeActionMenuButton(false) : null;
     const contextButton = !minimal && showActionContext ? this.makeActionContextButton() : null;
     const held = this.heldTurn;
@@ -701,6 +705,7 @@ export class PromptLayer extends PromptModalLayer {
       TITLE_ROW_MIN_HEIGHT,
       Math.max(
         modeButton?.buttonHeight ?? 0,
+        undoButton?.buttonHeight ?? 0,
         menuButton?.height ?? 0,
         contextButton?.buttonHeight ?? 0,
         getUiFontFloor("label") * 1.35,
@@ -948,6 +953,14 @@ export class PromptLayer extends PromptModalLayer {
         mode.position.set(right - mode.buttonWidth, rowCenter - mode.buttonHeight / 2);
         panel.addChild(mode);
         right -= mode.buttonWidth + 6;
+      }
+      if (undoButton) {
+        undoButton.position.set(
+          right - undoButton.buttonWidth,
+          rowCenter - undoButton.buttonHeight / 2,
+        );
+        panel.addChild(undoButton);
+        right -= undoButton.buttonWidth + 6;
       }
       const infoWidth = showActionContext ? contextButton!.buttonWidth + 4 : 0;
       const title = promptRichText(
@@ -2261,16 +2274,28 @@ export class PromptLayer extends PromptModalLayer {
     const phase = includePhase ? this.makeCompactPhaseButton() : null;
     const menu = this.makeActionMenuButton(true);
     const priorityMode = showPriorityMode ? this.makePriorityModePill(disabled, true) : null;
+    const undo =
+      this.spec!.action.onUndoLastAction && !this.spec!.action.spectator
+        ? this.makeUndoButton(disabled, true)
+        : null;
     const utility = new Container();
-    if (priorityMode) {
-      utility.addChild(priorityMode);
-      menu.container.position.set(priorityMode.buttonWidth, 0);
+    let utilityX = 0;
+    if (undo) {
+      undo.position.set(utilityX, 0);
+      utility.addChild(undo);
+      utilityX += undo.buttonWidth;
     }
+    if (priorityMode) {
+      priorityMode.position.set(utilityX, 0);
+      utility.addChild(priorityMode);
+      utilityX += priorityMode.buttonWidth;
+    }
+    menu.container.position.set(utilityX, 0);
     utility.addChild(menu.container);
     const utilities: ActionViewLayout = {
       container: utility,
-      width: menu.width + (priorityMode?.buttonWidth ?? 0),
-      height: Math.max(menu.height, priorityMode?.buttonHeight ?? 0),
+      width: menu.width + utilityX,
+      height: Math.max(menu.height, priorityMode?.buttonHeight ?? 0, undo?.buttonHeight ?? 0),
     };
     const controlViews = phase
       ? this.leftHanded
@@ -2476,6 +2501,44 @@ export class PromptLayer extends PromptModalLayer {
       useGameDevStore.getState().gameStateOverrides.forceCombatSummary &&
       activeAttackers.length === 0;
     return (isAttackDecl || isBlockDecl || sample) && (activeAttackers.length > 0 || sample);
+  }
+
+  private makeUndoButton(preview: boolean, minimal = false): PromptButton {
+    const action = this.spec!.action;
+    const combo = resolveCombo("undo-last-action", useKeybindingsStore.getState().overrides);
+    const hint = combo ? ` (${formatCombo(combo)})` : "";
+    const title = action.undoNeedsVote
+      ? `${i18n._(msg`Undo last action (asks the other players)`)}${hint}`
+      : `${i18n._(msg`Undo last action`)}${hint}`;
+    const button = this.makeButton(i18n._(msg`Undo`), action.onUndoLastAction, {
+      title,
+      icon: "lucide-rotate-ccw",
+      iconSize: minimal ? 16 : 12,
+      labelPlacement: minimal ? "stacked" : undefined,
+      outline: true,
+      foreground: minimal
+        ? this.theme.gameTheme.textOnTinted
+        : this.theme.appTheme.foreground,
+      backgroundColor: this.theme.appTheme.foreground,
+      backgroundAlpha: minimal ? 0 : 0.06,
+      borderColor: this.theme.appTheme.border,
+      hoverBackgroundAlpha: minimal ? 0.1 : 0.14,
+      hoverBorderAlpha: 1,
+      pressOffsetY: 1,
+      borderAlpha: minimal ? 0 : 0.8,
+      disabled: preview || !action.canUndoLastAction,
+      width: minimal ? 56 : undefined,
+      shortcut: !minimal && combo ? formatCombo(combo) : undefined,
+      height: minimal ? 44 : 22,
+      paddingX: 8,
+      fontSize: minimal ? 8 : 9,
+      fontWeight: "700",
+      letterSpacing: minimal ? 0.4 : 0.6,
+    });
+    if (minimal) {
+      button.on("pointerdown", (event: FederatedPointerEvent) => event.stopPropagation());
+    }
+    return button;
   }
 
   private makePriorityModePill(disabled: boolean, minimal = false): PromptButton {

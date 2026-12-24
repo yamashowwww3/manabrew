@@ -122,6 +122,10 @@ import { deriveCardRailState, parsePrintedCardRailMetadata } from "@/components/
 import { peekCard, useScryfallStore } from "@/stores/useScryfallStore";
 import { scryfallToSampleGameCard } from "@/lib/sampleGameCard";
 import { haptic } from "@/lib/haptics";
+import { undoTargetCheckpoint } from "@/lib/undoTarget";
+import { Flag } from "lucide-react";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 import type { GameRuntime, ManualTabletopApi } from "@/game";
 const HOVER_ALLOWED_PROMPTS = new Set<PromptType>([
   "mulligan",
@@ -380,6 +384,24 @@ export default function Game({ exitTo }: GameProps = {}) {
   const [concedeModalOpen, setConcedeModalOpen] = useState(false);
   const [restoreTarget, setRestoreTarget] = useState<CheckpointDto | null>(null);
   const closeRestoreModal = useCallback(() => setRestoreTarget(null), []);
+  const undoTarget =
+    gameView && !manualApi ? undoTargetCheckpoint(gameView.checkpoints, myPlayerSlot) : null;
+  const canUndoLastAction =
+    !isSpectator &&
+    !selfConceded &&
+    !!gameView &&
+    !gameView.gameOver &&
+    gameView.players.find((player) => player.id === myPlayerSlot)?.status === "playing" &&
+    !gameView.decisionHistory?.rewinding &&
+    !gameView.decisionHistory?.unavailableReason &&
+    undoTarget !== null;
+  const handleUndoLastAction = useCallback(() => {
+    if (!canUndoLastAction || !undoTarget) return;
+    // Friends-only fork: Undo rewinds immediately in Bot and multiplayer
+    // games alike, with no opponent consent. The approved restoreVote
+    // still tells the other players who rewound (toast in applyState).
+    void requestRestore(undoTarget.checkpointId);
+  }, [canUndoLastAction, undoTarget, requestRestore]);
   const [repeatModalOpen, setRepeatModalOpen] = useState(false);
   const [combatDetailsOpen, setCombatDetailsOpen] = useState(false);
   const [introDone, setIntroDone] = useState(false);
@@ -1237,6 +1259,13 @@ export default function Game({ exitTo }: GameProps = {}) {
       }
       if (promptType !== "chooseAction" || !gameView) return false;
       unifiedPassRef.current();
+      playSound("buttonClick");
+      return true;
+    },
+    "undo-last-action": () => {
+      if (manualApi || document.querySelector('[role="dialog"]')) return false;
+      if (!canUndoLastAction) return false;
+      handleUndoLastAction();
       playSound("buttonClick");
       return true;
     },
@@ -2506,6 +2535,9 @@ export default function Game({ exitTo }: GameProps = {}) {
       pendingAttackers,
       onPassPriority: passPriority,
       onPassEndTurn: passEndTurn,
+      canUndoLastAction,
+      undoNeedsVote: false,
+      onUndoLastAction: handleUndoLastAction,
       selectedAttackDefenderId: attackDefenderId,
       multipleAttackDefenders,
       attackAssignmentCount: attackAssignments.length,
@@ -2877,16 +2909,21 @@ export default function Game({ exitTo }: GameProps = {}) {
                   activePlayerName={playerNameById.get(gameView.activePlayerId) ?? ""}
                   activePlayerId={gameView.activePlayerId}
                   isMyTurn={gameView.activePlayerId === me.id}
-                  canUndo={
-                    !iAmEliminated &&
-                    !gameView.decisionHistory?.rewinding &&
-                    gameView.checkpoints.length > 1
-                  }
-                  onUndo={() => {
-                    const target = gameView.checkpoints[gameView.checkpoints.length - 2];
-                    if (target) setRestoreTarget(target);
-                  }}
+                  canUndo={canUndoLastAction}
+                  undoNeedsVote={false}
+                  onUndo={handleUndoLastAction}
                 />
+              )}
+              {!isSpectator && !gameView.gameOver && !iAmEliminated && (
+                <button
+                  type="button"
+                  onClick={handleConcede}
+                  title={i18n._(msg`Concede the game?`)}
+                  className="pointer-events-auto absolute bottom-[calc(var(--safe-area-inset-bottom)+4.5rem)] left-3 z-20 flex items-center gap-1.5 rounded-full border border-destructive/60 bg-background/90 px-3 py-1.5 text-ui-meta font-semibold text-destructive shadow-lg backdrop-blur transition hover:bg-destructive hover:text-destructive-foreground"
+                >
+                  <Flag className="h-3.5 w-3.5" aria-hidden />
+                  {i18n._(msg`Concede`)}
+                </button>
               )}
               <MiddleBarDock
                 open={boardMenuOpen}
@@ -3025,7 +3062,6 @@ export default function Game({ exitTo }: GameProps = {}) {
         <RestoreRequestModal
           checkpoint={restoreTarget}
           localPlayerId={myPlayerSlot}
-          multiplayer={isMultiplayer}
           restoreVote={gameView.restoreVote}
           resolvePlayerName={(playerId) => playerNameById.get(playerId) ?? playerId}
           onConfirm={() => requestRestore(restoreTarget.checkpointId)}

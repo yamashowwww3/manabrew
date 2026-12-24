@@ -83,9 +83,9 @@ export function canHaveAnyNumberOf(card: DeckCard): boolean {
 export const GAME_FORMATS: GameFormat[] = [
   {
     id: "standard",
-    name: "Standard",
-    shortName: "STD",
-    description: `60+ cards, max 4 copies, 20 life, rotating sets`,
+    name: "New Standard",
+    shortName: "NEW STD",
+    description: `60+ cards, max 4 copies, 20 life, Future Standard sets`,
     badgeColor: "blue",
     deckRules: {
       minDeckSize: 60,
@@ -453,6 +453,15 @@ export interface DeckValidationInput {
 export function getFormat(id: string): GameFormat | undefined {
   return GAME_FORMATS.find((f) => f.id === id);
 }
+
+/**
+ * Formats offered in selection UI. This fork only plays New Standard
+ * (Future Standard); the internal id stays "standard" so existing decks,
+ * rooms, and the Forge engine format keep working unchanged.
+ */
+export const SELECTABLE_GAME_FORMATS: GameFormat[] = GAME_FORMATS.filter(
+  (format) => format.id === "standard",
+);
 /**
  * Validate a deck (as an array of card names, one per copy) against a format.
  * Basic lands and cards whose text explicitly allows any number of copies are

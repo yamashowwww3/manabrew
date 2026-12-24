@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import { Label } from "@/components/ui/label";
-import { GAME_FORMATS } from "@/lib/formats";
+import { SELECTABLE_GAME_FORMATS } from "@/lib/formats";
 import { FormatBadge } from "@/components/game/FormatBadge";
 import { cn } from "@/lib/utils";
 import { Loader2, Shuffle, Swords } from "lucide-react";
@@ -159,7 +159,7 @@ export function CreateGameDialog({
             <div>
               <SectionLabel>{i18n._(msg`Format`)}</SectionLabel>
               <div className="mt-2 space-y-2">
-                {GAME_FORMATS.map((format) => (
+                {SELECTABLE_GAME_FORMATS.map((format) => (
                   <button
                     key={format.id}
                     type="button"

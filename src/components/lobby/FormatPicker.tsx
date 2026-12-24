@@ -1,12 +1,12 @@
 import { FormatBadge } from "@/components/game/FormatBadge";
-import { GAME_FORMATS, type GameFormat } from "@/lib/formats";
+import { SELECTABLE_GAME_FORMATS, type GameFormat } from "@/lib/formats";
 import { i18n } from "@/i18n/i18n";
 import { msg } from "@lingui/core/macro";
 interface FormatPickerProps {
   formats?: GameFormat[];
   onSelect: (formatId: string) => void;
 }
-export function FormatPicker({ formats = GAME_FORMATS, onSelect }: FormatPickerProps) {
+export function FormatPicker({ formats = SELECTABLE_GAME_FORMATS, onSelect }: FormatPickerProps) {
   return (
     <div className="flex h-full flex-col overflow-y-auto px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex w-full flex-col">

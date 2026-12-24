@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { DEFAULT_IMPORT_NAME } from "@/lib/constants";
-import { GAME_FORMATS } from "@/lib/formats";
+import { SELECTABLE_GAME_FORMATS } from "@/lib/formats";
 import { cn } from "@/lib/utils";
 import {
   deckImportEntryZone,
@@ -71,7 +71,7 @@ function guideSteps() {
 function importFormats() {
   return [
     { id: "", name: i18n._(msg`Auto-detect`) },
-    ...GAME_FORMATS.filter((format) => format.id !== "oathbreaker" && !format.deckFormat),
+    ...SELECTABLE_GAME_FORMATS,
   ];
 }
 export function DeckTextWorkspace({

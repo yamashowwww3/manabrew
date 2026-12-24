@@ -9,7 +9,7 @@ import {
 import { FormatBadge } from "@/components/game/FormatBadge";
 import { cn } from "@/lib/utils";
 import { Check, ChevronDown, Palette, Search, X } from "lucide-react";
-import { GAME_FORMATS } from "@/lib/formats";
+import { SELECTABLE_GAME_FORMATS } from "@/lib/formats";
 import type { SortBy } from "@/views/myDecks.utils";
 import { MANA_LETTERS, type ManaLetter } from "@/themes/gameTheme";
 import { manaSymbolUrl } from "@/api/scryfall";
@@ -135,7 +135,7 @@ export function DeckListControls({
               <span>{i18n._(msg`All formats`)}</span>
               {!formatFilter && <Check className="ml-auto h-3 w-3 text-primary" />}
             </DropdownMenuItem>
-            {GAME_FORMATS.filter((format) => !format.deckFormat).map((format) => (
+            {SELECTABLE_GAME_FORMATS.map((format) => (
               <DropdownMenuItem
                 key={format.id}
                 onSelect={() => onFormatChange(format.id)}

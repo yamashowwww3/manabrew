@@ -1355,6 +1355,15 @@ public final class ManaBrewInteractiveSession {
         final List<Card> cards = cardsForPrompt == null
                 ? new ArrayList<Card>()
                 : new ArrayList<Card>(cardsForPrompt);
+        // Library search first reveals the whole library, then asks for a
+        // choice (chooseCards). That pre-stage is pure friction: skip it so
+        // the player goes straight to the selection screen. Partial reveals
+        // (scry/surveil use their own prompt; top-N/hand reveals are smaller
+        // than the library) still show.
+        if (zone == ZoneType.Library && owner != null && !cards.isEmpty()
+                && cards.size() >= owner.getCardsIn(ZoneType.Library).size()) {
+            return;
+        }
         publishRevealCardsPrompt(playerId, cards, zone, owner, messagePrefix);
         awaitRevealAcknowledgement();
     }
@@ -2541,7 +2550,10 @@ public final class ManaBrewInteractiveSession {
         }
         for (final Checkpoint checkpoint : checkpoints) {
             if (checkpoint.id == checkpointId) {
-                restoreVote = new RestoreVote(++restoreVoteCount, checkpoint, requester, voterSeats(requester));
+                // Fork (friends-only): Undo/rewind is solo — no opponent
+                // consent. The approved restoreVote is still published so
+                // the other players can see who rewound the game.
+                restoreVote = new RestoreVote(++restoreVoteCount, checkpoint, requester, Set.of());
                 publishRestoreVote();
                 return;
             }

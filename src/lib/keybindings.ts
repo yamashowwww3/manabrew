@@ -253,6 +253,12 @@ export const KEYBINDINGS = defineKeybindings([
     defaultCombo: { key: " " },
   },
   {
+    id: "undo-last-action",
+    label: `Undo last action`,
+    category: "Battlefield",
+    defaultCombo: { key: "z", mod: true },
+  },
+  {
     id: "pass-end-of-turn",
     label: `Pass until end of turn / resolve stack`,
     category: "Battlefield",

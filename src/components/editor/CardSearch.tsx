@@ -293,66 +293,6 @@ const FORMAT_FILTERS = [
     id: "future",
     label: `New Standard`,
   },
-  {
-    id: "standard",
-    label: `Standard`,
-  },
-  {
-    id: "pioneer",
-    label: `Pioneer`,
-  },
-  {
-    id: "modern",
-    label: `Modern`,
-  },
-  {
-    id: "legacy",
-    label: `Legacy`,
-  },
-  {
-    id: "vintage",
-    label: `Vintage`,
-  },
-  {
-    id: "commander",
-    label: `Commander`,
-  },
-  {
-    id: "pauper",
-    label: `Pauper`,
-  },
-  {
-    id: "paupercommander",
-    label: `Pauper Commander`,
-  },
-  {
-    id: "premodern",
-    label: `Premodern`,
-  },
-  {
-    id: "historic",
-    label: `Historic`,
-  },
-  {
-    id: "brawl",
-    label: `Brawl`,
-  },
-  {
-    id: "alchemy",
-    label: `Alchemy`,
-  },
-  {
-    id: "explorer",
-    label: `Explorer`,
-  },
-  {
-    id: "penny",
-    label: `Penny`,
-  },
-  {
-    id: "oathbreaker",
-    label: `Oathbreaker`,
-  },
 ] as const;
 const COLOR_IDENTITY_FILTERS = [
   {

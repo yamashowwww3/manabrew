@@ -15,7 +15,7 @@ import { resolveAiOpponent } from "@/lib/aiOpponent";
 import { getDeckFingerprint } from "@/lib/decks";
 import { reportPublishedDeckPlay } from "@/lib/deckPlayEvidence";
 import { trackClientUiAction } from "@/lib/clientAnalyticsFunnel";
-import { GAME_FORMATS, getFormat, validateDeckSections } from "@/lib/formats";
+import { SELECTABLE_GAME_FORMATS, getFormat, validateDeckSections } from "@/lib/formats";
 import { resolveOfflineEngine } from "@/lib/offlineEngine";
 import { hubEntryEngines, supportsEngine } from "@/lib/engines";
 import { useAccountDecks } from "@/hooks/useAccountDecks";
@@ -93,9 +93,7 @@ export function DeckVsSelector({
   const boardBackground = usePreferencesStore((state) => state.boardBackgroundId);
   const setBoardBackground = usePreferencesStore((state) => state.setBoardBackgroundId);
   const rememberedFormatId =
-    !preSelectedDeckEntry && lastOfflineFormatId && getFormat(lastOfflineFormatId)
-      ? lastOfflineFormatId
-      : null;
+    !preSelectedDeckEntry && lastOfflineFormatId === "standard" ? lastOfflineFormatId : null;
   const [roster, dispatchRoster] = useReducer(
     offlineRosterReducer,
     singlePlayerSetup ?? preSelectedDeckEntry,
@@ -118,7 +116,10 @@ export function DeckVsSelector({
   const assignmentsForDeck = (id: string) =>
     assignments.filter((_, index) => roster.seats[index].deck?.id === id);
   const [selectedFormat, setSelectedFormat] = useState<PlayFormatId | null>(
-    singlePlayerSetup?.formatId ?? preSelectedDeckEntry?.formatId ?? rememberedFormatId,
+    singlePlayerSetup?.formatId ??
+      preSelectedDeckEntry?.formatId ??
+      rememberedFormatId ??
+      "standard",
   );
   const deckFormat =
     selectedFormat === null ? null : (getFormat(selectedFormat)?.deckFormat ?? selectedFormat);
@@ -496,7 +497,7 @@ export function DeckVsSelector({
             className="min-h-11 max-w-44 shrink-0 text-ui-label font-medium"
           >
             <AppSelectOption value="">All formats</AppSelectOption>
-            {GAME_FORMATS.map((format) => (
+            {SELECTABLE_GAME_FORMATS.map((format) => (
               <AppSelectOption key={format.id} value={format.id}>
                 <FormatBadge formatId={format.id} />
                 <span className="truncate">{format.name}</span>
@@ -513,7 +514,7 @@ export function DeckVsSelector({
               aria-label="Filter decks by format"
               className="-mx-1 flex min-w-0 flex-1 gap-1.5 overflow-x-auto px-1 py-1 pr-6 no-scrollbar touch-scroll-fade"
             >
-              {[{ id: null, name: "All" }, ...GAME_FORMATS].map((format) => (
+              {[{ id: null, name: "All" }, ...SELECTABLE_GAME_FORMATS].map((format) => (
                 <button
                   key={format.id ?? "all"}
                   type="button"

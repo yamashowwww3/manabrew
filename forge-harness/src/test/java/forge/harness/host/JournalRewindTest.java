@@ -345,15 +345,16 @@ public final class JournalRewindTest {
 
     private static JsonObject requestRewind(final Engine source, final Boundary target) throws Exception {
         source.call("submitAction", "payload", directive(0, "requestRestore", "checkpointId", target.sequence()).toString());
+        // Fork (friends-only): rewind is solo, so nobody is awaited and the
+        // restore proceeds without a vote. The approved vote still names
+        // the requester so the other players can see who rewound.
         final JsonObject vote = await("restore vote", () -> {
-            final JsonObject pending = restoreVote(source);
-            return "pending".equals(status(pending)) ? pending : null;
+            final JsonObject current = restoreVote(source);
+            return current != null && current.get("awaitingPlayerIds").getAsJsonArray().isEmpty()
+                    ? current : null;
         });
-        final JsonArray expectedVoters = new JsonArray();
-        expectedVoters.add("player-1");
-        requireEqual(expectedVoters, vote.get("awaitingPlayerIds"), "restore voters must exclude native Forge AI");
-        source.call("submitAction", "payload",
-                directive(1, "restoreVote", "voteId", vote.get("voteId").getAsLong(), "accept", true).toString());
+        requireEqual("player-0", vote.get("requestedByPlayerId").getAsString(),
+                "restore vote must name the requester");
         final JsonObject rewind = await("rewind request", () -> {
             final String raw = source.call("getRewindRequest");
             return raw.isEmpty() ? null : JsonParser.parseString(raw).getAsJsonObject();

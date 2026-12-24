@@ -7,81 +7,11 @@ export function tableFormats(): {
   description: string;
 }[] {
   return [
-  {
-    value: "Standard",
-    label: `Standard`,
-    description: i18n._(msg`60-card constructed, rotating sets`),
-  },
-  {
-    value: "Pioneer",
-    label: `Pioneer`,
-    description: i18n._(msg`60-card, Return to Ravnica forward`),
-  },
-  {
-    value: "Modern",
-    label: `Modern`,
-    description: i18n._(msg`60-card, 8th Edition forward`),
-  },
-  {
-    value: "Legacy",
-    label: `Legacy`,
-    description: i18n._(msg`60-card, all sets, banned list`),
-  },
-  {
-    value: "Vintage",
-    label: `Vintage`,
-    description: i18n._(msg`60-card, all sets, restricted list`),
-  },
-  {
-    value: "Pauper",
-    label: `Pauper`,
-    description: i18n._(msg`60-card, commons only`),
-  },
-  {
-    value: "Premodern",
-    label: `Premodern`,
-    description: i18n._(msg`60-card, Fourth Edition through Scourge`),
-  },
-  {
-    value: "Commander",
-    label: `Commander`,
-    description: i18n._(msg`100-card singleton, 40 life`),
-  },
-  {
-    value: "DuelCommander",
-    label: `Duel Commander`,
-    description: i18n._(msg`1v1 Commander, 20 life`),
-  },
-  {
-    value: "PauperCommander",
-    label: `Pauper Commander`,
-    description: i18n._(msg`100-card singleton, 30 life, commons`),
-  },
-  {
-    value: "Centurion",
-    label: `Centurion`,
-    description: i18n._(msg`100-card singleton, 25 life, Lesson sideboard`),
-  },
-  {
-    value: "Brawl",
-    label: `Brawl`,
-    description: i18n._(msg`60-card singleton, 25 life`),
-  },
-  {
-    value: "Oathbreaker",
-    label: `Oathbreaker`,
-    description: i18n._(msg`60-card singleton, planeswalker cmdr`),
-  },
-  {
-    value: "Draft",
-    label: "Draft",
-    description: i18n._(msg`Play with saved draft decks. Draft new decks in offline play.`),
-  },
-  {
-    value: "Sealed",
-    label: "Sealed",
-    description: i18n._(msg`Play with saved sealed decks. Open new pools in offline play.`),
-  },
+    {
+      value: "Standard",
+      label: i18n._(msg`New Standard`),
+      description: i18n._(msg`60-card constructed, Future Standard sets`),
+    },
   ];
 }
 export const PLAYER_OPTIONS_MATCH = [2, 3, 4] as const;

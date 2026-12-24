@@ -14,6 +14,10 @@ import { flashItemOf, gameViewTransitions } from "@/lib/gameViewTransitions";
 import { playSound, type SoundName } from "@/lib/soundRuntime";
 import { normalizeCardCosmetics } from "@/lib/cardCosmetics";
 import { usePlayLogStore } from "@/stores/usePlayLogStore";
+import { toast } from "sonner";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
+import { stripUsernameTag } from "@/lib/username";
 
 function visibleCardsOf(zone: ZoneDto): ClientCardDto[] {
   return zone.cards.flatMap((card) =>
@@ -199,6 +203,18 @@ export function applyState(
       isWaitingForResponse: false,
       relinquishedPriority: false,
     });
+  }
+  // Friends-only fork: rewinds are solo, so tell the other players who
+  // rewound the game.
+  if (
+    vote?.status.type === "approved" &&
+    (previousVote?.voteId !== vote.voteId || previousVote?.status.type !== "approved") &&
+    vote.requestedByPlayerId !== get().myPlayerSlot
+  ) {
+    const name =
+      gameView.players.find((player) => player.id === vote.requestedByPlayerId)?.name ??
+      vote.requestedByPlayerId;
+    toast.info(i18n._(msg`${stripUsernameTag(name)} rewound the game`));
   }
   const view = normalizeGameView(gameView, get().gameView);
   usePlayLogStore.getState().recordView(view);

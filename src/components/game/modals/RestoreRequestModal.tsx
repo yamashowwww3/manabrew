@@ -8,7 +8,6 @@ import { msg } from "@lingui/core/macro";
 interface RestoreRequestModalProps {
   checkpoint: CheckpointDto;
   localPlayerId: string;
-  multiplayer: boolean;
   restoreVote: RestoreVoteDto | null;
   resolvePlayerName: (playerId: string) => string;
   onConfirm: () => Promise<void>;
@@ -17,7 +16,6 @@ interface RestoreRequestModalProps {
 export function RestoreRequestModal({
   checkpoint,
   localPlayerId,
-  multiplayer,
   restoreVote,
   resolvePlayerName,
   onConfirm,
@@ -45,9 +43,7 @@ export function RestoreRequestModal({
   const waiting =
     awaiting.length > 0
       ? i18n._(msg`Waiting for ${awaiting.join(", ")}…`)
-      : multiplayer && !ownVote
-        ? i18n._(msg`Waiting for the other players…`)
-        : i18n._(msg`Restoring…`);
+      : i18n._(msg`Restoring…`);
   useEffect(() => {
     if (status?.type === "approved") onClose();
   }, [status?.type, onClose]);
@@ -77,9 +73,7 @@ export function RestoreRequestModal({
           </p>
         ) : (
           <p>
-            {multiplayer
-              ? i18n._(msg`This will ask the other players to go back to ${target}. Are you sure?`)
-              : i18n._(msg`This will take the game back to ${target}. Are you sure?`)}
+            {i18n._(msg`This will take the game back to ${target}. Are you sure?`)}
           </p>
         )}
         {error && (

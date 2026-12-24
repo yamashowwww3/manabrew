@@ -64,6 +64,10 @@ export interface PromptActionSpec {
   pendingAttackers: string[];
   onPassPriority: () => void;
   onPassEndTurn: () => void;
+  /** One-action Undo shown in the priority panel header. */
+  canUndoLastAction?: boolean;
+  undoNeedsVote?: boolean;
+  onUndoLastAction?: () => void;
   selectedAttackDefenderId?: string | null;
   multipleAttackDefenders: boolean;
   attackAssignmentCount: number;

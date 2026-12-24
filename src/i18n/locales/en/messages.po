@@ -2311,6 +2311,9 @@ msgstr "Your vote could not be sent: {error}"
 msgid "{0} asks to go back to {1}."
 msgstr "{0} asks to go back to {1}."
 
+msgid "{0} rewound the game"
+msgstr "{0} rewound the game"
+
 msgid "{0} disconnected. Waiting for them to reconnect…"
 msgstr "{0} disconnected. Waiting for them to reconnect…"
 
@@ -3563,3 +3566,9 @@ msgstr "{0} of {1} selected"
 
 msgid "{0}: click to toggle phase stop"
 msgstr "{0}: click to toggle phase stop"
+
+msgid "Undo last action"
+msgstr "Undo last action"
+
+msgid "Undo last action (asks the other players)"
+msgstr "Undo last action (asks the other players)"

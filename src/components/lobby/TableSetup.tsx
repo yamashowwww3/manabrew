@@ -42,9 +42,7 @@ export function TableSetup({ username, onClose, onCreatingChange }: TableSetupPr
   const hostedNode = isTauri ? !forgeRoomAvailable : !forgeWasm;
   const [selectedEngine, setEngine] = useState<"Forge" | "Ironsmith">("Forge");
   const engine = ironsmithEnabled ? selectedEngine : "Forge";
-  const [format, setFormat] = useState<GameFormat>(
-    () => usePreferencesStore.getState().lastRoomSetup?.format ?? "Commander",
-  );
+  const [format, setFormat] = useState<GameFormat>("Standard");
   const [matchPlayersOverride, setMatchPlayersOverride] = useState<number | null>(() => {
     const last = usePreferencesStore.getState().lastRoomSetup;
     return last?.kind === "match" ? last.players : null;
@@ -184,7 +182,7 @@ export function TableSetup({ username, onClose, onCreatingChange }: TableSetupPr
                 centerContent={
                   <span className="flex flex-col items-center gap-1 px-2 text-center">
                     <span className="font-serif text-lg font-semibold text-foreground/90 sm:text-2xl">
-                      {format}
+                      {format === "Standard" ? i18n._(msg`New Standard`) : format}
                     </span>
                     <span className="flex flex-wrap items-center justify-center gap-1 text-ui-meta text-muted-foreground">
                       <EngineMark engine={engine} className="h-3 w-3" />

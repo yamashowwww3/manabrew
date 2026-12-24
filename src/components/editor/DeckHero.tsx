@@ -7,12 +7,12 @@ import { ScryfallImg } from "@/components/ScryfallImg";
 import { FormatBadge } from "@/components/game/FormatBadge";
 import { DeckLabelBadge } from "@/components/deck/DeckLabelBadge";
 import { resolveCoverCard } from "@/components/deck/deckCover.utils";
-import { GAME_FORMATS, getFormat } from "@/lib/formats";
+import { SELECTABLE_GAME_FORMATS, getFormat } from "@/lib/formats";
 import { useDeckStore } from "@/stores/useDeckStore";
 import { PlaymatEditorModal } from "./PlaymatEditorModal";
 import type { DeckFormat } from "@/protocol/deck";
 
-const EDITABLE_FORMATS = GAME_FORMATS.filter((format) => !format.deckFormat);
+const EDITABLE_FORMATS = SELECTABLE_GAME_FORMATS;
 
 export function DeckHero({
   children,
@@ -63,7 +63,7 @@ export function DeckHero({
         )}
       </div>
       <div className="min-w-0 flex-1 basis-40 @3xl:col-start-2 @3xl:row-start-1">
-        {isReadOnly || editingText ? (
+        {isReadOnly || editingText || formatId !== "standard" ? (
           <h1 className="truncate font-serif text-xl font-bold @lg/deck-workspace:text-2xl @4xl/deck-workspace:text-3xl">
             {currentDeck.name}
           </h1>

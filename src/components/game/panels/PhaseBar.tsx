@@ -13,6 +13,7 @@ interface PhaseBarProps {
   activePlayerId?: string;
   isMyTurn: boolean;
   canUndo: boolean;
+  undoNeedsVote?: boolean;
   onUndo: () => void;
 }
 
@@ -45,6 +46,7 @@ export function PhaseBar({
   activePlayerId,
   isMyTurn,
   canUndo,
+  undoNeedsVote = false,
   onUndo,
 }: PhaseBarProps) {
   const selfStops = usePhaseStopStore((s) => s.selfStops);
@@ -141,7 +143,11 @@ export function PhaseBar({
         type="button"
         disabled={!canUndo}
         onClick={onUndo}
-        title={i18n._(msg`Undo (request a rewind)`)}
+        title={
+          undoNeedsVote
+            ? i18n._(msg`Undo last action (asks the other players)`)
+            : i18n._(msg`Undo last action`)
+        }
         className="flex shrink-0 items-center gap-1 self-center rounded-full bg-muted px-2.5 py-1 text-ui-meta font-semibold text-foreground transition hover:bg-accent disabled:cursor-default disabled:opacity-40"
       >
         <Undo2 className="h-3.5 w-3.5" aria-hidden />

@@ -50,7 +50,7 @@ export const STORAGE_KEYS = {
 export { DEFAULT_DECK_NAME, DEFAULT_IMPORT_NAME } from "./deckNames.constants";
 
 export const FORMAT_DISPLAY: Record<string, string> = {
-  standard: "Standard",
+  standard: "New Standard",
   pioneer: "Pioneer",
   modern: "Modern",
   legacy: "Legacy",

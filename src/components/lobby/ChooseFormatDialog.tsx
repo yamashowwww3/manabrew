@@ -4,22 +4,7 @@ import { GAME_FORMATS } from "@/lib/formats";
 import type { GameFormat, RoomInfo } from "@/types/server";
 import { i18n } from "@/i18n/i18n";
 import { msg } from "@lingui/core/macro";
-const SELECTABLE_FORMATS: GameFormat[] = [
-  "Standard",
-  "Pioneer",
-  "Modern",
-  "Legacy",
-  "Vintage",
-  "Pauper",
-  "Premodern",
-  "Commander",
-  "PauperCommander",
-  "Centurion",
-  "Brawl",
-  "Oathbreaker",
-  "Draft",
-  "Sealed",
-];
+const SELECTABLE_FORMATS: GameFormat[] = ["Standard"];
 const PICKER_FORMATS = GAME_FORMATS.filter((f) =>
   SELECTABLE_FORMATS.some((s) => s.toLowerCase() === f.id),
 ).map((format) =>

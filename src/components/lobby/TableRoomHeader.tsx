@@ -19,23 +19,7 @@ import {
 import type { GameFormat, RoomInfo } from "@/types/server";
 import { i18n } from "@/i18n/i18n";
 import { msg } from "@lingui/core/macro";
-const HOST_SELECTABLE_FORMATS: GameFormat[] = [
-  "Standard",
-  "Pioneer",
-  "Modern",
-  "Legacy",
-  "Vintage",
-  "Pauper",
-  "Premodern",
-  "Commander",
-  "DuelCommander",
-  "PauperCommander",
-  "Centurion",
-  "Brawl",
-  "Oathbreaker",
-  "Draft",
-  "Sealed",
-];
+const HOST_SELECTABLE_FORMATS: GameFormat[] = ["Standard"];
 const HOST_FORMAT_OPTIONS = GAME_FORMATS.filter((format) =>
   HOST_SELECTABLE_FORMATS.some((wireFormat) => wireFormat.toLowerCase() === format.id),
 );

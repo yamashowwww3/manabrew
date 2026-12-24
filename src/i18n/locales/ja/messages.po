@@ -2311,6 +2311,9 @@ msgstr "投票を送信できませんでした：{error}"
 msgid "{0} asks to go back to {1}."
 msgstr "{0} が {1} まで戻ることを提案しています。"
 
+msgid "{0} rewound the game"
+msgstr "{0} がゲームを巻き戻しました"
+
 msgid "{0} disconnected. Waiting for them to reconnect…"
 msgstr "{0} の接続が切れました。再接続を待っています…"
 
@@ -3563,3 +3566,9 @@ msgstr "{1}枚中{0}枚を選択中"
 
 msgid "{0}: click to toggle phase stop"
 msgstr "{0}：クリックでフェイズストップを切り替え"
+
+msgid "Undo last action"
+msgstr "1つ前のアクションを戻す"
+
+msgid "Undo last action (asks the other players)"
+msgstr "1つ前のアクションを戻す（相手に確認します）"
