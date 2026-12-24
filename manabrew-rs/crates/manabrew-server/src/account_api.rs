@@ -7,7 +7,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 
-const MAX_BODY: usize = 300_000;
+const MAX_BODY: usize = 2_000_000;
 const MAX_DECK_JSON: usize = 256_000;
 const TOKEN_TTL_SECS: i64 = 30 * 24 * 3600;
 
@@ -17,13 +17,14 @@ fn database_url() -> Option<String> {
 
 fn connect() -> Result<postgres::Client, String> {
     let url = database_url().ok_or("storage_unavailable")?;
-    let mut client = postgres::Client::connect(&url, postgres::NoTls)
-        .map_err(|e| format!("db_connect: {e}"))?;
+    let mut client =
+        postgres::Client::connect(&url, postgres::NoTls).map_err(|e| format!("db_connect: {e}"))?;
     client
         .batch_execute(
             "CREATE TABLE IF NOT EXISTS accounts (nickname TEXT PRIMARY KEY, pin_hash TEXT NOT NULL, created_at BIGINT NOT NULL);
              CREATE TABLE IF NOT EXISTS decks (id BIGSERIAL PRIMARY KEY, nickname TEXT NOT NULL REFERENCES accounts(nickname), name TEXT NOT NULL, format TEXT NOT NULL DEFAULT '', deck_json TEXT NOT NULL, updated_at BIGINT NOT NULL);
-             CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, nickname TEXT NOT NULL REFERENCES accounts(nickname), expires_at BIGINT NOT NULL);",
+             CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, nickname TEXT NOT NULL REFERENCES accounts(nickname), expires_at BIGINT NOT NULL);
+             CREATE TABLE IF NOT EXISTS match_reports (match_key TEXT NOT NULL, reporter TEXT NOT NULL, is_bot BOOLEAN NOT NULL DEFAULT FALSE, payload TEXT NOT NULL, created_at BIGINT NOT NULL, PRIMARY KEY (match_key, reporter));",
         )
         .map_err(|e| format!("db_init: {e}"))?;
     Ok(client)
@@ -96,7 +97,9 @@ struct Request {
 }
 
 fn read_request(stream: &mut StdTcpStream) -> Option<Request> {
-    stream.set_read_timeout(Some(Duration::from_secs(10))).ok()?;
+    stream
+        .set_read_timeout(Some(Duration::from_secs(10)))
+        .ok()?;
     let mut buf = Vec::new();
     let mut chunk = [0u8; 8192];
     let header_end;
@@ -365,8 +368,414 @@ pub fn handle_http(stream: StdTcpStream, peer: SocketAddr) {
                 Err(_) => err(&mut stream, 503, "storage_unavailable"),
             }
         }
+        ("POST", "/api/match-reports") => {
+            if req.body.len() > MAX_MATCH_REPORT {
+                err(&mut stream, 400, "report_too_large");
+                return;
+            }
+            let match_key = str_field(&body, "match_key").trim().to_string();
+            let reporter = auth_nickname(&mut client, &req)
+                .unwrap_or_else(|| str_field(&body, "reporter").trim().to_string());
+            if match_key.is_empty()
+                || match_key.chars().count() > 128
+                || reporter.is_empty()
+                || reporter.chars().count() > 64
+            {
+                err(&mut stream, 400, "invalid_input");
+                return;
+            }
+            let mut stored = body.clone();
+            stored["reporter"] = json!(reporter);
+            let is_bot = body["is_bot"].as_bool().unwrap_or(false);
+            let payload = stored.to_string();
+            match client.execute(
+                "INSERT INTO match_reports (match_key, reporter, is_bot, payload, created_at) VALUES ($1,$2,$3,$4,$5) ON CONFLICT (match_key, reporter) DO UPDATE SET is_bot=$3, payload=$4, created_at=$5",
+                &[&match_key, &reporter, &is_bot, &payload, &now_secs()],
+            ) {
+                Ok(_) => {
+                    if let Ok(records) = load_match_records(&mut client) {
+                        if let Some(record) = records
+                            .into_iter()
+                            .find(|r| str_field(r, "match_key") == match_key)
+                        {
+                            forward_to_sheet(record);
+                        }
+                    }
+                    respond(&mut stream, 201, &json!({"ok": true, "match_key": match_key}));
+                }
+                Err(_) => err(&mut stream, 503, "storage_unavailable"),
+            }
+        }
+        ("GET", "/api/match-records") => {
+            if !export_authorized(&mut client, &req) {
+                err(&mut stream, 401, "unauthorized");
+                return;
+            }
+            match load_match_records(&mut client) {
+                Ok(records) => {
+                    if req.path.contains("format=tsv") {
+                        respond_text(
+                            &mut stream,
+                            200,
+                            "text/tab-separated-values; charset=utf-8",
+                            &match_records_tsv(&records),
+                        );
+                    } else {
+                        respond(&mut stream, 200, &json!({"records": records}));
+                    }
+                }
+                Err(_) => err(&mut stream, 503, "storage_unavailable"),
+            }
+        }
         _ => err(&mut stream, 404, "not_found"),
     }
+}
+
+// ---- Match records (auto aggregation) ----
+// Each client reports only its own decklist and sideboard changes.
+// The server merges reports that share a match_key into one record.
+
+const MAX_MATCH_REPORT: usize = 1_800_000;
+
+fn str_field<'a>(v: &'a Value, key: &str) -> &'a str {
+    v.get(key).and_then(|x| x.as_str()).unwrap_or("")
+}
+
+pub fn merge_match_reports(reports: &[Value]) -> Value {
+    let mut players: Vec<Value> = Vec::new();
+    let mut sideboarding: Vec<Value> = Vec::new();
+    let mut games: Vec<Value> = Vec::new();
+    let mut log: Value = json!(null);
+    let mut log_len = 0usize;
+    let mut base = json!({});
+    for report in reports {
+        for key in [
+            "match_key",
+            "played_at",
+            "best_of",
+            "score",
+            "winner",
+            "is_bot",
+            "format",
+        ] {
+            if base.get(key).is_none() || base[key].is_null() {
+                if let Some(v) = report.get(key) {
+                    base[key] = v.clone();
+                }
+            }
+        }
+        if let Some(list) = report.get("players").and_then(|v| v.as_array()) {
+            for player in list {
+                let name = str_field(player, "name").to_string();
+                if name.is_empty() {
+                    continue;
+                }
+                match players.iter_mut().find(|p| str_field(p, "name") == name) {
+                    Some(existing) => {
+                        for key in ["deck_name", "decklist", "is_bot"] {
+                            let empty = existing
+                                .get(key)
+                                .map(|v| v.is_null() || v.as_str() == Some(""))
+                                .unwrap_or(true);
+                            if empty {
+                                if let Some(v) = player.get(key) {
+                                    existing[key] = v.clone();
+                                }
+                            }
+                        }
+                    }
+                    None => players.push(player.clone()),
+                }
+            }
+        }
+        if let Some(list) = report.get("sideboarding").and_then(|v| v.as_array()) {
+            for entry in list {
+                let dup = sideboarding.iter().any(|e| {
+                    str_field(e, "player") == str_field(entry, "player")
+                        && e.get("after_game") == entry.get("after_game")
+                });
+                if !dup {
+                    sideboarding.push(entry.clone());
+                }
+            }
+        }
+        if let Some(list) = report.get("games").and_then(|v| v.as_array()) {
+            for game in list {
+                let number = game.get("game_number").cloned().unwrap_or(json!(0));
+                match games
+                    .iter_mut()
+                    .find(|g| g.get("game_number") == Some(&number))
+                {
+                    Some(existing) => {
+                        for key in ["winner", "first_player", "started_at"] {
+                            let empty = existing
+                                .get(key)
+                                .map(|v| v.is_null() || v.as_str() == Some(""))
+                                .unwrap_or(true);
+                            if empty {
+                                if let Some(v) = game.get(key) {
+                                    existing[key] = v.clone();
+                                }
+                            }
+                        }
+                    }
+                    None => games.push(game.clone()),
+                }
+            }
+        }
+        if let Some(candidate) = report.get("log") {
+            let len = candidate.to_string().len();
+            if len > log_len {
+                log_len = len;
+                log = candidate.clone();
+            }
+        }
+    }
+    games.sort_by_key(|g| g.get("game_number").and_then(|v| v.as_i64()).unwrap_or(0));
+    sideboarding.sort_by_key(|e| e.get("after_game").and_then(|v| v.as_i64()).unwrap_or(0));
+    base["players"] = json!(players);
+    base["games"] = json!(games);
+    base["sideboarding"] = json!(sideboarding);
+    base["log"] = log;
+    base["reporters"] = json!(reports
+        .iter()
+        .map(|r| str_field(r, "reporter").to_string())
+        .collect::<Vec<_>>());
+    base
+}
+
+fn tsv_cell(v: &Value) -> String {
+    let text = match v {
+        Value::String(s) => s.clone(),
+        Value::Null => String::new(),
+        other => other.to_string(),
+    };
+    text.replace(['\t', '\r'], " ")
+}
+
+fn sideboard_summary(record: &Value, player: &str) -> String {
+    let mut parts = Vec::new();
+    if let Some(list) = record.get("sideboarding").and_then(|v| v.as_array()) {
+        for entry in list.iter().filter(|e| str_field(e, "player") == player) {
+            let fmt = |key: &str, sign: &str| -> Vec<String> {
+                entry
+                    .get(key)
+                    .and_then(|v| v.as_array())
+                    .map(|items| {
+                        items
+                            .iter()
+                            .map(|i| {
+                                format!(
+                                    "{}{} {}",
+                                    sign,
+                                    i.get("count").and_then(|c| c.as_i64()).unwrap_or(0),
+                                    str_field(i, "name")
+                                )
+                            })
+                            .collect()
+                    })
+                    .unwrap_or_default()
+            };
+            let mut line = format!(
+                "G{}後: ",
+                entry
+                    .get("after_game")
+                    .and_then(|v| v.as_i64())
+                    .unwrap_or(0)
+            );
+            let changes: Vec<String> = [fmt("cards_in", "+"), fmt("cards_out", "-")].concat();
+            if changes.is_empty() {
+                line.push_str("変更なし");
+            } else {
+                line.push_str(&changes.join(", "));
+            }
+            parts.push(line);
+        }
+    }
+    parts.join(" / ")
+}
+
+pub fn match_records_tsv(records: &[Value]) -> String {
+    let header = [
+        "対戦日時",
+        "プレイヤー1",
+        "デッキ1",
+        "プレイヤー2",
+        "デッキ2",
+        "スコア",
+        "マッチ勝者",
+        "Bot戦",
+        "各ゲーム勝者",
+        "先手",
+        "サイドボード1",
+        "サイドボード2",
+        "デッキリスト1",
+        "デッキリスト2",
+        "ゲームログJSON",
+        "マッチID",
+    ];
+    let mut out = header.join("\t");
+    out.push('\n');
+    for record in records {
+        let players = record
+            .get("players")
+            .and_then(|v| v.as_array())
+            .cloned()
+            .unwrap_or_default();
+        let player = |i: usize| players.get(i).cloned().unwrap_or(json!({}));
+        let games = record
+            .get("games")
+            .and_then(|v| v.as_array())
+            .cloned()
+            .unwrap_or_default();
+        let winners: Vec<String> = games
+            .iter()
+            .map(|g| {
+                let w = str_field(g, "winner");
+                if w.is_empty() {
+                    "引き分け".into()
+                } else {
+                    w.into()
+                }
+            })
+            .collect();
+        let firsts: Vec<String> = games
+            .iter()
+            .map(|g| str_field(g, "first_player").to_string())
+            .collect();
+        let score = record
+            .get("score")
+            .and_then(|v| v.as_array())
+            .map(|list| {
+                list.iter()
+                    .map(|s| {
+                        format!(
+                            "{} {}",
+                            str_field(s, "username"),
+                            s.get("wins").and_then(|w| w.as_i64()).unwrap_or(0)
+                        )
+                    })
+                    .collect::<Vec<_>>()
+                    .join(" - ")
+            })
+            .unwrap_or_default();
+        let cells = [
+            tsv_cell(&record["played_at"]),
+            tsv_cell(&player(0)["name"]),
+            tsv_cell(&player(0)["deck_name"]),
+            tsv_cell(&player(1)["name"]),
+            tsv_cell(&player(1)["deck_name"]),
+            score,
+            tsv_cell(&record["winner"]),
+            if record["is_bot"].as_bool().unwrap_or(false) {
+                "Bot".into()
+            } else {
+                String::new()
+            },
+            winners.join(", "),
+            firsts.join(", "),
+            sideboard_summary(record, str_field(&player(0), "name")),
+            sideboard_summary(record, str_field(&player(1), "name")),
+            tsv_cell(&player(0)["decklist"]),
+            tsv_cell(&player(1)["decklist"]),
+            tsv_cell(&record["log"]),
+            tsv_cell(&record["match_key"]),
+        ];
+        out.push_str(&cells.join("\t"));
+        out.push('\n');
+    }
+    out
+}
+
+fn load_match_records(client: &mut postgres::Client) -> Result<Vec<Value>, String> {
+    let rows = client
+        .query(
+            "SELECT match_key, payload FROM match_reports ORDER BY created_at ASC",
+            &[],
+        )
+        .map_err(|e| e.to_string())?;
+    let mut order: Vec<String> = Vec::new();
+    let mut grouped: HashMap<String, Vec<Value>> = HashMap::new();
+    for row in rows {
+        let key: String = row.get(0);
+        let payload: String = row.get(1);
+        let Ok(value) = serde_json::from_str::<Value>(&payload) else {
+            continue;
+        };
+        if !grouped.contains_key(&key) {
+            order.push(key.clone());
+        }
+        grouped.entry(key).or_default().push(value);
+    }
+    Ok(order
+        .iter()
+        .map(|key| merge_match_reports(&grouped[key]))
+        .collect())
+}
+
+fn forward_to_sheet(record: Value) {
+    let Ok(url) = std::env::var("MATCH_SHEET_WEBHOOK_URL") else {
+        return;
+    };
+    if url.is_empty() {
+        return;
+    }
+    let secret = std::env::var("MATCH_SHEET_SECRET").unwrap_or_default();
+    std::thread::spawn(move || {
+        let runtime = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build();
+        if let Ok(runtime) = runtime {
+            runtime.block_on(async move {
+                let client = reqwest::Client::new();
+                let body = json!({"secret": secret, "record": record});
+                match client
+                    .post(&url)
+                    .json(&body)
+                    .timeout(Duration::from_secs(15))
+                    .send()
+                    .await
+                {
+                    Ok(resp) => {
+                        tracing::info!("[match_records] sheet webhook status {}", resp.status())
+                    }
+                    Err(e) => tracing::warn!("[match_records] sheet webhook failed: {e}"),
+                }
+            });
+        }
+    });
+}
+
+fn export_authorized(client: &mut postgres::Client, req: &Request) -> bool {
+    if let Ok(token) = std::env::var("MATCH_EXPORT_TOKEN") {
+        if !token.is_empty() {
+            let query_token = req
+                .path
+                .split('?')
+                .nth(1)
+                .and_then(|q| {
+                    q.split('&')
+                        .find_map(|pair| pair.strip_prefix("token="))
+                        .map(|v| v.to_string())
+                })
+                .unwrap_or_default();
+            let bearer = req
+                .headers
+                .get("authorization")
+                .and_then(|v| v.strip_prefix("Bearer "))
+                .unwrap_or("");
+            return query_token == token || bearer == token;
+        }
+    }
+    auth_nickname(client, req).is_some()
+}
+
+fn respond_text(stream: &mut StdTcpStream, status: u16, content_type: &str, text: &str) {
+    let _ = write!(
+        stream,
+        "HTTP/1.1 {status} OK\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nAccess-Control-Allow-Origin: *\r\nConnection: close\r\n\r\n{text}",
+        text.len()
+    );
 }
 
 #[cfg(test)]
@@ -388,5 +797,30 @@ mod tests {
         assert!(!validate_nickname(&"あ".repeat(25)));
         assert!(validate_pin("1234"));
         assert!(!validate_pin("123"));
+    }
+    #[test]
+    fn merge_reports_combines_both_players() {
+        let a = json!({"match_key":"m1","reporter":"alice","played_at":"2026-12-24T10:00:00Z","best_of":3,
+            "score":[{"username":"alice","wins":2},{"username":"bob","wins":1}],"winner":"alice","is_bot":false,
+            "players":[{"name":"alice","deck_name":"Dimir","decklist":"4 Island"},{"name":"bob","deck_name":"MonoR","decklist":""}],
+            "games":[{"game_number":1,"winner":"alice","first_player":"alice"}],
+            "sideboarding":[{"player":"alice","after_game":1,"cards_in":[{"name":"Duress","count":2}],"cards_out":[]}],
+            "log":{"games":[1]}});
+        let b = json!({"match_key":"m1","reporter":"bob","winner":"alice","is_bot":false,
+            "players":[{"name":"bob","deck_name":"MonoR","decklist":"4 Mountain"},{"name":"alice","deck_name":"Dimir","decklist":""}],
+            "games":[{"game_number":1,"winner":"alice","first_player":""}],
+            "sideboarding":[{"player":"bob","after_game":1,"cards_in":[],"cards_out":[{"name":"Shock","count":1}]}],
+            "log":{"games":[1,2,3]}});
+        let merged = merge_match_reports(&[a, b]);
+        let players = merged["players"].as_array().unwrap();
+        assert_eq!(players.len(), 2);
+        assert_eq!(players[0]["decklist"], "4 Island");
+        assert_eq!(players[1]["decklist"], "4 Mountain");
+        assert_eq!(merged["sideboarding"].as_array().unwrap().len(), 2);
+        assert_eq!(merged["games"][0]["first_player"], "alice");
+        let tsv = match_records_tsv(&[merged]);
+        assert!(tsv.contains("alice"));
+        assert!(tsv.contains("+2 Duress"));
+        assert!(tsv.contains("-1 Shock"));
     }
 }

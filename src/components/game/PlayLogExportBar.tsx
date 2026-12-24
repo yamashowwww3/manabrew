@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { submitMatchReport } from "@/api/matchReportApi";
+import { buildMatchReport, decklistText, type MatchReportPlayer } from "@/lib/matchReport";
 import {
   buildMatchLog,
   readSideboardRecords,
@@ -8,6 +10,9 @@ import {
   renderMatchLogMarkdown,
 } from "@/lib/playLog";
 import { recordedGamesForMatch, usePlayLogStore } from "@/stores/usePlayLogStore";
+import { useGameStore } from "@/stores/useGameStore";
+import { useNicknameAccountStore } from "@/stores/useNicknameAccountStore";
+import { useServerStore } from "@/stores/useServerStore";
 import type { MatchInfo } from "@/types/server";
 
 function download(filename: string, content: string, type: string) {
@@ -22,7 +27,8 @@ function download(filename: string, content: string, type: string) {
 export function PlayLogExportBar({ match }: { match?: MatchInfo }) {
   const gameCount = usePlayLogStore((state) => state.order.length);
   const [busy, setBusy] = useState(false);
-  if (gameCount === 0) return null;
+  const [reportStatus, setReportStatus] = useState<"idle" | "sent" | "failed">("idle");
+  const submittedKey = useRef<string | null>(null);
 
   const build = () =>
     buildMatchLog({
@@ -36,6 +42,77 @@ export function PlayLogExportBar({ match }: { match?: MatchInfo }) {
         typeof localStorage === "undefined" ? null : localStorage,
       ),
     });
+
+  useEffect(() => {
+    if (gameCount === 0) return;
+    if (match && !match.winner) return;
+    const log = build();
+    const server = useServerStore.getState();
+    const account = useNicknameAccountStore.getState();
+    const single = useGameStore.getState().singlePlayerSetup;
+    const roomPlayers = server.currentRoom?.players ?? [];
+    const isBot = Boolean(single) || roomPlayers.some((player) => player.is_bot);
+    const names = log.players.length > 0 ? log.players : [];
+    const reporter =
+      server.username && names.includes(server.username)
+        ? server.username
+        : single
+          ? (names[0] ?? account.nickname ?? "")
+          : (account.nickname ?? server.username ?? names[0] ?? "");
+    if (!reporter) return;
+    if (names.length === 0) names.push(reporter);
+    const players: MatchReportPlayer[] = names.map((name, index) => {
+      const roomPlayer = roomPlayers.find((player) => player.username === name);
+      const deckInfo = server.playerDecks.find((player) => player.username === name);
+      const singleDeck = single?.seats[index]?.deck;
+      const isReporter = name === reporter || (Boolean(single) && index === 0);
+      const includeDecklist = isReporter || isBot;
+      return {
+        name,
+        deck_name: deckInfo?.deck_name ?? singleDeck?.name ?? roomPlayer?.selected_deck_name ?? "",
+        decklist: includeDecklist
+          ? decklistText(deckInfo?.deck ?? singleDeck?.sourceDeck)
+          : "",
+        is_bot: Boolean(single && index > 0) || Boolean(roomPlayer?.is_bot),
+      };
+    });
+    const payload = buildMatchReport({
+      log,
+      reporter,
+      players,
+      isBot,
+      format: server.currentRoom?.format?.toLowerCase() ?? single?.formatId ?? "standard",
+    });
+    if (!payload) return;
+    const dedupeKey = `manabrew:match-report-sent:${payload.match_key}:${reporter}`;
+    if (submittedKey.current === dedupeKey) return;
+    try {
+      if (localStorage.getItem(dedupeKey)) {
+        setReportStatus("sent");
+        return;
+      }
+    } catch {
+      // storage is best-effort
+    }
+    submittedKey.current = dedupeKey;
+    void submitMatchReport(payload, account.token)
+      .then(() => {
+        try {
+          localStorage.setItem(dedupeKey, new Date().toISOString());
+        } catch {
+          // storage is best-effort
+        }
+        setReportStatus("sent");
+      })
+      .catch(() => {
+        submittedKey.current = null;
+        setReportStatus("failed");
+      });
+    // build reads current stores; run once per completed match state
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gameCount, match?.match_id, match?.winner]);
+
+  if (gameCount === 0) return null;
 
   const copy = async () => {
     setBusy(true);
@@ -69,6 +146,12 @@ export function PlayLogExportBar({ match }: { match?: MatchInfo }) {
       >
         JSON
       </Button>
+      {reportStatus === "sent" && (
+        <span className="text-ui-meta">集計に送信済み</span>
+      )}
+      {reportStatus === "failed" && (
+        <span className="text-ui-meta">集計への送信に失敗（ログ書き出しは使えます）</span>
+      )}
     </div>
   );
 }
