@@ -39,7 +39,11 @@ export function TableSetup({ username, onClose, onCreatingChange }: TableSetupPr
   const ironsmithEnabled =
     isFeatureEnabled("ironsmithRuntime") && IRONSMITH_WASM_AVAILABLE && ironsmithOptedIn;
   const forgeWasm = useForgeWasmHostingEnabled();
-  const hostedNode = isTauri ? !forgeRoomAvailable : !forgeWasm;
+  // Fork: no self-hosted node pool exists in this deployment, so web tables
+  // always host in the creator's browser. Falling back to node rooms only
+  // dead-ends table creation ("No self-hosted room is available") and
+  // disables BO3, even when a past engine trial verdict is stale.
+  const hostedNode = isTauri ? !forgeRoomAvailable : false;
   const [selectedEngine, setEngine] = useState<"Forge" | "Ironsmith">("Forge");
   const engine = ironsmithEnabled ? selectedEngine : "Forge";
   const [format, setFormat] = useState<GameFormat>("Standard");
@@ -94,10 +98,13 @@ export function TableSetup({ username, onClose, onCreatingChange }: TableSetupPr
     showSplash(checking ? i18n._(msg`Checking browser engine support…`) : splashLabel);
     let splashUntil = Date.now() + CREATE_SPLASH_MIN_MS;
     try {
-      let useNode = onNode;
+      const useNode = onNode;
       if (checking) {
-        useNode = !(await validateForgeWasm());
-        showSplash(useNode ? i18n._(msg`Finding you a table…`) : splashLabel);
+        // Fork: a failed trial must not reroute to node rooms (none exist
+        // here); create the browser-hosted table and let game start retry
+        // the engine, which also covers slow-download false negatives.
+        await validateForgeWasm();
+        showSplash(splashLabel);
         splashUntil = Date.now() + CREATE_SPLASH_MIN_MS;
       }
       if (useNode) {

@@ -745,6 +745,15 @@ msgstr "ブラケット {0}"
 msgid "Cancel search"
 msgstr "検索をキャンセル"
 
+msgid "Challenge"
+msgstr "対戦申込"
+
+msgid "Challenge to a New Standard BO3 match"
+msgstr "新スタンBO3で対戦を申し込む"
+
+msgid "Challenging…"
+msgstr "申し込み中…"
+
 msgid "Change format"
 msgstr "フォーマットを変更"
 
@@ -1398,6 +1407,9 @@ msgstr "呪文{spells}枚"
 
 msgid "{spells} spells"
 msgstr "呪文{spells}枚"
+
+msgid "{myUsername}'s Table"
+msgstr "{myUsername}のテーブル"
 
 msgid "{username}'s Table"
 msgstr "{username}のテーブル"

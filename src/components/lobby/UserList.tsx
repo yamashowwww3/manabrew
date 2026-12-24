@@ -6,7 +6,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { JoinPasswordDialog } from "@/components/lobby/JoinPasswordDialog";
 import { PLAYER_ROW_ACTION_CLASS, PlayerRow } from "@/components/lobby/PlayerRow";
 import { useInviteStore } from "@/stores/useInviteStore";
-import { Wifi, WifiOff, Loader2, Search, UserPlus } from "lucide-react";
+import { Wifi, WifiOff, Loader2, Search, Swords, UserPlus } from "lucide-react";
 import { USER_FACING_ERROR_MESSAGES } from "@/types/server";
 import type { LocalGameKind, PlayerInfo, RoomInfo, ServerErrorCode } from "@/types/server";
 import { cn } from "@/lib/utils";
@@ -25,6 +25,7 @@ interface UserListProps {
   /** Where this connection actually goes, when that is not the usual relay. */
   connectionDetail?: string;
   onJoinRoom: (roomId: string, password?: string) => Promise<void>;
+  onChallengePlayer?: (player: PlayerInfo) => Promise<void>;
   invitesEnabled?: boolean;
 }
 function connectionStatus(): Record<
@@ -94,9 +95,11 @@ export function UserList({
   connectionState,
   connectionDetail,
   onJoinRoom,
+  onChallengePlayer,
   invitesEnabled = false,
 }: UserListProps) {
   const [joiningRoomId, setJoiningRoomId] = useState<string | null>(null);
+  const [challengingUsername, setChallengingUsername] = useState<string | null>(null);
   const invited = useInviteStore((s) => s.sent);
   const sendInvite = useInviteStore((s) => s.send);
   const [passwordRoom, setPasswordRoom] = useState<RoomInfo | null>(null);
@@ -161,6 +164,15 @@ export function UserList({
     currentRoom != null &&
     currentRoom.status === "Lobby" &&
     currentRoom.players.length < currentRoom.max_players;
+  async function handleChallenge(player: PlayerInfo) {
+    if (!onChallengePlayer || challengingUsername) return;
+    setChallengingUsername(player.username);
+    try {
+      await onChallengePlayer(player);
+    } finally {
+      setChallengingUsername(null);
+    }
+  }
   function renderPlayer(player: PlayerInfo, isCurrentPlayer = false) {
     const room = rooms.find((r) => r.room_id === player.room_id);
     const joinable =
@@ -171,6 +183,15 @@ export function UserList({
       room.players.length < room.max_players;
     const invitable =
       canInvite && !isCurrentPlayer && player.connected && room == null && !player.local_game;
+    const challengeable =
+      invitesEnabled &&
+      onChallengePlayer != null &&
+      currentRoom == null &&
+      connectionState === "connected" &&
+      !isCurrentPlayer &&
+      player.connected &&
+      room == null &&
+      !player.local_game;
     const statusLine = isCurrentPlayer ? (
       <span className={cn("flex items-center gap-1 text-ui-meta", status.text)}>
         <status.Icon
@@ -205,6 +226,20 @@ export function UserList({
       >
         <UserPlus className="h-3 w-3" />
         {invited.has(player.username) ? i18n._(msg`Invited`) : i18n._(msg`Invite`)}
+      </Button>
+    ) : challengeable ? (
+      <Button
+        size="sm"
+        variant="secondary"
+        className={PLAYER_ROW_ACTION_CLASS}
+        disabled={challengingUsername != null}
+        onClick={() => void handleChallenge(player)}
+        title={i18n._(msg`Challenge to a New Standard BO3 match`)}
+      >
+        <Swords className="h-3 w-3" />
+        {challengingUsername === player.username
+          ? i18n._(msg`Challenging…`)
+          : i18n._(msg`Challenge`)}
       </Button>
     ) : null;
     return (

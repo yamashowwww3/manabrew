@@ -23,7 +23,11 @@ export const featureFlags = {
   accounts: false,
   // Email sign-in inside the accounts dialog. Code entry, so desktop-safe.
   emailSignIn: false,
-  forgeWasm: false,
+  // Fork: the host browser runs the Forge engine; there is no self-hosted
+  // node pool in this deployment, so browser hosting must be on by default
+  // (otherwise table creation falls back to node rooms that do not exist
+  // and BO3 is disabled).
+  forgeWasm: true,
   cardFoil: true,
   // Fork: preset (starter) deck shelves stay hidden on Play home / My Decks.
   // Presets remain available as AI opponents in deck selection.

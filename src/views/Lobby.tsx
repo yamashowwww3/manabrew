@@ -31,11 +31,16 @@ import { getFormat } from "@/lib/formats";
 import { ROUTES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { getPlatform } from "@/platform";
-import { RELAY_FEATURE, START_GAME_FAILURE_CODES } from "@/types/server";
+import {
+  DEFAULT_RECONNECT_TIMEOUT_S,
+  RELAY_FEATURE,
+  START_GAME_FAILURE_CODES,
+} from "@/types/server";
 import type {
   DraftConfig,
   GameFormat,
   GameStartedPayload,
+  PlayerInfo,
   ServerErrorCode,
   ServerErrorPayload,
 } from "@/types/server";
@@ -120,6 +125,7 @@ export default function Lobby() {
     lanTarget,
     listRooms,
     listPlayers,
+    createRoom,
     joinRoom,
     leaveRoom,
     setDeckSelection,
@@ -339,6 +345,28 @@ export default function Lobby() {
     trackClientUiAction("lobby_join");
     await joinRoom(roomId, password);
     if (format) await setFormat(format);
+  }
+  async function handleChallengePlayer(player: PlayerInfo) {
+    trackClientUiAction("lobby_invite");
+    setSettingUp(false);
+    setCreatingLabel(i18n._(msg`Setting the table…`));
+    try {
+      await createRoom(
+        i18n._(msg`${myUsername}'s Table`),
+        2,
+        "Standard",
+        "Forge",
+        DEFAULT_RECONNECT_TIMEOUT_S,
+        undefined,
+        prefs.tableBackground,
+        relayFeatures.includes(RELAY_FEATURE.MatchBo3) ? 3 : undefined,
+      );
+      await useInviteStore.getState().send(player.username);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : i18n._(msg`Couldn't create the table.`));
+    } finally {
+      setCreatingLabel(null);
+    }
   }
   async function announceTable(deck: Deck) {
     const request = ++tableAnnouncement.current;
@@ -656,6 +684,7 @@ export default function Lobby() {
               invitesEnabled={invitesEnabled}
               connectionDetail={lanDetail}
               onJoinRoom={handleJoinRoom}
+              onChallengePlayer={handleChallengePlayer}
             />
           </div>
         </aside>
@@ -677,6 +706,7 @@ export default function Lobby() {
               layout="tabs"
               connectionDetail={lanDetail}
               onJoinRoom={handleJoinRoom}
+              onChallengePlayer={handleChallengePlayer}
             />
           </SheetContent>
         </Sheet>

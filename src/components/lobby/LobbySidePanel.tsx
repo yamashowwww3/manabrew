@@ -22,6 +22,7 @@ interface LobbySidePanelProps {
   invitesEnabled: boolean;
   layout?: "split" | "tabs";
   onJoinRoom: (roomId: string, password?: string) => Promise<void>;
+  onChallengePlayer?: (player: PlayerInfo) => Promise<void>;
 }
 
 export function LobbySidePanel({
@@ -36,6 +37,7 @@ export function LobbySidePanel({
   invitesEnabled,
   layout = "split",
   onJoinRoom,
+  onChallengePlayer,
 }: LobbySidePanelProps) {
   const [tab, setTab] = useState<"players" | "chat">("players");
   const unread = useChatStore((s) => s.unread.Lobby + s.unread.Room);
@@ -49,6 +51,7 @@ export function LobbySidePanel({
       connectionState={connectionState}
       connectionDetail={connectionDetail}
       onJoinRoom={onJoinRoom}
+      onChallengePlayer={onChallengePlayer}
       invitesEnabled={invitesEnabled}
     />
   );

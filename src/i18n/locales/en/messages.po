@@ -745,6 +745,15 @@ msgstr "Bracket {0}"
 msgid "Cancel search"
 msgstr "Cancel search"
 
+msgid "Challenge"
+msgstr "Challenge"
+
+msgid "Challenge to a New Standard BO3 match"
+msgstr "Challenge to a New Standard BO3 match"
+
+msgid "Challenging…"
+msgstr "Challenging…"
+
 msgid "Change format"
 msgstr "Change format"
 
@@ -1398,6 +1407,9 @@ msgstr "{spells} spell"
 
 msgid "{spells} spells"
 msgstr "{spells} spells"
+
+msgid "{myUsername}'s Table"
+msgstr "{myUsername}'s Table"
 
 msgid "{username}'s Table"
 msgstr "{username}'s Table"
