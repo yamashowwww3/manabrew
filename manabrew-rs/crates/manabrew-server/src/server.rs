@@ -79,6 +79,27 @@ async fn accept_loop(state: Arc<ServerState>, listener: TcpListener, shutdown: A
                     apply_tcp_socket_options(&stream, peer_addr);
                     let state = state.clone();
                     tokio::spawn(async move {
+                        let mut peek = [0u8; 16];
+                        let is_api = match stream.peek(&mut peek).await {
+                            Ok(n) => {
+                                let head = String::from_utf8_lossy(&peek[..n]);
+                                ["GET /api/", "POST /api/", "PUT /api/", "DELETE /api/", "OPTIONS /api/"]
+                                    .iter()
+                                    .any(|p| head.starts_with(p))
+                            }
+                            Err(_) => false,
+                        };
+                        if is_api {
+                            if let Ok(std_stream) = stream.into_std() {
+                                let _ = std_stream.set_nonblocking(false);
+                                tokio::task::spawn_blocking(move || {
+                                    crate::account_api::handle_http(std_stream, peer_addr)
+                                })
+                                .await
+                                .ok();
+                            }
+                            return;
+                        }
                         if let Err(e) = handle_connection(stream, peer_addr, state).await {
                             error!("[server] connection error: {}", e);
                         }

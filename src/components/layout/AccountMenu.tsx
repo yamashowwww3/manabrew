@@ -12,8 +12,10 @@ import { isFeatureEnabled } from "@/featureFlags";
 import { useBrowserFullscreen } from "@/hooks/useBrowserFullscreen";
 import { ROUTES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import { ACCOUNT_TEXT } from "@/lib/matchText";
 import { stripUsernameTag } from "@/lib/username";
 import { useAuthStore } from "@/stores/useAuthStore";
+import { useNicknameAccountStore } from "@/stores/useNicknameAccountStore";
 import { usePreferencesStore } from "@/stores/usePreferencesStore";
 import { useSignInDialog } from "@/stores/useSignInDialogStore";
 import { getMoreDestinations } from "./navDestinations";
@@ -35,12 +37,22 @@ export function AccountMenu({ disabled = false }: AccountMenuProps) {
   const serverUsername = usePreferencesStore((s) => s.serverUsername);
   const signedInAccount = status === "signedIn" ? account : null;
   const accountsEnabled = isFeatureEnabled("accounts");
+  const pinNickname = useNicknameAccountStore((s) => s.nickname);
+  const pinSignedIn = !accountsEnabled && pinNickname !== null;
   const { isFullscreen, toggleFullscreen } = useBrowserFullscreen();
 
   const displayName = signedInAccount
     ? `@${signedInAccount.handle}`
-    : stripUsernameTag(serverUsername);
-  const initial = (signedInAccount ? signedInAccount.handle : stripUsernameTag(serverUsername))
+    : pinSignedIn
+      ? pinNickname
+      : stripUsernameTag(serverUsername);
+  const initial = (
+    signedInAccount
+      ? signedInAccount.handle
+      : pinSignedIn
+        ? (pinNickname ?? "")
+        : stripUsernameTag(serverUsername)
+  )
     .charAt(0)
     .toUpperCase();
   const isSettingsRoute =
@@ -102,7 +114,7 @@ export function AccountMenu({ disabled = false }: AccountMenuProps) {
               {displayName || `Guest`}
             </p>
             <p className="break-words text-ui-meta text-muted-foreground">
-              {signedInAccount ? `Signed in` : `Playing as a guest`}
+              {signedInAccount || pinSignedIn ? ACCOUNT_TEXT.signedIn : ACCOUNT_TEXT.guest}
             </p>
           </div>
           <Button
@@ -125,6 +137,18 @@ export function AccountMenu({ disabled = false }: AccountMenuProps) {
           >
             <CircleUserRound />
             {`Account`}
+          </DropdownMenuItem>
+        )}
+        {!accountsEnabled && (
+          <DropdownMenuItem
+            className={MENU_ITEM_CLASS}
+            disabled={disabled}
+            onSelect={() => navigate(ROUTES.SETTINGS, { state: { settingsTab: "account" } })}
+          >
+            {pinSignedIn ? <CircleUserRound /> : <LogIn />}
+            {pinSignedIn
+              ? ACCOUNT_TEXT.title
+              : `${ACCOUNT_TEXT.login} / ${ACCOUNT_TEXT.register}`}
           </DropdownMenuItem>
         )}
         {accountsEnabled && !signedInAccount && (

@@ -65,8 +65,8 @@ interface FeatureTileProps {
   icon: ComponentType<{
     className?: string;
   }>;
-  image?: string;
-  imageClassName?: string;
+  art?: ReactNode;
+  artClassName?: string;
   tone: string;
   size?: keyof typeof TILE_SIZES;
   footer?: ReactNode;
@@ -78,8 +78,8 @@ export function FeatureTile({
   label,
   desc,
   icon: Icon,
-  image,
-  imageClassName,
+  art,
+  artClassName,
   tone,
   size = "sm",
   footer,
@@ -99,7 +99,7 @@ export function FeatureTile({
         className,
       )}
     >
-      {!image && (
+      {!art && (
         <Icon
           aria-hidden="true"
           className={cn(
@@ -135,23 +135,22 @@ export function FeatureTile({
           {footer}
         </span>
       </span>
-      {image && (
+      {art && (
         <span
+          aria-hidden="true"
           className={cn(
             "-mb-5 flex h-0 shrink-0 flex-col justify-end self-end sm:-mb-7",
             compact && "mb-0 self-center justify-center sm:mb-0",
           )}
         >
-          <img
-            src={image}
-            alt=""
-            aria-hidden="true"
-            draggable={false}
+          <span
             className={cn(
-              "pointer-events-none max-w-none origin-bottom object-contain will-change-transform motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-105 motion-safe:group-active:scale-95 motion-safe:group-active:duration-150",
-              compact ? "h-24 w-24" : imageClassName,
+              "pointer-events-none block origin-bottom will-change-transform motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-105 motion-safe:group-active:scale-95 motion-safe:group-active:duration-150 [&>svg]:h-full [&>svg]:w-full",
+              compact ? "h-24 w-24" : artClassName,
             )}
-          />
+          >
+            {art}
+          </span>
         </span>
       )}
     </Link>

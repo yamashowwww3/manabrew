@@ -6,29 +6,23 @@ import { NewDeckChoiceDialog } from "@/components/editor/NewDeckChoiceDialog";
 import { useDeckTextImport } from "@/components/editor/useDeckTextImport";
 import { CommunityDeckShelf } from "@/components/play/CommunityDeckShelf";
 import { OwnedDeckShelf } from "@/components/play/OwnedDeckShelf";
-import { PresetDeckShelf } from "@/components/play/PresetDeckShelf";
 import { Button } from "@/components/ui/button";
 import { isFeatureEnabled } from "@/featureFlags";
 import { useAccountDecks } from "@/hooks/useAccountDecks";
 import { useOwnedDecks } from "@/hooks/useOwnedDecks";
 import { DEFAULT_DECK_NAME, ROUTES } from "@/lib/constants";
-import { availableEngines } from "@/lib/engines";
-import { presetSupportsEngine, type PresetDeck } from "@/lib/presetDecks";
 import { useDeckStore } from "@/stores/useDeckStore";
 import { usePreferencesStore } from "@/stores/usePreferencesStore";
-import { usePresetDecks } from "@/stores/usePresetDecksStore";
 import type { SavedDeck } from "@/stores/useDeckStore";
 import { i18n } from "@/i18n/i18n";
 import { msg } from "@lingui/core/macro";
 interface PlayDeckShelfProps {
   onPlay: (savedDeckId: string) => void;
-  onPlayPreset: (preset: PresetDeck) => void;
   onPlayCommunity: (entryId: string) => void;
   pendingDeckId: string | null;
 }
 export function PlayDeckShelf({
   onPlay,
-  onPlayPreset,
   onPlayCommunity,
   pendingDeckId,
 }: PlayDeckShelfProps) {
@@ -38,11 +32,9 @@ export function PlayDeckShelf({
   const lastPlayedDeckId = usePreferencesStore((state) => state.lastPlayedDeckId);
   const lastPlayedAtByDeck = usePreferencesStore((state) => state.lastPlayedAtByDeck);
   usePreferencesStore((state) => state.ironsmithRuntimeEnabled);
-  const presetDecks = usePresetDecks();
   const [choiceOpen, setChoiceOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   const [communityOpen, setCommunityOpen] = useState(true);
-  const [presetsOpenOverride, setPresetsOpenOverride] = useState<boolean | null>(null);
   const importDeckText = useDeckTextImport();
   const hubEnabled = isFeatureEnabled("deckHub");
   const {
@@ -50,7 +42,6 @@ export function PlayDeckShelf({
     error: accountDecksError,
     available: accountDecksAvailable,
     signedIn: accountDecksSignedIn,
-    resolved: accountDecksResolved,
     refresh: refreshAccountDecks,
   } = useAccountDecks();
   const ownedDecks = allOwnedDecks
@@ -58,16 +49,6 @@ export function PlayDeckShelf({
     .sort(
       (a, b) => (lastPlayedAtByDeck[b.id] ?? b.savedAt) - (lastPlayedAtByDeck[a.id] ?? a.savedAt),
     );
-  const forkedPresetKeys = new Set(
-    Object.values(accountDeckDetails)
-      .map((detail) => detail.derivedFromPresetKey?.toLowerCase())
-      .filter((key): key is string => key !== undefined),
-  );
-  const visiblePresets = presetDecks.filter(
-    (preset) =>
-      !forkedPresetKeys.has((preset.id ?? "").toLowerCase()) &&
-      availableEngines().some((engine) => presetSupportsEngine(preset, engine)),
-  );
   const presetKeyByDeckId = Object.fromEntries(
     ownedDecks.map((deck) => [
       deck.id,
@@ -76,7 +57,6 @@ export function PlayDeckShelf({
         : undefined,
     ]),
   );
-  const presetsOpen = presetsOpenOverride ?? (accountDecksResolved && ownedDecks.length === 0);
   function materializeDeck(saved: SavedDeck) {
     return saved.accountDeckId
       ? loadAccountDeck(saved.accountDeckId, saved.accountVersionNo ?? 1, saved.deck)
@@ -104,14 +84,6 @@ export function PlayDeckShelf({
       { pathname: ROUTES.DECK_EDITOR, search: `?deck=${encodeURIComponent(id)}` },
       { state: { deckEditorFromList: true } },
     );
-  }
-  function openPreset(preset: PresetDeck) {
-    const presetId = preset.id ?? preset.name;
-    if (hubEnabled) {
-      navigate(`${ROUTES.HUB}?deck=${encodeURIComponent(presetId)}&source=presets`);
-    } else if (pendingDeckId === null) {
-      onPlayPreset(preset);
-    }
   }
   function openCommunityDeck(id: string) {
     navigate(`${ROUTES.HUB}?deck=${encodeURIComponent(id)}&source=community`);
@@ -168,15 +140,6 @@ export function PlayDeckShelf({
             pendingDeckId={pendingDeckId}
           />
         )}
-        <PresetDeckShelf
-          decks={visiblePresets}
-          loaded={presetDecks.length > 0}
-          open={presetsOpen}
-          pendingDeckId={pendingDeckId}
-          onOpenChange={setPresetsOpenOverride}
-          onOpenDeck={openPreset}
-          onPlayDeck={onPlayPreset}
-        />
       </div>
 
       <NewDeckChoiceDialog

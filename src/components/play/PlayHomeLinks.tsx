@@ -1,13 +1,4 @@
-import {
-  Github,
-  Globe,
-  HeartPulse,
-  Info,
-  PackageOpen,
-  Palette,
-  Search,
-  Settings,
-} from "lucide-react";
+import { Github, Globe, Info, PackageOpen, Palette, Settings } from "lucide-react";
 import { Link } from "react-router-dom";
 import { DiscordIcon } from "@/components/icons/DiscordIcon";
 import { FeatureTile } from "@/components/play/FeatureTile";
@@ -33,24 +24,6 @@ const TOOL_GRID_BY_COUNT: Record<number, string> = {
 };
 const UTILITY_ROW_CLASS =
   "flex min-w-0 items-center gap-3 px-4 py-3 text-ui-label hover:bg-muted/50 motion-safe:transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring";
-function playTools() {
-  return [
-  {
-    to: ROUTES.SEARCH,
-    label: i18n._(msg`Card Search`),
-    desc: i18n._(msg`Study a set for draft or prerelease. Explore cards, printings, and rulings.`),
-    icon: Search,
-    tone: "blue",
-  },
-  {
-    to: ROUTES.COMPANION,
-    label: i18n._(msg`Life Tracker`),
-    desc: i18n._(msg`Life, poison, and commander damage for paper nights.`),
-    icon: HeartPulse,
-    tone: "rose",
-  },
-  ];
-}
 export function PlayHomeLinks() {
   const signedIn = useAuthStore((state) => state.status === "signedIn");
   const tools =
@@ -63,11 +36,11 @@ export function PlayHomeLinks() {
             icon: PackageOpen,
             tone: "amber",
           },
-          ...playTools(),
         ]
-      : playTools();
+      : [];
   return (
     <>
+      {tools.length > 0 && (
       <section aria-label={i18n._(msg`More ways to play and tools`)}>
         <div
           className={cn(
@@ -90,6 +63,7 @@ export function PlayHomeLinks() {
           ))}
         </div>
       </section>
+      )}
 
       <section
         aria-label={i18n._(msg`Utilities`)}

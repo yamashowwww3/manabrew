@@ -1,14 +1,12 @@
-import { LibraryBig, Swords, Users } from "lucide-react";
+import { Swords, Users } from "lucide-react";
 import { useEffect, useState } from "react";
-import multiplayerArt from "@/assets/double-players4.webp";
-import singlePlayerArt from "@/assets/single-player2.webp";
 import { UpdateCallout } from "@/components/layout/UpdateCallout";
 import { FeatureTile } from "@/components/play/FeatureTile";
-import { GuestNudge } from "@/components/play/GuestNudge";
+import { NicknameAccountCard } from "@/components/play/NicknameAccountCard";
 import { PlayDeckShelf } from "@/components/play/PlayDeckShelf";
+import { PlayModeArt } from "@/components/play/PlayModeArt";
 import { PlayHomeLinks } from "@/components/play/PlayHomeLinks";
 import { RejoinMatchCard } from "@/components/play/RejoinMatchCard";
-import { isFeatureEnabled } from "@/featureFlags";
 import { useQuickPlay } from "@/hooks/useQuickPlay";
 import { useIsShortScreen } from "@/hooks/useBreakpoints";
 import { peekActiveGameSession } from "@/lib/activeGameSession";
@@ -27,8 +25,8 @@ function playModes() {
     label: i18n._(msg`Singleplayer`),
     desc: i18n._(msg`Choose your decks and play against the AI at your own pace.`),
     icon: Swords,
-    image: singlePlayerArt,
-    imageClassName: "h-52 w-52 -mr-3",
+    art: <PlayModeArt variant="single" />,
+    artClassName: "h-44 w-44 sm:h-52 sm:w-52 -mr-2",
     tone: "primary",
   },
   {
@@ -36,14 +34,14 @@ function playModes() {
     label: i18n._(msg`Multiplayer`),
     desc: i18n._(msg`Join an open table or create a room for your group.`),
     icon: Users,
-    image: multiplayerArt,
-    imageClassName: "h-40 w-40 sm:h-82 sm:w-82 lg:h-80 lg:w-80 -mb-4",
+    art: <PlayModeArt variant="multi" />,
+    artClassName: "h-44 w-44 sm:h-52 sm:w-52 -mr-2",
     tone: "secondary",
   },
   ];
 }
 export function PlayHome() {
-  const { quickPlay, quickPlayPreset, quickPlayCommunity, pendingDeckId } = useQuickPlay();
+  const { quickPlay, quickPlayCommunity, pendingDeckId } = useQuickPlay();
   const compact = useIsShortScreen();
   const [resumeSession, setResumeSession] = useState(peekActiveGameSession);
   const resumePending = resumeSession !== null;
@@ -74,7 +72,6 @@ export function PlayHome() {
           ...(searching > 0 ? [i18n._(msg`${searching} finding a match`)] : []),
         ].join(" · ")
       : null;
-  const communityEnabled = isFeatureEnabled("deckHub");
   useEffect(() => {
     const name = relayUsername();
     if (
@@ -127,7 +124,7 @@ export function PlayHome() {
       </svg>
       <div
         aria-hidden
-        className="pointer-events-none absolute right-10 top-10 hidden h-16 w-16 rounded-full bg-[#C73E2E] opacity-90 shadow-[0_0_0_6px_rgba(201,162,39,0.35)] lg:block"
+        className="pointer-events-none absolute right-10 top-10 hidden h-16 w-16 rounded-full bg-primary opacity-90 ring-4 ring-brand-accent/35 lg:block"
       />
       <div className="relative z-10 h-full overflow-y-auto pb-[max(0px,calc(100dvh-var(--visual-viewport-height)-var(--visual-viewport-top)))]">
         <div
@@ -138,7 +135,7 @@ export function PlayHome() {
         >
           <header className={cn("max-w-xl sm:pt-2", compact && "sm:pt-0")}>
             <p className="mb-2 flex items-center gap-2 text-ui-label font-bold tracking-[0.2em] text-primary">
-              <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-[#C73E2E]" />
+              <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-primary" />
               {APP_NAME}
             </p>
             <h1
@@ -161,7 +158,7 @@ export function PlayHome() {
 
           <UpdateCallout />
 
-          {!resumePending && <GuestNudge />}
+          {!resumePending && <NicknameAccountCard />}
 
           {resumeSession && (
             <RejoinMatchCard session={resumeSession} onAbandoned={() => setResumeSession(null)} />
@@ -174,15 +171,15 @@ export function PlayHome() {
             )}
           >
             <section aria-label={i18n._(msg`Play modes`)} className="grid gap-4 md:grid-cols-2">
-              {playModes().map(({ to, label, desc, icon, image, imageClassName, tone }) => (
+              {playModes().map(({ to, label, desc, icon, art, artClassName, tone }) => (
                 <FeatureTile
                   key={to}
                   to={to}
                   label={label}
                   desc={desc}
                   icon={icon}
-                  image={image}
-                  imageClassName={imageClassName}
+                  art={art}
+                  artClassName={artClassName}
                   tone={tone}
                   size="lg"
                   compact={compact}
@@ -208,27 +205,10 @@ export function PlayHome() {
           >
             <PlayDeckShelf
               onPlay={quickPlay}
-              onPlayPreset={quickPlayPreset}
               onPlayCommunity={quickPlayCommunity}
               pendingDeckId={pendingDeckId}
             />
           </div>
-
-          {communityEnabled && (
-            <div
-              className={cn("motion-safe:animate-onboard-fade-up", resumePending && "hidden")}
-              style={{ animationDelay: "140ms" }}
-            >
-              <FeatureTile
-                to={ROUTES.HUB}
-                label={i18n._(msg`Explore community decks`)}
-                desc={i18n._(msg`Browse complete decklists, discover popular builds, and save a version to your collection.`)}
-                icon={LibraryBig}
-                tone="community"
-                size="sm"
-              />
-            </div>
-          )}
 
           <div
             className={cn(

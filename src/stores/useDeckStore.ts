@@ -348,6 +348,7 @@ export interface SavedDeck {
   savedAt: number;
   accountDeckId?: string;
   accountVersionNo?: number;
+  serverDeckId?: string;
 }
 // Playmats used to be an inline `data:` blob under `playmat`. That field is gone,
 // but a spread would still carry a stored blob back onto the wire, so persisted

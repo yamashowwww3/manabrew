@@ -27,6 +27,7 @@ import { useStatusBanner } from "@/hooks/useStatusBanner";
 import { useDesktopUpdater } from "@/hooks/useDesktopUpdater";
 import { useEngineHostCloseGuard } from "@/hooks/useEngineHostCloseGuard";
 import { useLocalDeckAccountSync } from "@/hooks/useLocalDeckAccountSync";
+import { startServerDeckSync } from "@/lib/serverDeckSync";
 import { useDeckBracketWarmup } from "@/hooks/useDeckBracketWarmup";
 import { useSoundPreferencesRuntime } from "@/hooks/useSoundPreferencesRuntime";
 import { ROUTES } from "@/lib/constants";
@@ -117,6 +118,9 @@ export function AppShell() {
   useDesktopUpdater();
   useEngineHostCloseGuard();
   useLocalDeckAccountSync();
+  useEffect(() => {
+    startServerDeckSync();
+  }, []);
   useDeckBracketWarmup(!isGameActive);
   useSoundPreferencesRuntime();
 

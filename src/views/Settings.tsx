@@ -24,6 +24,7 @@ import { useGameStore } from "@/stores/useGameStore";
 import { useScryfallStore } from "@/stores/useScryfallStore";
 import { PromptPreferencesPanel } from "@/components/prompts/internal/PromptPreferencesPanel";
 import { KeybindingsPanel } from "@/components/settings/KeybindingsPanel";
+import { NicknameAccountCard } from "@/components/play/NicknameAccountCard";
 import { AccountSection } from "@/components/settings/AccountSection";
 import { MyAssetsSection } from "@/components/settings/MyAssetsSection";
 import { CardArtDownloadSection } from "@/components/settings/CardArtDownloadSection";
@@ -137,12 +138,11 @@ export default function Settings() {
   const { theme, setTheme, resolvedTheme } = useColorMode();
   const location = useLocation();
   const [activeTab, setActiveTab] = useState<SettingsTab>(() =>
-    location.state?.settingsTab === "account" && isFeatureEnabled("accounts")
-      ? "account"
+    location.state?.settingsTab === "account" ? "account"
       : "preferences",
   );
   const settingsTabs: Array<{ value: SettingsTab; label: string }> = [
-    ...(isFeatureEnabled("accounts") ? [{ value: "account" as const, label: i18n._(msg`Account`) }] : []),
+    { value: "account" as const, label: i18n._(msg`Account`) },
     ...(assetsTabAvailable ? [{ value: "assets" as const, label: i18n._(msg`My assets`) }] : []),
     { value: "preferences", label: i18n._(msg`Preferences`) },
     { value: "theme", label: i18n._(msg`Theme`) },
@@ -152,8 +152,7 @@ export default function Settings() {
     { value: "cache", label: i18n._(msg`Cache`) },
     ...(isMaintainer ? [{ value: "relayListings" as const, label: i18n._(msg`Relay listings`) }] : []),
   ];
-  const accountTabRequested =
-    location.state?.settingsTab === "account" && isFeatureEnabled("accounts");
+  const accountTabRequested = location.state?.settingsTab === "account";
   const [accountTabHandled, setAccountTabHandled] = useState(accountTabRequested);
   if (accountTabRequested !== accountTabHandled) {
     setAccountTabHandled(accountTabRequested);
@@ -316,7 +315,14 @@ export default function Settings() {
         )}
       </section>
 
-      {activeTab === "account" && isFeatureEnabled("accounts") && <AccountSection />}
+      {activeTab === "account" &&
+        (isFeatureEnabled("accounts") ? (
+          <AccountSection />
+        ) : (
+          <section className="mx-auto w-full max-w-2xl">
+            <NicknameAccountCard />
+          </section>
+        ))}
 
       {activeTab === "assets" && <MyAssetsSection />}
 

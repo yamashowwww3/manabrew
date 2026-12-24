@@ -2,6 +2,7 @@ import { LibraryBig, Plus } from "lucide-react";
 import { DeckGridCard } from "@/components/deck/DeckGridCard";
 import { DECK_SHELF_CARD_CLASS, DeckShelfRow } from "@/components/play/DeckShelfRow";
 import { Button } from "@/components/ui/button";
+import { DECK_SHELF_TEXT } from "@/lib/matchText";
 import { cn } from "@/lib/utils";
 import type { SavedDeck } from "@/stores/useDeckStore";
 import { i18n } from "@/i18n/i18n";
@@ -30,9 +31,9 @@ export function OwnedDeckShelf({
     return (
       <div className="flex min-h-36 flex-col items-center justify-center rounded-xl border border-dashed border-border/80 bg-muted/30 px-6 py-8 text-center">
         <LibraryBig className="mb-3 h-7 w-7 text-secondary" />
-        <p className="font-medium">{i18n._(msg`Your first deck is waiting to be brewed.`)}</p>
+        <p className="font-medium">{DECK_SHELF_TEXT.firstDeck}</p>
         <p className="mt-1 text-ui-body text-muted-foreground">
-          {i18n._(msg`Build from scratch, import a decklist, or start with a preset below.`)}
+          {DECK_SHELF_TEXT.firstDeckHint}
         </p>
         <Button size="sm" variant="primary" className="mt-4" onClick={onAddDeck}>
           <Plus className="h-4 w-4" />

@@ -1,13 +1,11 @@
 import type { ComponentType } from "react";
 import {
   Github,
-  HeartPulse,
   Info,
   Layers,
   LibraryBig,
   PackageOpen,
   Palette,
-  Search,
   Swords,
   Users,
 } from "lucide-react";
@@ -62,10 +60,6 @@ export function getTopBarNav(signedIn = false): NavDestination[] {
       icon: PackageOpen,
     });
   }
-  direct.push(
-    { to: ROUTES.SEARCH, label: `Card Search`, icon: Search },
-    { to: ROUTES.COMPANION, label: `Life Tracker`, icon: HeartPulse },
-  );
   return direct;
 }
 export function getMoreDestinations(): NavDestination[] {

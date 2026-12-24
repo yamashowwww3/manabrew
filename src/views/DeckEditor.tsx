@@ -569,7 +569,8 @@ export default function DeckEditor() {
   const collectionPending =
     (isFeatureEnabled("accounts") && authStatus === "unknown") ||
     (accountDecksSignedIn && !accountDecksResolved);
-  const deckCatalogPending = collectionPending || !presetDecksResolved;
+  const deckCatalogPending =
+    collectionPending || (isFeatureEnabled("presetDecks") && !presetDecksResolved);
   const collectionDecks = collectionPending
     ? []
     : accountDecksAvailable && accountDecksSignedIn
@@ -1109,7 +1110,7 @@ export default function DeckEditor() {
                 </div>
               )}
 
-              {!deckCatalogPending && presetSavedDecks.length > 0 && (
+              {!deckCatalogPending && isFeatureEnabled("presetDecks") && presetSavedDecks.length > 0 && (
                 <div
                   className={cn(
                     "mt-4",
@@ -1156,7 +1157,6 @@ export default function DeckEditor() {
               {!deckCatalogPending &&
                 filteredCollectionDecks.length === 0 &&
                 filteredCollectionDrafts.length === 0 &&
-                presetSavedDecks.length === 0 &&
                 collectionDecks.length > 0 && (
                   <p className="col-span-full pt-6 text-center text-ui-body text-muted-foreground">
                     {i18n._(msg`No decks match your filters.`)}

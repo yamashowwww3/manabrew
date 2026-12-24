@@ -12,16 +12,22 @@ export const featureFlags = {
   // in via Settings (`ironsmithRuntimeEnabled`) — the experimental engine ships
   // dark in prod by default.
   ironsmithRuntime: true,
-  deckHub: true,
+  // Fork (れっつごーPT東京): Community decks and Hub accounts stay hidden; deck
+  // sync uses the relay nickname + PIN account instead. A deployment can still
+  // re-enable these at runtime (DECK_HUB / ACCOUNTS env in the web entrypoint).
+  deckHub: false,
   // Hub accounts (OAuth + email sign-in, deck ownership). Desktop never uses the
   // `WEB_APP_URL` redirect: an OAuth start with `client: "desktop"` ends on the
   // hub's own code page and the app exchanges the pasted code at
   // `/api/auth/exchange`, and the login email carries a code alongside its link.
-  accounts: true,
+  accounts: false,
   // Email sign-in inside the accounts dialog. Code entry, so desktop-safe.
-  emailSignIn: true,
+  emailSignIn: false,
   forgeWasm: false,
   cardFoil: true,
+  // Fork: preset (starter) deck shelves stay hidden on Play home / My Decks.
+  // Presets remain available as AI opponents in deck selection.
+  presetDecks: false,
 } as const;
 
 export function isCollectionRecognitionAvailable(): boolean {
@@ -45,7 +51,7 @@ export function isFeatureEnabled(flag: FeatureFlag): boolean {
     import.meta.env.MODE !== "test" &&
     typeof window !== "undefined" &&
     !("__TAURI_INTERNALS__" in window);
-  if (browserDevelopment && (flag === "accounts" || flag === "deckHub" || flag === "forgeWasm")) {
+  if (browserDevelopment && flag === "forgeWasm") {
     return true;
   }
   return (

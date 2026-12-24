@@ -1,3 +1,4 @@
+pub mod account_api;
 pub mod analytics;
 pub mod chat;
 pub mod cleanup;
