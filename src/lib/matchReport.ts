@@ -35,9 +35,9 @@ export interface MatchReportPayload {
 
 export function decklistText(deck: Deck | undefined): string {
   if (!deck) return "";
-  const section = (cards: Deck["cards"]) => {
+  const section = (cards: Deck["cards"] | undefined) => {
     const counts = new Map<string, number>();
-    for (const card of cards) {
+    for (const card of cards ?? []) {
       counts.set(card.identity.name, (counts.get(card.identity.name) ?? 0) + 1);
     }
     return [...counts.entries()].map(([name, count]) => `${count} ${name}`);
@@ -49,9 +49,9 @@ export function decklistText(deck: Deck | undefined): string {
 }
 
 export function firstPlayerName(game: MatchLogRecord["games"][number]): string {
-  const first = game.checkpoints.find((checkpoint) => checkpoint.turn === 1);
+  const first = (game.checkpoints ?? []).find((checkpoint) => checkpoint.turn === 1);
   if (!first) return "";
-  return game.players.find((player) => player.id === first.activePlayerId)?.name ?? "";
+  return (game.players ?? []).find((player) => player.id === first.activePlayerId)?.name ?? "";
 }
 
 export function buildMatchReport(input: {
@@ -61,13 +61,13 @@ export function buildMatchReport(input: {
   isBot: boolean;
   format?: string;
 }): MatchReportPayload | null {
-  const games = input.log.games;
+  const games = input.log.games ?? [];
   if (games.length === 0 || !input.reporter) return null;
   const matchKey = input.log.matchId ?? games[0].gameId;
   if (!matchKey) return null;
   const wins = new Map<string, number>();
   for (const game of games) {
-    const winner = game.players.find((player) => player.id === game.winnerId)?.name;
+    const winner = (game.players ?? []).find((player) => player.id === game.winnerId)?.name;
     if (winner) wins.set(winner, (wins.get(winner) ?? 0) + 1);
   }
   const score =
@@ -94,15 +94,15 @@ export function buildMatchReport(input: {
     winner,
     games: games.map((game, index) => ({
       game_number: game.gameNumber ?? index + 1,
-      winner: game.players.find((player) => player.id === game.winnerId)?.name ?? "",
+      winner: (game.players ?? []).find((player) => player.id === game.winnerId)?.name ?? "",
       first_player: firstPlayerName(game),
       started_at: game.startedAt,
     })),
-    sideboarding: input.log.sideboarding.map((entry) => ({
+    sideboarding: (input.log.sideboarding ?? []).map((entry) => ({
       player: input.reporter,
       after_game: entry.afterGame,
-      cards_in: entry.cardsIn,
-      cards_out: entry.cardsOut,
+      cards_in: entry.cardsIn ?? [],
+      cards_out: entry.cardsOut ?? [],
     })),
     log: input.log,
   };

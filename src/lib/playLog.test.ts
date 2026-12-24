@@ -70,6 +70,34 @@ describe("mergeCheckpoints", () => {
   });
 });
 
+describe("checkpoints without a log field", () => {
+  it("normalizes omitted log arrays instead of crashing at game end", () => {
+    const omitted = checkpoint(0) as Partial<CheckpointDto>;
+    delete omitted.log;
+    const merged = mergeCheckpoints([], [omitted as CheckpointDto]);
+    expect(merged.checkpoints[0].log).toEqual([]);
+
+    const game: GameLogRecord = {
+      gameId: "g1",
+      startedAt: "2027-02-06T12:00:00.000Z",
+      players: [
+        { id: "p1", name: "Alice" },
+        { id: "p2", name: "Bob" },
+      ],
+      checkpoints: [omitted as CheckpointDto],
+      events: [],
+      lifeHistory: [],
+      winnerId: "p1",
+      gameOver: true,
+      partialFromStart: false,
+      rewinds: 0,
+    };
+    const record = buildMatchLog({ games: [game], sideboarding: [] });
+    expect(record.games[0].checkpoints[0].log).toEqual([]);
+    expect(renderMatchLogMarkdown(record)).toContain("Alice の勝ち");
+  });
+});
+
 describe("sanitizeForgeLogLine", () => {
   it("drops draw and search lines that may name hidden cards", () => {
     expect(sanitizeForgeLogLine("Alice draws a card: Island")).toBeNull();

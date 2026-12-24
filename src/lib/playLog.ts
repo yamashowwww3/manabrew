@@ -82,7 +82,7 @@ function checkpointKey(checkpoint: CheckpointDto): string {
     checkpoint.activePlayerId,
     checkpoint.decision ?? "",
     checkpoint.decidingPlayerId ?? "",
-    checkpoint.log,
+    checkpoint.log ?? [],
   ]);
 }
 
@@ -90,6 +90,12 @@ export function mergeCheckpoints(
   existing: CheckpointDto[],
   incoming: CheckpointDto[],
 ): { checkpoints: CheckpointDto[]; rewound: boolean } {
+  const normalize = (checkpoints: CheckpointDto[]) =>
+    checkpoints.map((checkpoint) =>
+      Array.isArray(checkpoint.log) ? checkpoint : { ...checkpoint, log: [] },
+    );
+  existing = normalize(existing);
+  incoming = normalize(incoming);
   if (incoming.length === 0) return { checkpoints: existing, rewound: false };
   const byId = new Map(existing.map((checkpoint) => [checkpoint.checkpointId, checkpoint]));
   let rewound = false;
@@ -211,7 +217,7 @@ export function extractPublicEvents(
     if (item.isCasting) continue;
     const cardName = item.identity?.name ?? item.sourceCard?.identity.name;
     const isAbility = Boolean(item.sourceAbilityText) || !item.sourceCard;
-    const targets = item.targets.map((target) => resolveTarget(target.kind, target.id));
+    const targets = (item.targets ?? []).map((target) => resolveTarget(target.kind, target.id));
     events.push({
       ...base,
       kind: "stackAdd",
@@ -337,9 +343,9 @@ export function readSideboardRecords(
 }
 
 function sanitizedCheckpoints(game: GameLogRecord): CheckpointDto[] {
-  return game.checkpoints.map((checkpoint) => ({
+  return (game.checkpoints ?? []).map((checkpoint) => ({
     ...checkpoint,
-    log: checkpoint.log
+    log: (checkpoint.log ?? [])
       .map(sanitizeForgeLogLine)
       .filter((line): line is string => line !== null),
   }));
@@ -400,7 +406,7 @@ export function renderMatchLogMarkdown(record: MatchLogRecord): string {
       timeline.push({ turn: event.turn, step: event.step, seq: event.seq, text: event.text });
     }
     for (const checkpoint of game.checkpoints) {
-      for (const logLine of checkpoint.log) {
+      for (const logLine of checkpoint.log ?? []) {
         timeline.push({
           turn: checkpoint.turn,
           step: checkpoint.step,
