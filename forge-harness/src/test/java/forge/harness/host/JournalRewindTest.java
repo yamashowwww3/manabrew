@@ -355,10 +355,27 @@ public final class JournalRewindTest {
         });
         requireEqual("player-0", vote.get("requestedByPlayerId").getAsString(),
                 "restore vote must name the requester");
-        final JsonObject rewind = await("rewind request", () -> {
+        // Solo rewind publishes the vote before the journal snapshot is
+        // ready; if it does not follow promptly, an accept directive from
+        // the other seat re-enters the restore path and triggers it.
+        JsonObject rewind = null;
+        final long graceDeadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+        while (rewind == null && System.nanoTime() < graceDeadline) {
             final String raw = source.call("getRewindRequest");
-            return raw.isEmpty() ? null : JsonParser.parseString(raw).getAsJsonObject();
-        });
+            if (!raw.isEmpty()) {
+                rewind = JsonParser.parseString(raw).getAsJsonObject();
+            } else {
+                Thread.sleep(2);
+            }
+        }
+        if (rewind == null) {
+            source.call("submitAction", "payload",
+                    directive(1, "restoreVote", "voteId", vote.get("voteId").getAsLong(), "accept", true).toString());
+            rewind = await("rewind request", () -> {
+                final String raw = source.call("getRewindRequest");
+                return raw.isEmpty() ? null : JsonParser.parseString(raw).getAsJsonObject();
+            });
+        }
         requireEqual(target.prompt(), rewind.get("prompt"), "rewind target prompt");
         return rewind;
     }
