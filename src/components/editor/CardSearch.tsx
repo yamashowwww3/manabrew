@@ -1764,7 +1764,7 @@ export function CardSearch({
                   active={activeCmc === f.id}
                   onClick={() => updateFilters((filters) => ({ ...filters, activeCmc: f.id }))}
                 >
-                  {f.id === "future" ? i18n._(msg`New Standard`) : f.label}
+                  {f.label}
                 </FilterBtn>
               ))}
             </FilterRow>
@@ -1892,7 +1892,7 @@ export function CardSearch({
                   active={advanced.format === f.id}
                   onClick={() => toggleAdvString("format", f.id)}
                 >
-                  {f.label}
+                  {f.id === "future" ? i18n._(msg`New Standard`) : f.label}
                 </FilterBtn>
               ))}
             </FilterRow>
