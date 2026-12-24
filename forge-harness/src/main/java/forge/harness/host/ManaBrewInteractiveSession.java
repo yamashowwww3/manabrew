@@ -172,7 +172,7 @@ public final class ManaBrewInteractiveSession {
             this.id = id;
             this.checkpoint = checkpoint;
             this.requester = requester;
-            this.awaiting = awaiting;
+            this.awaiting = new TreeSet<>(awaiting);
         }
     }
 

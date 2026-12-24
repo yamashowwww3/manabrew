@@ -344,38 +344,25 @@ public final class JournalRewindTest {
     }
 
     private static JsonObject requestRewind(final Engine source, final Boundary target) throws Exception {
+        final JsonObject previous = restoreVote(source);
+        final long previousVoteId = previous == null ? 0 : previous.get("voteId").getAsLong();
         source.call("submitAction", "payload", directive(0, "requestRestore", "checkpointId", target.sequence()).toString());
         // Fork (friends-only): rewind is solo, so nobody is awaited and the
         // restore proceeds without a vote. The approved vote still names
         // the requester so the other players can see who rewound.
         final JsonObject vote = await("restore vote", () -> {
             final JsonObject current = restoreVote(source);
-            return current != null && current.get("awaitingPlayerIds").getAsJsonArray().isEmpty()
+            return current != null && current.get("voteId").getAsLong() > previousVoteId
+                    && current.getAsJsonObject("checkpoint").get("checkpointId").getAsLong() == target.sequence()
+                    && current.get("awaitingPlayerIds").getAsJsonArray().isEmpty()
                     ? current : null;
         });
         requireEqual("player-0", vote.get("requestedByPlayerId").getAsString(),
                 "restore vote must name the requester");
-        // Solo rewind publishes the vote before the journal snapshot is
-        // ready; if it does not follow promptly, an accept directive from
-        // the other seat re-enters the restore path and triggers it.
-        JsonObject rewind = null;
-        final long graceDeadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
-        while (rewind == null && System.nanoTime() < graceDeadline) {
+        final JsonObject rewind = await("rewind request", () -> {
             final String raw = source.call("getRewindRequest");
-            if (!raw.isEmpty()) {
-                rewind = JsonParser.parseString(raw).getAsJsonObject();
-            } else {
-                Thread.sleep(2);
-            }
-        }
-        if (rewind == null) {
-            source.call("submitAction", "payload",
-                    directive(1, "restoreVote", "voteId", vote.get("voteId").getAsLong(), "accept", true).toString());
-            rewind = await("rewind request", () -> {
-                final String raw = source.call("getRewindRequest");
-                return raw.isEmpty() ? null : JsonParser.parseString(raw).getAsJsonObject();
-            });
-        }
+            return raw.isEmpty() ? null : JsonParser.parseString(raw).getAsJsonObject();
+        });
         requireEqual(target.prompt(), rewind.get("prompt"), "rewind target prompt");
         return rewind;
     }
