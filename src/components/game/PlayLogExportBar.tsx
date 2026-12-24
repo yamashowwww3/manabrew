@@ -13,6 +13,7 @@ import { recordedGamesForMatch, usePlayLogStore } from "@/stores/usePlayLogStore
 import { useGameStore } from "@/stores/useGameStore";
 import { useNicknameAccountStore } from "@/stores/useNicknameAccountStore";
 import { useServerStore } from "@/stores/useServerStore";
+import { stripUsernameTag } from "@/lib/username";
 import type { MatchInfo } from "@/types/server";
 
 function download(filename: string, content: string, type: string) {
@@ -77,15 +78,27 @@ export function PlayLogExportBar({ match }: { match?: MatchInfo }) {
           is_bot: Boolean(single && index > 0) || Boolean(roomPlayer?.is_bot),
         };
       });
+      // File under display names, not the engine's "You" seat label or the
+      // @1234 username tag, so records read as who actually played.
+      const displayName =
+        account.nickname ??
+        (server.username ? stripUsernameTag(server.username) : null) ??
+        stripUsernameTag(reporter);
+      const nameMap: Record<string, string> = {};
+      for (const name of [...names, reporter]) {
+        const mapped = name === "You" ? displayName : stripUsernameTag(name);
+        if (mapped && mapped !== name) nameMap[name] = mapped;
+      }
       const payload = buildMatchReport({
         log,
         reporter,
         players,
         isBot,
+        nameMap,
         format: server.currentRoom?.format?.toLowerCase() ?? single?.formatId ?? "standard",
       });
       if (!payload) return;
-      const dedupeKey = `manabrew:match-report-sent:${payload.match_key}:${reporter}`;
+      const dedupeKey = `manabrew:match-report-sent:${payload.match_key}:${payload.reporter}`;
       if (submittedKey.current === dedupeKey) return;
       try {
         if (localStorage.getItem(dedupeKey)) {

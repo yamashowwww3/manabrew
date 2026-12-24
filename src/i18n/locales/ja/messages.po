@@ -3530,3 +3530,36 @@ msgstr "新スタン"
 
 msgid "New Standard only"
 msgstr "新スタンのみ"
+
+msgid "Your turn"
+msgstr "あなたのターン"
+
+msgid "Undo (request a rewind)"
+msgstr "元に戻す（巻き戻しを申請）"
+
+msgid "Look at these cards"
+msgstr "カードを確認してください"
+
+msgid "This is your library. Press Continue, then choose the card to take."
+msgstr "これはあなたのライブラリーです。「続ける」を押すと、取るカードを選ぶ画面になります。"
+
+msgid "Cards shown from your library. Press Continue, then choose."
+msgstr "ライブラリーのカードです。「続ける」を押すと選択画面になります。"
+
+msgid "Choose a card from your library"
+msgstr "ライブラリーからカードを選んでください"
+
+msgid "Choose cards from your library"
+msgstr "ライブラリーからカードを選んでください"
+
+msgid "{0} cards shown"
+msgstr "{0}枚を表示中"
+
+msgid "{0} cards revealed"
+msgstr "{0}枚を公開中"
+
+msgid "{0} of {1} selected"
+msgstr "{1}枚中{0}枚を選択中"
+
+msgid "{0}: click to toggle phase stop"
+msgstr "{0}：クリックでフェイズストップを切り替え"

@@ -60,6 +60,44 @@ describe("matchReport", () => {
     ]);
   });
 
+  it("renames engine seat labels and tagged usernames to display names", () => {
+    const botGame = {
+      ...game,
+      players: [
+        { id: "player-0", name: "You" },
+        { id: "player-1", name: "Bot 1" },
+      ],
+    };
+    const log: MatchLogRecord = {
+      exportedAt: "2026-12-24T11:00:00.000Z",
+      matchId: "m2",
+      players: ["You", "Bot 1"],
+      winner: "You",
+      score: [
+        { username: "You", wins: 1 },
+        { username: "Bot 1", wins: 0 },
+      ],
+      games: [botGame],
+      sideboarding: [],
+    };
+    const report = buildMatchReport({
+      log,
+      reporter: "You",
+      isBot: true,
+      nameMap: { You: "やましょう" },
+      players: [
+        { name: "You", deck_name: "Dimir", decklist: "", is_bot: false },
+        { name: "Bot 1", deck_name: "MonoR", decklist: "", is_bot: true },
+      ],
+    });
+    expect(report?.reporter).toBe("やましょう");
+    expect(report?.players.map((player) => player.name)).toEqual(["やましょう", "Bot 1"]);
+    expect(report?.winner).toBe("やましょう");
+    expect(report?.games[0].winner).toBe("やましょう");
+    expect(report?.score[0].username).toBe("やましょう");
+    expect(report?.log.players).toEqual(["やましょう", "Bot 1"]);
+  });
+
   it("formats decklist text with counts and sideboard", () => {
     const card = (name: string) => ({ identity: { name } }) as Deck["cards"][number];
     const deck = {

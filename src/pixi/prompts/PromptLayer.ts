@@ -1594,7 +1594,7 @@ export class PromptLayer extends PromptModalLayer {
         backgroundColor: this.theme.appTheme.secondary,
         backgroundAlpha: 0.95,
         hoverBackgroundAlpha: 1,
-        title: endCombo ? `${endTitle} (${comboSymbols(endCombo)})` : endTitle,
+        title: endCombo ? `${endTitle} (${formatCombo(endCombo)})` : endTitle,
       });
       const pass = this.makeButton(
         passLabel,
@@ -1604,12 +1604,13 @@ export class PromptLayer extends PromptModalLayer {
           flat: true,
           radius: 20,
           disabled,
-          width: morphed ? 168 : 120,
+          width: morphed ? 196 : 150,
           height,
           paddingX: 16,
           fontSize: 12,
           fontWeight: "900",
           letterSpacing: 1.44,
+          shortcut: combo ? comboSymbols(combo).replace("␣", "Space") : undefined,
           title: morphed ? endTitle : i18n._(msg`Pass priority`),
         },
       );
@@ -1628,7 +1629,7 @@ export class PromptLayer extends PromptModalLayer {
 
     const touch = getUiControlHeight() >= 44;
     const labelWidth = Math.max(140, getUiFontSize("label") * 10);
-    const textEndWidth = Math.min(availableWidth, Math.max(120, getUiFontSize("label") * 10));
+    const textEndWidth = Math.min(availableWidth, Math.max(152, getUiFontSize("label") * 10));
     const endIconOnly = touch && textEndWidth + labelWidth > availableWidth;
     const endWidth = endIconOnly ? Math.max(48, getUiControlHeight()) : textEndWidth;
     const priorityColumn = touch && !morphed && endWidth + labelWidth > availableWidth;
@@ -1652,7 +1653,8 @@ export class PromptLayer extends PromptModalLayer {
           backgroundColor: this.theme.gameTheme.canvas.shadow,
           backgroundAlpha: 0.15,
           hoverBackgroundAlpha: 0.3,
-          title: endCombo ? `${endTitle} (${comboSymbols(endCombo)})` : endTitle,
+          shortcut: !touch && endCombo ? comboSymbols(endCombo).replace("␣", "Space") : undefined,
+          title: endCombo ? `${endTitle} (${formatCombo(endCombo)})` : endTitle,
         });
     const pass = this.makeButton(
       passLabel,
@@ -1672,7 +1674,7 @@ export class PromptLayer extends PromptModalLayer {
         backgroundColor: this.theme.appTheme["primary-foreground"],
         backgroundAlpha: morphed ? 0.15 : 0,
         hoverBackgroundAlpha: morphed ? 0.2 : 0.1,
-        shortcut: !touch && combo ? comboSymbols(combo) : undefined,
+        shortcut: !touch && combo ? comboSymbols(combo).replace("␣", "Space") : undefined,
         title: morphed ? endTitle : i18n._(msg`Pass priority`),
       },
     );
@@ -2516,7 +2518,8 @@ export class PromptLayer extends PromptModalLayer {
         pressOffsetY: 1,
         borderAlpha: minimal && !fullControl ? 0 : 0.8,
         disabled,
-        width: iconOnly ? getUiControlHeight() : minimal ? 64 : fullControl ? 88 : 86,
+        width: iconOnly ? getUiControlHeight() : minimal ? 64 : undefined,
+        shortcut: !minimal && !iconOnly && combo ? formatCombo(combo) : undefined,
         height: minimal ? 44 : 22,
         paddingX: 8,
         fontSize: minimal ? 8 : 9,

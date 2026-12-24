@@ -3530,3 +3530,36 @@ msgstr "New Standard"
 
 msgid "New Standard only"
 msgstr "New Standard only"
+
+msgid "Your turn"
+msgstr "Your turn"
+
+msgid "Undo (request a rewind)"
+msgstr "Undo (request a rewind)"
+
+msgid "Look at these cards"
+msgstr "Look at these cards"
+
+msgid "This is your library. Press Continue, then choose the card to take."
+msgstr "This is your library. Press Continue, then choose the card to take."
+
+msgid "Cards shown from your library. Press Continue, then choose."
+msgstr "Cards shown from your library. Press Continue, then choose."
+
+msgid "Choose a card from your library"
+msgstr "Choose a card from your library"
+
+msgid "Choose cards from your library"
+msgstr "Choose cards from your library"
+
+msgid "{0} cards shown"
+msgstr "{0} cards shown"
+
+msgid "{0} cards revealed"
+msgstr "{0} cards revealed"
+
+msgid "{0} of {1} selected"
+msgstr "{0} of {1} selected"
+
+msgid "{0}: click to toggle phase stop"
+msgstr "{0}: click to toggle phase stop"

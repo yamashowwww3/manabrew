@@ -32,7 +32,7 @@ import { WaitingForPlayerScreen } from "@/components/game/WaitingForPlayerScreen
 import { DevViewportFrame } from "@/components/dev/DevViewportFrame";
 import { toast } from "sonner";
 import { ManualTabletopControls } from "@/components/game/ManualTabletopControls";
-import { MiddleBarDock, RepeatProgress, RightActionPanel } from "@/components/game/panels";
+import { MiddleBarDock, PhaseBar, RepeatProgress, RightActionPanel } from "@/components/game/panels";
 import {
   ConcedeGameModal,
   RepeatRequestModal,
@@ -2869,6 +2869,24 @@ export default function Game({ exitTo }: GameProps = {}) {
                     Leave
                   </Button>
                 </div>
+              )}
+              {!isSpectator && !gameView.gameOver && (
+                <PhaseBar
+                  step={gameView.step}
+                  turn={gameView.turn}
+                  activePlayerName={playerNameById.get(gameView.activePlayerId) ?? ""}
+                  activePlayerId={gameView.activePlayerId}
+                  isMyTurn={gameView.activePlayerId === me.id}
+                  canUndo={
+                    !iAmEliminated &&
+                    !gameView.decisionHistory?.rewinding &&
+                    gameView.checkpoints.length > 1
+                  }
+                  onUndo={() => {
+                    const target = gameView.checkpoints[gameView.checkpoints.length - 2];
+                    if (target) setRestoreTarget(target);
+                  }}
+                />
               )}
               <MiddleBarDock
                 open={boardMenuOpen}

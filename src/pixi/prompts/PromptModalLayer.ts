@@ -82,7 +82,7 @@ import { promptCardSections } from "./promptCardSections";
 import { i18n } from "@/i18n/i18n";
 import { msg } from "@lingui/core/macro";
 
-const CHOICE_MODAL_WIDTH = 560;
+const CHOICE_MODAL_WIDTH = 720;
 const CARD_PROMPT_MIN_WIDTH = 360;
 const CHOICE_SEARCH_HEIGHT = 52;
 const CHOICE_SEARCH_COUNT_MIN_WIDTH = 240;
@@ -147,7 +147,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
         break;
       }
       case "revealCards":
-        this.renderCards(input.presentation, input.cards, 0, 0, true);
+        this.renderCards(input.presentation, input.cards, 0, 0, true, input.zone);
         break;
       case "chooseCards":
         this.renderCards(input.presentation, input.cards, input.min, input.max, false);
@@ -745,12 +745,12 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     denyLabel: string,
     confirmLabel: string,
   ): void {
-    const width = this.modalPromptWidth(520);
-    const height = Math.min(280, this.viewportHeight - 24);
+    const width = this.modalPromptWidth(640);
+    const height = Math.min(340, this.viewportHeight - 24);
     const footerHeight = 64;
-    const buttonHeight = 44;
+    const buttonHeight = 56;
     const availableWidth = width - PANEL_PADDING * 2;
-    const buttonWidth = Math.min(160, (availableWidth - ROW_GAP) / 2);
+    const buttonWidth = Math.min(220, (availableWidth - ROW_GAP) / 2);
     const { footer } = this.createModalShell(
       width,
       height,
@@ -856,7 +856,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
       const disabled = !selected && !canIncrement;
       const label = promptRichText(
         option.label,
-        compactSelection ? 16 : 13,
+        compactSelection ? 18 : 16,
         this.theme.appTheme.foreground,
         Math.max(
           1,
@@ -1205,7 +1205,33 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     min: number,
     max: number,
     reveal: boolean,
+    zone?: string,
   ): void {
+    // Library search flow: Forge first reveals the whole library, then asks
+    // for a choice. Make that explicit instead of "Look at these cards".
+    const fromLibrary = zone === "library" || cards.some((card) => card.zone === "library");
+    if (reveal && fromLibrary) {
+      presentation = {
+        ...presentation,
+        title:
+          presentation.title === "Look at these cards"
+            ? i18n._(msg`Look at these cards`)
+            : presentation.title,
+        description:
+          presentation.description ??
+          i18n._(
+            msg`Cards shown from your library. Press Continue, then choose.`,
+          ),
+      };
+    } else if (!reveal && fromLibrary) {
+      presentation = {
+        ...presentation,
+        title:
+          presentation.title === "Choose cards" || !presentation.title
+            ? i18n._(msg`Choose a card from your library`)
+            : presentation.title,
+      };
+    }
     const showFilter = !reveal && cards.length > 1;
     const normalizedFilter = this.selectionFilter.toLocaleLowerCase();
     const visibleIndices = showFilter
@@ -1282,7 +1308,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
             ...presentation,
             description:
               presentation.description ??
-              `${cards.length} card${cards.length === 1 ? "" : "s"} shown`,
+              i18n._(msg`${cards.length} cards shown`),
           }
         : presentation,
       true,
@@ -1499,8 +1525,8 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     const canConfirm = reveal || (chosen.length >= min && chosen.length <= max);
     const status = promptText(
       reveal
-        ? `${cards.length} card${cards.length === 1 ? "" : "s"} revealed`
-        : `${chosen.length} of ${max} selected`,
+        ? i18n._(msg`${cards.length} cards revealed`)
+        : i18n._(msg`${chosen.length} of ${max} selected`),
       11,
       canConfirm ? this.successForeground : this.theme.appTheme["muted-foreground"],
       { weight: "600" },
@@ -1904,7 +1930,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
 
   protected renderNumber(presentation: PromptPresentation, min: number, max: number): void {
     const range = max - min + 1;
-    const width = this.modalPromptWidth(520);
+    const width = this.modalPromptWidth(640);
     const height = Math.min(range <= 10 ? 250 : 275, this.viewportHeight - 24);
     const { body, footer } = this.createModalShell(
       width,

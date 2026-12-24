@@ -76,7 +76,7 @@ export class PromptPhaseControls extends Container {
     ];
     const collapseSize = Math.max(COLLAPSE_SIZE, getUiControlFloor());
     const headerHeight = Math.max(HEADER_HEIGHT, collapseSize + 8);
-    const heading = promptText("Phase stops", getUiFontSize("meta"), theme.appTheme.foreground, {
+    const heading = promptText(i18n._(msg`Phase stops`), getUiFontSize("meta"), theme.appTheme.foreground, {
       weight: "700",
     });
     heading.anchor.set(0, 0.5);

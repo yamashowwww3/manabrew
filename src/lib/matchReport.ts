@@ -60,7 +60,25 @@ export function buildMatchReport(input: {
   players: MatchReportPlayer[];
   isBot: boolean;
   format?: string;
+  // Engine seat labels ("You") and tagged usernames ("alice@1234") are not
+  // names worth filing under; callers map them to display names so both
+  // clients' reports merge under the same player names.
+  nameMap?: Record<string, string>;
 }): MatchReportPayload | null {
+  const rename = (name: string) => input.nameMap?.[name] ?? name;
+  const reporter = rename(input.reporter);
+  const players = input.players.map((player) => ({ ...player, name: rename(player.name) }));
+  const log: MatchLogRecord = {
+    ...input.log,
+    players: (input.log.players ?? []).map(rename),
+    winner: input.log.winner ? rename(input.log.winner) : input.log.winner,
+    score: input.log.score?.map((entry) => ({ ...entry, username: rename(entry.username) })),
+    games: (input.log.games ?? []).map((game) => ({
+      ...game,
+      players: (game.players ?? []).map((player) => ({ ...player, name: rename(player.name) })),
+    })),
+  };
+  input = { ...input, log, reporter, players };
   const games = input.log.games ?? [];
   if (games.length === 0 || !input.reporter) return null;
   const matchKey = input.log.matchId ?? games[0].gameId;
