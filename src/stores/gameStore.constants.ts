@@ -222,7 +222,12 @@ export function applyState(
   const slot = get().myPlayerSlot;
   if (slot && !get().isSpectator) {
     const { matchId, gameNumber } = usePlayLogStore.getState().games[view.gameId] ?? {};
-    captureReplayState(gameView, { slot, matchId, gameNumber });
+    captureReplayState(gameView, {
+      slot,
+      multiplayer: get().isMultiplayer,
+      matchId,
+      gameNumber,
+    });
   }
   route(
     {

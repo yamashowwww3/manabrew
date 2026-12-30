@@ -5,6 +5,8 @@ import type { GameViewDto } from "@/protocol/game";
 
 interface GameContext {
   slot: string;
+  /** Played at a table, where only the room knows that the other seat is a person. */
+  multiplayer: boolean;
   matchId?: string;
   gameNumber?: number;
 }
@@ -20,7 +22,11 @@ export function captureReplayState(view: GameViewDto, context: GameContext): voi
     if (finished.has(view.gameId)) return;
     current = { gameId: view.gameId, recorder: new ReplayRecorder() };
   }
-  current.recorder.add(view);
+  current.recorder.add(
+    context.multiplayer
+      ? { ...view, players: view.players.map((player) => ({ ...player, isHuman: true })) }
+      : view,
+  );
   if (!view.gameOver) return;
   const { gameId, recorder } = current;
   const frames = [...recorder.frames];
