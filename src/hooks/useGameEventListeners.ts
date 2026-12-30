@@ -259,7 +259,10 @@ function noticeRepeatVote(vote: RepeatVoteDto, state: GameState) {
 }
 
 export function useGameEventListeners() {
+  // A replay has no engine and no table: nothing may overwrite or report it.
+  const replay = useGameStore((state) => state.isReplay);
   useEffect(() => {
+    if (replay) return;
     const gameInstanceId = useGameStore.getState().gameInstanceId;
     window.addEventListener("pagehide", reportEngineGame);
     const unsubscribe = useGameStore.subscribe((state, previous) => {
@@ -271,8 +274,9 @@ export function useGameEventListeners() {
       // A restart opens the next game's record before this board unmounts.
       if (useGameStore.getState().gameInstanceId === gameInstanceId) reportEngineGame();
     };
-  }, []);
+  }, [replay]);
   useEffect(() => {
+    if (replay) return;
     const platform = getPlatform();
     const runtime = getSelectedGameRuntime();
     const unsubscribers: (() => void)[] = [];
@@ -546,5 +550,5 @@ export function useGameEventListeners() {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       unsubscribers.forEach((fn) => fn());
     };
-  }, []);
+  }, [replay]);
 }
