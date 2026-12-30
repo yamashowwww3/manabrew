@@ -200,7 +200,10 @@ public final class AutoPay {
         List<MaybePay.Activation> plan = null;
         if (!maybePay.hasConverters()) {
             final CardCollection forgeSources = autoPayManaSources(toPay, saBeingPaid, effect);
-            if (forgeSources != null) {
+            // Forge taps a mana creature before a land with a drawback. Its pick is
+            // only kept when it leaves creatures alone; otherwise every source is
+            // weighed below, where a creature is tapped only if nothing else can pay.
+            if (forgeSources != null && forgeSources.stream().noneMatch(Card::isCreature)) {
                 plan = maybePay.plan(unpaid, saBeingPaid, forgeSources);
             }
         }

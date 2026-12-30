@@ -8,6 +8,7 @@ import forge.game.card.Card;
 import forge.game.combat.CombatUtil;
 import forge.game.cost.Cost;
 import forge.game.cost.CostPayment;
+import forge.game.cost.CostSacrifice;
 import forge.game.mana.ManaCostBeingPaid;
 import forge.game.player.Player;
 import forge.game.spellability.AbilityManaPart;
@@ -24,6 +25,10 @@ import java.util.List;
 final class MaybePay {
     private static final int MAX_CONVERTER_COMBINATIONS = 64;
     private static final int MAX_COUPLED_SEARCH_NODES = 64;
+    /** Outweighs any mix of lands, so a creature is tapped only when it is needed. */
+    private static final int CREATURE_TAP_COST = 1000;
+    /** A Treasure is gone for good, so it is spent after creatures are tapped. */
+    private static final int ONE_SHOT_TAP_COST = 100000;
 
     private final Player player;
     private List<Integer> floating;
@@ -578,8 +583,23 @@ final class MaybePay {
                     convertsOnly &= !option.costNeeds.isEmpty();
                 }
                 tapCost = convertsOnly ? 0 : scoreManaProducingCard(card);
+                if (usesUpCard()) {
+                    tapCost += ONE_SHOT_TAP_COST;
+                } else if (card.isCreature()) {
+                    tapCost += CREATURE_TAP_COST;
+                }
             }
             return tapCost;
+        }
+
+        private boolean usesUpCard() {
+            for (final ManaOption option : options) {
+                final Cost cost = option.ability == null ? null : option.ability.getPayCosts();
+                if (cost == null || cost.getCostParts().stream().noneMatch(CostSacrifice.class::isInstance)) {
+                    return false;
+                }
+            }
+            return true;
         }
     }
 
