@@ -9,7 +9,7 @@ import { CardChoiceIndicators } from "@/components/game/CardChoiceIndicators";
 import { CARD_BADGES } from "./game.constants";
 import { withAlpha } from "@/themes/gameTheme";
 import { useTheme } from "@/hooks/useTheme";
-import { isCreature, isLethalDamage } from "./game.utils";
+import { hasCardChoices, isCreature, isLethalDamage } from "./game.utils";
 import { cn } from "@/lib/utils";
 import type { CardRailState } from "@/components/game/cardRailState";
 import { isVisibleBattlefieldKeyword } from "@/lib/battlefieldKeywords";
@@ -92,8 +92,7 @@ export function CardPreviewOverlay({
     ? "!right-[calc(5.5cqw+var(--card-rail-width)+0.35rem)]"
     : undefined;
   const railRightStyle = compactRail ? "calc(5.5% + var(--card-rail-width) + 0.35rem)" : "5.5%";
-  const showTopStrip =
-    statusBadges.length > 0 || (card.choices?.length ?? 0) > 0 || keywords.length > 0;
+  const showTopStrip = statusBadges.length > 0 || hasCardChoices(card) || keywords.length > 0;
   const showPT = creature && !horizontal && !!card.power && !!card.toughness;
   const overlayCounters = useMemo(() => {
     if (!card.counters) return null;

@@ -11,7 +11,7 @@ import { CardChoiceIndicators } from "@/components/game/CardChoiceIndicators";
 import { KeywordChips } from "@/components/game/CardKeywords";
 import { withAlpha } from "@/themes/gameTheme";
 import { useTheme } from "@/hooks/useTheme";
-import { isCreature, isLethalDamage, type ScryfallImageSize } from "./game.utils";
+import { hasCardChoices, isCreature, isLethalDamage, type ScryfallImageSize } from "./game.utils";
 import { CARD_BADGES, CARD_BACK_IMAGE_URL, GAME_CARD_SIZES } from "./game.constants";
 import { CARD_BANNER_CONTAINER, CARD_BANNER_TEXT } from "./game.styles";
 import { deriveCardRailState } from "@/components/game/cardRailState";
@@ -217,7 +217,7 @@ function CardComponent({
               {card.keywords && card.keywords.length > 0 && (
                 <KeywordChips
                   keywords={card.keywords}
-                  className={(card.choices?.length ?? 0) > 0 ? "top-[42%]" : undefined}
+                  className={hasCardChoices(card) ? "top-[42%]" : undefined}
                 />
               )}
               {visibleCounters && (

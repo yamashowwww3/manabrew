@@ -21,9 +21,11 @@ import {
   ROOM_DOOR_BOUNDS,
   roomDoorState,
   type CardStatPresentation,
+  type CardStatusPresentation,
   type CardCounterPresentation,
 } from "@/components/game/cardPresentation";
-import { getPreviewActionShortcut } from "@/components/game/game.utils";
+import { deriveCardChoiceIndicators, getPreviewActionShortcut } from "@/components/game/game.utils";
+import { loadCardNames } from "@/lib/displayCardNames";
 import { hexToNum } from "@/pixi/colorUtils";
 import { gameIconTexture } from "@/pixi/gameIconCache";
 import { PixiRichText } from "@/pixi/cardPreview/PixiRichText";
@@ -269,6 +271,7 @@ export class RulesCardPreviewLayer {
   private focusedAction: number | null = null;
   private bodyPointerId: number | null = null;
   private controls = new RulesPreviewActions();
+  private choices = new RulesPreviewActions();
   private viewControls: HandCardControls;
   private spec: RulesCardPreviewSpec | null = null;
   // Hidden presentations keep their scene objects, but never remain interactive.
@@ -492,6 +495,7 @@ export class RulesCardPreviewLayer {
     const cardContentKey = JSON.stringify(spec.card);
     const contentChanged = !previous || this.cardContentKey !== cardContentKey;
     this.cardContentKey = cardContentKey;
+    if (contentChanged) void this.loadChoiceNames();
     const actionsChanged =
       !previous ||
       previous.actions.length !== spec.actions.length ||
@@ -818,6 +822,7 @@ export class RulesCardPreviewLayer {
     this.extraActions = [];
     this.actionPanels.clear();
     this.controls.removeFromParent();
+    this.choices.removeFromParent();
     for (const body of this.bodies) {
       this.scrollPositions.set(body.panel.id, body.scrollOffset);
       body.destroy();
@@ -1074,6 +1079,7 @@ export class RulesCardPreviewLayer {
           ? rulesTextEntries(section.rulesText, progression, section.canonicalRulesText)
           : [];
       let y = this.scanOverlay ? 2 : 4;
+      if (primary && !display.faceless) y = this.addChoices(body, presentation.statuses, y);
       const ownedActions = indexedActions.filter(({ action }) => {
         if (!previewOwnsAction(action, display, isBattleCard)) return false;
         if (
@@ -1298,7 +1304,9 @@ export class RulesCardPreviewLayer {
           embedded: true,
           actions: [],
           controls,
-          statuses: display.faceless ? [] : presentation.statuses,
+          statuses: display.faceless
+            ? []
+            : presentation.statuses.filter((status) => status.tone !== "choice"),
           hint: display.otherFace
             ? i18n._(msg`Printed face · live state belongs to the other face`)
             : this.renderState === "error" && !this.scanOverlay
@@ -1979,6 +1987,42 @@ export class RulesCardPreviewLayer {
     }, PREVIEW_TIMING.enterMs + ENTRY_INTERACTION_PAD_MS);
   }
 
+  /** What the card has named or exiled goes above its text, where no scrolling hides it. */
+  private addChoices(
+    body: RulesPreviewBody,
+    statuses: CardStatusPresentation[],
+    y: number,
+  ): number {
+    const choices = statuses.filter((status) => status.tone === "choice");
+    this.choices.setContent({
+      width: body.contentWidth,
+      maxHeight: Number.POSITIVE_INFINITY,
+      screenScale: this.layoutScale * this.parentScale,
+      theme: this.theme,
+      frame: this.frame,
+      embedded: true,
+      actions: [],
+      controls: [],
+      statuses: choices,
+      hint: "",
+      label: "",
+      onSelectAction: () => {},
+    });
+    if (!this.choices.visible) return y;
+    this.choices.position.set(0, y);
+    body.content.addChild(this.choices);
+    return y + this.choices.panelHeight + SECTION_GAP;
+  }
+
+  private async loadChoiceNames(): Promise<void> {
+    const card = this.spec?.card;
+    if (!card || card.isFaceDown) return;
+    const names = deriveCardChoiceIndicators(card).flatMap(({ cardNames }) => cardNames ?? []);
+    if (!(await loadCardNames(names)) || this.spec?.card.id !== card.id) return;
+    this.rebuild();
+    this.callbacks.onRenderRequested();
+  }
+
   private async loadCardInfo(): Promise<void> {
     const spec = this.spec;
     if (!spec) return;
@@ -2202,6 +2246,7 @@ export class RulesCardPreviewLayer {
     this.actions.destroy();
     for (const view of this.extraActions) view.destroy({ children: true });
     this.controls.destroy();
+    this.choices.destroy();
     this.container.destroy({ children: true });
   }
 }

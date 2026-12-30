@@ -431,16 +431,17 @@ export class RulesPreviewActions extends Container {
     let rowHeight = 0;
     for (const status of this.spec!.statuses) {
       const color = this.statusColor(status.tone);
+      const named = status.tone === "choice";
       const style = textStyle(
         this.spec!.theme.gameTheme.textOnTinted,
-        this.fontSize(10),
+        this.fontSize(named ? 13 : 10),
         true,
-        this.spec!.frame.bodyFont,
+        named ? UI_FONT_FAMILY : this.spec!.frame.bodyFont,
       );
       style.wordWrap = true;
       style.breakWords = true;
       style.wordWrapWidth = Math.max(1, this.contentWidth - 16);
-      const text = new Text({ text: status.label.toUpperCase(), style });
+      const text = new Text({ text: named ? status.label : status.label.toUpperCase(), style });
       text.resolution = 2;
       const width = Math.min(this.contentWidth, text.width + 16);
       const height = Math.max(24, text.height + 12);

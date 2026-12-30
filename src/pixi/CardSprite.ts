@@ -23,7 +23,8 @@ import {
   roomDoorState,
 } from "@/components/game/cardPresentation";
 import { CARD_W, CARD_H, CARD_RADIUS } from "@/components/game/game.constants";
-import { deriveCardChoiceIndicators } from "@/components/game/game.utils";
+import { deriveCardChoiceIndicators, hasCardChoices } from "@/components/game/game.utils";
+import { loadCardNames } from "@/lib/displayCardNames";
 import { isHorizontalGameCard } from "@/lib/horizontalGameCard";
 import { gameCardFaceIndex } from "@/lib/gameCard";
 import { localizedCardName, localizedTypeLine } from "@/lib/localizedCardText";
@@ -1839,7 +1840,7 @@ export class CardSprite extends Container {
     const { shown, hidden } = battlefieldKeywords(this.card.keywords, MAX_VISIBLE_KEYWORDS);
     if (shown.length === 0) return;
     const rowH = KEYWORD_ROW_H;
-    const keywordTop = (this.card.choices?.length ?? 0) > 0 ? 0.42 : 0.3;
+    const keywordTop = hasCardChoices(this.card) ? 0.42 : 0.3;
     let offsetY = Math.round(this.ch * keywordTop);
     const shadowNum = hexToNum(activeTheme.gameTheme.canvas.shadow);
     const addChip = (text: string) => {
@@ -1999,6 +2000,11 @@ export class CardSprite extends Container {
       .join("|");
     if (!force && signature === this.lastChoiceSignature) return;
     this.lastChoiceSignature = signature;
+    void loadCardNames(indicators.flatMap((indicator) => indicator.cardNames ?? [])).then(
+      (loaded) => {
+        if (loaded && !this.destroyed) this.updateChoice();
+      },
+    );
     this.choiceContainer.removeChildren().forEach((child) => child.destroy());
     const indicator = indicators[0];
     if (!indicator) {

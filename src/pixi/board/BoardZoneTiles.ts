@@ -24,6 +24,8 @@ import { LongPressGesture } from "../LongPressGesture";
 export interface ZoneTileSpec {
   key: string;
   count: number;
+  /** Draws the zone as this word over its card count instead of as a card. */
+  label?: string;
   topCard?: CardDto;
   previewCards?: CardDto[];
   back?: boolean;
@@ -33,6 +35,7 @@ export interface ZoneTileSpec {
   commander?: string;
   commanderTax?: number;
   onOpen?: () => void;
+  onHover?: (hovering: boolean) => void;
 }
 
 export interface ZoneTileHost {
@@ -71,6 +74,7 @@ interface Tile {
   backMask: Graphics | null;
   iconSprite: Sprite;
   countText: Text;
+  labelText: Text;
   taxText: Text;
   hovered: boolean;
 }
@@ -200,6 +204,7 @@ export class BoardZoneTiles {
       gsap.killTweensOf(tile.hoverGlow);
       gsap.killTweensOf(tile.ambient);
       if (tile.spec.previewCards?.length) this.host.onPreviewCards(null);
+      if (tile.hovered) tile.spec.onHover?.(false);
       this.container.removeChild(tile.container);
       tile.container.destroy({ children: true });
       this.tiles.delete(key);
@@ -291,6 +296,15 @@ export class BoardZoneTiles {
       },
     });
     countText.anchor.set(0.5);
+    const labelText = new Text({
+      text: "",
+      style: {
+        fontFamily: UI_FONT_FAMILY,
+        fontWeight: "700",
+        fill: hexToNum(this.theme.gameTheme.textOnTinted),
+      },
+    });
+    labelText.anchor.set(0.5);
     const taxText = new Text({
       text: "",
       style: {
@@ -301,7 +315,16 @@ export class BoardZoneTiles {
       },
     });
     taxText.anchor.set(0.5);
-    container.addChild(stack, ambient, hoverGlow, outline, iconSprite, countText, taxText);
+    container.addChild(
+      stack,
+      ambient,
+      hoverGlow,
+      outline,
+      iconSprite,
+      countText,
+      labelText,
+      taxText,
+    );
     this.container.addChild(container);
     const tile: Tile = {
       spec,
@@ -318,6 +341,7 @@ export class BoardZoneTiles {
       backMask: null,
       iconSprite,
       countText,
+      labelText,
       taxText,
       hovered: false,
     };
@@ -406,7 +430,10 @@ export class BoardZoneTiles {
           return;
         }
       }
-      if (!heldForPreview) tile.spec.onOpen?.();
+      if (!heldForPreview) {
+        tile.spec.onHover?.(false);
+        tile.spec.onOpen?.();
+      }
     };
     container.on("pointerup", end);
     container.on("pointerupoutside", end);
@@ -430,6 +457,7 @@ export class BoardZoneTiles {
   private setHovered(tile: Tile, hovered: boolean): void {
     if (tile.hovered === hovered) return;
     tile.hovered = hovered;
+    tile.spec.onHover?.(hovered);
     gsap.killTweensOf(tile.hoverGlow);
     gsap.killTweensOf(tile.ambient);
     if (!animationsEnabled()) {
@@ -566,8 +594,8 @@ export class BoardZoneTiles {
     if (this.cardW <= 0 || this.cardH <= 0) return;
     const seconds = now / 1000;
     for (const tile of this.tiles.values()) {
-      tile.ambient.visible = motionEnabled;
-      if (!motionEnabled) continue;
+      tile.ambient.visible = motionEnabled && !tile.spec.label;
+      if (!tile.ambient.visible) continue;
       const hasCard = tile.face !== null || tile.back !== null;
       if (hasCard) {
         const pulse = (Math.sin(seconds * 2.2 + tile.particles[0]!.phase * TAU) + 1) / 2;
@@ -650,7 +678,13 @@ export class BoardZoneTiles {
         tile.backMask = null;
       }
     }
-    if (spec.topCard && tile.renderedTopCard !== spec.topCard) {
+    if (spec.label && tile.face) {
+      tile.container.removeChild(tile.face);
+      tile.face.destroy();
+      tile.renderedTopCard = null;
+      tile.face = null;
+    }
+    if (spec.topCard && !spec.label && tile.renderedTopCard !== spec.topCard) {
       const faceCard = { ...spec.topCard, summoningSick: false };
       if (!tile.face) {
         tile.face = new CardSprite(faceCard, "zone");
@@ -713,6 +747,11 @@ export class BoardZoneTiles {
       tile.outline.clear();
       tile.stack.clear();
       this.drawTileEffects(tile, k, radius, hl);
+      tile.labelText.visible = !!spec.label;
+      if (spec.label) {
+        this.drawLabelTile(tile, spec.label, radius, hl);
+        continue;
+      }
 
       if (hasContent && isDeck) {
         const layers = Math.min(4, Math.ceil(spec.count / 20));
@@ -806,6 +845,31 @@ export class BoardZoneTiles {
     }
   }
 
+  private drawLabelTile(tile: Tile, label: string, radius: number, highlight: number | null): void {
+    const { cardW, cardH } = this;
+    const gt = this.theme.gameTheme;
+    const hasContent = tile.spec.count > 0;
+    tile.outline
+      .roundRect(0, 0, cardW, cardH, radius)
+      .fill({ color: hexToNum(gt.canvas.background) })
+      .stroke({
+        color: highlight ?? hexToNum(gt.canvas.neutral),
+        alpha: highlight === null ? 0.35 : 1,
+        width: highlight === null ? 1.5 : 2.5,
+      });
+    tile.iconSprite.visible = false;
+    tile.taxText.visible = false;
+    tile.labelText.text = label;
+    tile.labelText.style.fontSize = Math.max(Math.round(cardH * 0.19), getUiFontFloor("meta"));
+    tile.labelText.style.fill = hexToNum(gt.textOnTinted);
+    tile.labelText.position.set(cardW / 2, cardH * 0.3);
+    tile.countText.visible = true;
+    tile.countText.text = String(tile.spec.count);
+    tile.countText.style.fontSize = Math.max(Math.round(cardH * 0.32), getUiFontFloor("meta"));
+    tile.countText.style.fill = hexToNum(hasContent ? gt.textOnTinted : gt.textMuted);
+    tile.countText.position.set(cardW / 2, cardH * 0.67);
+  }
+
   getAnchor(key: string): { x: number; y: number } | null {
     const tile = this.tiles.get(key);
     if (!tile || !this.placements.has(key)) return null;
@@ -832,6 +896,7 @@ export class BoardZoneTiles {
     this.longPress.cancel();
     this.host.onPreviewCards(null);
     for (const tile of this.tiles.values()) {
+      if (tile.hovered) tile.spec.onHover?.(false);
       gsap.killTweensOf(tile.hoverGlow);
       gsap.killTweensOf(tile.ambient);
       gsap.killTweensOf(tile.countText.scale);

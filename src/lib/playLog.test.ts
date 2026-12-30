@@ -200,6 +200,29 @@ describe("extractPublicEvents", () => {
     expect(events.find((event) => event.kind === "stackAdd")?.text).toContain("Alice");
   });
 
+  it("records the value paid for X, and nothing for a spell without one", () => {
+    const spell = (id: string, name: string, text: string) => ({
+      id,
+      sourceId: id,
+      controllerId: "p1",
+      identity: { name },
+      sourceCard: { id, zoneId: "stack", identity: { name }, types: ["Instant"] },
+      text,
+      targets: [],
+    });
+    const next = view({
+      stack: [
+        spell("s1", "Syncopate", "Syncopate (X=2) - Counter target spell."),
+        spell("s2", "Opt", "Opt - Scry 1. Draw a card."),
+      ] as unknown as ClientGameView["stack"],
+    });
+    const [syncopate, opt] = extractPublicEvents(view({}), next, 1);
+    expect(syncopate!.detail?.x).toBe(2);
+    expect(syncopate!.text).toContain("（X=2）");
+    expect(opt!.detail?.x).toBeUndefined();
+    expect(opt!.text).not.toContain("X=");
+  });
+
   it("keeps a cleanup discard in the turn that ended", () => {
     const zone = (name: string) =>
       [

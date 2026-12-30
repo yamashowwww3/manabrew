@@ -25,6 +25,15 @@ msgstr " · {sideCount} sideboard"
 msgid " · Defender life: {defenderLife}"
 msgstr " · Defender life: {defenderLife}"
 
+#. placeholder {0}: line.x
+#: src/components/game/trial/TrialLogRow.tsx:57
+msgid " (X={0})"
+msgstr " (X={0})"
+
+#: src/components/game/trial/TrialStackRow.tsx:75
+msgid " (X={x})"
+msgstr " (X={x})"
+
 #. placeholder {0}: mainCount + sideCount + maybeCount + commanderCount
 #: src/components/editor/DeckTextWorkspace.tsx:460
 msgid " {0} cards"
@@ -46,6 +55,8 @@ msgstr " will be skipped"
 msgid "— Choose —"
 msgstr "— Choose —"
 
+#: src/components/game/game.utils.ts:208
+#: src/components/game/game.utils.ts:244
 #: src/components/game/trial/TrialLogRow.tsx:27
 #: src/components/game/trial/TrialLogRow.tsx:34
 msgid ", "
@@ -184,7 +195,7 @@ msgid "{0} changes view"
 msgstr "{0} changes view"
 
 #. placeholder {0}: display.stats.damage
-#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1317
+#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1325
 msgid "{0} damage"
 msgstr "{0} damage"
 
@@ -353,7 +364,7 @@ msgid "{0}: show phase stops"
 msgstr "{0}: show phase stops"
 
 #. placeholder {0}: stripUsernameTag(turnHandoffPlayer.name)
-#: src/views/Game.tsx:2544
+#: src/views/Game.tsx:2546
 msgid "{0}'s turn"
 msgstr "{0}'s turn"
 
@@ -439,11 +450,11 @@ msgstr "{lands} land"
 msgid "{lands} lands"
 msgstr "{lands} lands"
 
-#: src/components/game/GameBoard.tsx:1030
+#: src/components/game/GameBoard.tsx:1031
 msgid "{landsPlayed} land plays · unlimited"
 msgstr "{landsPlayed} land plays · unlimited"
 
-#: src/components/game/GameBoard.tsx:1031
+#: src/components/game/GameBoard.tsx:1032
 msgid "{landsPlayed} of {maxLandPlays} land plays"
 msgstr "{landsPlayed} of {maxLandPlays} land plays"
 
@@ -455,31 +466,31 @@ msgstr "{legalityErrors} error"
 msgid "{legalityErrors} errors"
 msgstr "{legalityErrors} errors"
 
-#: src/lib/trialLog.ts:159
+#: src/lib/trialLog.ts:161
 msgid "{LOG_CARDS} entered the battlefield"
 msgstr "{LOG_CARDS} entered the battlefield"
 
-#: src/lib/trialLog.ts:169
+#: src/lib/trialLog.ts:171
 msgid "{LOG_CARDS} returned to hand"
 msgstr "{LOG_CARDS} returned to hand"
 
-#: src/lib/trialLog.ts:171
+#: src/lib/trialLog.ts:173
 msgid "{LOG_CARDS} returned to library"
 msgstr "{LOG_CARDS} returned to library"
 
-#: src/lib/trialLog.ts:167
+#: src/lib/trialLog.ts:169
 msgid "{LOG_CARDS} was exiled"
 msgstr "{LOG_CARDS} was exiled"
 
-#: src/lib/trialLog.ts:165
+#: src/lib/trialLog.ts:167
 msgid "{LOG_CARDS} went from library to graveyard"
 msgstr "{LOG_CARDS} went from library to graveyard"
 
-#: src/lib/trialLog.ts:161
+#: src/lib/trialLog.ts:163
 msgid "{LOG_CARDS} went to the graveyard"
 msgstr "{LOG_CARDS} went to the graveyard"
 
-#: src/lib/trialLog.ts:145
+#: src/lib/trialLog.ts:147
 msgid "{LOG_CARDS}: ability"
 msgstr "{LOG_CARDS}: ability"
 
@@ -548,27 +559,27 @@ msgstr "{openTables} table open"
 msgid "{openTables} tables open"
 msgstr "{openTables} tables open"
 
-#: src/components/game/GameBoard.tsx:1560
+#: src/components/game/GameBoard.tsx:1561
 msgid "{opponentName}: command zone"
 msgstr "{opponentName}: command zone"
 
-#: src/components/game/GameBoard.tsx:1549
+#: src/components/game/GameBoard.tsx:1550
 msgid "{opponentName}: exile"
 msgstr "{opponentName}: exile"
 
-#: src/components/game/GameBoard.tsx:1542
+#: src/components/game/GameBoard.tsx:1543
 msgid "{opponentName}: graveyard"
 msgstr "{opponentName}: graveyard"
 
-#: src/components/game/GameBoard.tsx:1574
+#: src/components/game/GameBoard.tsx:1575
 msgid "{opponentName}: junkyard"
 msgstr "{opponentName}: junkyard"
 
-#: src/components/game/GameBoard.tsx:1534
+#: src/components/game/GameBoard.tsx:1535
 msgid "{opponentName}: top of library"
 msgstr "{opponentName}: top of library"
 
-#: src/lib/trialLog.ts:151
+#: src/lib/trialLog.ts:153
 msgid "{playerName}: life {from} → {to}"
 msgstr "{playerName}: life {from} → {to}"
 
@@ -601,25 +612,25 @@ msgstr "{selectedTotal} of {maxTotal} selected"
 msgid "{selectedTotal} selected · choose {minTotal}–{maxTotal}"
 msgstr "{selectedTotal} selected · choose {minTotal}–{maxTotal}"
 
-#: src/components/game/GameBoard.tsx:1292
-#: src/components/game/GameBoard.tsx:1302
-#: src/components/game/GameBoard.tsx:1308
+#: src/components/game/GameBoard.tsx:1293
+#: src/components/game/GameBoard.tsx:1303
+#: src/components/game/GameBoard.tsx:1309
 msgid "{selfZoneOwner}: command zone"
 msgstr "{selfZoneOwner}: command zone"
 
-#: src/components/game/GameBoard.tsx:1378
-#: src/components/game/GameBoard.tsx:1388
-#: src/components/game/GameBoard.tsx:1394
+#: src/components/game/GameBoard.tsx:1379
+#: src/components/game/GameBoard.tsx:1389
+#: src/components/game/GameBoard.tsx:1395
 msgid "{selfZoneOwner}: exile"
 msgstr "{selfZoneOwner}: exile"
 
-#: src/components/game/GameBoard.tsx:1330
-#: src/components/game/GameBoard.tsx:1340
-#: src/components/game/GameBoard.tsx:1346
+#: src/components/game/GameBoard.tsx:1331
+#: src/components/game/GameBoard.tsx:1341
+#: src/components/game/GameBoard.tsx:1347
 msgid "{selfZoneOwner}: graveyard"
 msgstr "{selfZoneOwner}: graveyard"
 
-#: src/components/game/GameBoard.tsx:1491
+#: src/components/game/GameBoard.tsx:1492
 msgid "{selfZoneOwner}: junkyard"
 msgstr "{selfZoneOwner}: junkyard"
 
@@ -697,7 +708,7 @@ msgstr "Abandon match?"
 msgid "Abandoning…"
 msgstr "Abandoning…"
 
-#: src/components/game/trial/TrialStackRow.tsx:69
+#: src/components/game/trial/TrialStackRow.tsx:77
 msgid "Ability of {owner}"
 msgstr "Ability of {owner}"
 
@@ -740,7 +751,7 @@ msgstr "Action available"
 msgid "Action rejected ({0}) — try again"
 msgstr "Action rejected ({0}) — try again"
 
-#: src/views/Game.tsx:3202
+#: src/views/Game.tsx:3204
 msgid "Action rejected:"
 msgstr "Action rejected:"
 
@@ -780,11 +791,11 @@ msgstr "Activate to select this card"
 msgid "Active level"
 msgstr "Active level"
 
-#: src/components/game/GameBoard.tsx:1191
+#: src/components/game/GameBoard.tsx:1192
 msgid "Active scheme"
 msgstr "Active scheme"
 
-#: src/components/game/GameBoard.tsx:1192
+#: src/components/game/GameBoard.tsx:1193
 msgid "Active schemes"
 msgstr "Active schemes"
 
@@ -1013,10 +1024,6 @@ msgstr "Attack"
 msgid "Attack ({attackCount})"
 msgstr "Attack ({attackCount})"
 
-#: src/pixi/prompts/TrialPromptLayer.ts:99
-#~ msgid "Attack ({count})"
-#~ msgstr "Attack ({count})"
-
 #: src/pixi/prompts/PromptLayer.ts:1216
 #: src/pixi/prompts/TrialPromptLayer.ts:113
 msgid "Attack All"
@@ -1026,7 +1033,7 @@ msgstr "Attack All"
 msgid "Attack step"
 msgstr "Attack step"
 
-#: src/lib/trialLog.ts:147
+#: src/lib/trialLog.ts:149
 msgid "Attacked with {LOG_CARDS}"
 msgstr "Attacked with {LOG_CARDS}"
 
@@ -1218,7 +1225,7 @@ msgstr "Block with {0}"
 msgid "blocked ·"
 msgstr "blocked ·"
 
-#: src/lib/trialLog.ts:149
+#: src/lib/trialLog.ts:151
 msgid "Blocked {LOG_TARGETS} with {LOG_CARDS}"
 msgstr "Blocked {LOG_TARGETS} with {LOG_CARDS}"
 
@@ -1401,12 +1408,12 @@ msgstr "Card text contains…"
 msgid "Card type"
 msgstr "Card type"
 
-#: src/components/game/GameBoard.tsx:1069
-#: src/components/game/GameBoard.tsx:1141
+#: src/components/game/GameBoard.tsx:1070
+#: src/components/game/GameBoard.tsx:1142
 msgid "Card types in graveyard"
 msgstr "Card types in graveyard"
 
-#: src/components/game/GameBoard.tsx:1068
+#: src/components/game/GameBoard.tsx:1069
 msgid "Card types in graveyard · Delirium"
 msgstr "Card types in graveyard · Delirium"
 
@@ -1422,12 +1429,12 @@ msgstr "Cards and previews"
 msgid "Cards and requested printings must all resolve before changes are applied. Unchanged copies keep their printing, finish, and custom appearance."
 msgstr "Cards and requested printings must all resolve before changes are applied. Unchanged copies keep their printing, finish, and custom appearance."
 
-#: src/components/game/GameBoard.tsx:1055
-#: src/components/game/GameBoard.tsx:1136
+#: src/components/game/GameBoard.tsx:1056
+#: src/components/game/GameBoard.tsx:1137
 msgid "Cards drawn this turn"
 msgstr "Cards drawn this turn"
 
-#: src/lib/trialLog.ts:153
+#: src/lib/trialLog.ts:155
 msgid "Cards drawn: {to}"
 msgstr "Cards drawn: {to}"
 
@@ -1452,13 +1459,18 @@ msgstr "CARDS TO PLACE"
 msgid "Cards you have seen are listed here."
 msgstr "Cards you have seen are listed here."
 
+#. placeholder {0}: cards.length
+#: src/components/game/trial/TrialZonePeek.tsx:78
+msgid "Cards: {0}"
+msgstr "Cards: {0}"
+
 #. placeholder {0}: cost.cardName
 #. placeholder {1}: cost.manaCost
 #: src/components/game/panels/promptContextHints.ts:51
 msgid "Cast {0} for {1}"
 msgstr "Cast {0} for {1}"
 
-#: src/lib/trialLog.ts:143
+#: src/lib/trialLog.ts:145
 msgid "Cast {LOG_CARDS}"
 msgstr "Cast {LOG_CARDS}"
 
@@ -1848,30 +1860,30 @@ msgid "Choosing a deck"
 msgstr "Choosing a deck"
 
 #. placeholder {0}: choice.count
-#: src/components/game/game.utils.ts:222
+#: src/components/game/game.utils.ts:260
 msgid "Chosen cards: {0}"
 msgstr "Chosen cards: {0}"
 
-#: src/components/game/game.utils.ts:192
+#: src/components/game/game.utils.ts:229
 msgid "Chosen color: {label}"
 msgstr "Chosen color: {label}"
 
 #. placeholder {0}: choice.value
-#: src/components/game/game.utils.ts:239
+#: src/components/game/game.utils.ts:277
 msgid "Chosen mode: {0}"
 msgstr "Chosen mode: {0}"
 
 #. placeholder {0}: choice.value
-#: src/components/game/game.utils.ts:231
+#: src/components/game/game.utils.ts:269
 msgid "Chosen number: {0}"
 msgstr "Chosen number: {0}"
 
 #. placeholder {0}: choice.name
-#: src/components/game/game.utils.ts:247
+#: src/components/game/game.utils.ts:285
 msgid "Chosen player: {0}"
 msgstr "Chosen player: {0}"
 
-#: src/components/game/game.utils.ts:202
+#: src/components/game/game.utils.ts:239
 msgid "Chosen type: {label}"
 msgstr "Chosen type: {label}"
 
@@ -1941,10 +1953,6 @@ msgstr "Clear search"
 msgid "Clearing…"
 msgstr "Clearing…"
 
-#: src/pixi/prompts/TrialPromptLayer.ts:133
-#~ msgid "Click a blocker, then the attacker it blocks."
-#~ msgstr "Click a blocker, then the attacker it blocks."
-
 #: src/pixi/prompts/PromptLayer.ts:1352
 msgid "Click blockers in the order damage is dealt."
 msgstr "Click blockers in the order damage is dealt."
@@ -1952,10 +1960,6 @@ msgstr "Click blockers in the order damage is dealt."
 #: src/components/editor/DeckTextWorkspace.tsx:67
 msgid "Click the ••• menu, then Export."
 msgstr "Click the ••• menu, then Export."
-
-#: src/pixi/prompts/TrialPromptLayer.ts:94
-#~ msgid "Click the creatures that will attack."
-#~ msgstr "Click the creatures that will attack."
 
 #. placeholder {0}: action.damageOrderCount
 #. placeholder {1}: action.damageOrderTotal
@@ -2049,7 +2053,7 @@ msgstr "Combat"
 msgid "Combat breakdown"
 msgstr "Combat breakdown"
 
-#: src/components/game/GameBoard.tsx:954
+#: src/components/game/GameBoard.tsx:955
 msgid "Combat damage incoming"
 msgstr "Combat damage incoming"
 
@@ -2072,12 +2076,12 @@ msgstr "Command zone"
 msgid "Commander"
 msgstr "Commander"
 
-#: src/components/game/GameBoard.tsx:1090
-#: src/components/game/GameBoard.tsx:1209
+#: src/components/game/GameBoard.tsx:1091
+#: src/components/game/GameBoard.tsx:1210
 msgid "Commander casts"
 msgstr "Commander casts"
 
-#: src/components/game/GameBoard.tsx:916
+#: src/components/game/GameBoard.tsx:917
 msgid "Commander Damage Taken"
 msgstr "Commander Damage Taken"
 
@@ -2121,13 +2125,13 @@ msgstr "Complete"
 #: src/components/game/panels/MiddleBarDock.tsx:215
 #: src/components/game/trial/TrialSidebar.tsx:51
 #: src/components/game/trial/TrialSidebar.tsx:80
-#: src/views/Game.tsx:2965
+#: src/views/Game.tsx:2967
 msgid "Concede"
 msgstr "Concede"
 
 #: src/components/game/modals/ConcedeGameModal.tsx:32
 #: src/components/game/modals/LeaveGameModal.tsx:40
-#: src/views/Game.tsx:2961
+#: src/views/Game.tsx:2963
 msgid "Concede the game?"
 msgstr "Concede the game?"
 
@@ -2223,11 +2227,11 @@ msgstr "Constructed"
 msgid "CONTINUE"
 msgstr "CONTINUE"
 
-#: src/components/game/GameBoard.tsx:1165
+#: src/components/game/GameBoard.tsx:1166
 msgid "Controlled by"
 msgstr "Controlled by"
 
-#: src/components/game/GameBoard.tsx:1008
+#: src/components/game/GameBoard.tsx:1009
 msgid "Controlled by {controlledByName}"
 msgstr "Controlled by {controlledByName}"
 
@@ -2405,7 +2409,7 @@ msgstr "Current characteristics"
 
 #. placeholder {0}: display.stats.power
 #. placeholder {1}: display.stats.toughness
-#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1116
+#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1122
 msgid "Current P/T: {0}/{1}"
 msgstr "Current P/T: {0}/{1}"
 
@@ -2442,8 +2446,8 @@ msgstr "Damage"
 msgid "Damage Order"
 msgstr "Damage Order"
 
-#: src/components/game/GameBoard.tsx:1018
-#: src/components/game/GameBoard.tsx:1149
+#: src/components/game/GameBoard.tsx:1019
+#: src/components/game/GameBoard.tsx:1150
 msgid "Damage prevention"
 msgstr "Damage prevention"
 
@@ -2476,7 +2480,7 @@ msgstr "Deciding"
 #. placeholder {1}: checkpoint.decision.toLowerCase()
 #. placeholder {2}: checkpoint.turn
 #. placeholder {3}: stepLabel(checkpoint.step)
-#: src/components/game/game.utils.ts:261
+#: src/components/game/game.utils.ts:300
 msgid "Decision #{0}, {1} (turn {2}, {3})"
 msgstr "Decision #{0}, {1} (turn {2}, {3})"
 
@@ -2668,7 +2672,7 @@ msgstr "Defender"
 msgid "Defender · life {0} → {1}"
 msgstr "Defender · life {0} → {1}"
 
-#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1707
+#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1715
 msgid "Defense"
 msgstr "Defense"
 
@@ -2764,7 +2768,7 @@ msgstr "Disable your {0} stop"
 msgid "Discard"
 msgstr "Discard"
 
-#: src/lib/trialLog.ts:163
+#: src/lib/trialLog.ts:165
 msgid "Discarded {LOG_CARDS}"
 msgstr "Discarded {LOG_CARDS}"
 
@@ -2872,7 +2876,7 @@ msgstr "Draw game"
 msgid "Drop cards here"
 msgstr "Drop cards here"
 
-#: src/components/game/GameBoard.tsx:1181
+#: src/components/game/GameBoard.tsx:1182
 #: src/components/game/panels/GlobalStateRail.tsx:91
 msgid "Dungeon"
 msgstr "Dungeon"
@@ -3090,6 +3094,15 @@ msgstr "EXILE"
 msgid "Exile for cost"
 msgstr "Exile for cost"
 
+#: src/components/game/game.utils.ts:213
+msgid "Exiled cards: {list}"
+msgstr "Exiled cards: {list}"
+
+#. placeholder {0}: ids.length
+#: src/components/game/game.utils.ts:212
+msgid "Exiled: {0}"
+msgstr "Exiled: {0}"
+
 #: src/components/game/panels/MiddleBarDock.tsx:124
 msgid "Exit full screen"
 msgstr "Exit full screen"
@@ -3110,15 +3123,17 @@ msgstr "experimental"
 msgid "Explain phase stops"
 msgstr "Explain phase stops"
 
-#: src/components/game/GameBoard.tsx:1157
+#: src/components/game/GameBoard.tsx:1158
 msgid "Extra turns"
 msgstr "Extra turns"
 
-#: src/components/game/GameBoard.tsx:997
+#: src/components/game/GameBoard.tsx:998
 msgid "Extra turns queued"
 msgstr "Extra turns queued"
 
 #: src/components/game/cardPresentation.ts:229
+#: src/components/game/game.utils.ts:205
+#: src/components/game/trial/TrialZonePeek.tsx:94
 msgid "Face down"
 msgstr "Face down"
 
@@ -3285,7 +3300,7 @@ msgstr "First Print"
 msgid "First strike"
 msgstr "First strike"
 
-#: src/views/Game.tsx:3140
+#: src/views/Game.tsx:3142
 msgid "First Strike Damage"
 msgstr "First Strike Damage"
 
@@ -3317,7 +3332,7 @@ msgstr "Flip"
 msgid "Flip a double-faced card while its preview or hand card is focused."
 msgstr "Flip a double-faced card while its preview or hand card is focused."
 
-#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1288
+#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1294
 msgid "Flip back · F"
 msgstr "Flip back · F"
 
@@ -3326,7 +3341,7 @@ msgstr "Flip back · F"
 msgid "Flip card (F) — {0}"
 msgstr "Flip card (F) — {0}"
 
-#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1288
+#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1294
 msgid "Flip front · F"
 msgstr "Flip front · F"
 
@@ -3484,11 +3499,11 @@ msgstr "Game log"
 msgid "Game Over"
 msgstr "Game Over"
 
-#: src/lib/trialLog.ts:176
+#: src/lib/trialLog.ts:178
 msgid "Game over: {playerName} won"
 msgstr "Game over: {playerName} won"
 
-#: src/lib/trialLog.ts:177
+#: src/lib/trialLog.ts:179
 msgid "Game over: draw"
 msgstr "Game over: draw"
 
@@ -3781,7 +3796,7 @@ msgstr "Instant"
 msgid "Instants"
 msgstr "Instants"
 
-#: src/views/Game.tsx:3247
+#: src/views/Game.tsx:3249
 msgid "Invalid drop."
 msgstr "Invalid drop."
 
@@ -3921,7 +3936,7 @@ msgstr "Land"
 msgid "Lands"
 msgstr "Lands"
 
-#: src/components/game/GameBoard.tsx:1128
+#: src/components/game/GameBoard.tsx:1129
 msgid "Lands played this turn"
 msgstr "Lands played this turn"
 
@@ -3938,7 +3953,7 @@ msgid "Last played"
 msgstr "Last played"
 
 #: src/components/game/panels/MiddleBarDock.tsx:215
-#: src/views/Game.tsx:2941
+#: src/views/Game.tsx:2943
 msgid "Leave"
 msgstr "Leave"
 
@@ -3989,7 +4004,7 @@ msgstr "Legal"
 msgid "Lethal {lethal}"
 msgstr "Lethal {lethal}"
 
-#: src/components/game/GameBoard.tsx:953
+#: src/components/game/GameBoard.tsx:954
 msgid "Lethal combat damage incoming"
 msgstr "Lethal combat damage incoming"
 
@@ -4148,7 +4163,7 @@ msgstr "Lore"
 msgid "LOST"
 msgstr "LOST"
 
-#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1706
+#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1714
 msgid "Loyalty"
 msgstr "Loyalty"
 
@@ -4245,11 +4260,11 @@ msgstr "Max {0}"
 msgid "Max {n}"
 msgstr "Max {n}"
 
-#: src/components/game/GameBoard.tsx:1122
+#: src/components/game/GameBoard.tsx:1123
 msgid "Maximum hand size"
 msgstr "Maximum hand size"
 
-#: src/components/game/GameBoard.tsx:1044
+#: src/components/game/GameBoard.tsx:1045
 msgid "Maximum hand size: {maxHandSize}"
 msgstr "Maximum hand size: {maxHandSize}"
 
@@ -4414,7 +4429,7 @@ msgstr "Name a card"
 msgid "Name this server"
 msgstr "Name this server"
 
-#: src/components/game/game.utils.ts:212
+#: src/components/game/game.utils.ts:249
 msgid "Named card: {label}"
 msgstr "Named card: {label}"
 
@@ -4696,7 +4711,7 @@ msgstr "on a node"
 msgid "On an Adventure"
 msgstr "On an Adventure"
 
-#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1110
+#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1116
 msgid "On an Adventure · available actions are listed on their spell half"
 msgstr "On an Adventure · available actions are listed on their spell half"
 
@@ -4839,7 +4854,7 @@ msgstr "Order set — confirm to deal damage."
 msgid "Order triggered abilities"
 msgstr "Order triggered abilities"
 
-#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1305
+#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1313
 msgid "Original printing · generated frame unavailable"
 msgstr "Original printing · generated frame unavailable"
 
@@ -5097,11 +5112,11 @@ msgstr "Play modes"
 msgid "Play with an existing deck. To open packs, create a Limited table."
 msgstr "Play with an existing deck. To open packs, create a Limited table."
 
-#: src/lib/trialLog.ts:155
+#: src/lib/trialLog.ts:157
 msgid "Played {LOG_CARDS}"
 msgstr "Played {LOG_CARDS}"
 
-#: src/components/game/GameBoard.tsx:1173
+#: src/components/game/GameBoard.tsx:1174
 msgid "Player effects"
 msgstr "Player effects"
 
@@ -5239,7 +5254,7 @@ msgstr "Print every prompt the UI receives (not state updates) to the dev consol
 msgid "Printed alternative"
 msgstr "Printed alternative"
 
-#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1303
+#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1311
 msgid "Printed face · live state belongs to the other face"
 msgstr "Printed face · live state belongs to the other face"
 
@@ -5347,7 +5362,7 @@ msgstr "Published in Community"
 msgid "Pull up a chair."
 msgstr "Pull up a chair."
 
-#: src/lib/trialLog.ts:157
+#: src/lib/trialLog.ts:159
 msgid "Put {LOG_CARDS} onto the battlefield"
 msgstr "Put {LOG_CARDS} onto the battlefield"
 
@@ -5676,7 +5691,7 @@ msgstr "RESOLVE STACK"
 msgid "Resolves from the top"
 msgstr "Resolves from the top"
 
-#: src/components/game/trial/TrialStackRow.tsx:63
+#: src/components/game/trial/TrialStackRow.tsx:70
 msgid "Resolves next"
 msgstr "Resolves next"
 
@@ -6369,7 +6384,7 @@ msgstr "Speed"
 msgid "Spell"
 msgstr "Spell"
 
-#: src/components/game/trial/TrialStackRow.tsx:69
+#: src/components/game/trial/TrialStackRow.tsx:77
 msgid "Spell of {owner}"
 msgstr "Spell of {owner}"
 
@@ -6578,7 +6593,7 @@ msgstr "Take this seat"
 msgid "Take your seat"
 msgstr "Take your seat"
 
-#: src/components/game/GameBoard.tsx:996
+#: src/components/game/GameBoard.tsx:997
 msgid "Taking an extra turn"
 msgstr "Taking an extra turn"
 
@@ -6617,12 +6632,12 @@ msgstr "Tapped"
 msgid "Target"
 msgstr "Target"
 
-#: src/components/game/trial/TrialLogRow.tsx:61
+#: src/components/game/trial/TrialLogRow.tsx:62
 #: src/components/game/trial/TrialStackTargets.tsx:34
 msgid "Target:"
 msgstr "Target:"
 
-#: src/components/game/GameBoard.tsx:1200
+#: src/components/game/GameBoard.tsx:1201
 #: src/components/game/panels/GlobalStateRail.tsx:118
 msgid "Team"
 msgstr "Team"
@@ -6634,10 +6649,6 @@ msgstr "Terms notice"
 #: src/components/TermsNotice.tsx:31
 msgid "Terms of use"
 msgstr "Terms of use"
-
-#: src/components/TermsNotice.tsx:29
-#~ msgid "Terms that apply when you use this site:"
-#~ msgstr "Terms that apply when you use this site:"
 
 #: src/components/editor/CardSearch.tsx:1793
 msgid "Text Search"
@@ -6829,7 +6840,7 @@ msgstr "Token"
 msgid "Too many copies of \"{name}\": {count} (max {limit})"
 msgstr "Too many copies of \"{name}\": {count} (max {limit})"
 
-#: src/lib/trialLog.ts:173
+#: src/lib/trialLog.ts:175
 msgid "Took an action back"
 msgstr "Took an action back"
 
@@ -6837,8 +6848,8 @@ msgstr "Took an action back"
 msgid "TOP OF LIBRARY"
 msgstr "TOP OF LIBRARY"
 
-#: src/components/game/GameBoard.tsx:1366
-#: src/components/game/GameBoard.tsx:1372
+#: src/components/game/GameBoard.tsx:1367
+#: src/components/game/GameBoard.tsx:1373
 msgid "Top of your library"
 msgstr "Top of your library"
 
@@ -6891,7 +6902,7 @@ msgstr "Turn {0}"
 
 #. placeholder {0}: checkpoint.turn
 #. placeholder {1}: stepLabel(checkpoint.step)
-#: src/components/game/game.utils.ts:264
+#: src/components/game/game.utils.ts:303
 msgid "Turn {0}, {1}"
 msgstr "Turn {0}, {1}"
 
@@ -6975,7 +6986,7 @@ msgstr "Undo selection"
 msgid "Unique Art"
 msgstr "Unique Art"
 
-#: src/components/game/GameBoard.tsx:1043
+#: src/components/game/GameBoard.tsx:1044
 msgid "Unlimited hand size"
 msgstr "Unlimited hand size"
 
@@ -7166,7 +7177,7 @@ msgstr "Waiting for the host to finish the game…"
 msgid "Waiting for the host to start."
 msgstr "Waiting for the host to start."
 
-#: src/components/game/game.utils.ts:127
+#: src/components/game/game.utils.ts:129
 msgid "Waiting for your next decision"
 msgstr "Waiting for your next decision"
 
@@ -7199,7 +7210,7 @@ msgstr "Warped"
 msgid "Watch"
 msgstr "Watch"
 
-#: src/views/Game.tsx:2939
+#: src/views/Game.tsx:2941
 msgid "Watching · Public board only"
 msgstr "Watching · Public board only"
 
@@ -7249,13 +7260,14 @@ msgstr "Year"
 msgid "Yes"
 msgstr "Yes"
 
-#: src/components/game/GameBoard.tsx:356
-#: src/components/game/GameBoard.tsx:1797
+#: src/components/game/GameBoard.tsx:357
+#: src/components/game/GameBoard.tsx:1802
 #: src/components/game/modals/PhaseStopsHelpModal.tsx:37
 #: src/components/game/trial/TrialLog.tsx:30
 #: src/components/game/trial/TrialPhaseBar.tsx:47
 #: src/components/game/trial/TrialStackPanel.tsx:60
 #: src/components/game/trial/TrialStackTargets.tsx:17
+#: src/components/game/trial/TrialZonePeek.tsx:75
 #: src/components/lobby/DeckVsSelector.tsx:115
 #: src/components/lobby/TableSetup.tsx:91
 #: src/pixi/prompts/PromptModalLayer.ts:147
@@ -7276,7 +7288,7 @@ msgstr "You are playing as {0}."
 msgid "You can replay when you have priority and the stack is empty."
 msgstr "You can replay when you have priority and the stack is empty."
 
-#: src/views/Game.tsx:3062
+#: src/views/Game.tsx:3064
 msgid "You conceded"
 msgstr "You conceded"
 
@@ -7317,7 +7329,7 @@ msgstr "You haven’t published a deck yet. Use the share action on any deck."
 msgid "You lose"
 msgstr "You lose"
 
-#: src/views/Game.tsx:3063
+#: src/views/Game.tsx:3065
 msgid "You lost"
 msgstr "You lost"
 
@@ -7386,7 +7398,7 @@ msgstr "Your servers"
 msgid "Your table is open for others to join."
 msgstr "Your table is open for others to join."
 
-#: src/views/Game.tsx:2543
+#: src/views/Game.tsx:2545
 msgid "Your turn"
 msgstr "Your turn"
 

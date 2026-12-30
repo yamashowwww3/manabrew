@@ -1,11 +1,11 @@
-import type { CSSProperties } from "react";
-import type { CardDto } from "@/protocol/game";
+import { useEffect, useState, type CSSProperties } from "react";
+import { loadCardNames } from "@/lib/displayCardNames";
 import { ManaSymbols } from "@/components/game/ManaSymbols";
-import { deriveCardChoiceIndicators } from "./game.utils";
+import { deriveCardChoiceIndicators, type CardWithChoices } from "./game.utils";
 import { cn } from "@/lib/utils";
 
 interface CardChoiceIndicatorsProps {
-  card: Pick<CardDto, "choices">;
+  card: CardWithChoices;
   expanded?: boolean;
   className?: string;
   style?: CSSProperties;
@@ -18,6 +18,17 @@ export function CardChoiceIndicators({
   style,
 }: CardChoiceIndicatorsProps) {
   const indicators = deriveCardChoiceIndicators(card);
+  const [, refresh] = useState(0);
+  const names = indicators.flatMap((indicator) => indicator.cardNames ?? []).join("\n");
+  useEffect(() => {
+    let mounted = true;
+    void loadCardNames(names ? names.split("\n") : []).then((loaded) => {
+      if (loaded && mounted) refresh((count) => count + 1);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, [names]);
   if (indicators.length === 0) return null;
 
   const visible = expanded ? indicators : indicators.slice(0, 1);
@@ -43,12 +54,8 @@ export function CardChoiceIndicators({
               : "max-w-full gap-0.5 px-1.5 py-0.5 text-[7px] leading-none",
           )}
         >
-          {expanded && (
-            <span className="whitespace-nowrap">
-              {indicator.kind === "color"
-                ? `Chosen color`
-                : indicator.description.slice(0, indicator.description.indexOf(":"))}
-            </span>
+          {expanded && indicator.kind === "color" && (
+            <span className="whitespace-nowrap">{`Chosen color`}</span>
           )}
           {indicator.kind === "color" ? (
             <>
@@ -60,7 +67,9 @@ export function CardChoiceIndicators({
               />
             </>
           ) : (
-            <span className={cn("truncate", expanded && "max-w-64")}>{indicator.label}</span>
+            <span className={expanded ? "max-w-64" : "truncate"}>
+              {expanded ? indicator.description : indicator.label}
+            </span>
           )}
         </span>
       ))}

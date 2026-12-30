@@ -11,6 +11,7 @@ import { TrialBoardBackdrop } from "./TrialBoardBackdrop";
 import { TrialPhaseBar } from "./TrialPhaseBar";
 import { TrialRewindNotice } from "./TrialRewindNotice";
 import { TrialStackPanel } from "./TrialStackPanel";
+import { TrialZonePeek } from "./TrialZonePeek";
 import type { TrialHoverCard } from "./trial.types";
 
 interface TrialGameSceneProps {
@@ -47,6 +48,7 @@ export function TrialGameScene({
             onTargetSpell={overlay.onTargetSpell}
             onHoverCard={onHoverCard}
           />
+          <TrialZonePeek lanes={lanes} />
         </>
       )}
       <div className="pointer-events-none absolute inset-0 z-[9000]">

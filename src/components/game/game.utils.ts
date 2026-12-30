@@ -9,7 +9,9 @@ import type { CardRulesSummary } from "@/types/manabrew";
 import type { AvailableAction, PaymentAction } from "@/protocol/prompts/common";
 import type { ClientCardDto } from "@/stores/gameStore.types";
 import type { ManaAbilityActionInfo } from "@/components/game/manaUtils";
+import { displayCardName } from "@/lib/displayCardNames";
 import { GAME_CARD_DEFAULTS } from "@/lib/gameCard";
+import { useGameStore } from "@/stores/useGameStore";
 import {
   CARD_H,
   CARD_W,
@@ -175,13 +177,48 @@ export function getPreviewActionShortcut(
 }
 export interface CardChoiceIndicator {
   key: string;
-  kind: CardChoiceDto["kind"];
+  kind: CardChoiceDto["kind"] | "exiled";
   label: string;
   description: string;
   colors: ManaColor[];
+  /** English names behind the label, for callers that load the printed ones. */
+  cardNames?: string[];
 }
-export function deriveCardChoiceIndicators(card: Pick<CardDto, "choices">): CardChoiceIndicator[] {
-  return (card.choices ?? []).map((choice, index) => {
+export type CardWithChoices = Pick<CardDto, "choices" | "exiledCardIds">;
+
+export function hasCardChoices(card: CardWithChoices): boolean {
+  return (card.choices?.length ?? 0) > 0 || (card.exiledCardIds?.length ?? 0) > 0;
+}
+
+function exiledIndicator(ids: string[]): CardChoiceIndicator {
+  const players = useGameStore.getState().gameView?.players ?? [];
+  const names = new Map(
+    players.flatMap((player) => player.exile.map((card) => [card.id, card.identity.name])),
+  );
+  const counts = new Map<string, number>();
+  for (const id of ids) {
+    const name = names.get(id) ?? "";
+    counts.set(name, (counts.get(name) ?? 0) + 1);
+  }
+  const list = [...counts]
+    .map(([name, count]) => {
+      const shown = name ? displayCardName(name) : i18n._(msg`Face down`);
+      return count > 1 ? `${shown} ×${count}` : shown;
+    })
+    .join(i18n._(msg`, `));
+  return {
+    key: "exiled",
+    kind: "exiled",
+    label: i18n._(msg`Exiled: ${ids.length}`),
+    description: i18n._(msg`Exiled cards: ${list}`),
+    colors: [],
+    cardNames: [...counts.keys()].filter(Boolean),
+  };
+}
+
+export function deriveCardChoiceIndicators(card: CardWithChoices): CardChoiceIndicator[] {
+  const exiled = card.exiledCardIds?.length ? [exiledIndicator(card.exiledCardIds)] : [];
+  const choices = (card.choices ?? []).map((choice, index): CardChoiceIndicator => {
     switch (choice.kind) {
       case "color": {
         const label = choice.colors.map((color) => MANA_COLOR_LABEL[color]).join(" / ");
@@ -204,13 +241,14 @@ export function deriveCardChoiceIndicators(card: Pick<CardDto, "choices">): Card
         };
       }
       case "namedCard": {
-        const label = choice.names.join(", ");
+        const label = choice.names.map(displayCardName).join(i18n._(msg`, `));
         return {
           key: `named-card-${index}`,
           kind: choice.kind,
           label,
           description: i18n._(msg`Named card: ${label}`),
           colors: [],
+          cardNames: choice.names,
         };
       }
       case "chosenCard": {
@@ -249,6 +287,7 @@ export function deriveCardChoiceIndicators(card: Pick<CardDto, "choices">): Card
         };
     }
   });
+  return [...choices, ...exiled];
 }
 
 export function stepLabel(step: CheckpointDto["step"]): string {

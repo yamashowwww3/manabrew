@@ -25,6 +25,15 @@ msgstr " · サイドボード{sideCount}枚"
 msgid " · Defender life: {defenderLife}"
 msgstr " ・防御側のライフ：{defenderLife}"
 
+#. placeholder {0}: line.x
+#: src/components/game/trial/TrialLogRow.tsx:57
+msgid " (X={0})"
+msgstr "（X={0}）"
+
+#: src/components/game/trial/TrialStackRow.tsx:75
+msgid " (X={x})"
+msgstr "（X={x}）"
+
 #. placeholder {0}: mainCount + sideCount + maybeCount + commanderCount
 #: src/components/editor/DeckTextWorkspace.tsx:460
 msgid " {0} cards"
@@ -46,6 +55,8 @@ msgstr "（スキップされます）"
 msgid "— Choose —"
 msgstr "— 選択 —"
 
+#: src/components/game/game.utils.ts:208
+#: src/components/game/game.utils.ts:244
 #: src/components/game/trial/TrialLogRow.tsx:27
 #: src/components/game/trial/TrialLogRow.tsx:34
 msgid ", "
@@ -184,7 +195,7 @@ msgid "{0} changes view"
 msgstr "{0} で表示を切り替え"
 
 #. placeholder {0}: display.stats.damage
-#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1317
+#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1325
 msgid "{0} damage"
 msgstr "{0} ダメージ"
 
@@ -353,7 +364,7 @@ msgid "{0}: show phase stops"
 msgstr "{0}：フェイズ・ストップを表示"
 
 #. placeholder {0}: stripUsernameTag(turnHandoffPlayer.name)
-#: src/views/Game.tsx:2544
+#: src/views/Game.tsx:2546
 msgid "{0}'s turn"
 msgstr "{0}のターン"
 
@@ -439,11 +450,11 @@ msgstr "土地{lands}枚"
 msgid "{lands} lands"
 msgstr "土地{lands}枚"
 
-#: src/components/game/GameBoard.tsx:1030
+#: src/components/game/GameBoard.tsx:1031
 msgid "{landsPlayed} land plays · unlimited"
 msgstr "土地プレイ{landsPlayed}回・上限なし"
 
-#: src/components/game/GameBoard.tsx:1031
+#: src/components/game/GameBoard.tsx:1032
 msgid "{landsPlayed} of {maxLandPlays} land plays"
 msgstr "土地プレイ{landsPlayed}／{maxLandPlays}回"
 
@@ -455,31 +466,31 @@ msgstr "エラー{legalityErrors}件"
 msgid "{legalityErrors} errors"
 msgstr "エラー{legalityErrors}件"
 
-#: src/lib/trialLog.ts:159
+#: src/lib/trialLog.ts:161
 msgid "{LOG_CARDS} entered the battlefield"
 msgstr "{LOG_CARDS} が戦場に出た"
 
-#: src/lib/trialLog.ts:169
+#: src/lib/trialLog.ts:171
 msgid "{LOG_CARDS} returned to hand"
 msgstr "{LOG_CARDS} が手札に戻った"
 
-#: src/lib/trialLog.ts:171
+#: src/lib/trialLog.ts:173
 msgid "{LOG_CARDS} returned to library"
 msgstr "{LOG_CARDS} が山札に戻った"
 
-#: src/lib/trialLog.ts:167
+#: src/lib/trialLog.ts:169
 msgid "{LOG_CARDS} was exiled"
 msgstr "{LOG_CARDS} が追放された"
 
-#: src/lib/trialLog.ts:165
+#: src/lib/trialLog.ts:167
 msgid "{LOG_CARDS} went from library to graveyard"
 msgstr "{LOG_CARDS} が山札から墓地に落ちた"
 
-#: src/lib/trialLog.ts:161
+#: src/lib/trialLog.ts:163
 msgid "{LOG_CARDS} went to the graveyard"
 msgstr "{LOG_CARDS} が墓地に置かれた"
 
-#: src/lib/trialLog.ts:145
+#: src/lib/trialLog.ts:147
 msgid "{LOG_CARDS}: ability"
 msgstr "{LOG_CARDS} の能力"
 
@@ -548,27 +559,27 @@ msgstr "公開テーブル {openTables} 件"
 msgid "{openTables} tables open"
 msgstr "公開テーブル {openTables} 件"
 
-#: src/components/game/GameBoard.tsx:1560
+#: src/components/game/GameBoard.tsx:1561
 msgid "{opponentName}: command zone"
 msgstr "{opponentName}の統率領域"
 
-#: src/components/game/GameBoard.tsx:1549
+#: src/components/game/GameBoard.tsx:1550
 msgid "{opponentName}: exile"
 msgstr "{opponentName}の追放領域"
 
-#: src/components/game/GameBoard.tsx:1542
+#: src/components/game/GameBoard.tsx:1543
 msgid "{opponentName}: graveyard"
 msgstr "{opponentName}の墓地"
 
-#: src/components/game/GameBoard.tsx:1574
+#: src/components/game/GameBoard.tsx:1575
 msgid "{opponentName}: junkyard"
 msgstr "{opponentName}の廃品置き場"
 
-#: src/components/game/GameBoard.tsx:1534
+#: src/components/game/GameBoard.tsx:1535
 msgid "{opponentName}: top of library"
 msgstr "{opponentName}の山札の一番上"
 
-#: src/lib/trialLog.ts:151
+#: src/lib/trialLog.ts:153
 msgid "{playerName}: life {from} → {to}"
 msgstr "{playerName}のライフ　{from} → {to}"
 
@@ -601,25 +612,25 @@ msgstr "{maxTotal}つ中{selectedTotal}つを選択"
 msgid "{selectedTotal} selected · choose {minTotal}–{maxTotal}"
 msgstr "{selectedTotal}つを選択（{minTotal}～{maxTotal}つ選ぶ）"
 
-#: src/components/game/GameBoard.tsx:1292
-#: src/components/game/GameBoard.tsx:1302
-#: src/components/game/GameBoard.tsx:1308
+#: src/components/game/GameBoard.tsx:1293
+#: src/components/game/GameBoard.tsx:1303
+#: src/components/game/GameBoard.tsx:1309
 msgid "{selfZoneOwner}: command zone"
 msgstr "{selfZoneOwner}の統率領域"
 
-#: src/components/game/GameBoard.tsx:1378
-#: src/components/game/GameBoard.tsx:1388
-#: src/components/game/GameBoard.tsx:1394
+#: src/components/game/GameBoard.tsx:1379
+#: src/components/game/GameBoard.tsx:1389
+#: src/components/game/GameBoard.tsx:1395
 msgid "{selfZoneOwner}: exile"
 msgstr "{selfZoneOwner}の追放領域"
 
-#: src/components/game/GameBoard.tsx:1330
-#: src/components/game/GameBoard.tsx:1340
-#: src/components/game/GameBoard.tsx:1346
+#: src/components/game/GameBoard.tsx:1331
+#: src/components/game/GameBoard.tsx:1341
+#: src/components/game/GameBoard.tsx:1347
 msgid "{selfZoneOwner}: graveyard"
 msgstr "{selfZoneOwner}の墓地"
 
-#: src/components/game/GameBoard.tsx:1491
+#: src/components/game/GameBoard.tsx:1492
 msgid "{selfZoneOwner}: junkyard"
 msgstr "{selfZoneOwner}の廃品置き場"
 
@@ -697,7 +708,7 @@ msgstr "対戦を放棄しますか？"
 msgid "Abandoning…"
 msgstr "放棄中…"
 
-#: src/components/game/trial/TrialStackRow.tsx:69
+#: src/components/game/trial/TrialStackRow.tsx:77
 msgid "Ability of {owner}"
 msgstr "{owner}の能力"
 
@@ -740,7 +751,7 @@ msgstr "使える行動があります"
 msgid "Action rejected ({0}) — try again"
 msgstr "操作が受け付けられませんでした（{0}）。もう一度お試しください"
 
-#: src/views/Game.tsx:3202
+#: src/views/Game.tsx:3204
 msgid "Action rejected:"
 msgstr "操作が受け付けられませんでした："
 
@@ -780,11 +791,11 @@ msgstr "このカードを選択"
 msgid "Active level"
 msgstr "有効なレベル"
 
-#: src/components/game/GameBoard.tsx:1191
+#: src/components/game/GameBoard.tsx:1192
 msgid "Active scheme"
 msgstr "進行中の計略"
 
-#: src/components/game/GameBoard.tsx:1192
+#: src/components/game/GameBoard.tsx:1193
 msgid "Active schemes"
 msgstr "進行中の計略"
 
@@ -1013,10 +1024,6 @@ msgstr "攻撃"
 msgid "Attack ({attackCount})"
 msgstr "攻撃（{attackCount}体）"
 
-#: src/pixi/prompts/TrialPromptLayer.ts:99
-#~ msgid "Attack ({count})"
-#~ msgstr ""
-
 #: src/pixi/prompts/PromptLayer.ts:1216
 #: src/pixi/prompts/TrialPromptLayer.ts:113
 msgid "Attack All"
@@ -1026,7 +1033,7 @@ msgstr "全員で攻撃"
 msgid "Attack step"
 msgstr "攻撃"
 
-#: src/lib/trialLog.ts:147
+#: src/lib/trialLog.ts:149
 msgid "Attacked with {LOG_CARDS}"
 msgstr "{LOG_CARDS} で攻撃"
 
@@ -1218,7 +1225,7 @@ msgstr "{0}体でブロック"
 msgid "blocked ·"
 msgstr "体がブロックされた・"
 
-#: src/lib/trialLog.ts:149
+#: src/lib/trialLog.ts:151
 msgid "Blocked {LOG_TARGETS} with {LOG_CARDS}"
 msgstr "{LOG_CARDS} で {LOG_TARGETS} をブロック"
 
@@ -1401,12 +1408,12 @@ msgstr "カードテキストに含む…"
 msgid "Card type"
 msgstr "カード・タイプ"
 
-#: src/components/game/GameBoard.tsx:1069
-#: src/components/game/GameBoard.tsx:1141
+#: src/components/game/GameBoard.tsx:1070
+#: src/components/game/GameBoard.tsx:1142
 msgid "Card types in graveyard"
 msgstr "墓地のカード・タイプ"
 
-#: src/components/game/GameBoard.tsx:1068
+#: src/components/game/GameBoard.tsx:1069
 msgid "Card types in graveyard · Delirium"
 msgstr "墓地のカード・タイプ・昂揚"
 
@@ -1422,12 +1429,12 @@ msgstr "カードと拡大表示"
 msgid "Cards and requested printings must all resolve before changes are applied. Unchanged copies keep their printing, finish, and custom appearance."
 msgstr "変更を適用する前に、すべてのカードと指定印刷版が解決される必要があります。変更のないカードは印刷版、仕上げ、カスタム外観を保持します。"
 
-#: src/components/game/GameBoard.tsx:1055
-#: src/components/game/GameBoard.tsx:1136
+#: src/components/game/GameBoard.tsx:1056
+#: src/components/game/GameBoard.tsx:1137
 msgid "Cards drawn this turn"
 msgstr "このターンに引いた枚数"
 
-#: src/lib/trialLog.ts:153
+#: src/lib/trialLog.ts:155
 msgid "Cards drawn: {to}"
 msgstr "カードを{to}枚引いた"
 
@@ -1452,13 +1459,18 @@ msgstr "配置するカード"
 msgid "Cards you have seen are listed here."
 msgstr "見たカードがここに並びます。"
 
+#. placeholder {0}: cards.length
+#: src/components/game/trial/TrialZonePeek.tsx:78
+msgid "Cards: {0}"
+msgstr "{0}枚"
+
 #. placeholder {0}: cost.cardName
 #. placeholder {1}: cost.manaCost
 #: src/components/game/panels/promptContextHints.ts:51
 msgid "Cast {0} for {1}"
 msgstr "{1}で{0}を唱える"
 
-#: src/lib/trialLog.ts:143
+#: src/lib/trialLog.ts:145
 msgid "Cast {LOG_CARDS}"
 msgstr "{LOG_CARDS} を唱えた"
 
@@ -1848,30 +1860,30 @@ msgid "Choosing a deck"
 msgstr "デッキ選択中"
 
 #. placeholder {0}: choice.count
-#: src/components/game/game.utils.ts:222
+#: src/components/game/game.utils.ts:260
 msgid "Chosen cards: {0}"
 msgstr "選んだカード：{0}枚"
 
-#: src/components/game/game.utils.ts:192
+#: src/components/game/game.utils.ts:229
 msgid "Chosen color: {label}"
 msgstr "選んだ色：{label}"
 
 #. placeholder {0}: choice.value
-#: src/components/game/game.utils.ts:239
+#: src/components/game/game.utils.ts:277
 msgid "Chosen mode: {0}"
 msgstr "選んだモード：{0}"
 
 #. placeholder {0}: choice.value
-#: src/components/game/game.utils.ts:231
+#: src/components/game/game.utils.ts:269
 msgid "Chosen number: {0}"
 msgstr "選んだ数字：{0}"
 
 #. placeholder {0}: choice.name
-#: src/components/game/game.utils.ts:247
+#: src/components/game/game.utils.ts:285
 msgid "Chosen player: {0}"
 msgstr "選んだプレイヤー：{0}"
 
-#: src/components/game/game.utils.ts:202
+#: src/components/game/game.utils.ts:239
 msgid "Chosen type: {label}"
 msgstr "選んだタイプ：{label}"
 
@@ -1941,10 +1953,6 @@ msgstr "検索を消す"
 msgid "Clearing…"
 msgstr "削除中…"
 
-#: src/pixi/prompts/TrialPromptLayer.ts:133
-#~ msgid "Click a blocker, then the attacker it blocks."
-#~ msgstr "ブロックに使うクリーチャー、相手のクリーチャーの順に押してください。"
-
 #: src/pixi/prompts/PromptLayer.ts:1352
 msgid "Click blockers in the order damage is dealt."
 msgstr "ダメージを与える順にブロッカーを押してください。"
@@ -1952,10 +1960,6 @@ msgstr "ダメージを与える順にブロッカーを押してください。
 #: src/components/editor/DeckTextWorkspace.tsx:67
 msgid "Click the ••• menu, then Export."
 msgstr "•••メニューをクリックし、Exportを選びます。"
-
-#: src/pixi/prompts/TrialPromptLayer.ts:94
-#~ msgid "Click the creatures that will attack."
-#~ msgstr "攻撃するクリーチャーを押してください。"
 
 #. placeholder {0}: action.damageOrderCount
 #. placeholder {1}: action.damageOrderTotal
@@ -2049,7 +2053,7 @@ msgstr "戦闘"
 msgid "Combat breakdown"
 msgstr "戦闘の内訳"
 
-#: src/components/game/GameBoard.tsx:954
+#: src/components/game/GameBoard.tsx:955
 msgid "Combat damage incoming"
 msgstr "戦闘ダメージが来ます"
 
@@ -2072,12 +2076,12 @@ msgstr "統率領域"
 msgid "Commander"
 msgstr "統率者"
 
-#: src/components/game/GameBoard.tsx:1090
-#: src/components/game/GameBoard.tsx:1209
+#: src/components/game/GameBoard.tsx:1091
+#: src/components/game/GameBoard.tsx:1210
 msgid "Commander casts"
 msgstr "統率者を唱えた回数"
 
-#: src/components/game/GameBoard.tsx:916
+#: src/components/game/GameBoard.tsx:917
 msgid "Commander Damage Taken"
 msgstr "受けた統率者ダメージ"
 
@@ -2121,13 +2125,13 @@ msgstr "揃っています"
 #: src/components/game/panels/MiddleBarDock.tsx:215
 #: src/components/game/trial/TrialSidebar.tsx:51
 #: src/components/game/trial/TrialSidebar.tsx:80
-#: src/views/Game.tsx:2965
+#: src/views/Game.tsx:2967
 msgid "Concede"
 msgstr "投了"
 
 #: src/components/game/modals/ConcedeGameModal.tsx:32
 #: src/components/game/modals/LeaveGameModal.tsx:40
-#: src/views/Game.tsx:2961
+#: src/views/Game.tsx:2963
 msgid "Concede the game?"
 msgstr "投了しますか？"
 
@@ -2223,11 +2227,11 @@ msgstr "構築"
 msgid "CONTINUE"
 msgstr "続ける"
 
-#: src/components/game/GameBoard.tsx:1165
+#: src/components/game/GameBoard.tsx:1166
 msgid "Controlled by"
 msgstr "操作しているプレイヤー"
 
-#: src/components/game/GameBoard.tsx:1008
+#: src/components/game/GameBoard.tsx:1009
 msgid "Controlled by {controlledByName}"
 msgstr "{controlledByName}が操作しています"
 
@@ -2405,7 +2409,7 @@ msgstr "現在の特性"
 
 #. placeholder {0}: display.stats.power
 #. placeholder {1}: display.stats.toughness
-#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1116
+#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1122
 msgid "Current P/T: {0}/{1}"
 msgstr "現在のパワー／タフネス：{0}/{1}"
 
@@ -2442,8 +2446,8 @@ msgstr "戦闘ダメージ"
 msgid "Damage Order"
 msgstr "ダメージの順序"
 
-#: src/components/game/GameBoard.tsx:1018
-#: src/components/game/GameBoard.tsx:1149
+#: src/components/game/GameBoard.tsx:1019
+#: src/components/game/GameBoard.tsx:1150
 msgid "Damage prevention"
 msgstr "ダメージの軽減"
 
@@ -2476,7 +2480,7 @@ msgstr "選択中"
 #. placeholder {1}: checkpoint.decision.toLowerCase()
 #. placeholder {2}: checkpoint.turn
 #. placeholder {3}: stepLabel(checkpoint.step)
-#: src/components/game/game.utils.ts:261
+#: src/components/game/game.utils.ts:300
 msgid "Decision #{0}, {1} (turn {2}, {3})"
 msgstr "決定 #{0}、{1}（ターン{2}、{3}）"
 
@@ -2668,7 +2672,7 @@ msgstr "防衛"
 msgid "Defender · life {0} → {1}"
 msgstr "防御側・ライフ {0} → {1}"
 
-#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1707
+#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1715
 msgid "Defense"
 msgstr "防衛"
 
@@ -2764,7 +2768,7 @@ msgstr "自分の{0}ストップを無効化"
 msgid "Discard"
 msgstr "捨てる"
 
-#: src/lib/trialLog.ts:163
+#: src/lib/trialLog.ts:165
 msgid "Discarded {LOG_CARDS}"
 msgstr "{LOG_CARDS} を捨てた"
 
@@ -2872,7 +2876,7 @@ msgstr "引き分け"
 msgid "Drop cards here"
 msgstr "ここにカードをドロップ"
 
-#: src/components/game/GameBoard.tsx:1181
+#: src/components/game/GameBoard.tsx:1182
 #: src/components/game/panels/GlobalStateRail.tsx:91
 msgid "Dungeon"
 msgstr "ダンジョン"
@@ -3090,6 +3094,15 @@ msgstr "追放"
 msgid "Exile for cost"
 msgstr "コストとして追放する"
 
+#: src/components/game/game.utils.ts:213
+msgid "Exiled cards: {list}"
+msgstr "追放しているカード：{list}"
+
+#. placeholder {0}: ids.length
+#: src/components/game/game.utils.ts:212
+msgid "Exiled: {0}"
+msgstr "追放 {0}枚"
+
 #: src/components/game/panels/MiddleBarDock.tsx:124
 msgid "Exit full screen"
 msgstr "全画面を終了"
@@ -3110,15 +3123,17 @@ msgstr "実験的"
 msgid "Explain phase stops"
 msgstr "止まるフェイズの説明"
 
-#: src/components/game/GameBoard.tsx:1157
+#: src/components/game/GameBoard.tsx:1158
 msgid "Extra turns"
 msgstr "追加ターン"
 
-#: src/components/game/GameBoard.tsx:997
+#: src/components/game/GameBoard.tsx:998
 msgid "Extra turns queued"
 msgstr "追加ターンが控えています"
 
 #: src/components/game/cardPresentation.ts:229
+#: src/components/game/game.utils.ts:205
+#: src/components/game/trial/TrialZonePeek.tsx:94
 msgid "Face down"
 msgstr "裏向き"
 
@@ -3285,7 +3300,7 @@ msgstr "初版"
 msgid "First strike"
 msgstr "先制攻撃"
 
-#: src/views/Game.tsx:3140
+#: src/views/Game.tsx:3142
 msgid "First Strike Damage"
 msgstr "先制攻撃のダメージ"
 
@@ -3317,7 +3332,7 @@ msgstr "反転"
 msgid "Flip a double-faced card while its preview or hand card is focused."
 msgstr "拡大表示や手札のカードを選んでいるときに、両面カードを裏返します。"
 
-#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1288
+#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1294
 msgid "Flip back · F"
 msgstr "裏面に切替 · F"
 
@@ -3326,7 +3341,7 @@ msgstr "裏面に切替 · F"
 msgid "Flip card (F) — {0}"
 msgstr "カードを裏返す（F）— {0}"
 
-#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1288
+#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1294
 msgid "Flip front · F"
 msgstr "表面に切替 · F"
 
@@ -3484,11 +3499,11 @@ msgstr "ゲームログ"
 msgid "Game Over"
 msgstr "ゲーム終了"
 
-#: src/lib/trialLog.ts:176
+#: src/lib/trialLog.ts:178
 msgid "Game over: {playerName} won"
 msgstr "対戦終了　{playerName}の勝ち"
 
-#: src/lib/trialLog.ts:177
+#: src/lib/trialLog.ts:179
 msgid "Game over: draw"
 msgstr "対戦終了　引き分け"
 
@@ -3781,7 +3796,7 @@ msgstr "インスタント"
 msgid "Instants"
 msgstr "インスタント"
 
-#: src/views/Game.tsx:3247
+#: src/views/Game.tsx:3249
 msgid "Invalid drop."
 msgstr "そこには置けません。"
 
@@ -3921,7 +3936,7 @@ msgstr "土地"
 msgid "Lands"
 msgstr "土地"
 
-#: src/components/game/GameBoard.tsx:1128
+#: src/components/game/GameBoard.tsx:1129
 msgid "Lands played this turn"
 msgstr "このターンにプレイした土地"
 
@@ -3938,7 +3953,7 @@ msgid "Last played"
 msgstr "前回プレイ"
 
 #: src/components/game/panels/MiddleBarDock.tsx:215
-#: src/views/Game.tsx:2941
+#: src/views/Game.tsx:2943
 msgid "Leave"
 msgstr "退出"
 
@@ -3989,7 +4004,7 @@ msgstr "適合"
 msgid "Lethal {lethal}"
 msgstr "致死 {lethal}点"
 
-#: src/components/game/GameBoard.tsx:953
+#: src/components/game/GameBoard.tsx:954
 msgid "Lethal combat damage incoming"
 msgstr "致死の戦闘ダメージが来ます"
 
@@ -4148,7 +4163,7 @@ msgstr "伝承"
 msgid "LOST"
 msgstr "負け"
 
-#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1706
+#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1714
 msgid "Loyalty"
 msgstr "忠誠度"
 
@@ -4245,11 +4260,11 @@ msgstr "最大{0}枚"
 msgid "Max {n}"
 msgstr "最大{n}回"
 
-#: src/components/game/GameBoard.tsx:1122
+#: src/components/game/GameBoard.tsx:1123
 msgid "Maximum hand size"
 msgstr "手札の上限"
 
-#: src/components/game/GameBoard.tsx:1044
+#: src/components/game/GameBoard.tsx:1045
 msgid "Maximum hand size: {maxHandSize}"
 msgstr "手札の上限：{maxHandSize}枚"
 
@@ -4414,7 +4429,7 @@ msgstr "カード名を1つ選ぶ"
 msgid "Name this server"
 msgstr "サーバー名"
 
-#: src/components/game/game.utils.ts:212
+#: src/components/game/game.utils.ts:249
 msgid "Named card: {label}"
 msgstr "指定したカード名：{label}"
 
@@ -4696,7 +4711,7 @@ msgstr "ノード上"
 msgid "On an Adventure"
 msgstr "出来事中"
 
-#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1110
+#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1116
 msgid "On an Adventure · available actions are listed on their spell half"
 msgstr "出来事中 · 可能なアクションは呪文側に表示されます"
 
@@ -4839,7 +4854,7 @@ msgstr "順番が決まりました。決定するとダメージを与えます
 msgid "Order triggered abilities"
 msgstr "誘発した能力の順番を決める"
 
-#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1305
+#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1313
 msgid "Original printing · generated frame unavailable"
 msgstr "元の印刷 · 生成フレームは利用できません"
 
@@ -5097,11 +5112,11 @@ msgstr "対戦モード"
 msgid "Play with an existing deck. To open packs, create a Limited table."
 msgstr "既存のデッキで対戦。パックを開けるにはリミテッドテーブルを作成してください。"
 
-#: src/lib/trialLog.ts:155
+#: src/lib/trialLog.ts:157
 msgid "Played {LOG_CARDS}"
 msgstr "{LOG_CARDS} を置いた"
 
-#: src/components/game/GameBoard.tsx:1173
+#: src/components/game/GameBoard.tsx:1174
 msgid "Player effects"
 msgstr "プレイヤーへの効果"
 
@@ -5239,7 +5254,7 @@ msgstr "画面に届いた確認（状態の更新は除く）を、内容ごと
 msgid "Printed alternative"
 msgstr "印刷上の別の特性"
 
-#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1303
+#: src/pixi/cardPreview/RulesCardPreviewLayer.ts:1311
 msgid "Printed face · live state belongs to the other face"
 msgstr "印刷された面 · 現在の状態はもう一方の面に適用されます"
 
@@ -5347,7 +5362,7 @@ msgstr "Communityに公開中"
 msgid "Pull up a chair."
 msgstr "席にどうぞ。"
 
-#: src/lib/trialLog.ts:157
+#: src/lib/trialLog.ts:159
 msgid "Put {LOG_CARDS} onto the battlefield"
 msgstr "{LOG_CARDS} を戦場に出した"
 
@@ -5676,7 +5691,7 @@ msgstr "スタックを解決"
 msgid "Resolves from the top"
 msgstr "上から順に解決"
 
-#: src/components/game/trial/TrialStackRow.tsx:63
+#: src/components/game/trial/TrialStackRow.tsx:70
 msgid "Resolves next"
 msgstr "次に解決"
 
@@ -6369,7 +6384,7 @@ msgstr "速度"
 msgid "Spell"
 msgstr "呪文"
 
-#: src/components/game/trial/TrialStackRow.tsx:69
+#: src/components/game/trial/TrialStackRow.tsx:77
 msgid "Spell of {owner}"
 msgstr "{owner}の呪文"
 
@@ -6578,7 +6593,7 @@ msgstr "この席に着く"
 msgid "Take your seat"
 msgstr "席に着く"
 
-#: src/components/game/GameBoard.tsx:996
+#: src/components/game/GameBoard.tsx:997
 msgid "Taking an extra turn"
 msgstr "追加ターンを行っています"
 
@@ -6617,12 +6632,12 @@ msgstr "タップ状態"
 msgid "Target"
 msgstr "対象にする"
 
-#: src/components/game/trial/TrialLogRow.tsx:61
+#: src/components/game/trial/TrialLogRow.tsx:62
 #: src/components/game/trial/TrialStackTargets.tsx:34
 msgid "Target:"
 msgstr "対象："
 
-#: src/components/game/GameBoard.tsx:1200
+#: src/components/game/GameBoard.tsx:1201
 #: src/components/game/panels/GlobalStateRail.tsx:118
 msgid "Team"
 msgstr "チーム"
@@ -6634,10 +6649,6 @@ msgstr "規約の案内"
 #: src/components/TermsNotice.tsx:31
 msgid "Terms of use"
 msgstr "利用規約"
-
-#: src/components/TermsNotice.tsx:29
-#~ msgid "Terms that apply when you use this site:"
-#~ msgstr ""
 
 #: src/components/editor/CardSearch.tsx:1793
 msgid "Text Search"
@@ -6829,7 +6840,7 @@ msgstr "トークン"
 msgid "Too many copies of \"{name}\": {count} (max {limit})"
 msgstr "\"{name}\" が多すぎます：{count}枚（{limit}枚まで）"
 
-#: src/lib/trialLog.ts:173
+#: src/lib/trialLog.ts:175
 msgid "Took an action back"
 msgstr "1つ前に戻した"
 
@@ -6837,8 +6848,8 @@ msgstr "1つ前に戻した"
 msgid "TOP OF LIBRARY"
 msgstr "ライブラリーの一番上"
 
-#: src/components/game/GameBoard.tsx:1366
-#: src/components/game/GameBoard.tsx:1372
+#: src/components/game/GameBoard.tsx:1367
+#: src/components/game/GameBoard.tsx:1373
 msgid "Top of your library"
 msgstr "あなたの山札の一番上"
 
@@ -6891,7 +6902,7 @@ msgstr "ターン{0}"
 
 #. placeholder {0}: checkpoint.turn
 #. placeholder {1}: stepLabel(checkpoint.step)
-#: src/components/game/game.utils.ts:264
+#: src/components/game/game.utils.ts:303
 msgid "Turn {0}, {1}"
 msgstr "ターン{0}、{1}"
 
@@ -6975,7 +6986,7 @@ msgstr "選択を取り消す"
 msgid "Unique Art"
 msgstr "固有アート"
 
-#: src/components/game/GameBoard.tsx:1043
+#: src/components/game/GameBoard.tsx:1044
 msgid "Unlimited hand size"
 msgstr "手札の上限なし"
 
@@ -7166,7 +7177,7 @@ msgstr "ホストがゲームを終えるのを待っています…"
 msgid "Waiting for the host to start."
 msgstr "ホストの開始を待っています。"
 
-#: src/components/game/game.utils.ts:127
+#: src/components/game/game.utils.ts:129
 msgid "Waiting for your next decision"
 msgstr "次の決定を待っています"
 
@@ -7199,7 +7210,7 @@ msgstr "ワープ"
 msgid "Watch"
 msgstr "観戦"
 
-#: src/views/Game.tsx:2939
+#: src/views/Game.tsx:2941
 msgid "Watching · Public board only"
 msgstr "観戦中・公開情報だけ"
 
@@ -7249,13 +7260,14 @@ msgstr "年"
 msgid "Yes"
 msgstr "はい"
 
-#: src/components/game/GameBoard.tsx:356
-#: src/components/game/GameBoard.tsx:1797
+#: src/components/game/GameBoard.tsx:357
+#: src/components/game/GameBoard.tsx:1802
 #: src/components/game/modals/PhaseStopsHelpModal.tsx:37
 #: src/components/game/trial/TrialLog.tsx:30
 #: src/components/game/trial/TrialPhaseBar.tsx:47
 #: src/components/game/trial/TrialStackPanel.tsx:60
 #: src/components/game/trial/TrialStackTargets.tsx:17
+#: src/components/game/trial/TrialZonePeek.tsx:75
 #: src/components/lobby/DeckVsSelector.tsx:115
 #: src/components/lobby/TableSetup.tsx:91
 #: src/pixi/prompts/PromptModalLayer.ts:147
@@ -7276,7 +7288,7 @@ msgstr "{0} としてプレイ中です。"
 msgid "You can replay when you have priority and the stack is empty."
 msgstr "優先権を持ち、スタックが空のときに再生できます。"
 
-#: src/views/Game.tsx:3062
+#: src/views/Game.tsx:3064
 msgid "You conceded"
 msgstr "投了しました"
 
@@ -7317,7 +7329,7 @@ msgstr "まだデッキを公開していません。デッキの共有アクシ
 msgid "You lose"
 msgstr "負け"
 
-#: src/views/Game.tsx:3063
+#: src/views/Game.tsx:3065
 msgid "You lost"
 msgstr "負けました"
 
@@ -7386,7 +7398,7 @@ msgstr "あなたのサーバー"
 msgid "Your table is open for others to join."
 msgstr "あなたのテーブルは他の人が参加できます。"
 
-#: src/views/Game.tsx:2543
+#: src/views/Game.tsx:2545
 msgid "Your turn"
 msgstr "あなたのターン"
 

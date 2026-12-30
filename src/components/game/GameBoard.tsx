@@ -29,6 +29,7 @@ import { DesktopGameScene } from "@/components/game/DesktopGameScene";
 import { TrialGameScene } from "@/components/game/trial/TrialGameScene";
 import { MobileGameScene } from "@/components/game/MobileGameScene";
 import type { ZoneTileSpec } from "@/pixi/board/BoardZoneTiles";
+import { trialZoneTile } from "./trial/trialZoneTile";
 import { usePreferencesStore } from "@/stores/usePreferencesStore";
 import { useAssetUrl } from "@/stores/useAssetStore";
 import { useAuthStore } from "@/stores/useAuthStore";
@@ -1584,6 +1585,10 @@ export function GameBoard({
         });
       }
       byPlayer[op.id] = tiles;
+    }
+    if (trialBoard) {
+      for (const [playerId, tiles] of Object.entries(byPlayer))
+        byPlayer[playerId] = tiles.map((tile) => trialZoneTile(playerId, tile));
     }
     return byPlayer;
   }, [

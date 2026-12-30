@@ -11,6 +11,7 @@ export interface PublicEventDetail {
   ability?: boolean;
   lifeFrom?: number;
   count?: number;
+  x?: number;
   screenOnly?: boolean;
 }
 
@@ -222,6 +223,12 @@ function hiddenSource(
   return after.libraryCount < before.libraryCount ? "library" : undefined;
 }
 
+/** The value paid for X, which Forge appends to the stack text as "(X=3)". */
+export function stackXValue(text: string): number | undefined {
+  const match = /\(X=(\d+)\)/.exec(text);
+  return match ? Number(match[1]) : undefined;
+}
+
 const PUBLIC_ZONES = new Set(["battlefield", "graveyard", "exile", "command", "stack"]);
 
 export function extractPublicEvents(
@@ -277,6 +284,7 @@ export function extractPublicEvents(
     const cardName = item.identity?.name ?? item.sourceCard?.identity.name;
     const isAbility = !item.sourceCard || isAbilitySource(item.sourceCard);
     const targets = (item.targets ?? []).map((target) => resolveTarget(target.kind, target.id));
+    const x = stackXValue(item.text);
     events.push({
       ...base,
       kind: "stackAdd",
@@ -285,8 +293,8 @@ export function extractPublicEvents(
       targets,
       text: isAbility
         ? `能力: ${cardName ?? "能力"}${item.text ? ` — ${item.text}` : ""}${targets.length ? `（対象: ${targets.join(", ")}）` : ""}`
-        : `呪文: ${cardName ?? item.text}${targets.length ? `（対象: ${targets.join(", ")}）` : ""}`,
-      detail: { activePlayerId, cardId: item.sourceId, ability: isAbility },
+        : `呪文: ${cardName ?? item.text}${cardName && x !== undefined ? `（X=${x}）` : ""}${targets.length ? `（対象: ${targets.join(", ")}）` : ""}`,
+      detail: { activePlayerId, cardId: item.sourceId, ability: isAbility, x },
     });
   }
   const nextStackIds = new Set(next.stack.map((item) => item.id));

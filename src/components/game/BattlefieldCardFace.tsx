@@ -10,7 +10,7 @@ import { CounterDisplay } from "@/components/game/CounterBadge";
 import { CardChoiceIndicators } from "@/components/game/CardChoiceIndicators";
 import { CardRail, CARD_RAIL_WIDTH } from "@/components/game/CardRail";
 import { deriveCardRailState } from "@/components/game/cardRailState";
-import { isCreature, isLethalDamage } from "@/components/game/game.utils";
+import { hasCardChoices, isCreature, isLethalDamage } from "@/components/game/game.utils";
 import { cardTypeLine } from "@/components/game/cardPresentation";
 import { battlefieldKeywords } from "@/lib/battlefieldKeywords";
 import { CardFoilOverlay } from "@/components/game/CardFoilOverlay";
@@ -151,7 +151,7 @@ export function BattlefieldCardFace({
       {keywords.length > 0 && (
         <div
           className="absolute z-10 flex flex-col items-start"
-          style={{ left: pad, top: (card.choices?.length ?? 0) > 0 ? "42%" : "30%", gap: 1 * u }}
+          style={{ left: pad, top: hasCardChoices(card) ? "42%" : "30%", gap: 1 * u }}
         >
           {keywords.map((kw) => (
             <span

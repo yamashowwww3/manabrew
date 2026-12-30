@@ -35,6 +35,7 @@ export interface TrialLogLine {
   targets: string[];
   from?: number;
   to?: number;
+  x?: number;
 }
 
 export interface TrialLogTurn {
@@ -130,6 +131,7 @@ export function trialLogTurns(events: readonly PublicEvent[]): TrialLogTurn[] {
       targets: event.targets ?? [],
       from: event.detail?.lifeFrom,
       to: event.detail?.count ?? (event.playerId ? event.life?.[event.playerId] : undefined),
+      x: event.detail?.x,
     });
   });
   return turns;

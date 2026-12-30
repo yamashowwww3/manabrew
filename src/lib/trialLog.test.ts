@@ -53,6 +53,13 @@ describe("trialLogTurns", () => {
     ).toEqual(["land", "put", "resolve"]);
   });
 
+  it("carries the value of X into the cast line", () => {
+    const [turn] = trialLogTurns([
+      event({ kind: "stackAdd", cardName: "Syncopate", detail: { activePlayerId: "p1", x: 2 } }),
+    ]);
+    expect(turn!.lines[0]!.x).toBe(2);
+  });
+
   it("leaves out a resolved instant going to the graveyard, but not a lost permanent spell", () => {
     const fromStack = (types: string[]) =>
       event({

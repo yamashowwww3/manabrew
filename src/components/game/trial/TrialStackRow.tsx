@@ -1,9 +1,11 @@
 import { i18n } from "@/i18n/i18n";
 import { msg } from "@lingui/core/macro";
 
+import { stackXValue } from "@/lib/playLog";
 import { isAbilitySource } from "@/lib/stackSource";
 import { cn } from "@/lib/utils";
 import type { StackCardSpec } from "@/pixi/stack/stack.types";
+import { useGameStore } from "@/stores/useGameStore";
 import { TrialCardName } from "./TrialCardName";
 import { TrialCardThumb } from "./TrialCardThumb";
 import { TrialStackTargets } from "./TrialStackTargets";
@@ -29,6 +31,11 @@ export function TrialStackRow({
   onHoverCard,
 }: TrialStackRowProps) {
   const ability = !item.isCasting && isAbilitySource(item.card);
+  const x = useGameStore((s) =>
+    item.isCasting
+      ? undefined
+      : stackXValue(s.gameView?.stack.find((entry) => entry.id === item.id)?.text ?? ""),
+  );
   return (
     <li
       className={cn(
@@ -65,6 +72,7 @@ export function TrialStackRow({
         )}
         <p className="line-clamp-2 text-ui-label font-bold text-foreground">
           <TrialCardName name={item.card.identity.name} />
+          {x !== undefined && i18n._(msg` (X=${x})`)}
         </p>
         <p>{ability ? i18n._(msg`Ability of ${owner}`) : i18n._(msg`Spell of ${owner}`)}</p>
         <TrialStackTargets stackId={item.id} />

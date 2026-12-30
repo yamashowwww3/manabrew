@@ -54,6 +54,7 @@ export function TrialLogRow({
       {parts.map((part, index) => (
         <Fragment key={index}>
           {part === LOG_CARDS ? cards : part === LOG_TARGETS ? targets : part}
+          {part === LOG_CARDS && line.x !== undefined && i18n._(msg` (X=${line.x})`)}
         </Fragment>
       ))}
       {targetsAfter && (
