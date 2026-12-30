@@ -53,7 +53,7 @@ describe("postGameStatus match info", () => {
       true,
     );
     expect(status.statusMessage).toContain("alice 1 - bob 0");
-    expect(status.statusMessage).toContain("Game 2");
+    expect(status.statusMessage).toContain("2ゲーム目");
   });
 
   it("shows the match winner once decided", () => {

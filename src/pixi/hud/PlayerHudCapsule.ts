@@ -926,8 +926,8 @@ export class PlayerHudCapsule {
       this.heart.y - this.heart.height / 2 - 2 - this.life.height / 2,
     );
     const handX = lifeX + 14;
-    const hand = this.makeHandItem(30);
-    hand.place(handX, 34);
+    const hand = this.makeHandItem(62, 28);
+    hand.place(handX, h / 2);
     const dividerX = handX + hand.w + 8;
     const stateLeft = dividerX + 10;
     const badgeRight = Math.max(stateLeft, w - PANEL_PADDING);
@@ -1051,18 +1051,17 @@ export class PlayerHudCapsule {
     this.life.position.set(x, y);
   }
 
-  private makeHandItem(unit: number): ContentItem {
+  private makeHandItem(
+    unit: number,
+    countSize = Math.max(12, Math.round(unit * 0.28)),
+  ): ContentItem {
     const handBadge = this.spec.badges.find((badge) => badge.id === "hand");
     const count = handBadge?.count ?? 0;
     const revealed = handBadge?.revealedCards ?? [];
     const height = Math.round(unit * 0.42);
     const width = height * 0.71;
     this.handCount.text = String(count);
-    this.handCount.style = this.styled(
-      Math.max(12, Math.round(unit * 0.28)),
-      "700",
-      this.theme.gameTheme.textOnTinted,
-    );
+    this.handCount.style = this.styled(countSize, "700", this.theme.gameTheme.textOnTinted);
     const fanWidth = width + 10;
     for (let i = 0; i < this.handBacks.length; i++) {
       const back = this.handBacks[i]!;

@@ -29,6 +29,8 @@ import {
   type TabSessionHolder,
 } from "@/lib/tabSession";
 import { stripUsernameTag } from "@/lib/username";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 import {
   CHAT_ERROR_CODES,
   DUPLICATE_USERNAME_ERROR_FRAGMENT,
@@ -105,7 +107,8 @@ interface ServerState {
   connectPreferred(username: string): Promise<void>;
   /** Record that the session is on `target`, and read its cache from it. */
   adoptLanTarget(target: LanTarget | null): void;
-  disconnect(): Promise<void>;
+  /** With a `reason`, stays disconnected until the player asks to connect again. */
+  disconnect(reason?: string): Promise<void>;
   listRooms(): Promise<void>;
   listPlayers(): Promise<void>;
   createRoom(
@@ -181,7 +184,9 @@ async function handleDuplicateRejection() {
   if (!username) return;
   if ((await probeTabSession(username)) === "held") {
     await stopReconnectAsDuplicate(
-      `You are signed in in another tab of this browser. Close it, or connect here to take over.`,
+      i18n._(
+        msg`You are signed in in another tab of this browser. Close it, or connect here to take over.`,
+      ),
     );
     return;
   }
@@ -277,22 +282,33 @@ export const useServerStore = create<ServerState>()(
         releaseTabSession();
         const claim = await claimTabSession(username);
         if (claim.outcome === "refused") {
-          set({
-            connecting: false,
-            error: `You are hosting a game in another tab. Finish or close it first.`,
-          });
+          const error = i18n._(
+            msg`You are hosting a game in another tab. Finish or close it first.`,
+          );
+          set({ connecting: false, error });
+          toast.info(error);
+          return;
         }
         try {
           await platform.server.connect({ host, port, username, password, lan });
           tabSession = holdTabSession(username, {
-            refusal: () =>
-              get().gameStarted && get().currentRoom?.host === get().username ? "hosting" : null,
+            // The engine lives in the hosting tab, so giving up the session there
+            // ends the match. `gameStarted` is cleared as soon as the game opens.
+            refusal: () => {
+              const { currentRoom: room, username: self } = get();
+              return room && room.status !== "Lobby" && room.host === self ? "hosting" : null;
+            },
             onRelease: async () => {
               // The holder channel acks "released" after this resolves; null the
               // handle first so disconnect() doesn't close that channel mid-handover.
               tabSession = null;
-              await get().disconnect();
-              toast.info(`Signed in from another tab \u2014 this tab was disconnected.`);
+              const reason = i18n._(
+                msg`This game was opened in another tab, so this tab was disconnected.`,
+              );
+              // Without the reason this tab would connect again on its own and
+              // sign out the tab that just asked for the session.
+              await get().disconnect(reason);
+              toast.info(reason);
             },
           });
         } catch (e) {
@@ -323,7 +339,7 @@ export const useServerStore = create<ServerState>()(
         setLanCacheHost(guestOf?.host ?? null, guestOf?.artPort);
       },
 
-      async disconnect() {
+      async disconnect(reason) {
         duplicateRejectionSince = null;
         releaseTabSession();
         const platform = getPlatform();
@@ -337,7 +353,7 @@ export const useServerStore = create<ServerState>()(
         set({
           connected: false,
           connecting: false,
-          error: null,
+          error: reason ?? null,
           playerId: null,
           username: null,
           reconnect: { phase: "idle", attempt: 0 },
@@ -662,7 +678,9 @@ export const useServerStore = create<ServerState>()(
         unsubscribers.push(
           platform.events.on("server:session_taken_over", () => {
             void stopReconnectAsDuplicate(
-              "You connected as this player somewhere else. This session was signed out.",
+              i18n._(
+                msg`You connected as this player somewhere else. This session was signed out.`,
+              ),
             );
           }),
         );

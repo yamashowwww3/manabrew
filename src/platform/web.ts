@@ -2493,6 +2493,7 @@ class WebServerApi implements IServerApi {
           player_order: msg.player_order,
           player_decks: msg.player_decks,
           starting_life: msg.starting_life,
+          play_draw_chooser: msg.play_draw_chooser,
         },
       ],
       StateUpdate: ["server:state_update", { from_player: msg.from_player, state: msg.state }],

@@ -391,7 +391,9 @@ export default function Lobby() {
       if (queued) await server.announceTable(queued.bracket);
     } catch {
       if (request === tableAnnouncement.current)
-        toast.error(i18n._(msg`Could not find queued players for your table. You can still invite friends.`));
+        toast.error(
+          i18n._(msg`Could not find queued players for your table. You can still invite friends.`),
+        );
     }
   }
   async function handleDeckSelection(
@@ -533,7 +535,9 @@ export default function Lobby() {
     try {
       await setMaxPlayers(maxPlayers);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : i18n._(msg`Failed to change player count.`));
+      toast.error(
+        error instanceof Error ? error.message : i18n._(msg`Failed to change player count.`),
+      );
     }
   }
   useTableAutoStart({
@@ -563,12 +567,12 @@ export default function Lobby() {
           <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 px-4 py-2 sm:px-6 lg:px-8">
             {!connected && error && (
               <Button size="sm" variant="outline" onClick={() => connectPreferred(relayUsername())}>
-                Retry connection
+                {i18n._(msg`Retry connection`)}
               </Button>
             )}
             {!connected && !connecting && (
               <Button size="sm" variant="ghost" onClick={() => navigate(ROUTES.SETTINGS)}>
-                <Settings /> Multiplayer settings
+                <Settings /> {i18n._(msg`Multiplayer settings`)}
               </Button>
             )}
             {myUsername && (

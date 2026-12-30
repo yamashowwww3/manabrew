@@ -52,7 +52,6 @@ export function TableSetup({ username, onClose, onCreatingChange }: TableSetupPr
     return last?.kind === "match" ? last.players : null;
   });
   const [roomName, setRoomName] = useState("");
-  const [bestOfThree, setBestOfThree] = useState(false);
   const [roomPassword, setRoomPassword] = useState("");
   const [reconnectTimeoutS, setReconnectTimeoutS] = useState<number>(DEFAULT_RECONNECT_TIMEOUT_S);
   const [creating, setCreating] = useState(false);
@@ -81,10 +80,12 @@ export function TableSetup({ username, onClose, onCreatingChange }: TableSetupPr
   const onNode = engine === "Forge" && hostedNode;
   const bestOfThreeAvailable =
     supportsMatchBo3 && maxPlayers === 2 && format !== "Draft" && format !== "Sealed" && !onNode;
-  const bestOf = bestOfThree && bestOfThreeAvailable ? 3 : undefined;
+  const bestOf = bestOfThreeAvailable ? 3 : undefined;
   const splashLabel = onNode ? i18n._(msg`Finding you a table…`) : i18n._(msg`Setting the table…`);
   const openTableHint = onNode
-    ? i18n._(msg`A Manabrew node hosts this table, under its own name. Anyone in the lobby can take a seat.`)
+    ? i18n._(
+        msg`A Manabrew node hosts this table, under its own name. Anyone in the lobby can take a seat.`,
+      )
     : roomPassword.trim()
       ? i18n._(msg`People with the password can join.`)
       : i18n._(msg`Anyone in the lobby can take a seat.`);
@@ -231,9 +232,7 @@ export function TableSetup({ username, onClose, onCreatingChange }: TableSetupPr
               onFormatChange={setFormat}
               maxPlayers={maxPlayers}
               onMaxPlayersChange={setMatchPlayersOverride}
-              bestOfThree={bestOfThree && bestOfThreeAvailable}
-              bestOfThreeAvailable={bestOfThreeAvailable}
-              onBestOfThreeChange={setBestOfThree}
+              bestOfThree={bestOfThreeAvailable}
             />
             <TableSetupHostingCard
               engine={engine}

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import type { Deck } from "@/protocol/deck";
@@ -6,7 +6,7 @@ import { postGameStatus } from "@/game/postGameStatus";
 import { useMultiplayerRematch } from "@/hooks/useMultiplayerRematch";
 import { useGameStore } from "@/stores/useGameStore";
 import { useServerStore } from "@/stores/useServerStore";
-import { RELAY_FEATURE, type PlayerDeckInfo } from "@/types/server";
+import { RELAY_FEATURE, type MatchInfo, type PlayerDeckInfo } from "@/types/server";
 import type { SideboardDiff } from "@/lib/sideboard";
 import { ROUTES } from "@/lib/constants";
 import { i18n } from "@/i18n/i18n";
@@ -15,7 +15,22 @@ import { msg } from "@lingui/core/macro";
 const EMPTY_PLAYER_STATUSES: Readonly<Record<string, string>> = {};
 const EMPTY_REMATCH_REQUESTS: readonly string[] = [];
 
-export function usePostGame(completed: boolean, managedReturn: boolean) {
+/** The relay moves `game_number` on as soon as a game ends, so sideboarding is
+ *  filed under the game that was last played. */
+function saveSideboardDiff(match: MatchInfo, diff: SideboardDiff): void {
+  const afterGame = match.games.at(-1)?.game_number;
+  if (!afterGame) return;
+  try {
+    localStorage.setItem(
+      `manabrew:sideboard-diff:${match.match_id}:${afterGame}`,
+      JSON.stringify(diff),
+    );
+  } catch {
+    // Diff retention is best-effort.
+  }
+}
+
+export function usePostGame(completed: boolean, managedReturn: boolean, concedingMatch = false) {
   const navigate = useNavigate();
   const singlePlayerSetup = useGameStore((state) => state.singlePlayerSetup);
   const isMultiplayer = useGameStore((state) => state.isMultiplayer);
@@ -72,6 +87,26 @@ export function usePostGame(completed: boolean, managedReturn: boolean) {
         supportsRematch &&
         room?.status === "Finished" &&
         room.rematch?.players.some((player) => player.username === username)));
+  // Between the games of a match there is only one thing to do next, so
+  // sideboarding opens by itself, once per finished game.
+  const finishedGame = room?.rematch?.game_id;
+  const handledGame = useRef<string | null>(null);
+  const continuesMatch =
+    canChoose && multiplayer && !!match && !matchDecided && !room?.rematch?.cancelled;
+  useEffect(() => {
+    if (!continuesMatch || !finishedGame || handledGame.current === finishedGame) return;
+    handledGame.current = finishedGame;
+    const proceed = async () => {
+      const server = useServerStore.getState();
+      if (concedingMatch) {
+        await server.setRematchIntent("ConcedeMatch");
+        return;
+      }
+      await server.setRematchIntent("ChoosingDeck");
+      setSideboardOpen(true);
+    };
+    queueMicrotask(() => run(proceed));
+  }, [continuesMatch, finishedGame, concedingMatch]);
   const onPlayAgain =
     canChoose && !matchDecided && (!multiplayer || !room?.rematch?.cancelled)
       ? () =>
@@ -142,17 +177,8 @@ export function usePostGame(completed: boolean, managedReturn: boolean) {
           published_deck_id: previousDeck?.published_deck_id,
         });
       }
+      if (match) saveSideboardDiff(match, diff);
       setSideboardDiff(diff);
-      if (match) {
-        try {
-          localStorage.setItem(
-            `manabrew:sideboard-diff:${match.match_id}:${match.game_number}`,
-            JSON.stringify(diff),
-          );
-        } catch {
-          // Diff retention is best-effort until log export lands.
-        }
-      }
       setSideboardOpen(false);
       await server.setRematchIntent("Ready");
     });
@@ -203,7 +229,7 @@ export function usePostGame(completed: boolean, managedReturn: boolean) {
     onHome,
     deckPickerOpen,
     onPickerOpenChange,
-    sideboardOpen,
+    sideboardOpen: sideboardOpen && !matchDecided,
     onSideboardOpenChange,
     onSideboardConfirm,
     sideboardDiff,

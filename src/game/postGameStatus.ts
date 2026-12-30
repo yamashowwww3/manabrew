@@ -14,6 +14,9 @@ const PLAYER_STATUS = {
   get Ready() {
     return i18n._(msg`Ready`);
   },
+  get ConcedeMatch() {
+    return i18n._(msg`Conceded the match`);
+  },
 } as const;
 
 export function postGameStatus(

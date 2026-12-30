@@ -6,11 +6,14 @@ import type { CardIdentity } from "@/protocol/game";
 export function TrialCardThumb({
   identity,
   className,
+  large = false,
 }: {
   identity: CardIdentity;
   className?: string;
+  large?: boolean;
 }) {
-  const front = useCardFaces(identity).faces[0]?.imageUris?.small;
+  const uris = useCardFaces(identity).faces[0]?.imageUris;
+  const front = large ? uris?.normal : uris?.small;
   return (
     <span
       className={cn(

@@ -99,6 +99,7 @@ const CHOICE_MODAL_WIDTH = 720;
 const CARD_PROMPT_MIN_WIDTH = 360;
 const CHOICE_SEARCH_HEIGHT = 52;
 const CHOICE_SEARCH_COUNT_MIN_WIDTH = 240;
+const CHOICE_ROWS_FRAME_BUDGET_MS = 5;
 const CARD_SECTION_HEADER_HEIGHT = 46;
 const SCRY_POOL_DRAG_SCALE = 0.5;
 const MODAL_SCROLL_HALF_LIFE_MS = 28;
@@ -905,7 +906,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     const quantityWidth = controlSize * 3 + 16;
     const stackedQuantity = optionWidth < quantityWidth + 180;
     let rowTop = y;
-    for (const { option, index } of visibleOptions) {
+    const drawRow = ({ option, index }: (typeof visibleOptions)[number]) => {
       const count = this.counts.get(index) ?? 0;
       const currentTotal = this.selectionTotal(options);
       const selected = count > 0;
@@ -1081,7 +1082,20 @@ export abstract class PromptModalLayer extends PromptLayerBase {
       row.alpha = disabled ? 0.48 : 1;
       body.addChild(row);
       rowTop += rowHeight + Math.max(8, this.layerPresentation.selectionRowPitch - optionRowHeight);
-    }
+    };
+    // A list can hold hundreds of names. Only those in view are drawn at once,
+    // and the rest follow a few per frame so that typing never waits for them.
+    let drawn = 0;
+    const inView = Math.max(this.modalScrollOffset, this.modalScrollTarget) + this.viewportHeight;
+    while (drawn < visibleOptions.length && rowTop < inView) drawRow(visibleOptions[drawn++]!);
+    const drawMore = () => {
+      const deadline = performance.now() + CHOICE_ROWS_FRAME_BUDGET_MS;
+      while (drawn < visibleOptions.length && performance.now() < deadline)
+        drawRow(visibleOptions[drawn++]!);
+      if (drawn === visibleOptions.length) this.drawMoreChoices = null;
+      this.finalizeModalScroll();
+    };
+    this.drawMoreChoices = drawn < visibleOptions.length ? drawMore : null;
 
     const selectedTotal = this.selectionTotal(options);
     const canConfirm = selectedTotal >= minTotal && selectedTotal <= maxTotal;

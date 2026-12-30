@@ -4,9 +4,10 @@ import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { JoinPasswordDialog } from "@/components/lobby/JoinPasswordDialog";
+import { ChangeNameDialog } from "@/components/lobby/ChangeNameDialog";
 import { PLAYER_ROW_ACTION_CLASS, PlayerRow } from "@/components/lobby/PlayerRow";
 import { useInviteStore } from "@/stores/useInviteStore";
-import { Wifi, WifiOff, Loader2, Search, Swords, UserPlus } from "lucide-react";
+import { Wifi, WifiOff, Loader2, Pencil, Search, Swords, UserPlus } from "lucide-react";
 import { USER_FACING_ERROR_MESSAGES } from "@/types/server";
 import type { LocalGameKind, PlayerInfo, RoomInfo, ServerErrorCode } from "@/types/server";
 import { cn } from "@/lib/utils";
@@ -38,24 +39,24 @@ function connectionStatus(): Record<
   }
 > {
   return {
-  connected: {
-    dot: "bg-success",
-    text: "text-success",
-    label: i18n._(msg`Connected`),
-    Icon: Wifi,
-  },
-  connecting: {
-    dot: "bg-format-badge-amber",
-    text: "text-muted-foreground",
-    label: i18n._(msg`Connecting…`),
-    Icon: Loader2,
-  },
-  disconnected: {
-    dot: "bg-destructive",
-    text: "text-destructive",
-    label: i18n._(msg`Disconnected`),
-    Icon: WifiOff,
-  },
+    connected: {
+      dot: "bg-success",
+      text: "text-success",
+      label: i18n._(msg`Connected`),
+      Icon: Wifi,
+    },
+    connecting: {
+      dot: "bg-format-badge-amber",
+      text: "text-muted-foreground",
+      label: i18n._(msg`Connecting…`),
+      Icon: Loader2,
+    },
+    disconnected: {
+      dot: "bg-destructive",
+      text: "text-destructive",
+      label: i18n._(msg`Disconnected`),
+      Icon: WifiOff,
+    },
   };
 }
 function localGameLabel(kind: LocalGameKind): string {
@@ -104,6 +105,7 @@ export function UserList({
   const sendInvite = useInviteStore((s) => s.send);
   const [passwordRoom, setPasswordRoom] = useState<RoomInfo | null>(null);
   const [search, setSearch] = useState("");
+  const [renaming, setRenaming] = useState(false);
   const uniquePlayers = dedupePlayers(players);
   const myEntry = uniquePlayers.find(
     (p) =>
@@ -204,7 +206,23 @@ export function UserList({
         {playerStatus(room, player.local_game, player.searching_brackets)}
       </span>
     );
-    const action = joinable ? (
+    const action = isCurrentPlayer ? (
+      <Button
+        size="sm"
+        variant="secondary"
+        className={PLAYER_ROW_ACTION_CLASS}
+        disabled={currentRoom != null}
+        onClick={() => setRenaming(true)}
+        title={
+          currentRoom
+            ? i18n._(msg`Leave the table to change your name`)
+            : i18n._(msg`Change your name`)
+        }
+      >
+        <Pencil className="h-3 w-3" />
+        {i18n._(msg`Change name`)}
+      </Button>
+    ) : joinable ? (
       <Button
         size="sm"
         variant="secondary"
@@ -328,6 +346,12 @@ export function UserList({
         </div>
       </ScrollArea>
 
+      {renaming && myUsername && (
+        <ChangeNameDialog
+          currentName={stripUsernameTag(myUsername)}
+          onClose={() => setRenaming(false)}
+        />
+      )}
       <JoinPasswordDialog
         room={passwordRoom}
         onClose={() => setPasswordRoom(null)}

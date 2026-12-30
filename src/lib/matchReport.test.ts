@@ -38,9 +38,7 @@ describe("matchReport", () => {
       bestOf: 3,
       players: ["alice", "bob"],
       games: [game],
-      sideboarding: [
-        { afterGame: 1, cardsIn: [{ name: "Duress", count: 2 }], cardsOut: [] },
-      ],
+      sideboarding: [{ afterGame: 1, cardsIn: [{ name: "Duress", count: 2 }], cardsOut: [] }],
     };
     const report = buildMatchReport({
       log,
@@ -58,6 +56,8 @@ describe("matchReport", () => {
       { username: "alice", wins: 1 },
       { username: "bob", wins: 0 },
     ]);
+    // One game into a best of three, nobody has won the match yet.
+    expect(report?.winner).toBe("");
   });
 
   it("renames engine seat labels and tagged usernames to display names", () => {

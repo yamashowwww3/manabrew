@@ -649,6 +649,8 @@ export abstract class PromptLayerBase {
     y: number;
   } | null = null;
   protected modalScrollOffset = 0;
+  /** Draws the next rows of a long list of choices, until none are left. */
+  protected drawMoreChoices: (() => void) | null = null;
   protected modalScrollTarget = 0;
   protected modalScrollMax = 0;
   protected modalBody: {

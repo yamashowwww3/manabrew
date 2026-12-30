@@ -605,6 +605,22 @@ impl Room {
         }
     }
 
+    /// Ends an undecided match in favour of the other player. The game score
+    /// stays as it was played.
+    pub fn concede_match(&mut self, username: &str) {
+        let Some(state) = &mut self.match_state else {
+            return;
+        };
+        if state.is_decided() {
+            return;
+        }
+        state.winner = state
+            .scores
+            .iter()
+            .find(|score| score.username != username)
+            .map(|score| score.username.clone());
+    }
+
     pub fn match_decided(&self) -> bool {
         self.match_state
             .as_ref()
@@ -1041,6 +1057,20 @@ mod tests {
         assert_eq!(state.games.len(), 3);
         assert!(r.match_decided());
         assert_eq!(r.to_room_info().match_info, r.match_state);
+    }
+
+    #[test]
+    fn bo3_conceding_the_match_gives_it_to_the_opponent() {
+        let mut r = bo3_room();
+        r.record_match_game(Some("bob"));
+        r.concede_match("alice");
+        let state = r.match_state.as_ref().unwrap();
+        assert_eq!(state.winner.as_deref(), Some("bob"));
+        assert_eq!(state.scores[1].wins, 1);
+
+        r.concede_match("bob");
+        let state = r.match_state.as_ref().unwrap();
+        assert_eq!(state.winner.as_deref(), Some("bob"));
     }
 
     #[test]

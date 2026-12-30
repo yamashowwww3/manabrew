@@ -1055,6 +1055,9 @@ pub fn set_rematch_intent_sync(
         .find(|p| p.username == username)
         .ok_or(ServerError::NotInRoom)?;
     player.intent = intent;
+    if intent == RematchIntent::ConcedeMatch {
+        room.concede_match(&username);
+    }
     let started = start_ready_rematch(&mut room);
     Ok((room_id, room.to_room_info(), started))
 }

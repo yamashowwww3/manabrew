@@ -17,6 +17,7 @@ import { useTrialBoard } from "@/hooks/useTrialBoard";
 import { useServerStore } from "@/stores/useServerStore";
 import { stripUsernameTag } from "@/lib/username";
 import { cn } from "@/lib/utils";
+import type { SideboardDiff } from "@/lib/sideboard";
 import type { MatchInfo } from "@/types/server";
 
 function download(filename: string, content: string, type: string) {
@@ -28,7 +29,13 @@ function download(filename: string, content: string, type: string) {
   URL.revokeObjectURL(url);
 }
 
-export function PlayLogExportBar({ match }: { match?: MatchInfo }) {
+export function PlayLogExportBar({
+  match,
+  sideboardDiff,
+}: {
+  match?: MatchInfo;
+  sideboardDiff?: SideboardDiff | null;
+}) {
   const trial = useIsTrialGame();
   const trialBoard = useTrialBoard();
   const gameCount = usePlayLogStore((state) => state.order.length);
@@ -52,7 +59,9 @@ export function PlayLogExportBar({ match }: { match?: MatchInfo }) {
   useEffect(() => {
     try {
       if (gameCount === 0 || trial) return;
-      if (match && !match.winner) return;
+      // Reported after every game and every sideboarding, not only once the match
+      // is decided, so a match that is left halfway is still on record.
+      if (match && match.games.length === 0) return;
       const log = build();
       const server = useServerStore.getState();
       const account = useNicknameAccountStore.getState();
@@ -102,7 +111,10 @@ export function PlayLogExportBar({ match }: { match?: MatchInfo }) {
         format: server.currentRoom?.format?.toLowerCase() ?? single?.formatId ?? "standard",
       });
       if (!payload) return;
-      const dedupeKey = `manabrew:match-report-sent:${payload.match_key}:${payload.reporter}`;
+      const progress = match
+        ? `:${match.games.length}:${log.sideboarding.length}:${match.winner ?? ""}`
+        : "";
+      const dedupeKey = `manabrew:match-report-sent:${payload.match_key}:${payload.reporter}${progress}`;
       if (submittedKey.current === dedupeKey) return;
       try {
         if (localStorage.getItem(dedupeKey)) {
@@ -129,9 +141,9 @@ export function PlayLogExportBar({ match }: { match?: MatchInfo }) {
     } catch {
       setReportStatus("failed");
     }
-    // build reads current stores; run once per completed match state
+    // build reads current stores; run once per step the match has reached
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gameCount, match?.match_id, match?.winner, trial]);
+  }, [gameCount, match?.match_id, match?.games.length, match?.winner, sideboardDiff, trial]);
 
   if (gameCount === 0) return null;
 

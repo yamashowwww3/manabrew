@@ -10,7 +10,13 @@ export function loadCardBack(): Promise<Texture> {
   if (!cardBackPromise) {
     cardBackPromise = fetchImageElement(CARD_BACK_IMAGE_URL)
       .then((image) => {
-        cardBackTexture = new Texture({ source: new ImageSource({ resource: image }) });
+        cardBackTexture = new Texture({
+          source: new ImageSource({
+            resource: image,
+            autoGenerateMipmaps: true,
+            mipmapFilter: "linear",
+          }),
+        });
         return cardBackTexture;
       })
       .catch((error: unknown) => {

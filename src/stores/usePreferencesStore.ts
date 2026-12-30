@@ -424,7 +424,7 @@ export const usePreferencesStore = create<PreferencesState>()(
 
           trialBoardInMatches: false,
           setTrialBoardInMatches: (trialBoardInMatches) => set({ trialBoardInMatches }),
-          turnBanner: true,
+          turnBanner: false,
           setTurnBanner: (turnBanner) => set({ turnBanner }),
 
           hapticFeedback: true,
@@ -489,7 +489,7 @@ export const usePreferencesStore = create<PreferencesState>()(
       },
       {
         name: STORAGE_KEYS.PREFERENCES,
-        version: 7,
+        version: 8,
         migrate: (persistedState, version) => {
           if (!persistedState || typeof persistedState !== "object") return {};
           let persisted = persistedState as Record<string, unknown>;
@@ -497,6 +497,7 @@ export const usePreferencesStore = create<PreferencesState>()(
           if (version < 6) persisted = { ...persisted, aiController: "forge" };
           if (version < 7 && persisted.appLanguage === "system")
             persisted = { ...persisted, appLanguage: "ja" };
+          if (version < 8) persisted = { ...persisted, turnBanner: false };
           return pickPersistedPreferences(persisted);
         },
         merge: (persistedState, currentState) => ({

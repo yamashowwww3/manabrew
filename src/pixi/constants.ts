@@ -153,3 +153,6 @@ export const OVERLAY_LABEL_SELECT = msg`SELECT`;
 
 export const SYMBOL_TAP = "T";
 export const SYMBOL_UNTAP = "Q";
+
+/** Backing pixels per CSS pixel for the board, whatever the screen density. */
+export const BOARD_RESOLUTION = 2;

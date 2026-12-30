@@ -278,7 +278,7 @@ export function cardGlintBaseline(
         },
       },
       "oracle",
-      { includeFlavorText: true, symbolStyle: result.symbolStyle },
+      { includeFlavorText: false, symbolStyle: result.symbolStyle },
     );
     if (part.liveChanges) result.textInk = resolveLiveChanges(part.liveChanges, result);
     if (part.prototype) {

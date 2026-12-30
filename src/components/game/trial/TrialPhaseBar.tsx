@@ -4,11 +4,11 @@ import { useLocalPlayerId } from "@/hooks/useLocalPlayerId";
 import { shownPhase, TRIAL_PHASES, trialPhaseLabel } from "@/lib/trialPhases";
 import { stripUsernameTag } from "@/lib/username";
 import { cn } from "@/lib/utils";
-import { TRIAL_STACK_WIDTH_PX } from "@/pixi/board/trialLanes";
 import type { PlayZoneRect } from "@/pixi/types";
 import type { StepKind } from "@/protocol";
 import { useGameStore } from "@/stores/useGameStore";
 import { DEFAULT_OPPONENT_STOPS, usePhaseStopStore } from "@/stores/usePhaseStopStore";
+import { TrialClock } from "./TrialClock";
 
 export function TrialPhaseBar({ lane }: { lane: PlayZoneRect }) {
   const step = useGameStore((s) => s.gameView?.step);
@@ -33,7 +33,7 @@ export function TrialPhaseBar({ lane }: { lane: PlayZoneRect }) {
       style={{
         left: lane.x,
         top: lane.y,
-        width: lane.width - TRIAL_STACK_WIDTH_PX,
+        width: lane.width,
         height: lane.height,
       }}
     >
@@ -68,6 +68,9 @@ export function TrialPhaseBar({ lane }: { lane: PlayZoneRect }) {
           </li>
         ))}
       </ol>
+      <div className="ml-auto">
+        <TrialClock />
+      </div>
     </div>
   );
 }

@@ -27,6 +27,7 @@ import { SideboardDialog } from "@/components/lobby/SideboardDialog";
 import { PlayLogExportBar } from "@/components/game/PlayLogExportBar";
 import { usePlayLogStore } from "@/stores/usePlayLogStore";
 import { usePostGame } from "@/hooks/usePostGame";
+import { matchScoreLabel } from "@/lib/matchScore";
 import { GameFailedScreen } from "@/components/game/GameFailedScreen";
 import { WaitingForPlayerScreen } from "@/components/game/WaitingForPlayerScreen";
 import { DevViewportFrame } from "@/components/dev/DevViewportFrame";
@@ -137,6 +138,7 @@ import { Flag } from "lucide-react";
 import { i18n } from "@/i18n/i18n";
 import { msg } from "@lingui/core/macro";
 import type { GameRuntime, ManualTabletopApi } from "@/game";
+const UNDO_MANA = "undo";
 const HOVER_ALLOWED_PROMPTS = new Set<PromptType>([
   "mulligan",
   "mulliganPutBack",
@@ -393,6 +395,7 @@ export default function Game({ exitTo }: GameProps = {}) {
   const eliminatedModalShownRef = useRef(false);
   const [leaveGameModalOpen, setLeaveGameModalOpen] = useState(false);
   const [concedeModalOpen, setConcedeModalOpen] = useState(false);
+  const [concedingMatch, setConcedingMatch] = useState(false);
   const [restoreTarget, setRestoreTarget] = useState<CheckpointDto | null>(null);
   const closeRestoreModal = useCallback(() => setRestoreTarget(null), []);
   const undoTarget =
@@ -962,6 +965,51 @@ export default function Game({ exitTo }: GameProps = {}) {
       onClickCard,
     });
   }
+  // Every tap is a round trip to the engine, across the relay when the opponent
+  // hosts it. Taps made meanwhile wait their turn here instead of being lost.
+  const manaPaymentKey = `${promptType}:${payManaCostInput?.cardName ?? ""}`;
+  const queuedManaRef = useRef<{ cardId: string; ability: string; payment: string }[]>([]);
+  const manaAbilityKey = (option: HandActionOption) =>
+    `${option.label}|${option.abilityText}|${option.displayManaLetters?.join("")}`;
+  const respondMana = (cardId: string, ability: string, actionId: string | undefined) => {
+    if (!actionId) return;
+    if (!isWaitingForResponse) {
+      respond({ type: "act", actionId });
+      return;
+    }
+    const queued = queuedManaRef.current.filter((entry) => entry.cardId === cardId).at(-1);
+    if (queued?.ability === ability) return;
+    queuedManaRef.current.push({ cardId, ability, payment: manaPaymentKey });
+  };
+  const respondManaAbility = (cardId: string, option: HandActionOption) =>
+    respondMana(cardId, manaAbilityKey(option), option.actionId);
+  const undoManaActionId = (cardId: string) =>
+    promptActions.find((a) => a.type === "undoMana" && a.cardId === cardId)?.id;
+  const drainQueuedMana = (): boolean => {
+    while (queuedManaRef.current.length > 0) {
+      const next = queuedManaRef.current.shift()!;
+      if (next.payment !== manaPaymentKey) continue;
+      const actionId =
+        next.ability === UNDO_MANA
+          ? undoManaActionId(next.cardId)
+          : manaAbilitiesByCardId
+              .get(next.cardId)
+              ?.find((candidate) => manaAbilityKey(candidate) === next.ability)?.actionId;
+      if (!actionId) continue;
+      respond({ type: "act", actionId });
+      return true;
+    }
+    return false;
+  };
+  const handleTapLandAbility = (actionId: string) => {
+    for (const [cardId, options] of manaAbilitiesByCardId) {
+      const option = options.find((candidate) => candidate.actionId === actionId);
+      if (!option) continue;
+      respondManaAbility(cardId, option);
+      return;
+    }
+    respond({ type: "act", actionId });
+  };
   const handleTapLand = (card: CardDto) => {
     const manaAbilities = manaAbilitiesByCardId.get(card.id) ?? [];
     const waterbend = waterbendActionIdByCardId.get(card.id);
@@ -970,8 +1018,7 @@ export default function Game({ exitTo }: GameProps = {}) {
       return;
     }
     if (manaAbilities.length === 1) {
-      const actionId = manaAbilities[0].actionId;
-      if (actionId) respond({ type: "act", actionId });
+      respondManaAbility(card.id, manaAbilities[0]);
       return;
     }
     if (waterbend) {
@@ -993,8 +1040,7 @@ export default function Game({ exitTo }: GameProps = {}) {
       respond({ type: "act", actionId: release });
       return;
     }
-    const undo = promptActions.find((a) => a.type === "undoMana" && a.cardId === card.id);
-    if (undo) respond({ type: "act", actionId: undo.id });
+    respondMana(card.id, UNDO_MANA, undoManaActionId(card.id));
   };
   const pendingTapQueueRef = useRef<string[]>([]);
   const pendingUntapQueueRef = useRef<string[]>([]);
@@ -1055,8 +1101,10 @@ export default function Game({ exitTo }: GameProps = {}) {
     if (promptType !== "chooseAction" && promptType !== "payManaCost") {
       pendingTapQueueRef.current = [];
       pendingUntapQueueRef.current = [];
+      queuedManaRef.current = [];
       return;
     }
+    if (drainQueuedMana()) return;
     if (drainQueue(pendingTapQueueRef, tappableLandIds, tapResponse)) return;
     drainQueue(pendingUntapQueueRef, untappableLandIds, untapResponse);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1396,10 +1444,14 @@ export default function Game({ exitTo }: GameProps = {}) {
     },
     [sendRepeatRequest],
   );
-  const handleConcedeConfirm = useCallback(async () => {
-    await concede();
-    setConcedeModalOpen(false);
-  }, [concede]);
+  const handleConcedeConfirm = useCallback(
+    async (wholeMatch: boolean) => {
+      setConcedingMatch(wholeMatch);
+      await concede();
+      setConcedeModalOpen(false);
+    },
+    [concede],
+  );
   const handleLeave = useCallback(() => {
     if (ownsEngine) setLeaveGameModalOpen(true);
     else void endGame();
@@ -2299,7 +2351,7 @@ export default function Game({ exitTo }: GameProps = {}) {
   );
   const completed = (gameView?.gameOver ?? false) || activePrompt?.input.type === "gameOver";
   const managedReturn = !!peekGauntletMatch(gauntletId) || !!peekLimitedMatchReturn();
-  const postGame = usePostGame(completed, managedReturn);
+  const postGame = usePostGame(completed, managedReturn, concedingMatch);
   const setPlayLogMatchContext = usePlayLogStore((state) => state.setMatchContext);
   useEffect(() => {
     setPlayLogMatchContext(postGame.match?.match_id, postGame.match?.game_number);
@@ -2887,9 +2939,7 @@ export default function Game({ exitTo }: GameProps = {}) {
               ? handleTapLands
               : undefined
           }
-          onTapLandAbility={(actionId) => {
-            if (actionId) respond({ type: "act", actionId });
-          }}
+          onTapLandAbility={handleTapLandAbility}
           onUntapLand={
             promptType === "chooseAction" || promptType === "payManaCost"
               ? handleUntapLand
@@ -3014,11 +3064,14 @@ export default function Game({ exitTo }: GameProps = {}) {
           onStart={postGame.onDeckSelected}
         />
       )}
-      {completed && !isSpectator && <PlayLogExportBar match={postGame.match} />}
+      {completed && !isSpectator && (
+        <PlayLogExportBar match={postGame.match} sideboardDiff={postGame.sideboardDiff} />
+      )}
       {postGame.sideboardOpen && postGame.sideboardDeck && (
         <SideboardDialog
           open
           deck={postGame.sideboardDeck.deck}
+          score={postGame.match ? matchScoreLabel(postGame.match) : undefined}
           formatId={postGame.room?.format.toLowerCase() ?? "standard"}
           onOpenChange={postGame.onSideboardOpenChange}
           onConfirm={postGame.onSideboardConfirm}
@@ -3117,6 +3170,7 @@ export default function Game({ exitTo }: GameProps = {}) {
       {concedeModalOpen && (
         <ConcedeGameModal
           hosting={ownsEngine && gameContinuesWithoutMe}
+          inMatch={!!postGame.match && !postGame.match.winner}
           onConfirm={handleConcedeConfirm}
           onCancel={() => setConcedeModalOpen(false)}
         />

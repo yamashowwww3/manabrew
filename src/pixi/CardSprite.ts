@@ -32,7 +32,7 @@ import type { Theme } from "@/hooks/useTheme";
 import { cardFrameTintHex, readableTextColor, withAlpha } from "@/themes/gameTheme";
 import { getTheme } from "@/hooks/useTheme";
 import { hexToNum } from "./colorUtils";
-import { DOOMED_FILL_ALPHA } from "./constants";
+import { BOARD_RESOLUTION, DOOMED_FILL_ALPHA } from "./constants";
 import { PulseRing } from "./effects/PulseRing";
 import { CardFoil } from "./effects/CardFoil";
 import { CardLiveHighlight } from "./effects/CardLiveHighlight";
@@ -830,7 +830,7 @@ export class CardSprite extends Container {
     return selectCardRenderTier(
       this.cw * scale,
       this.ch * scale,
-      Math.min(2, window.devicePixelRatio || 1),
+      BOARD_RESOLUTION,
       this.renderTier,
       this.previewFlipPhase !== "idle",
     );

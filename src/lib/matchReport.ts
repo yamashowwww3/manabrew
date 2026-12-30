@@ -125,9 +125,10 @@ export function buildMatchReport(input: {
           username: player.name,
           wins: wins.get(player.name) ?? 0,
         }));
+  const undecidedMatch = (input.log.bestOf ?? 1) > 1;
   const winner =
     input.log.winner ??
-    (score.length > 0 && score[0].wins !== score[1]?.wins
+    (!undecidedMatch && score.length > 0 && score[0].wins !== score[1]?.wins
       ? [...score].sort((a, b) => b.wins - a.wins)[0].username
       : "");
   return {

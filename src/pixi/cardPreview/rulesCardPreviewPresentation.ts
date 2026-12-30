@@ -536,7 +536,7 @@ function sectionFromFace(
     typeLine,
     rulesText: localized?.displayRulesText ?? face.oracleText ?? "",
     canonicalRulesText: localized?.canonicalRulesText ?? face.oracleText ?? "",
-    flavorText: face.flavorText ?? "",
+    flavorText: "",
     planeswalker: /\bPlaneswalker\b/i.test(localized?.canonicalTypeLine ?? face.typeLine ?? ""),
   };
 }
@@ -806,7 +806,7 @@ export function resolveRulesPreviewDisplay(options: {
     typeLine,
     rulesText,
     canonicalRulesText: liveRulesText,
-    flavorText: face?.flavorText ?? "",
+    flavorText: "",
     planeswalker: /\bPlaneswalker\b/i.test(
       currentFace ? presentation.typeLine : (localized?.canonicalTypeLine ?? face?.typeLine ?? ""),
     ),

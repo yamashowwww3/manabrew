@@ -1,6 +1,7 @@
 use std::collections::HashMap;
 use std::io::{Read, Write};
 use std::net::{SocketAddr, TcpStream as StdTcpStream};
+use std::sync::mpsc::{channel, Sender};
 use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -393,9 +394,13 @@ pub fn handle_http(stream: StdTcpStream, peer: SocketAddr) {
                 &[&match_key, &reporter, &is_bot, &payload, &now_secs()],
             ) {
                 Ok(_) => {
+                    // Both players report at the same moment. Reading and queueing
+                    // under one lock keeps an older record from landing last.
+                    let queue = sheet_queue().lock().unwrap_or_else(|e| e.into_inner());
                     if let Ok(Some(record)) = load_match_record(&mut client, &match_key) {
-                        forward_to_sheet(record);
+                        let _ = queue.send(record);
                     }
+                    drop(queue);
                     respond(&mut stream, 201, &json!({"ok": true, "match_key": match_key}));
                 }
                 Err(_) => err(&mut stream, 503, "storage_unavailable"),
@@ -446,14 +451,27 @@ fn str_field<'a>(v: &'a Value, key: &str) -> &'a str {
     v.get(key).and_then(|x| x.as_str()).unwrap_or("")
 }
 
+fn game_count(report: &Value) -> usize {
+    report
+        .get("games")
+        .and_then(|v| v.as_array())
+        .map_or(0, |games| games.len())
+}
+
 pub fn merge_match_reports(reports: &[Value]) -> Value {
     let mut players: Vec<Value> = Vec::new();
     let mut sideboarding: Vec<Value> = Vec::new();
     let mut games: Vec<Value> = Vec::new();
     let mut log: Value = json!(null);
-    let mut log_len = 0usize;
+    let mut log_size = (0usize, 0usize);
     let mut base = json!({});
-    for report in reports {
+    // Each client reports again as the match goes on, so the score and the
+    // winner come from whichever report has seen the most of it.
+    let mut by_progress: Vec<&Value> = reports.iter().collect();
+    by_progress.sort_by_key(|report| {
+        std::cmp::Reverse((!str_field(report, "winner").is_empty(), game_count(report)))
+    });
+    for report in by_progress {
         for key in [
             "match_key",
             "played_at",
@@ -529,9 +547,9 @@ pub fn merge_match_reports(reports: &[Value]) -> Value {
             }
         }
         if let Some(candidate) = report.get("log") {
-            let len = candidate.to_string().len();
-            if len > log_len {
-                log_len = len;
+            let size = (game_count(report), candidate.to_string().len());
+            if size > log_size {
+                log_size = size;
                 log = candidate.clone();
             }
         }
@@ -748,7 +766,28 @@ fn load_match_records(client: &mut postgres::Client) -> Result<Vec<Value>, Strin
         .collect())
 }
 
-fn forward_to_sheet(record: Value) {
+/// Records waiting for the sheet. One thread sends them in order, because the
+/// sheet script does not cope with two updates of the same row at once.
+fn sheet_queue() -> &'static Mutex<Sender<Value>> {
+    static QUEUE: OnceLock<Mutex<Sender<Value>>> = OnceLock::new();
+    QUEUE.get_or_init(|| {
+        let (sender, records) = channel::<Value>();
+        std::thread::spawn(move || {
+            let Ok(runtime) = tokio::runtime::Builder::new_current_thread()
+                .enable_all()
+                .build()
+            else {
+                return;
+            };
+            for record in records {
+                runtime.block_on(send_to_sheet(record));
+            }
+        });
+        Mutex::new(sender)
+    })
+}
+
+async fn send_to_sheet(record: Value) {
     let Ok(url) = std::env::var("MATCH_SHEET_WEBHOOK_URL") else {
         return;
     };
@@ -756,29 +795,19 @@ fn forward_to_sheet(record: Value) {
         return;
     }
     let secret = std::env::var("MATCH_SHEET_SECRET").unwrap_or_default();
-    std::thread::spawn(move || {
-        let runtime = tokio::runtime::Builder::new_current_thread()
-            .enable_all()
-            .build();
-        if let Ok(runtime) = runtime {
-            runtime.block_on(async move {
-                let client = reqwest::Client::new();
-                let body = json!({"secret": secret, "record": record});
-                match client
-                    .post(&url)
-                    .json(&body)
-                    .timeout(Duration::from_secs(15))
-                    .send()
-                    .await
-                {
-                    Ok(resp) => {
-                        tracing::info!("[match_records] sheet webhook status {}", resp.status())
-                    }
-                    Err(e) => tracing::warn!("[match_records] sheet webhook failed: {e}"),
-                }
-            });
+    let body = json!({"secret": secret, "record": record});
+    match reqwest::Client::new()
+        .post(&url)
+        .json(&body)
+        .timeout(Duration::from_secs(15))
+        .send()
+        .await
+    {
+        Ok(resp) => {
+            tracing::info!("[match_records] sheet webhook status {}", resp.status())
         }
-    });
+        Err(e) => tracing::warn!("[match_records] sheet webhook failed: {e}"),
+    }
 }
 
 fn export_authorized(req: &Request) -> bool {
@@ -832,6 +861,22 @@ mod tests {
         assert!(!validate_nickname(&"あ".repeat(25)));
         assert!(validate_pin("1234"));
         assert!(!validate_pin("123"));
+    }
+    #[test]
+    fn merge_takes_the_score_from_the_furthest_report() {
+        let early = json!({"match_key":"m1","reporter":"alice","winner":"",
+            "score":[{"username":"alice","wins":1},{"username":"bob","wins":0}],
+            "games":[{"game_number":1,"winner":"alice"}],
+            "log":{"games":["a much longer log than the other one"]}});
+        let late = json!({"match_key":"m1","reporter":"bob","winner":"bob",
+            "score":[{"username":"alice","wins":1},{"username":"bob","wins":2}],
+            "games":[{"game_number":1,"winner":"alice"},{"game_number":2,"winner":"bob"},{"game_number":3,"winner":"bob"}],
+            "log":{"games":[1,2,3]}});
+        let merged = merge_match_reports(&[early, late]);
+        assert_eq!(merged["winner"], "bob");
+        assert_eq!(merged["score"][1]["wins"], 2);
+        assert_eq!(merged["games"].as_array().unwrap().len(), 3);
+        assert_eq!(merged["log"]["games"], json!([1, 2, 3]));
     }
     #[test]
     fn merge_reports_combines_both_players() {

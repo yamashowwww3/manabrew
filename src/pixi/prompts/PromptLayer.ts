@@ -507,6 +507,7 @@ export class PromptLayer extends PromptModalLayer {
       this.choiceSearchInput.blur();
     setVirtualTextInputActive(this, false);
     this.modalBody = null;
+    this.drawMoreChoices = null;
     this.container.removeChildren().forEach((child) => child.destroy({ children: true }));
     if (!this.spec || this.viewportWidth <= 0 || this.viewportHeight <= 0) {
       this.actionPanelBounds = null;
@@ -3198,6 +3199,7 @@ export class PromptLayer extends PromptModalLayer {
     const elapsed = performance.now();
     const motionEnabled = animationsEnabled();
     this.updateDragMotion(deltaMs);
+    this.drawMoreChoices?.();
     this.updateScrollMotion(deltaMs);
     this.syncActionFeedback(elapsed);
     const wave = (period: number) =>

@@ -75,7 +75,7 @@ export interface RoomPlayerInfo {
   is_bot?: boolean;
   selected_deck_name?: string;
 }
-export type RematchIntent = "Deciding" | "ChoosingDeck" | "Ready";
+export type RematchIntent = "Deciding" | "ChoosingDeck" | "Ready" | "ConcedeMatch";
 export interface RematchInfo {
   game_id: string;
   players: Array<{ username: string; intent: RematchIntent }>;

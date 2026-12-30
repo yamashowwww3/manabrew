@@ -989,6 +989,8 @@ pub enum RematchIntent {
     Deciding,
     ChoosingDeck,
     Ready,
+    // Gives up the rest of a best-of match, which the opponent then wins.
+    ConcedeMatch,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]

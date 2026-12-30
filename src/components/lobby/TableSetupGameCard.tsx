@@ -19,8 +19,6 @@ interface TableSetupGameCardProps {
   maxPlayers: number;
   onMaxPlayersChange: (maxPlayers: number) => void;
   bestOfThree: boolean;
-  bestOfThreeAvailable: boolean;
-  onBestOfThreeChange: (bestOfThree: boolean) => void;
 }
 export function TableSetupGameCard({
   format,
@@ -28,8 +26,6 @@ export function TableSetupGameCard({
   maxPlayers,
   onMaxPlayersChange,
   bestOfThree,
-  bestOfThreeAvailable,
-  onBestOfThreeChange,
 }: TableSetupGameCardProps) {
   const formats = tableFormats();
   const selectedFormat = formats.find((option) => option.value === format);
@@ -98,27 +94,9 @@ export function TableSetupGameCard({
 
         <div className="space-y-1.5">
           <Label className="text-ui-label font-medium">{MATCH_TEXT.matchScore}</Label>
-          <div className="flex items-center gap-2">
-            {[
-              { value: false, label: MATCH_TEXT.singleGame },
-              { value: true, label: MATCH_TEXT.bestOfThree },
-            ].map((option) => (
-              <button
-                key={option.label}
-                type="button"
-                disabled={option.value && !bestOfThreeAvailable}
-                onClick={() => onBestOfThreeChange(option.value)}
-                className={cn(
-                  "flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-lg border transition-colors touch:min-h-11 touch:min-w-11 text-ui-label whitespace-normal disabled:cursor-not-allowed disabled:opacity-50",
-                  bestOfThree === option.value
-                    ? "border-primary bg-primary/5 text-primary"
-                    : "border-border text-muted-foreground hover:border-primary/30 hover:text-foreground",
-                )}
-              >
-                <span className="text-ui-label font-medium">{option.label}</span>
-              </button>
-            ))}
-          </div>
+          <p className="text-ui-label font-medium">
+            {bestOfThree ? MATCH_TEXT.bestOfThree : MATCH_TEXT.singleGame}
+          </p>
           <p className="text-ui-meta text-muted-foreground">{MATCH_TEXT.bestOfThreeHint}</p>
         </div>
       </div>

@@ -1,25 +1,21 @@
 import type { Application } from "pixi.js";
 import { isCoarsePointer } from "@/lib/responsive";
-import { PIXI_MAX_FPS } from "../constants";
+import { BOARD_RESOLUTION, PIXI_MAX_FPS } from "../constants";
 
 const MAX_BACKING_PIXELS = 8_388_608;
 const MIN_FRAME_INTERVAL_MS = 1000 / PIXI_MAX_FPS;
 const PHONE_SHORT_EDGE = 700;
 const PHONE_RESOLUTION_CAP = 1.5;
-const DEFAULT_RESOLUTION_CAP = 2;
 
 export function overlayResolution(width: number, height: number): number {
   const dpr = window.devicePixelRatio || 1;
-  const shortEdge = Math.min(width, height);
-  const deviceCap =
-    isCoarsePointer() && shortEdge < PHONE_SHORT_EDGE
-      ? PHONE_RESOLUTION_CAP
-      : DEFAULT_RESOLUTION_CAP;
+  const phone = isCoarsePointer() && Math.min(width, height) < PHONE_SHORT_EDGE;
+  // Card text is unreadable at one pixel per pixel, so a standard screen gets
+  // the finer canvas too, scaled down.
+  const wanted = phone ? Math.min(dpr, PHONE_RESOLUTION_CAP) : BOARD_RESOLUTION;
   const pixelCap =
-    width > 0 && height > 0
-      ? Math.sqrt(MAX_BACKING_PIXELS / (width * height))
-      : DEFAULT_RESOLUTION_CAP;
-  return Math.min(dpr, deviceCap, pixelCap);
+    width > 0 && height > 0 ? Math.sqrt(MAX_BACKING_PIXELS / (width * height)) : BOARD_RESOLUTION;
+  return Math.min(wanted, pixelCap);
 }
 
 type FrameUpdate = (deltaMs: number) => boolean;

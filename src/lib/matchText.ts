@@ -3,7 +3,7 @@ export const MATCH_TEXT = {
   bestOfThreeHint: "2人対戦のみ。ゲーム間にサイドボード交換ができます。",
   singleGame: "1ゲーム",
   matchScore: "マッチスコア",
-  gameNumber: (gameNumber: number) => `Game ${gameNumber}`,
+  gameNumber: (gameNumber: number) => `${gameNumber}ゲーム目`,
   matchWinner: (name: string) => `${name} のマッチ勝利`,
   sideboardTitle: "サイドボーディング",
   mainDeck: "メインデッキ",

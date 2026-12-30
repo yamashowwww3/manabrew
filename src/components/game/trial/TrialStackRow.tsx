@@ -14,6 +14,7 @@ import type { TrialHoverCard } from "./trial.types";
 interface TrialStackRowProps {
   item: StackCardSpec;
   next: boolean;
+  large: boolean;
   owner: string;
   className?: string;
   onHoverStack: (stackObjectId: string | null) => void;
@@ -24,6 +25,7 @@ interface TrialStackRowProps {
 export function TrialStackRow({
   item,
   next,
+  large,
   owner,
   className,
   onHoverStack,
@@ -63,14 +65,28 @@ export function TrialStackRow({
         style={{ backgroundColor: item.seatColor }}
       />
       <span data-stack-anchor={item.id} aria-hidden className="absolute left-0 top-1/2 size-px" />
-      <TrialCardThumb identity={item.card.identity} className="ml-1 w-11" />
-      <div className="min-w-0 flex-1 text-ui-meta leading-snug text-muted-foreground">
+      <TrialCardThumb
+        identity={item.card.identity}
+        className={cn("ml-1", !large ? "w-11" : next ? "w-36" : "w-20")}
+        large={large}
+      />
+      <div
+        className={cn(
+          "min-w-0 flex-1 leading-snug text-muted-foreground",
+          large ? "text-ui-body" : "text-ui-meta",
+        )}
+      >
         {next && (
           <span className="mb-0.5 inline-block rounded bg-warning px-1.5 font-bold text-background">
             {i18n._(msg`Resolves next`)}
           </span>
         )}
-        <p className="line-clamp-2 text-ui-label font-bold text-foreground">
+        <p
+          className={cn(
+            "line-clamp-2 font-bold text-foreground",
+            large && next ? "text-lg" : "text-ui-label",
+          )}
+        >
           <TrialCardName name={item.card.identity.name} />
           {x !== undefined && i18n._(msg` (X=${x})`)}
         </p>

@@ -9,6 +9,7 @@ const LANE_GAP_FRAC = 0.007;
 export const TRIAL_LANE_INSET_PX = 12;
 export const TRIAL_LIFE_WIDTH_PX = 184;
 export const TRIAL_STACK_WIDTH_PX = 256;
+export const TRIAL_STACK_CENTER_WIDTH_PX = 460;
 
 export interface TrialSideLanes {
   hand: PlayZoneRect;

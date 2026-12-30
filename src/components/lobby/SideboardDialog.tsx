@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { ArrowLeftRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { CardThumbnail } from "@/components/editor/deckEditor.primitives";
 import { groupCards } from "@/components/editor/deckBuilder.utils";
+import { TrialCardName } from "@/components/game/trial/TrialCardName";
 import { getFormat } from "@/lib/formats";
 import { MATCH_TEXT } from "@/lib/matchText";
 import {
@@ -19,6 +20,7 @@ import {
   sideboardDiff,
   validateSideboardSwap,
   type SideboardDiff,
+  type SideboardDiffEntry,
 } from "@/lib/sideboard";
 import { cn } from "@/lib/utils";
 import type { Deck, DeckCard } from "@/protocol/deck";
@@ -27,8 +29,19 @@ interface SideboardDialogProps {
   open: boolean;
   deck: Deck;
   formatId: string;
+  score?: string;
   onOpenChange: (open: boolean) => void;
   onConfirm: (deck: Deck, diff: SideboardDiff) => void;
+}
+
+function DiffCards({ entries }: { entries: SideboardDiffEntry[] }) {
+  if (entries.length === 0) return "-";
+  return entries.map((entry, index) => (
+    <Fragment key={entry.name}>
+      {index > 0 && "、"}
+      <TrialCardName name={entry.name} /> ×{entry.count}
+    </Fragment>
+  ));
 }
 
 function CardColumn({
@@ -61,7 +74,7 @@ function CardColumn({
                   <CardThumbnail card={group.card} imageSize="small" loading="lazy" />
                 </span>
                 <span className="min-w-0 flex-1 truncate text-ui-label">
-                  {group.card.identity.name}
+                  <TrialCardName name={group.card.identity.name} />
                 </span>
                 <span className="shrink-0 text-ui-meta font-medium text-muted-foreground">
                   ×{group.count}
@@ -79,6 +92,7 @@ export function SideboardDialog({
   open,
   deck,
   formatId,
+  score,
   onOpenChange,
   onConfirm,
 }: SideboardDialogProps) {
@@ -102,7 +116,10 @@ export function SideboardDialog({
             <ArrowLeftRight className="h-4 w-4" />
             {MATCH_TEXT.sideboardTitle}
           </DialogTitle>
-          <DialogDescription>{MATCH_TEXT.moveHint}</DialogDescription>
+          <DialogDescription>
+            {score && <span className="mr-3 font-semibold text-foreground">{score}</span>}
+            {MATCH_TEXT.moveHint}
+          </DialogDescription>
         </DialogHeader>
 
         <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 sm:grid-cols-2">
@@ -123,11 +140,9 @@ export function SideboardDialog({
           {validation.valid ? (
             changed ? (
               <span>
-                {MATCH_TEXT.cardsIn}:{" "}
-                {diff.cardsIn.map((entry) => `${entry.count} ${entry.name}`).join(", ") || "-"}
+                {MATCH_TEXT.cardsIn}: <DiffCards entries={diff.cardsIn} />
                 {"　"}
-                {MATCH_TEXT.cardsOut}:{" "}
-                {diff.cardsOut.map((entry) => `${entry.count} ${entry.name}`).join(", ") || "-"}
+                {MATCH_TEXT.cardsOut}: <DiffCards entries={diff.cardsOut} />
               </span>
             ) : (
               MATCH_TEXT.noChanges

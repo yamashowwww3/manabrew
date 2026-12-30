@@ -29,7 +29,7 @@ export type RematchInfo = {
   cancelled: boolean;
 };
 
-export type RematchIntent = "Deciding" | "ChoosingDeck" | "Ready";
+export type RematchIntent = "Deciding" | "ChoosingDeck" | "Ready" | "ConcedeMatch";
 
 export type RematchPlayerInfo = { username: string; intent: RematchIntent };
 

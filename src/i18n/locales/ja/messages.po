@@ -30,7 +30,7 @@ msgstr " ・防御側のライフ：{defenderLife}"
 msgid " (X={0})"
 msgstr "（X={0}）"
 
-#: src/components/game/trial/TrialStackRow.tsx:75
+#: src/components/game/trial/TrialStackRow.tsx:91
 msgid " (X={x})"
 msgstr "（X={x}）"
 
@@ -150,7 +150,7 @@ msgstr "（「{0}」では利用不可）"
 
 #. placeholder {0}: nameOf(a.attackerId)
 #. placeholder {1}: a.minBlockers
-#: src/views/Game.tsx:873
+#: src/views/Game.tsx:876
 msgid "{0} (needs {1})"
 msgstr "{0}（あと{1}）"
 
@@ -162,7 +162,7 @@ msgstr "{0} が {1} まで戻ることを提案しています。"
 
 #. placeholder {0}: attacker.identity.name
 #. placeholder {1}: input.totalDamage
-#: src/pixi/prompts/PromptModalLayer.ts:3423
+#: src/pixi/prompts/PromptModalLayer.ts:3441
 msgid "{0} assigns {1} combat damage."
 msgstr "{0}が戦闘ダメージを{1}点割り振ります。"
 
@@ -180,17 +180,17 @@ msgid "{0} cards · {1} entries"
 msgstr "{0}枚 · {1}件"
 
 #. placeholder {0}: cards.length
-#: src/pixi/prompts/PromptModalLayer.ts:1619
+#: src/pixi/prompts/PromptModalLayer.ts:1637
 msgid "{0} cards revealed"
 msgstr "{0}枚を公開中"
 
 #. placeholder {0}: cards.length
-#: src/pixi/prompts/PromptModalLayer.ts:1392
+#: src/pixi/prompts/PromptModalLayer.ts:1410
 msgid "{0} cards shown"
 msgstr "{0}枚を表示中"
 
 #. placeholder {0}: formatCombo(viewCombo)
-#: src/pixi/prompts/PromptLayerBase.ts:1097
+#: src/pixi/prompts/PromptLayerBase.ts:1099
 msgid "{0} changes view"
 msgstr "{0} で表示を切り替え"
 
@@ -200,8 +200,8 @@ msgid "{0} damage"
 msgstr "{0} ダメージ"
 
 #. placeholder {0}: card.damage
-#: src/pixi/prompts/PromptModalLayer.ts:3336
-#: src/pixi/prompts/PromptModalLayer.ts:3532
+#: src/pixi/prompts/PromptModalLayer.ts:3354
+#: src/pixi/prompts/PromptModalLayer.ts:3550
 msgid "{0} damage marked"
 msgstr "{0}点のダメージを負っている"
 
@@ -222,29 +222,29 @@ msgid "{0} disconnected. Waiting for them to reconnect…"
 msgstr "{0} の接続が切れました。再接続を待っています…"
 
 #. placeholder {0}: formatCombo(flipCombo)
-#: src/pixi/prompts/PromptLayerBase.ts:1098
+#: src/pixi/prompts/PromptLayerBase.ts:1100
 msgid "{0} flips or rotates card"
 msgstr "{0} で裏返す・回す"
 
 #. placeholder {0}: label ?? fallbackName
 #. placeholder {1}: ignoredIndex + 1
-#: src/pixi/prompts/PromptModalLayer.ts:3796
+#: src/pixi/prompts/PromptModalLayer.ts:3814
 msgid "{0} ignored {1}"
 msgstr "{0}　無視された目 {1}"
 
 #. placeholder {0}: damageOrder.attackerName
 #. placeholder {1}: damageOrder.blockerCards.length
-#: src/pixi/prompts/PromptModalLayer.ts:3229
+#: src/pixi/prompts/PromptModalLayer.ts:3247
 msgid "{0} is blocked by {1} creatures. Choose which blocker receives damage first."
 msgstr "{0}は{1}体にブロックされています。どのブロッカーから先にダメージを与えるか選んでください。"
 
 #. placeholder {0}: amount - total
-#: src/pixi/prompts/PromptModalLayer.ts:2008
+#: src/pixi/prompts/PromptModalLayer.ts:2026
 msgid "{0} left"
 msgstr "あと{0}"
 
 #. placeholder {0}: new Intl.ListFormat(i18n.locale).format(left)
-#: src/game/postGameStatus.ts:87
+#: src/game/postGameStatus.ts:90
 msgid "{0} left the table. Choose another deck to return to table setup and agree on the next game."
 msgstr "{0} がテーブルを退出しました。別のデッキを選んでテーブル設定に戻り、次のゲームを決めてください。"
 
@@ -260,18 +260,18 @@ msgstr "マナ総量{0}"
 
 #. placeholder {0}: rawCards.length
 #. placeholder {1}: data.pages[0].total_cards
-#: src/components/editor/CardSearch.tsx:1977
+#: src/components/editor/CardSearch.tsx:1975
 msgid "{0} of {1} cards"
 msgstr "{1}枚中{0}枚"
 
 #. placeholder {0}: cards.length - poolIds.length
 #. placeholder {1}: cards.length
-#: src/pixi/prompts/PromptModalLayer.ts:2911
+#: src/pixi/prompts/PromptModalLayer.ts:2929
 msgid "{0} of {1} placed"
 msgstr "{1}枚中{0}枚を配置"
 
 #. placeholder {0}: chosen.length
-#: src/pixi/prompts/PromptModalLayer.ts:1620
+#: src/pixi/prompts/PromptModalLayer.ts:1638
 msgid "{0} of {max} selected"
 msgstr "{max}枚中{0}枚を選択"
 
@@ -281,12 +281,12 @@ msgid "{0} online"
 msgstr "オンライン {0} 人"
 
 #. placeholder {0}: rawCards.length
-#: src/components/editor/CardSearch.tsx:1974
+#: src/components/editor/CardSearch.tsx:1972
 msgid "{0} owned matches loaded"
 msgstr "所持カードの一致{0}件を読み込み済み"
 
 #. placeholder {0}: rawCards.length
-#: src/components/editor/CardSearch.tsx:1976
+#: src/components/editor/CardSearch.tsx:1974
 msgid "{0} paper cards loaded"
 msgstr "紙のカード{0}件を読み込み済み"
 
@@ -354,17 +354,17 @@ msgid "{0}: click to toggle phase stop"
 msgstr "{0}：クリックでフェイズストップを切り替え"
 
 #. placeholder {0}: phaseLabel(gameView.step)
-#: src/pixi/prompts/PromptLayer.ts:802
+#: src/pixi/prompts/PromptLayer.ts:803
 msgid "{0}: hide phase stops"
 msgstr "{0}：フェイズ・ストップを隠す"
 
 #. placeholder {0}: phaseLabel(gameView.step)
-#: src/pixi/prompts/PromptLayer.ts:803
+#: src/pixi/prompts/PromptLayer.ts:804
 msgid "{0}: show phase stops"
 msgstr "{0}：フェイズ・ストップを表示"
 
 #. placeholder {0}: stripUsernameTag(turnHandoffPlayer.name)
-#: src/views/Game.tsx:2546
+#: src/views/Game.tsx:2598
 msgid "{0}'s turn"
 msgstr "{0}のターン"
 
@@ -389,11 +389,11 @@ msgid "{addedCount} added · {removedCount} removed"
 msgstr "追加{addedCount}枚 · 削除{removedCount}枚"
 
 #. placeholder {0}: input.totalDamage
-#: src/pixi/prompts/PromptModalLayer.ts:3432
+#: src/pixi/prompts/PromptModalLayer.ts:3450
 msgid "{assigned} of {0} assigned"
 msgstr "{0}点中{assigned}点を割り振り"
 
-#: src/pixi/prompts/PromptLayer.ts:2840
+#: src/pixi/prompts/PromptLayer.ts:2841
 msgid "{blockedCount} blocked · {unblockedCount} open"
 msgstr "ブロックされた {blockedCount}体・通っている {unblockedCount}体"
 
@@ -409,7 +409,7 @@ msgstr "不足{collectionGaps}件"
 msgid "{commanderCount} command zone · "
 msgstr "統率領域{commanderCount}枚 · "
 
-#: src/views/Game.tsx:839
+#: src/views/Game.tsx:842
 msgid "{count} creatures"
 msgstr "クリーチャー{count}体"
 
@@ -417,7 +417,7 @@ msgstr "クリーチャー{count}体"
 msgid "{count} players"
 msgstr "{count}人"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1928
+#: src/pixi/prompts/PromptModalLayer.ts:1946
 msgid "{count} selected"
 msgstr "{count}枚を選択中"
 
@@ -429,7 +429,7 @@ msgstr "クリーチャー{creatures}枚"
 msgid "{creatures} creatures"
 msgstr "クリーチャー{creatures}枚"
 
-#: src/components/lobby/TableSetup.tsx:196
+#: src/components/lobby/TableSetup.tsx:197
 msgid "{engine} · {maxPlayers} seats"
 msgstr "{engine} · {maxPlayers}席"
 
@@ -498,7 +498,7 @@ msgstr "{LOG_CARDS} の能力"
 msgid "{mainCount} main"
 msgstr "メイン{mainCount}枚"
 
-#: src/pixi/prompts/PromptLayer.ts:2518
+#: src/pixi/prompts/PromptLayer.ts:2519
 msgid "{manaInPool} MANA IN POOL · CHOOSE PAYMENT"
 msgstr "マナ{manaInPool}点あり・支払い方を選択"
 
@@ -516,7 +516,7 @@ msgstr "{name}（テーブルホスト）"
 
 #. placeholder {0}: creatures(blockRequirement.count)
 #. placeholder {1}: blockRequirement.assigned
-#: src/views/Game.tsx:845
+#: src/views/Game.tsx:848
 msgid "{name} can be blocked by at most {0} ({1} assigned)."
 msgstr "{name}をブロックできるのは最大{0}です（現在{1}体）。"
 
@@ -551,7 +551,7 @@ msgstr "{name}がシールドに招待しています"
 
 #. placeholder {0}: creatures(blockRequirement.count)
 #. placeholder {1}: blockRequirement.assigned
-#: src/views/Game.tsx:842
+#: src/views/Game.tsx:845
 msgid "{name} must be blocked by {0} ({1} assigned)."
 msgstr "{name}は{0}でブロックしなければなりません（現在{1}体）。"
 
@@ -596,7 +596,7 @@ msgstr "{readyCount}/{0} 準備完了"
 msgid "{searching} finding a match"
 msgstr "対戦相手を探している人 {searching} 人"
 
-#: src/pixi/prompts/PromptLayer.ts:2190
+#: src/pixi/prompts/PromptLayer.ts:2191
 msgid "{selected} of {count} selected"
 msgstr "{count}枚中{selected}枚を選択"
 
@@ -604,15 +604,15 @@ msgstr "{count}枚中{selected}枚を選択"
 msgid "{selectedCount} selected · {status}"
 msgstr "{selectedCount}枚選択・{status}"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1091
+#: src/pixi/prompts/PromptModalLayer.ts:1105
 msgid "{selectedTotal} · need {minTotal}–{maxTotal}"
 msgstr "{selectedTotal}（{minTotal}～{maxTotal}必要）"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1093
+#: src/pixi/prompts/PromptModalLayer.ts:1107
 msgid "{selectedTotal} of {maxTotal} selected"
 msgstr "{maxTotal}つ中{selectedTotal}つを選択"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1094
+#: src/pixi/prompts/PromptModalLayer.ts:1108
 msgid "{selectedTotal} selected · choose {minTotal}–{maxTotal}"
 msgstr "{selectedTotal}つを選択（{minTotal}～{maxTotal}つ選ぶ）"
 
@@ -654,7 +654,7 @@ msgstr "{totalCount}枚"
 msgid "{unsupportedCards} unsupported"
 msgstr "未対応{unsupportedCards}枚"
 
-#: src/components/lobby/TableSetup.tsx:79
+#: src/components/lobby/TableSetup.tsx:78
 msgid "{username}'s Table"
 msgstr "{username}のテーブル"
 
@@ -663,11 +663,11 @@ msgid "{visibleCount} of {totalCount} cards"
 msgstr "{totalCount}枚中{visibleCount}枚"
 
 #. placeholder {0}: gameOver.turn
-#: src/pixi/prompts/PromptModalLayer.ts:4379
+#: src/pixi/prompts/PromptModalLayer.ts:4397
 msgid "{winnerName} won on turn {0}"
 msgstr "ターン{0}に{winnerName}が勝ちました"
 
-#: src/pixi/hud/PlayerHudCapsule.ts:1504
+#: src/pixi/hud/PlayerHudCapsule.ts:1503
 msgid "+{hidden} states"
 msgstr "ほか{hidden}件"
 
@@ -687,7 +687,7 @@ msgstr "先制攻撃ダメージ"
 msgid "60-card constructed, Future Standard sets"
 msgstr "60枚構築、新スタンダード"
 
-#: src/views/Game.tsx:852
+#: src/views/Game.tsx:855
 msgid "A creature"
 msgstr "クリーチャー"
 
@@ -695,7 +695,7 @@ msgstr "クリーチャー"
 msgid "A Manabrew node hosts this table, under its own name. Anyone in the lobby can take a seat."
 msgstr "Manabrewノードがこのテーブルをホストします。ロビーの誰でも席に着けます。"
 
-#: src/views/Game.tsx:1734
+#: src/views/Game.tsx:1786
 msgid "A player"
 msgstr "プレイヤー"
 
@@ -712,7 +712,7 @@ msgstr "対戦を放棄しますか？"
 msgid "Abandoning…"
 msgstr "放棄中…"
 
-#: src/components/game/trial/TrialStackRow.tsx:77
+#: src/components/game/trial/TrialStackRow.tsx:93
 msgid "Ability of {owner}"
 msgstr "{owner}の能力"
 
@@ -755,7 +755,7 @@ msgstr "使える行動があります"
 msgid "Action rejected ({0}) — try again"
 msgstr "操作が受け付けられませんでした（{0}）。もう一度お試しください"
 
-#: src/views/Game.tsx:3204
+#: src/views/Game.tsx:3258
 msgid "Action rejected:"
 msgstr "操作が受け付けられませんでした："
 
@@ -780,13 +780,13 @@ msgstr "能力を起動"
 msgid "Activate the selected action in a focused rules preview."
 msgstr "拡大表示で選んでいる行動を実行します。"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1704
-#: src/pixi/prompts/PromptModalLayer.ts:1780
+#: src/pixi/prompts/PromptModalLayer.ts:1722
+#: src/pixi/prompts/PromptModalLayer.ts:1798
 msgid "Activate to deselect this card"
 msgstr "選択を解除"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1705
-#: src/pixi/prompts/PromptModalLayer.ts:1781
+#: src/pixi/prompts/PromptModalLayer.ts:1723
+#: src/pixi/prompts/PromptModalLayer.ts:1799
 msgid "Activate to select this card"
 msgstr "このカードを選択"
 
@@ -832,11 +832,11 @@ msgid "Add mana"
 msgstr "マナを加える"
 
 #. placeholder {0}: option.label
-#: src/pixi/prompts/PromptModalLayer.ts:1068
+#: src/pixi/prompts/PromptModalLayer.ts:1069
 msgid "Add one {0}"
 msgstr "{0}を1つ増やす"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1974
+#: src/pixi/prompts/PromptModalLayer.ts:1992
 msgid "Add one {color}"
 msgstr "{color}を1つ増やす"
 
@@ -886,7 +886,7 @@ msgstr "常に"
 msgid "An account keeps your decks and Community publications yours wherever you play. Playing never requires one."
 msgstr "アカウントがあれば、どこでプレイしてもデッキとコミュニティ投稿を保持できます。プレイにアカウントは必須ではありません。"
 
-#: src/views/Game.tsx:866
+#: src/views/Game.tsx:869
 msgid "An attacker"
 msgstr "攻撃クリーチャー"
 
@@ -902,7 +902,7 @@ msgstr "対戦相手の接続が切れました。再接続を待っています
 msgid "Any"
 msgstr "すべて"
 
-#: src/components/lobby/TableSetup.tsx:90
+#: src/components/lobby/TableSetup.tsx:91
 msgid "Anyone in the lobby can take a seat."
 msgstr "ロビーの誰でも席に着けます。"
 
@@ -961,15 +961,15 @@ msgid "Artifacts, enchantments and more"
 msgstr "置物"
 
 #: src/components/editor/CardSearch.tsx:126
-#: src/components/editor/CardSearch.tsx:1845
+#: src/components/editor/CardSearch.tsx:1843
 msgid "Artist"
 msgstr "アーティスト"
 
-#: src/components/editor/CardSearch.tsx:1848
+#: src/components/editor/CardSearch.tsx:1846
 msgid "Artist name…"
 msgstr "アーティスト名…"
 
-#: src/components/editor/CardSearch.tsx:1960
+#: src/components/editor/CardSearch.tsx:1958
 msgid "Ascending"
 msgstr "昇順"
 
@@ -985,19 +985,19 @@ msgstr "マナが残っていてスタックが空のとき、パスの前に確
 msgid "Assign combat damage"
 msgstr "戦闘ダメージの割り振り"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3421
+#: src/pixi/prompts/PromptModalLayer.ts:3439
 msgid "Assign Combat Damage"
 msgstr "戦闘ダメージの割り振り"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3665
+#: src/pixi/prompts/PromptModalLayer.ts:3683
 msgid "ASSIGN DAMAGE"
 msgstr "ダメージを割り振る"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3591
+#: src/pixi/prompts/PromptModalLayer.ts:3609
 msgid "Assign lethal damage to {label}"
 msgstr "{label}に致死ダメージを割り振る"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3645
+#: src/pixi/prompts/PromptModalLayer.ts:3663
 msgid "Assign one damage to {label}"
 msgstr "{label}に1点割り振る"
 
@@ -1005,8 +1005,8 @@ msgstr "{label}に1点割り振る"
 msgid "Assigned deck"
 msgstr "割り当て済みデッキ"
 
-#: src/components/lobby/UserList.tsx:74
-#: src/components/lobby/UserList.tsx:315
+#: src/components/lobby/UserList.tsx:75
+#: src/components/lobby/UserList.tsx:333
 msgid "At a table"
 msgstr "テーブル着席中"
 
@@ -1019,16 +1019,16 @@ msgstr "付いている"
 msgid "Attachments ×{0}"
 msgstr "付いているカード ×{0}"
 
-#: src/pixi/prompts/PromptLayer.ts:1227
+#: src/pixi/prompts/PromptLayer.ts:1228
 msgid "Attack"
 msgstr "攻撃"
 
-#: src/pixi/prompts/PromptLayer.ts:1226
+#: src/pixi/prompts/PromptLayer.ts:1227
 #: src/pixi/prompts/TrialPromptLayer.ts:99
 msgid "Attack ({attackCount})"
 msgstr "攻撃（{attackCount}体）"
 
-#: src/pixi/prompts/PromptLayer.ts:1216
+#: src/pixi/prompts/PromptLayer.ts:1217
 #: src/pixi/prompts/TrialPromptLayer.ts:113
 msgid "Attack All"
 msgstr "全員で攻撃"
@@ -1045,7 +1045,7 @@ msgstr "{LOG_CARDS} で攻撃"
 msgid "Attacker"
 msgstr "攻撃側"
 
-#: src/pixi/prompts/PromptLayer.ts:1261
+#: src/pixi/prompts/PromptLayer.ts:1262
 #: src/pixi/prompts/TrialPromptLayer.ts:129
 msgid "Attacker selected — click your blocker."
 msgstr "攻撃クリーチャーを選びました。ブロックするクリーチャーを押してください。"
@@ -1063,7 +1063,7 @@ msgid "Attacking"
 msgstr "攻撃中"
 
 #. placeholder {0}: pairing.defender
-#: src/pixi/prompts/PromptLayer.ts:2794
+#: src/pixi/prompts/PromptLayer.ts:2795
 msgid "Attacking {0}"
 msgstr "{0}を攻撃"
 
@@ -1081,15 +1081,15 @@ msgstr "アトラクション・デッキに{0}は1枚しか入れられませ�
 msgid "Attraction deck must have at least {minAttractions} cards, or none (has {0})"
 msgstr "アトラクション・デッキは{minAttractions}枚以上か、0枚にしてください（現在{0}枚）"
 
-#: src/components/editor/CardSearch.tsx:1959
-#: src/pixi/prompts/PromptLayer.ts:2116
+#: src/components/editor/CardSearch.tsx:1957
+#: src/pixi/prompts/PromptLayer.ts:2117
 msgid "Auto"
 msgstr "自動"
 
-#: src/pixi/prompts/PromptLayer.ts:1367
-#: src/pixi/prompts/PromptLayer.ts:2583
-#: src/pixi/prompts/PromptModalLayer.ts:3379
-#: src/pixi/prompts/PromptModalLayer.ts:3679
+#: src/pixi/prompts/PromptLayer.ts:1368
+#: src/pixi/prompts/PromptLayer.ts:2584
+#: src/pixi/prompts/PromptModalLayer.ts:3397
+#: src/pixi/prompts/PromptModalLayer.ts:3697
 msgid "AUTO"
 msgstr "自動"
 
@@ -1101,7 +1101,7 @@ msgstr "自動で並べる"
 msgid "Auto-detect"
 msgstr "自動判定"
 
-#: src/pixi/prompts/PromptLayer.ts:1609
+#: src/pixi/prompts/PromptLayer.ts:1610
 #: src/pixi/prompts/TrialPromptLayer.ts:155
 msgid "AUTO-PASSING"
 msgstr "自動でパス中"
@@ -1110,7 +1110,7 @@ msgstr "自動でパス中"
 msgid "Auto-skip optional costs"
 msgstr "任意の追加コストを自動で断る"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3685
+#: src/pixi/prompts/PromptModalLayer.ts:3703
 msgid "Automatically distribute combat damage"
 msgstr "戦闘ダメージを自動で割り振る"
 
@@ -1118,17 +1118,17 @@ msgstr "戦闘ダメージを自動で割り振る"
 msgid "Autopass"
 msgstr "自動パス"
 
-#: src/pixi/prompts/PromptLayer.ts:2586
+#: src/pixi/prompts/PromptLayer.ts:2587
 msgid "AUTOPASS"
 msgstr "自動パス"
 
-#: src/pixi/prompts/PromptLayer.ts:2594
+#: src/pixi/prompts/PromptLayer.ts:2595
 msgid "Autopass: dead priority windows pass automatically{hint}"
 msgstr "自動パス：できることが無いときは自動でパスします{hint}"
 
 #: src/components/lobby/InvitePlayersDialog.tsx:72
-#: src/components/lobby/UserList.tsx:73
-#: src/components/lobby/UserList.tsx:316
+#: src/components/lobby/UserList.tsx:74
+#: src/components/lobby/UserList.tsx:334
 msgid "Available"
 msgstr "参加可能"
 
@@ -1220,7 +1220,7 @@ msgstr "ブロック"
 
 #. placeholder {0}: action.blockAssignments.length
 #. placeholder {0}: blocks.length
-#: src/pixi/prompts/PromptLayer.ts:1308
+#: src/pixi/prompts/PromptLayer.ts:1309
 #: src/pixi/prompts/TrialPromptLayer.ts:136
 msgid "Block with {0}"
 msgstr "{0}体でブロック"
@@ -1237,7 +1237,7 @@ msgstr "{LOG_CARDS} で {LOG_TARGETS} をブロック"
 msgid "Blocked by"
 msgstr "ブロック："
 
-#: src/pixi/prompts/PromptLayer.ts:1263
+#: src/pixi/prompts/PromptLayer.ts:1264
 #: src/pixi/prompts/TrialPromptLayer.ts:131
 msgid "Blocker selected — click the attacker to block."
 msgstr "ブロッカーを選びました。ブロックする攻撃クリーチャーを押してください。"
@@ -1267,7 +1267,7 @@ msgstr "場の拡大表示の出し方"
 msgid "Board settings"
 msgstr "盤面の設定"
 
-#: src/components/editor/CardSearch.tsx:1878
+#: src/components/editor/CardSearch.tsx:1876
 msgid "Border"
 msgstr "枠"
 
@@ -1279,7 +1279,7 @@ msgstr "ボーダーレス"
 msgid "Bot {index}"
 msgstr "Bot {index}"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3133
+#: src/pixi/prompts/PromptModalLayer.ts:3151
 msgid "BOTTOM OF LIBRARY"
 msgstr "ライブラリーの一番下"
 
@@ -1288,7 +1288,7 @@ msgstr "ライブラリーの一番下"
 msgid "Bracket {0}"
 msgstr "ブラケット {0}"
 
-#: src/components/editor/CardSearch.tsx:1601
+#: src/components/editor/CardSearch.tsx:1599
 msgid "Browse cards before a draft or prerelease."
 msgstr "ドラフトやプレリリースの前にカードを見られます。"
 
@@ -1296,7 +1296,7 @@ msgstr "ドラフトやプレリリースの前にカードを見られます。
 msgid "Browse Community"
 msgstr "Communityを見る"
 
-#: src/components/editor/CardSearch.tsx:1517
+#: src/components/editor/CardSearch.tsx:1515
 msgid "Browse paper cards"
 msgstr "紙のカードを見る"
 
@@ -1340,14 +1340,15 @@ msgstr "キャッシュ"
 #: src/components/editor/DeckBuilder.tsx:2428
 #: src/components/editor/DeckTextWorkspace.tsx:337
 #: src/components/editor/DeckTextWorkspace.tsx:445
-#: src/components/game/modals/ConcedeGameModal.tsx:56
+#: src/components/game/modals/ConcedeGameModal.tsx:69
 #: src/components/game/modals/PassWithManaModal.tsx:69
 #: src/components/game/modals/RepeatRequestModal.tsx:154
 #: src/components/game/modals/RestoreRequestModal.tsx:87
-#: src/pixi/prompts/PromptLayer.ts:2154
+#: src/components/lobby/ChangeNameDialog.tsx:65
+#: src/pixi/prompts/PromptLayer.ts:2155
 #: src/views/DeckEditor.tsx:1233
 #: src/views/DeckEditor.tsx:1488
-#: src/views/Game.tsx:890
+#: src/views/Game.tsx:893
 #: src/views/Settings.tsx:497
 msgid "Cancel"
 msgstr "キャンセル"
@@ -1372,7 +1373,7 @@ msgstr "カード画像キャッシュ"
 msgid "Card images loaded"
 msgstr "カード画像の読み込み"
 
-#: src/components/editor/CardSearch.tsx:1919
+#: src/components/editor/CardSearch.tsx:1917
 msgid "Card Modifiers"
 msgstr "カードの修飾"
 
@@ -1388,7 +1389,7 @@ msgstr "カード名またはScryfallクエリ"
 msgid "Card Preview Style"
 msgstr "カードプレビューのスタイル"
 
-#: src/components/editor/CardSearch.tsx:1684
+#: src/components/editor/CardSearch.tsx:1682
 msgid "Card Properties"
 msgstr "カードの特性"
 
@@ -1404,7 +1405,7 @@ msgstr "カードの大きさ・"
 msgid "Card sort order"
 msgstr "カードの並び順"
 
-#: src/components/editor/CardSearch.tsx:1799
+#: src/components/editor/CardSearch.tsx:1797
 msgid "Card text contains…"
 msgstr "カードテキストに含む…"
 
@@ -1451,11 +1452,11 @@ msgstr "手札"
 msgid "Cards in this view"
 msgstr "この一覧のカード"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1305
+#: src/pixi/prompts/PromptModalLayer.ts:1323
 msgid "Cards shown from your library. Press Continue, then choose."
 msgstr "ライブラリーのカードです。「続ける」を押すと選択画面になります。"
 
-#: src/pixi/prompts/PromptModalLayer.ts:2676
+#: src/pixi/prompts/PromptModalLayer.ts:2694
 msgid "CARDS TO PLACE"
 msgstr "配置するカード"
 
@@ -1478,15 +1479,15 @@ msgstr "{1}で{0}を唱える"
 msgid "Cast {LOG_CARDS}"
 msgstr "{LOG_CARDS} を唱えた"
 
-#: src/components/lobby/UserList.tsx:242
+#: src/components/lobby/UserList.tsx:260
 msgid "Challenge"
 msgstr "対戦申込"
 
-#: src/components/lobby/UserList.tsx:237
+#: src/components/lobby/UserList.tsx:255
 msgid "Challenge to a New Standard BO3 match"
 msgstr "新スタンBO3で対戦を申し込む"
 
-#: src/components/lobby/UserList.tsx:241
+#: src/components/lobby/UserList.tsx:259
 msgid "Challenging…"
 msgstr "申し込み中…"
 
@@ -1498,7 +1499,7 @@ msgstr "変更"
 msgid "Change deck printings"
 msgstr "デッキの印刷版を変更"
 
-#: src/components/lobby/TableSetupGameCard.tsx:47
+#: src/components/lobby/TableSetupGameCard.tsx:43
 msgid "Change format"
 msgstr "フォーマットを変更"
 
@@ -1506,8 +1507,14 @@ msgstr "フォーマットを変更"
 msgid "Change handle"
 msgstr "ハンドルを変更"
 
+#: src/components/lobby/UserList.tsx:223
 #: src/components/play/GuestNudge.tsx:71
 msgid "Change name"
+msgstr "名前を変更"
+
+#: src/components/lobby/ChangeNameDialog.tsx:45
+#: src/components/lobby/UserList.tsx:219
+msgid "Change your name"
 msgstr "名前を変更"
 
 #: src/lib/cardTerms.ts:35
@@ -1551,7 +1558,7 @@ msgstr "{0}で使えるカードか確認中…"
 msgid "Checking brackets"
 msgstr "ブラケットを確認中"
 
-#: src/components/lobby/TableSetup.tsx:98
+#: src/components/lobby/TableSetup.tsx:99
 msgid "Checking browser engine support…"
 msgstr "ブラウザのエンジン対応を確認しています…"
 
@@ -1567,7 +1574,7 @@ msgstr "「Copy Plain Text」を選んでクリップボードにコピーしま
 msgid "Choose a basic land type"
 msgstr "基本土地タイプを選ぶ"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1312
+#: src/pixi/prompts/PromptModalLayer.ts:1330
 msgid "Choose a card from your library"
 msgstr "ライブラリーからカードを選んでください"
 
@@ -1632,7 +1639,7 @@ msgstr "結果を選ぶ"
 #: src/lib/enginePromptTitle.ts:8
 #: src/lib/enginePromptTitle.ts:9
 #: src/lib/enginePromptTitle.ts:147
-#: src/pixi/prompts/PromptLayer.ts:1982
+#: src/pixi/prompts/PromptLayer.ts:1983
 msgid "Choose a target"
 msgstr "対象を選んでください"
 
@@ -1651,7 +1658,7 @@ msgstr "どれか選ぶ"
 
 #. placeholder {0}: selectedCount + 1
 #. placeholder {1}: damageOrder.blockerCards.length
-#: src/pixi/prompts/PromptModalLayer.ts:3262
+#: src/pixi/prompts/PromptModalLayer.ts:3280
 msgid "Choose blocker {0} of {1}"
 msgstr "{1}体中{0}体目のブロッカーを選ぶ"
 
@@ -1661,7 +1668,7 @@ msgstr "Botのデッキを選択"
 
 #: src/components/game/game.constants.ts:217
 #: src/lib/enginePromptTitle.ts:81
-#: src/pixi/prompts/PromptLayer.ts:1986
+#: src/pixi/prompts/PromptLayer.ts:1987
 msgid "Choose cards"
 msgstr "カードを選んでください"
 
@@ -1739,7 +1746,7 @@ msgstr "{0}のデッキを選ぶ"
 msgid "Choose from options"
 msgstr "選択肢から選んでください"
 
-#: src/pixi/prompts/PromptLayer.ts:2519
+#: src/pixi/prompts/PromptLayer.ts:2520
 msgid "CHOOSE HOW TO PAY"
 msgstr "支払い方法を選択"
 
@@ -1759,7 +1766,7 @@ msgstr "対象を選ぶ"
 msgid "Choose Targets"
 msgstr "対象の選択"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3261
+#: src/pixi/prompts/PromptModalLayer.ts:3279
 msgid "Choose the first blocker"
 msgstr "最初のブロック・クリーチャーを選んでください"
 
@@ -1839,7 +1846,7 @@ msgstr "格闘する対象を選ぶ"
 msgid "Choose who pilots computer opponents in Forge games. ManaBot is fast. Forge bot makes stronger decisions, but can take 10+ seconds per bot on large Commander boards."
 msgstr "Forge対戦でコンピューターを操作するAIを選びます。ManaBotは高速です。Forge botはより強い判断をしますが、大きな統率者戦の盤面では1体あたり10秒以上かかる場合があります。"
 
-#: src/pixi/prompts/PromptModalLayer.ts:164
+#: src/pixi/prompts/PromptModalLayer.ts:165
 msgid "Choose who plays first"
 msgstr "先手・後手の選択"
 
@@ -1933,11 +1940,11 @@ msgstr "{0}のデッキを外す"
 msgid "Clear deck search"
 msgstr "デッキ検索をクリア"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1260
+#: src/pixi/prompts/PromptModalLayer.ts:1278
 msgid "Clear filter"
 msgstr "フィルターをクリア"
 
-#: src/components/editor/CardSearch.tsx:2017
+#: src/components/editor/CardSearch.tsx:2015
 msgid "Clear filters"
 msgstr "フィルタをクリア"
 
@@ -1957,7 +1964,7 @@ msgstr "検索を消す"
 msgid "Clearing…"
 msgstr "削除中…"
 
-#: src/pixi/prompts/PromptLayer.ts:1352
+#: src/pixi/prompts/PromptLayer.ts:1353
 msgid "Click blockers in the order damage is dealt."
 msgstr "ダメージを与える順にブロッカーを押してください。"
 
@@ -1967,7 +1974,7 @@ msgstr "•••メニューをクリックし、Exportを選びます。"
 
 #. placeholder {0}: action.damageOrderCount
 #. placeholder {1}: action.damageOrderTotal
-#: src/pixi/prompts/PromptLayer.ts:1356
+#: src/pixi/prompts/PromptLayer.ts:1357
 msgid "Click the next blocker ({0}/{1})."
 msgstr "次のブロッカーを押してください（{0}/{1}）。"
 
@@ -2002,7 +2009,7 @@ msgstr "検索を閉じる"
 msgid "Close the current card preview without reaching for the pointer."
 msgstr "マウスを動かさずに、出ている拡大表示を閉じます。"
 
-#: src/pixi/hud/PlayerHudCapsule.ts:1349
+#: src/pixi/hud/PlayerHudCapsule.ts:1348
 msgid "Cmd dmg"
 msgstr "統率者ダメージ"
 
@@ -2025,13 +2032,13 @@ msgstr "コレクション：{0}"
 
 #: src/components/deck/DeckListControls.tsx:40
 #: src/components/editor/CardSearch.tsx:114
-#: src/components/editor/CardSearch.tsx:1619
+#: src/components/editor/CardSearch.tsx:1617
 #: src/components/editor/DeckViewControls.tsx:16
 msgid "Color"
 msgstr "色"
 
 #. placeholder {0}: f.title
-#: src/components/editor/CardSearch.tsx:1653
+#: src/components/editor/CardSearch.tsx:1651
 msgid "Color Identity: {0}"
 msgstr "固有色：{0}"
 
@@ -2044,7 +2051,7 @@ msgstr "無色"
 msgid "Colors"
 msgstr "色"
 
-#: src/components/editor/CardSearch.tsx:1616
+#: src/components/editor/CardSearch.tsx:1614
 msgid "Colors & Mana"
 msgstr "色とマナ"
 
@@ -2124,45 +2131,61 @@ msgstr "相棒"
 msgid "Complete"
 msgstr "揃っています"
 
-#: src/components/game/modals/ConcedeGameModal.tsx:59
+#: src/components/game/modals/ConcedeGameModal.tsx:86
 #: src/components/game/modals/LeaveGameModal.tsx:42
 #: src/components/game/panels/MiddleBarDock.tsx:215
 #: src/components/game/trial/TrialSidebar.tsx:51
 #: src/components/game/trial/TrialSidebar.tsx:80
-#: src/views/Game.tsx:2967
+#: src/views/Game.tsx:3017
 msgid "Concede"
 msgstr "投了"
 
-#: src/components/game/modals/ConcedeGameModal.tsx:32
+#: src/components/game/modals/ConcedeGameModal.tsx:85
+msgid "Concede game"
+msgstr "ゲームを投了"
+
+#: src/components/game/modals/ConcedeGameModal.tsx:78
+msgid "Concede match"
+msgstr "マッチを投了"
+
+#: src/components/game/modals/ConcedeGameModal.tsx:39
 #: src/components/game/modals/LeaveGameModal.tsx:40
-#: src/views/Game.tsx:2963
+#: src/views/Game.tsx:3013
 msgid "Concede the game?"
 msgstr "投了しますか？"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4479
+#: src/pixi/prompts/PromptModalLayer.ts:4497
 msgid "CONCEDED"
 msgstr "投了"
 
-#: src/components/game/modals/ConcedeGameModal.tsx:59
+#: src/game/postGameStatus.ts:18
+msgid "Conceded the match"
+msgstr "マッチを投了しました"
+
+#: src/components/game/modals/ConcedeGameModal.tsx:45
+msgid "Conceding the game moves on to sideboarding. Conceding the match gives the whole match to your opponent. This cannot be undone."
+msgstr "ゲームの投了は、このゲームだけを負けにしてサイドボードへ進みます。マッチの投了は、マッチ全体を相手の勝ちにします。取り消せません。"
+
+#: src/components/game/modals/ConcedeGameModal.tsx:83
 #: src/components/game/modals/LeaveGameModal.tsx:78
 msgid "Conceding…"
 msgstr "投了を送信中…"
 
-#: src/components/game/modals/ConcedeGameModal.tsx:45
+#: src/components/game/modals/ConcedeGameModal.tsx:58
 msgid "Concession could not be delivered: {error}. You can retry or cancel."
 msgstr "投了を送信できませんでした：{error}。再試行するかキャンセルしてください。"
 
-#: src/pixi/prompts/PromptLayer.ts:2116
-#: src/pixi/prompts/PromptLayer.ts:2200
+#: src/pixi/prompts/PromptLayer.ts:2117
+#: src/pixi/prompts/PromptLayer.ts:2201
 msgid "Confirm"
 msgstr "確定"
 
-#: src/pixi/prompts/PromptLayer.ts:2232
-#: src/pixi/prompts/PromptModalLayer.ts:1102
-#: src/pixi/prompts/PromptModalLayer.ts:1631
-#: src/pixi/prompts/PromptModalLayer.ts:2016
-#: src/pixi/prompts/PromptModalLayer.ts:2185
-#: src/pixi/prompts/PromptModalLayer.ts:2919
+#: src/pixi/prompts/PromptLayer.ts:2233
+#: src/pixi/prompts/PromptModalLayer.ts:1116
+#: src/pixi/prompts/PromptModalLayer.ts:1649
+#: src/pixi/prompts/PromptModalLayer.ts:2034
+#: src/pixi/prompts/PromptModalLayer.ts:2203
+#: src/pixi/prompts/PromptModalLayer.ts:2937
 msgid "CONFIRM"
 msgstr "確定"
 
@@ -2178,9 +2201,9 @@ msgstr "追加を確定"
 msgid "Confirm import"
 msgstr "インポートを確定"
 
-#: src/pixi/prompts/PromptLayer.ts:1398
-#: src/pixi/prompts/PromptModalLayer.ts:2404
-#: src/pixi/prompts/PromptModalLayer.ts:3394
+#: src/pixi/prompts/PromptLayer.ts:1399
+#: src/pixi/prompts/PromptModalLayer.ts:2422
+#: src/pixi/prompts/PromptModalLayer.ts:3412
 msgid "CONFIRM ORDER"
 msgstr "順序を確定"
 
@@ -2193,11 +2216,11 @@ msgstr "マナを残したままパスするときに確認する"
 msgid "Confirm?"
 msgstr "よろしいですか？"
 
-#: src/components/lobby/TableSetup.tsx:80
+#: src/components/lobby/TableSetup.tsx:79
 msgid "Connect to multiplayer to open a table."
 msgstr "テーブルを開くにはマルチプレイに接続してください。"
 
-#: src/components/lobby/UserList.tsx:44
+#: src/components/lobby/UserList.tsx:45
 msgid "Connected"
 msgstr "接続済み"
 
@@ -2210,7 +2233,7 @@ msgstr "{0} として接続中"
 msgid "Connecting..."
 msgstr "接続中..."
 
-#: src/components/lobby/UserList.tsx:50
+#: src/components/lobby/UserList.tsx:51
 msgid "Connecting…"
 msgstr "接続中…"
 
@@ -2226,8 +2249,8 @@ msgstr "接続が切れました"
 msgid "Constructed"
 msgstr "構築"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1628
-#: src/pixi/prompts/PromptModalLayer.ts:3983
+#: src/pixi/prompts/PromptModalLayer.ts:1646
+#: src/pixi/prompts/PromptModalLayer.ts:4001
 msgid "CONTINUE"
 msgstr "続ける"
 
@@ -2285,11 +2308,11 @@ msgstr "ログをコピー"
 msgid "Copy password"
 msgstr "パスワードをコピー"
 
-#: src/hooks/usePostGame.ts:169
+#: src/hooks/usePostGame.ts:195
 msgid "Could not cancel deck selection."
 msgstr "デッキの選択を取り消せませんでした。"
 
-#: src/hooks/usePostGame.ts:126
+#: src/hooks/usePostGame.ts:161
 msgid "Could not cancel sideboarding."
 msgstr "サイドボードを取り消せませんでした。"
 
@@ -2307,7 +2330,7 @@ msgstr "{0}で使えるカードか確認できませんでした：{1}"
 msgid "Could not concede"
 msgstr "投了できませんでした"
 
-#: src/views/Lobby.tsx:394
+#: src/views/Lobby.tsx:395
 msgid "Could not find queued players for your table. You can still invite friends."
 msgstr "テーブルの待機プレイヤーが見つかりませんでした。友達を招待することもできます。"
 
@@ -2335,7 +2358,7 @@ msgstr "クリップボードに書き込めませんでした"
 msgid "Couldn't copy the password"
 msgstr "パスワードをコピーできませんでした"
 
-#: src/components/lobby/TableSetup.tsx:133
+#: src/components/lobby/TableSetup.tsx:134
 #: src/views/Lobby.tsx:366
 msgid "Couldn't create the table."
 msgstr "テーブルを作成できませんでした。"
@@ -2345,7 +2368,7 @@ msgid "Couldn't join — try again"
 msgstr "参加できませんでした。もう一度お試しください"
 
 #: src/components/lobby/TablesList.tsx:101
-#: src/components/lobby/UserList.tsx:150
+#: src/components/lobby/UserList.tsx:152
 msgid "Couldn't join the table."
 msgstr "テーブルに参加できませんでした。"
 
@@ -2378,7 +2401,7 @@ msgstr "グループ用のテーブルを作成しましょう。"
 msgid "Create account"
 msgstr "アカウントを作成"
 
-#: src/components/lobby/TableSetup.tsx:222
+#: src/components/lobby/TableSetup.tsx:223
 msgid "Create table"
 msgstr "テーブルを作成"
 
@@ -2387,7 +2410,7 @@ msgstr "テーブルを作成"
 msgid "Create tag"
 msgstr "タグを作成"
 
-#: src/components/lobby/TableSetup.tsx:222
+#: src/components/lobby/TableSetup.tsx:223
 msgid "Creating…"
 msgstr "作成中…"
 
@@ -2476,7 +2499,7 @@ msgid "Debug"
 msgstr "デバッグ"
 
 #: src/game/postGameStatus.ts:9
-#: src/game/postGameStatus.ts:48
+#: src/game/postGameStatus.ts:51
 msgid "Deciding"
 msgstr "選択中"
 
@@ -2641,15 +2664,15 @@ msgstr "飾りの動き"
 msgid "Decorative board effects — creature entrance stomp + dust, stat and damage pops, glow pulses. Turn these off to save performance on weaker hardware; the board still works (cards move, state indicators and damage numbers stay)."
 msgstr "クリーチャー登場、ステータスやダメージのポップ、発光などの演出です。低性能な端末ではオフにすると軽くなります。盤面の動作や状態・ダメージ表示は残ります。"
 
-#: src/pixi/prompts/PromptModalLayer.ts:2093
+#: src/pixi/prompts/PromptModalLayer.ts:2111
 msgid "Decrease value"
 msgstr "値を減らす"
 
-#: src/components/editor/CardSearch.tsx:1945
+#: src/components/editor/CardSearch.tsx:1943
 msgid "Default (CMC)"
 msgstr "既定（マナ総量）"
 
-#: src/components/editor/CardSearch.tsx:1945
+#: src/components/editor/CardSearch.tsx:1943
 msgid "Default (EDHREC)"
 msgstr "既定（EDHREC）"
 
@@ -2672,7 +2695,7 @@ msgstr "防衛"
 
 #. placeholder {0}: defender.life
 #. placeholder {1}: defender.life - damage
-#: src/pixi/prompts/PromptModalLayer.ts:3530
+#: src/pixi/prompts/PromptModalLayer.ts:3548
 msgid "Defender · life {0} → {1}"
 msgstr "防御側・ライフ {0} → {1}"
 
@@ -2698,11 +2721,11 @@ msgstr "デッキを削除"
 msgid "Deleting…"
 msgstr "削除中…"
 
-#: src/pixi/prompts/PromptLayer.ts:2128
+#: src/pixi/prompts/PromptLayer.ts:2129
 msgid "Delve"
 msgstr "探査"
 
-#: src/views/Game.tsx:1501
+#: src/views/Game.tsx:1553
 msgid "Delve — Your Graveyard"
 msgstr "探査 — あなたの墓地"
 
@@ -2711,7 +2734,7 @@ msgstr "探査 — あなたの墓地"
 msgid "Delved for {{0}}"
 msgstr "探査で{{{0}}}を支払い"
 
-#: src/components/editor/CardSearch.tsx:1961
+#: src/components/editor/CardSearch.tsx:1959
 msgid "Descending"
 msgstr "降順"
 
@@ -2728,7 +2751,7 @@ msgstr "デザインシステム"
 msgid "Destination"
 msgstr "追加先"
 
-#: src/pixi/hud/PlayerHudCapsule.ts:1505
+#: src/pixi/hud/PlayerHudCapsule.ts:1504
 msgid "Details"
 msgstr "詳しく"
 
@@ -2736,7 +2759,7 @@ msgstr "詳しく"
 msgid "Dev"
 msgstr "開発"
 
-#: src/views/Game.tsx:186
+#: src/views/Game.tsx:188
 msgid "Dev debug card."
 msgstr "開発用のカードです。"
 
@@ -2744,8 +2767,8 @@ msgstr "開発用のカードです。"
 msgid "Developer tools"
 msgstr "開発者ツール"
 
-#: src/pixi/prompts/PromptModalLayer.ts:110
-#: src/pixi/prompts/PromptModalLayer.ts:3806
+#: src/pixi/prompts/PromptModalLayer.ts:111
+#: src/pixi/prompts/PromptModalLayer.ts:3824
 msgid "Dice roll"
 msgstr "ダイス"
 
@@ -2776,8 +2799,8 @@ msgstr "捨てる"
 msgid "Discarded {LOG_CARDS}"
 msgstr "{LOG_CARDS} を捨てた"
 
-#: src/components/lobby/UserList.tsx:56
-#: src/game/postGameStatus.ts:43
+#: src/components/lobby/UserList.tsx:57
+#: src/game/postGameStatus.ts:46
 msgid "Disconnected"
 msgstr "切断"
 
@@ -2789,11 +2812,11 @@ msgstr "閉じる"
 msgid "Dismiss terms notice"
 msgstr "規約の案内を閉じる"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3456
+#: src/pixi/prompts/PromptModalLayer.ts:3474
 msgid "Divide combat damage among the blockers as you choose."
 msgstr "戦闘ダメージをブロッカーに好きなように割り振ってください。"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3455
+#: src/pixi/prompts/PromptModalLayer.ts:3473
 msgid "Divide damage freely. Assign lethal to all blockers before the defender."
 msgstr "好きなように割り振れます。防御側に与えるには、先に全ブロッカーへ致死ダメージを割り振ってください。"
 
@@ -2812,9 +2835,9 @@ msgstr "ドクターのコンパニオン"
 
 #: src/components/game/modals/GameSettingsModal.tsx:354
 #: src/components/game/modals/SoundSettingsModal.tsx:20
-#: src/pixi/prompts/PromptLayer.ts:1423
-#: src/pixi/prompts/PromptLayer.ts:1993
-#: src/views/Game.tsx:900
+#: src/pixi/prompts/PromptLayer.ts:1424
+#: src/pixi/prompts/PromptLayer.ts:1994
+#: src/views/Game.tsx:903
 msgid "Done"
 msgstr "完了"
 
@@ -2859,7 +2882,7 @@ msgstr "カードを横にドラッグして自由に並べるか、色やマナ
 msgid "Drag cards within your hand to keep the order that works for you."
 msgstr "手札の中でカードを動かして、好きな順に並べられます。"
 
-#: src/pixi/prompts/PromptModalLayer.ts:2232
+#: src/pixi/prompts/PromptModalLayer.ts:2250
 msgid "Drag to reorder · Leftmost resolves first"
 msgstr "ドラッグで並べ替え・左端から先に解決"
 
@@ -2867,11 +2890,11 @@ msgstr "ドラッグで並べ替え・左端から先に解決"
 msgid "Draw"
 msgstr "ドロー"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4482
+#: src/pixi/prompts/PromptModalLayer.ts:4500
 msgid "DRAW"
 msgstr "引き分け"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4358
+#: src/pixi/prompts/PromptModalLayer.ts:4376
 msgid "Draw game"
 msgstr "引き分け"
 
@@ -2885,7 +2908,7 @@ msgstr "ここにカードをドロップ"
 msgid "Dungeon"
 msgstr "ダンジョン"
 
-#: src/components/editor/CardSearch.tsx:1819
+#: src/components/editor/CardSearch.tsx:1817
 msgid "e.g. flying, haste, deathtouch"
 msgstr "例：飛行、速攻、接死"
 
@@ -2966,7 +2989,7 @@ msgstr "戦闘終了"
 msgid "End the game for everyone?"
 msgstr "全員のゲームを終了しますか？"
 
-#: src/pixi/prompts/PromptLayer.ts:1590
+#: src/pixi/prompts/PromptLayer.ts:1591
 #: src/pixi/prompts/TrialPromptLayer.ts:162
 #: src/stores/usePhaseStopStore.ts:137
 msgid "END TURN"
@@ -2992,7 +3015,7 @@ msgstr "エンジン"
 msgid "Engine crashed"
 msgstr "対戦の処理が止まりました"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4361
+#: src/pixi/prompts/PromptModalLayer.ts:4379
 msgid "Engine Crashed"
 msgstr "エンジンが停止しました"
 
@@ -3000,15 +3023,15 @@ msgstr "エンジンが停止しました"
 msgid "Engine support"
 msgstr "エンジン対応"
 
-#: src/components/editor/CardSearch.tsx:1996
+#: src/components/editor/CardSearch.tsx:1994
 msgid "Enter a card name or a set code and collector number, such as TDC #8."
 msgstr "カード名、またはTDC #8のようなセットコードとコレクター番号を入力してください。"
 
-#: src/components/editor/CardSearch.tsx:1993
+#: src/components/editor/CardSearch.tsx:1991
 msgid "Enter a card name or Scryfall query to find a replacement."
 msgstr "置き換え先を探すには、カード名またはScryfallクエリを入力してください。"
 
-#: src/components/editor/CardSearch.tsx:1998
+#: src/components/editor/CardSearch.tsx:1996
 msgid "Enter a card name or select filters to search."
 msgstr "カード名を入力するか、フィルタを選んで検索してください。"
 
@@ -3033,12 +3056,12 @@ msgstr "タップ状態で戦場に出る。"
 msgid "Equip"
 msgstr "装備"
 
-#: src/components/editor/CardSearch.tsx:1987
+#: src/components/editor/CardSearch.tsx:1985
 msgid "Error fetching cards. Please try again."
 msgstr "カードの取得に失敗しました。もう一度お試しください。"
 
 #. placeholder {0}: lethal ? " · LETHAL?" : ""
-#: src/pixi/prompts/PromptLayer.ts:2847
+#: src/pixi/prompts/PromptLayer.ts:2848
 msgid "Est. {incomingDamage}{0}"
 msgstr "推定 {incomingDamage}{0}"
 
@@ -3058,11 +3081,11 @@ msgstr "ショートカットはすべて、設定の「ショートカット」
 msgid "Everyone at the table needs to be ready."
 msgstr "テーブルの全員が準備完了する必要があります。"
 
-#: src/game/postGameStatus.ts:128
+#: src/game/postGameStatus.ts:131
 msgid "Everyone else is ready. Choose how you want to play again."
 msgstr "他の全員が準備完了です。再戦方法を選んでください。"
 
-#: src/game/postGameStatus.ts:127
+#: src/game/postGameStatus.ts:130
 msgid "Everyone is ready. Waiting for the host to start the next game…"
 msgstr "全員準備完了。ホストが次のゲームを始めるのを待っています…"
 
@@ -3085,12 +3108,12 @@ msgstr "督励"
 
 #: src/components/game/game.constants.ts:154
 #: src/lib/enginePromptTitle.ts:102
-#: src/pixi/prompts/PromptModalLayer.ts:3200
+#: src/pixi/prompts/PromptModalLayer.ts:3218
 #: src/views/Settings.tsx:603
 msgid "Exile"
 msgstr "追放"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3137
+#: src/pixi/prompts/PromptModalLayer.ts:3155
 msgid "EXILE"
 msgstr "追放"
 
@@ -3149,7 +3172,7 @@ msgstr "裏向きのカード"
 msgid "Face-down permanent"
 msgstr "裏向きのパーマネント"
 
-#: src/views/Lobby.tsx:536
+#: src/views/Lobby.tsx:539
 msgid "Failed to change player count."
 msgstr "プレイヤー数を変更できませんでした。"
 
@@ -3167,24 +3190,24 @@ msgstr "コミュニティのデッキを読み込めませんでした"
 msgid "Failed to open sealed pool: {0}"
 msgstr "シールドプールを開けませんでした：{0}"
 
-#: src/views/Lobby.tsx:554
+#: src/views/Lobby.tsx:558
 msgid "Failed to spawn bot."
 msgstr "Botを追加できませんでした。"
 
 #. placeholder {0}: String(e)
 #. placeholder {0}: result.error
-#: src/views/Lobby.tsx:475
-#: src/views/Lobby.tsx:496
+#: src/views/Lobby.tsx:477
+#: src/views/Lobby.tsx:498
 msgid "Failed to start draft: {0}"
 msgstr "ドラフトを開始できませんでした：{0}"
 
 #. placeholder {0}: String(e)
-#: src/views/Lobby.tsx:443
+#: src/views/Lobby.tsx:445
 msgid "Failed to start game: {0}"
 msgstr "ゲームを開始できませんでした：{0}"
 
 #. placeholder {0}: String(e)
-#: src/views/Lobby.tsx:525
+#: src/views/Lobby.tsx:527
 msgid "Failed to start sealed: {0}"
 msgstr "シールドを開始できませんでした：{0}"
 
@@ -3272,11 +3295,11 @@ msgid "Find a game"
 msgstr "対戦を探す"
 
 #: src/components/lobby/MultiplayerStartPanel.tsx:31
-#: src/components/lobby/UserList.tsx:313
+#: src/components/lobby/UserList.tsx:331
 msgid "Finding a match"
 msgstr "対戦相手を探し中"
 
-#: src/components/lobby/UserList.tsx:71
+#: src/components/lobby/UserList.tsx:72
 msgid "Finding a match · {brackets}"
 msgstr "対戦相手を探し中 · {brackets}"
 
@@ -3284,7 +3307,7 @@ msgstr "対戦相手を探し中 · {brackets}"
 msgid "Finding players for your table"
 msgstr "テーブルに合うプレイヤーを探しています"
 
-#: src/components/lobby/TableSetup.tsx:85
+#: src/components/lobby/TableSetup.tsx:84
 msgid "Finding you a table…"
 msgstr "テーブルを探しています…"
 
@@ -3292,7 +3315,7 @@ msgstr "テーブルを探しています…"
 msgid "Firebending"
 msgstr "火の技"
 
-#: src/pixi/prompts/PromptLayer.ts:2858
+#: src/pixi/prompts/PromptLayer.ts:2859
 msgid "First or double strike"
 msgstr "先制攻撃／二段攻撃"
 
@@ -3304,7 +3327,7 @@ msgstr "初版"
 msgid "First strike"
 msgstr "先制攻撃"
 
-#: src/views/Game.tsx:3142
+#: src/views/Game.tsx:3196
 msgid "First Strike Damage"
 msgstr "先制攻撃のダメージ"
 
@@ -3320,11 +3343,11 @@ msgstr "フラッシュ表示時間"
 msgid "Flashback"
 msgstr "フラッシュバック"
 
-#: src/components/editor/CardSearch.tsx:1806
+#: src/components/editor/CardSearch.tsx:1804
 msgid "Flavor"
 msgstr "フレーバー"
 
-#: src/components/editor/CardSearch.tsx:1809
+#: src/components/editor/CardSearch.tsx:1807
 msgid "Flavor text contains…"
 msgstr "フレーバーテキストに含む…"
 
@@ -3381,16 +3404,16 @@ msgstr "foil"
 msgid "Foil · default printing"
 msgstr "foil · 既定の印刷版"
 
-#: src/components/editor/CardSearch.tsx:1828
+#: src/components/editor/CardSearch.tsx:1826
 #: src/components/editor/DeckTextWorkspace.tsx:387
 #: src/components/editor/DeckTextWorkspace.tsx:393
 #: src/components/lobby/CreateGameDialog.tsx:160
 #: src/components/lobby/TableRoomHeader.tsx:70
-#: src/components/lobby/TableSetupGameCard.tsx:41
+#: src/components/lobby/TableSetupGameCard.tsx:37
 msgid "Format"
 msgstr "フォーマット"
 
-#: src/components/editor/CardSearch.tsx:1825
+#: src/components/editor/CardSearch.tsx:1823
 msgid "Format & Legality"
 msgstr "フォーマットと合法性"
 
@@ -3398,7 +3421,7 @@ msgstr "フォーマットと合法性"
 msgid "Format legality"
 msgstr "フォーマット適合性"
 
-#: src/components/editor/CardSearch.tsx:1864
+#: src/components/editor/CardSearch.tsx:1862
 msgid "Frame"
 msgstr "フレーム"
 
@@ -3423,7 +3446,7 @@ msgstr "表面：{0}"
 msgid "Full"
 msgstr "満席"
 
-#: src/pixi/prompts/PromptLayer.ts:2582
+#: src/pixi/prompts/PromptLayer.ts:2583
 msgid "FULL"
 msgstr "フル"
 
@@ -3440,7 +3463,7 @@ msgstr "全カード対応。他のプレイヤーはロビーから参加しま
 msgid "Full control"
 msgstr "すべて止まる"
 
-#: src/pixi/prompts/PromptLayer.ts:2593
+#: src/pixi/prompts/PromptLayer.ts:2594
 msgid "Full control — you stop at every priority window{hint}"
 msgstr "すべて止まる：優先権が来るたびに止まります{hint}"
 
@@ -3448,7 +3471,7 @@ msgstr "すべて止まる：優先権が来るたびに止まります{hint}"
 msgid "Full control stops at every window. Autopass skips windows with only mana abilities after a short delay."
 msgstr "「すべて止まる」は優先権が来るたびに止まります。「自動パス」はマナ能力しか使えないときに少し待ってからパスします。"
 
-#: src/pixi/prompts/PromptLayer.ts:2585
+#: src/pixi/prompts/PromptLayer.ts:2586
 msgid "FULL CTRL"
 msgstr "フルコントロール"
 
@@ -3460,7 +3483,8 @@ msgstr "全画面"
 msgid "Future"
 msgstr "未来枠"
 
-#: src/components/editor/CardSearch.tsx:1893
+#: src/components/editor/CardSearch.tsx:1891
+#: src/components/game/trial/TrialClock.tsx:40
 msgid "Game"
 msgstr "ゲーム"
 
@@ -3478,7 +3502,7 @@ msgid "Game could not be resumed — the room did not come back."
 msgstr "対戦を再開できませんでした。部屋が戻りませんでした。"
 
 #. placeholder {0}: gameOver.turn
-#: src/pixi/prompts/PromptModalLayer.ts:4380
+#: src/pixi/prompts/PromptModalLayer.ts:4398
 msgid "Game ended in a draw on turn {0}"
 msgstr "ターン{0}に引き分けになりました"
 
@@ -3486,7 +3510,7 @@ msgstr "ターン{0}に引き分けになりました"
 msgid "Game ended unexpectedly — returning the room to the lobby."
 msgstr "対戦が途中で終わりました。部屋をロビーに戻します。"
 
-#: src/views/Game.tsx:2325
+#: src/views/Game.tsx:2377
 msgid "Game finished. Your Limited session could not be updated."
 msgstr "対戦が終わりました。リミテッドの記録を更新できませんでした。"
 
@@ -3499,7 +3523,7 @@ msgid "Game log"
 msgstr "ゲームログ"
 
 #: src/components/game/game.constants.ts:238
-#: src/pixi/prompts/PromptModalLayer.ts:4364
+#: src/pixi/prompts/PromptModalLayer.ts:4382
 msgid "Game Over"
 msgstr "ゲーム終了"
 
@@ -3557,7 +3581,7 @@ msgstr "金枠"
 msgid "Graveyard"
 msgstr "墓地"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3135
+#: src/pixi/prompts/PromptModalLayer.ts:3153
 msgid "GRAVEYARD"
 msgstr "墓地"
 
@@ -3573,7 +3597,7 @@ msgstr "カーソルを合わせたカードを灰色にして、その行動で
 msgid "Grid"
 msgstr "グリッド"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1644
+#: src/pixi/prompts/PromptModalLayer.ts:1662
 msgid "GRID"
 msgstr "グリッド"
 
@@ -3595,7 +3619,7 @@ msgstr "グループ：{0}"
 msgid "Guest profile"
 msgstr "ゲストプロフィール"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3139
+#: src/pixi/prompts/PromptModalLayer.ts:3157
 msgid "HAND"
 msgstr "手札"
 
@@ -3645,11 +3669,11 @@ msgstr "止まるフェイズを隠す"
 msgid "Hide playmat"
 msgstr "プレイマットを隠す"
 
-#: src/pixi/prompts/PromptLayer.ts:2483
+#: src/pixi/prompts/PromptLayer.ts:2484
 msgid "Hide prompt details"
 msgstr "詳細を隠す"
 
-#: src/pixi/prompts/PromptModalLayer.ts:447
+#: src/pixi/prompts/PromptModalLayer.ts:448
 msgid "Hide prompt to inspect battlefield"
 msgstr "選択画面を隠して盤面を見る"
 
@@ -3657,7 +3681,7 @@ msgstr "選択画面を隠して盤面を見る"
 msgid "Hide side panel"
 msgstr "サイドパネルを隠す"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4527
+#: src/pixi/prompts/PromptModalLayer.ts:4545
 msgid "Home"
 msgstr "ホームへ"
 
@@ -3711,7 +3735,7 @@ msgstr "Hubスナップショット — 読み取り専用"
 msgid "Humans only"
 msgstr "人間のみ"
 
-#: src/components/editor/CardSearch.tsx:1645
+#: src/components/editor/CardSearch.tsx:1643
 msgid "Identity"
 msgstr "固有色"
 
@@ -3739,7 +3763,7 @@ msgstr "リストをインポート"
 msgid "In Boosters"
 msgstr "ブースター収録"
 
-#: src/components/lobby/UserList.tsx:74
+#: src/components/lobby/UserList.tsx:75
 msgid "In game"
 msgstr "対戦中"
 
@@ -3760,7 +3784,7 @@ msgstr "無効なレベル"
 msgid "Incompatible"
 msgstr "互換性なし"
 
-#: src/pixi/prompts/PromptModalLayer.ts:2150
+#: src/pixi/prompts/PromptModalLayer.ts:2168
 msgid "Increase value"
 msgstr "値を増やす"
 
@@ -3800,12 +3824,12 @@ msgstr "インスタント"
 msgid "Instants"
 msgstr "インスタント"
 
-#: src/views/Game.tsx:3249
+#: src/views/Game.tsx:3303
 msgid "Invalid drop."
 msgstr "そこには置けません。"
 
 #: src/components/lobby/InvitePlayersDialog.tsx:83
-#: src/components/lobby/UserList.tsx:228
+#: src/components/lobby/UserList.tsx:246
 msgid "Invite"
 msgstr "招待"
 
@@ -3818,12 +3842,12 @@ msgid "Invite players"
 msgstr "プレイヤーを招待"
 
 #: src/components/lobby/InvitePlayersDialog.tsx:80
-#: src/components/lobby/UserList.tsx:225
+#: src/components/lobby/UserList.tsx:243
 msgid "Invite to your table"
 msgstr "自分のテーブルに招待"
 
 #: src/components/lobby/InvitePlayersDialog.tsx:83
-#: src/components/lobby/UserList.tsx:228
+#: src/components/lobby/UserList.tsx:246
 msgid "Invited"
 msgstr "招待済み"
 
@@ -3844,17 +3868,17 @@ msgstr "Ironsmithはカード対応が一部のため、動かないデッキが
 msgid "Ironsmith WASM hosted by the table creator. Partial card support."
 msgstr "テーブル作成者のブラウザで動くIronsmith WASM。カード対応は一部のみです。"
 
-#: src/components/editor/CardSearch.tsx:1922
+#: src/components/editor/CardSearch.tsx:1920
 msgid "Is"
 msgstr "条件"
 
 #: src/components/lobby/JoinPasswordDialog.tsx:128
-#: src/components/lobby/UserList.tsx:216
+#: src/components/lobby/UserList.tsx:234
 msgid "Join"
 msgstr "参加"
 
 #. placeholder {0}: room.room_name
-#: src/components/lobby/UserList.tsx:214
+#: src/components/lobby/UserList.tsx:232
 msgid "Join {0}"
 msgstr "{0}に参加"
 
@@ -3874,7 +3898,7 @@ msgstr "テーブルに参加"
 #: src/components/lobby/JoinPasswordDialog.tsx:128
 #: src/components/lobby/OpenTableCard.tsx:125
 #: src/components/lobby/OpenTableCard.tsx:136
-#: src/components/lobby/UserList.tsx:216
+#: src/components/lobby/UserList.tsx:234
 msgid "Joining…"
 msgstr "参加中…"
 
@@ -3891,8 +3915,8 @@ msgstr "記録（"
 msgid "Junkyard"
 msgstr "ジャンクヤード"
 
-#: src/pixi/prompts/PromptLayer.ts:1473
-#: src/pixi/prompts/PromptLayer.ts:1500
+#: src/pixi/prompts/PromptLayer.ts:1474
+#: src/pixi/prompts/PromptLayer.ts:1501
 msgid "Keep"
 msgstr "キープ"
 
@@ -3924,7 +3948,7 @@ msgstr "この手札をキープするか、マリガンして引き直してく
 msgid "Keep this hand?"
 msgstr "この手札をキープしますか？"
 
-#: src/components/editor/CardSearch.tsx:1816
+#: src/components/editor/CardSearch.tsx:1814
 msgid "Keyword"
 msgstr "キーワード"
 
@@ -3944,7 +3968,7 @@ msgstr "土地"
 msgid "Lands played this turn"
 msgstr "このターンにプレイした土地"
 
-#: src/components/editor/CardSearch.tsx:1908
+#: src/components/editor/CardSearch.tsx:1906
 msgid "Lang"
 msgstr "言語"
 
@@ -3957,7 +3981,7 @@ msgid "Last played"
 msgstr "前回プレイ"
 
 #: src/components/game/panels/MiddleBarDock.tsx:215
-#: src/views/Game.tsx:2943
+#: src/views/Game.tsx:2993
 msgid "Leave"
 msgstr "退出"
 
@@ -3981,6 +4005,10 @@ msgstr "テーブルを離れる"
 msgid "Leave the game?"
 msgstr "ゲームを退出しますか？"
 
+#: src/components/lobby/UserList.tsx:218
+msgid "Leave the table to change your name"
+msgstr "名前を変えるにはテーブルから出てください"
+
 #: src/components/game/modals/LeaveGameModal.tsx:28
 msgid "Leave the table?"
 msgstr "テーブルを退出しますか？"
@@ -3995,7 +4023,7 @@ msgid "Leaving…"
 msgstr "退出中…"
 
 #: src/components/game/modals/GameSettingsModal.tsx:279
-#: src/game/postGameStatus.ts:41
+#: src/game/postGameStatus.ts:44
 msgid "Left"
 msgstr "退出"
 
@@ -4003,8 +4031,8 @@ msgstr "退出"
 msgid "Legal"
 msgstr "適合"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3534
-#: src/pixi/prompts/PromptModalLayer.ts:3584
+#: src/pixi/prompts/PromptModalLayer.ts:3552
+#: src/pixi/prompts/PromptModalLayer.ts:3602
 msgid "Lethal {lethal}"
 msgstr "致死 {lethal}点"
 
@@ -4048,7 +4076,7 @@ msgid "LIFE"
 msgstr "ライフ"
 
 #. placeholder {0}: player.life
-#: src/pixi/prompts/PromptModalLayer.ts:4463
+#: src/pixi/prompts/PromptModalLayer.ts:4481
 msgid "Life: {0}"
 msgstr "ライフ {0}"
 
@@ -4082,7 +4110,7 @@ msgstr "リスト表示"
 msgid "Load card images"
 msgstr "カード画像を読み込む"
 
-#: src/components/editor/CardSearch.tsx:2130
+#: src/components/editor/CardSearch.tsx:2128
 msgid "Load more matches"
 msgstr "さらに読み込む"
 
@@ -4151,11 +4179,11 @@ msgid "Look at cards"
 msgstr "カードを確認"
 
 #: src/lib/enginePromptTitle.ts:77
-#: src/pixi/prompts/PromptModalLayer.ts:1301
+#: src/pixi/prompts/PromptModalLayer.ts:1319
 msgid "Look at these cards"
 msgstr "カードを確認してください"
 
-#: src/components/editor/CardSearch.tsx:1481
+#: src/components/editor/CardSearch.tsx:1480
 msgid "Look up a name, use a Scryfall query, or narrow with filters."
 msgstr "名前で調べる、Scryfallクエリを使う、またはフィルタで絞り込めます。"
 
@@ -4163,7 +4191,7 @@ msgstr "名前で調べる、Scryfallクエリを使う、またはフィルタ�
 msgid "Lore"
 msgstr "伝承"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4481
+#: src/pixi/prompts/PromptModalLayer.ts:4499
 msgid "LOST"
 msgstr "負け"
 
@@ -4171,7 +4199,7 @@ msgstr "負け"
 msgid "Loyalty"
 msgstr "忠誠度"
 
-#: src/components/editor/CardSearch.tsx:1774
+#: src/components/editor/CardSearch.tsx:1772
 msgid "Loyalty comparison"
 msgstr "忠誠度の比較"
 
@@ -4205,7 +4233,7 @@ msgstr "メイン2"
 msgid "Make a choice"
 msgstr "選択してください"
 
-#: src/components/editor/CardSearch.tsx:1675
+#: src/components/editor/CardSearch.tsx:1673
 msgid "Mana"
 msgstr "マナ"
 
@@ -4243,6 +4271,10 @@ msgstr "カードタグを管理"
 msgid "Manual preserves your placement; automatic modes arrange new cards."
 msgstr "手動は置いた場所を保ちます。自動は新しいカードを並べます。"
 
+#: src/components/game/trial/TrialClock.tsx:44
+msgid "Match"
+msgstr "マッチ"
+
 #: src/components/editor/DeckTextEditor.tsx:101
 msgid "Match case"
 msgstr "大文字・小文字を区別"
@@ -4251,7 +4283,7 @@ msgstr "大文字・小文字を区別"
 msgid "Match in progress"
 msgstr "対戦中"
 
-#: src/pixi/prompts/PromptModalLayer.ts:2162
+#: src/pixi/prompts/PromptModalLayer.ts:2180
 msgid "MAX"
 msgstr "最大"
 
@@ -4301,7 +4333,7 @@ msgstr "威迫"
 msgid "Merged ×{0}"
 msgstr "合同 ×{0}"
 
-#: src/pixi/prompts/PromptModalLayer.ts:2082
+#: src/pixi/prompts/PromptModalLayer.ts:2100
 msgid "MIN"
 msgstr "最小"
 
@@ -4342,7 +4374,7 @@ msgstr "動かせる"
 msgid "Move between available actions in a focused rules preview."
 msgstr "拡大表示の中で、使える行動を順に選びます。"
 
-#: src/pixi/prompts/PromptModalLayer.ts:2328
+#: src/pixi/prompts/PromptModalLayer.ts:2346
 msgid "Move earlier"
 msgstr "前へ移動"
 
@@ -4350,7 +4382,7 @@ msgstr "前へ移動"
 msgid "Move focus between opponent battlefields in multiplayer games."
 msgstr "3人以上の対戦で、見る相手の戦場を切り替えます。"
 
-#: src/pixi/prompts/PromptModalLayer.ts:2342
+#: src/pixi/prompts/PromptModalLayer.ts:2360
 msgid "Move later"
 msgstr "後へ移動"
 
@@ -4368,8 +4400,8 @@ msgstr "{0}枚を移動中"
 msgid "Moving {0} cards"
 msgstr "{0}枚を移動中"
 
-#: src/pixi/prompts/PromptLayer.ts:1482
-#: src/pixi/prompts/PromptLayer.ts:1513
+#: src/pixi/prompts/PromptLayer.ts:1483
+#: src/pixi/prompts/PromptLayer.ts:1514
 #: src/pixi/prompts/PromptLayerBase.ts:343
 msgid "Mulligan"
 msgstr "マリガン"
@@ -4386,7 +4418,11 @@ msgstr "マリガン{0}回 — キープする場合は{1}枚を戻します。"
 msgid "Multiplayer"
 msgstr "マルチプレイヤー"
 
-#: src/views/Game.tsx:861
+#: src/views/Lobby.tsx:575
+msgid "Multiplayer settings"
+msgstr "マルチプレイヤーの設定"
+
+#: src/views/Game.tsx:864
 msgid "Must attack if able — {attackers}"
 msgstr "可能なら必ず攻撃：{attackers}"
 
@@ -4445,13 +4481,13 @@ msgstr "出さない"
 msgid "New Game"
 msgstr "新しいゲーム"
 
-#: src/components/editor/CardSearch.tsx:1835
+#: src/components/editor/CardSearch.tsx:1833
 #: src/components/lobby/tableSetup.constants.ts:12
-#: src/components/lobby/TableSetup.tsx:192
+#: src/components/lobby/TableSetup.tsx:193
 msgid "New Standard"
 msgstr "新スタン"
 
-#: src/components/editor/CardSearch.tsx:1549
+#: src/components/editor/CardSearch.tsx:1547
 msgid "New Standard only"
 msgstr "新スタンのみ"
 
@@ -4467,7 +4503,7 @@ msgstr "次へ"
 msgid "Next card"
 msgstr "次のカード"
 
-#: src/pixi/prompts/PromptLayer.ts:1591
+#: src/pixi/prompts/PromptLayer.ts:1592
 #: src/pixi/prompts/TrialPromptLayer.ts:163
 msgid "NEXT TURN"
 msgstr "次のターンへ"
@@ -4484,24 +4520,24 @@ msgstr "このカードで今できる行動はありません。"
 msgid "No active effects"
 msgstr "かかっている効果はありません"
 
-#: src/pixi/prompts/PromptLayer.ts:1323
+#: src/pixi/prompts/PromptLayer.ts:1324
 #: src/pixi/prompts/TrialPromptLayer.ts:136
 msgid "No Blocks"
 msgstr "ブロックなし"
 
-#: src/components/editor/CardSearch.tsx:2030
+#: src/components/editor/CardSearch.tsx:2028
 msgid "No cards match these filters. Try another color or reset your filters."
 msgstr "このフィルタに一致するカードがありません。別の色を試すか、フィルタをリセットしてください。"
 
-#: src/components/editor/CardSearch.tsx:2007
+#: src/components/editor/CardSearch.tsx:2005
 msgid "No cards match this search."
 msgstr "この検索に一致するカードがありません。"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1418
+#: src/pixi/prompts/PromptModalLayer.ts:1436
 msgid "No cards match your search"
 msgstr "検索に一致するカードがありません"
 
-#: src/pixi/prompts/PromptModalLayer.ts:884
+#: src/pixi/prompts/PromptModalLayer.ts:885
 msgid "No choices match your search"
 msgstr "検索に一致する選択肢がありません"
 
@@ -4546,7 +4582,7 @@ msgstr "完全一致するカード名が見つかりません。"
 msgid "No exact match for \"{0}\"."
 msgstr "「{0}」に完全一致するカードがありません。"
 
-#: src/views/Game.tsx:727
+#: src/views/Game.tsx:730
 msgid "No game card to cast: {cardId}"
 msgstr "唱えるカードがありません：{cardId}"
 
@@ -4555,15 +4591,15 @@ msgstr "唱えるカードがありません：{cardId}"
 msgid "No matching cards. Clear or change the filters."
 msgstr "合うカードがありません。絞り込みを消すか変えてください。"
 
-#: src/components/editor/CardSearch.tsx:2026
+#: src/components/editor/CardSearch.tsx:2024
 msgid "No matching replacements found."
 msgstr "一致する置き換え先が見つかりませんでした。"
 
-#: src/components/editor/CardSearch.tsx:2025
+#: src/components/editor/CardSearch.tsx:2023
 msgid "No owned replacements in the results loaded so far."
 msgstr "読み込み済みの結果に、所持している置き換え先がありません。"
 
-#: src/components/editor/CardSearch.tsx:2028
+#: src/components/editor/CardSearch.tsx:2026
 msgid "No paper cards match this search."
 msgstr "この検索に一致する紙のカードがありません。"
 
@@ -4577,11 +4613,11 @@ msgstr "プレイヤーのテーブルはまだありません。"
 
 #. placeholder {0}: search.trim()
 #: src/components/lobby/InvitePlayersDialog.tsx:62
-#: src/components/lobby/UserList.tsx:325
+#: src/components/lobby/UserList.tsx:343
 msgid "No players match “{0}”"
 msgstr "「{0}」に一致するプレイヤーがいません"
 
-#: src/components/lobby/UserList.tsx:320
+#: src/components/lobby/UserList.tsx:338
 msgid "No players online"
 msgstr "オンラインのプレイヤーがいません"
 
@@ -4641,7 +4677,7 @@ msgstr "未所持を先に"
 msgid "Not prototyped"
 msgstr "試作ではない"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1928
+#: src/pixi/prompts/PromptModalLayer.ts:1946
 msgid "Not selected"
 msgstr "未選択"
 
@@ -4668,10 +4704,6 @@ msgstr "やり直す操作はありません"
 #: src/components/editor/DeckHistoryControls.tsx:17
 msgid "Nothing to undo"
 msgstr "元に戻す操作はありません"
-
-#: src/components/game/trial/TrialStackPanel.tsx:48
-msgid "Nothing waiting"
-msgstr "なし"
 
 #: src/components/game/modals/GameSettingsModal.tsx:90
 msgid "Off"
@@ -4751,7 +4783,7 @@ msgid "Open {0}"
 msgstr "{0}を開く"
 
 #. placeholder {0}: lethal ? " · LETHAL?" : ""
-#: src/pixi/prompts/PromptLayer.ts:2848
+#: src/pixi/prompts/PromptLayer.ts:2849
 msgid "Open {incomingDamage}{0}"
 msgstr "受けるダメージ {incomingDamage}{0}"
 
@@ -4772,7 +4804,7 @@ msgstr "チャットを開く（未読{unread}件）"
 msgid "Open Combat Breakdown to inspect attackers, blockers, and estimated damage."
 msgstr "戦闘の内訳を開くと、攻撃・ブロック・見込みのダメージを確認できます。"
 
-#: src/pixi/prompts/PromptLayer.ts:2459
+#: src/pixi/prompts/PromptLayer.ts:2460
 msgid "Open game menu"
 msgstr "ゲームメニューを開く"
 
@@ -4781,11 +4813,11 @@ msgstr "ゲームメニューを開く"
 msgid "Open journal with {0} entries"
 msgstr "ジャーナルを開く（{0}件）"
 
-#: src/pixi/prompts/PromptLayer.ts:2411
+#: src/pixi/prompts/PromptLayer.ts:2412
 msgid "Open phase stops"
 msgstr "フェイズ・ストップを開く"
 
-#: src/pixi/prompts/PromptLayer.ts:1443
+#: src/pixi/prompts/PromptLayer.ts:1444
 msgid "Open prompt"
 msgstr "選択画面を開く"
 
@@ -4830,12 +4862,12 @@ msgstr "デッキの印刷版を最適化"
 msgid "or use the + buttons on hover"
 msgstr "またはホバー時の+ボタンを使ってください"
 
-#: src/components/editor/CardSearch.tsx:1796
+#: src/components/editor/CardSearch.tsx:1794
 msgid "Oracle"
 msgstr "オラクル"
 
 #. placeholder {0}: index + 1
-#: src/pixi/prompts/PromptModalLayer.ts:3343
+#: src/pixi/prompts/PromptModalLayer.ts:3361
 msgid "ORDER {0}"
 msgstr "順序 {0}"
 
@@ -4847,15 +4879,15 @@ msgstr "ダメージ割り振りの順序"
 msgid "Order cards or abilities"
 msgstr "順番を決める"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3227
+#: src/pixi/prompts/PromptModalLayer.ts:3245
 msgid "Order Combat Damage"
 msgstr "戦闘ダメージの順序"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3259
+#: src/pixi/prompts/PromptModalLayer.ts:3277
 msgid "Order complete"
 msgstr "順序が確定しました"
 
-#: src/pixi/prompts/PromptLayer.ts:1354
+#: src/pixi/prompts/PromptLayer.ts:1355
 msgid "Order set — confirm to deal damage."
 msgstr "順番が決まりました。決定するとダメージを与えます。"
 
@@ -4893,7 +4925,7 @@ msgstr "全体"
 msgid "Owned First"
 msgstr "所持を先に"
 
-#: src/components/editor/CardSearch.tsx:1561
+#: src/components/editor/CardSearch.tsx:1559
 msgid "Owned only"
 msgstr "所持のみ"
 
@@ -4917,11 +4949,11 @@ msgstr "共闘"
 msgid "Partner with"
 msgstr "共闘（特定の相手）"
 
-#: src/pixi/prompts/PromptLayer.ts:1237
+#: src/pixi/prompts/PromptLayer.ts:1238
 msgid "Pass"
 msgstr "パス"
 
-#: src/pixi/prompts/PromptLayer.ts:1607
+#: src/pixi/prompts/PromptLayer.ts:1608
 #: src/stores/usePhaseStopStore.ts:132
 #: src/stores/usePhaseStopStore.ts:136
 msgid "PASS"
@@ -4931,8 +4963,8 @@ msgstr "パス"
 msgid "Pass anyway"
 msgstr "このままパス"
 
-#: src/pixi/prompts/PromptLayer.ts:1653
-#: src/pixi/prompts/PromptLayer.ts:1717
+#: src/pixi/prompts/PromptLayer.ts:1654
+#: src/pixi/prompts/PromptLayer.ts:1718
 msgid "Pass priority"
 msgstr "優先権をパス"
 
@@ -4940,7 +4972,7 @@ msgstr "優先権をパス"
 msgid "Pass priority or confirm the primary prompt action."
 msgstr "優先権を渡す、または一番大きいボタンを押します。"
 
-#: src/pixi/prompts/PromptLayer.ts:1595
+#: src/pixi/prompts/PromptLayer.ts:1596
 msgid "Pass until end of turn"
 msgstr "ターン終了までパス"
 
@@ -4948,11 +4980,11 @@ msgstr "ターン終了までパス"
 msgid "Pass until the end of the turn or let the stack resolve."
 msgstr "ターンの終わりまでパスする、またはスタックを解決します。"
 
-#: src/pixi/prompts/PromptLayer.ts:1596
+#: src/pixi/prompts/PromptLayer.ts:1597
 msgid "Pass until the next turn"
 msgstr "次のターンまでパス"
 
-#: src/pixi/prompts/PromptLayer.ts:1597
+#: src/pixi/prompts/PromptLayer.ts:1598
 msgid "Pass until the stack is empty"
 msgstr "スタックが空になるまでパス"
 
@@ -4960,7 +4992,7 @@ msgstr "スタックが空になるまでパス"
 msgid "Pass with unspent mana?"
 msgstr "未使用のマナを残してパスしますか？"
 
-#: src/pixi/prompts/PromptLayer.ts:1606
+#: src/pixi/prompts/PromptLayer.ts:1607
 msgid "PASSING"
 msgstr "パス中"
 
@@ -4969,8 +5001,8 @@ msgstr "パス中"
 msgid "Password"
 msgstr "パスワード"
 
-#: src/components/lobby/TableSetup.tsx:168
-#: src/components/lobby/TableSetup.tsx:173
+#: src/components/lobby/TableSetup.tsx:169
+#: src/components/lobby/TableSetup.tsx:174
 msgid "Password (optional)"
 msgstr "パスワード（任意）"
 
@@ -4979,7 +5011,7 @@ msgid "Password copied to clipboard"
 msgstr "パスワードをコピーしました"
 
 #: src/components/lobby/TableRoomHeader.tsx:134
-#: src/components/lobby/TableSetup.tsx:163
+#: src/components/lobby/TableSetup.tsx:164
 msgid "Password protected"
 msgstr "パスワード保護"
 
@@ -5014,7 +5046,7 @@ msgid "Pay"
 msgstr "支払う"
 
 #. placeholder {0}: info.lifeToPay
-#: src/pixi/prompts/PromptLayer.ts:2141
+#: src/pixi/prompts/PromptLayer.ts:2142
 msgid "Pay {0} life"
 msgstr "ライフを{0}点払う"
 
@@ -5042,7 +5074,7 @@ msgstr "マナの支払い"
 msgid "Pay mana cost"
 msgstr "マナ・コストの支払い"
 
-#: src/pixi/prompts/PromptLayer.ts:2516
+#: src/pixi/prompts/PromptLayer.ts:2517
 msgid "PAYMENT READY · {manaInPool} MANA IN POOL"
 msgstr "支払えます・マナ{manaInPool}点あり"
 
@@ -5050,7 +5082,7 @@ msgstr "支払えます・マナ{manaInPool}点あり"
 msgid "Peer to Peer"
 msgstr "ピアツーピア接続"
 
-#: src/components/lobby/TableSetup.tsx:89
+#: src/components/lobby/TableSetup.tsx:90
 msgid "People with the password can join."
 msgstr "パスワードを知っている人が参加できます。"
 
@@ -5072,7 +5104,7 @@ msgstr "フェイズ・アウト"
 msgid "Pick a deck and battle a random AI opponent"
 msgstr "デッキを選んでランダムなAIと対戦"
 
-#: src/pixi/prompts/PromptLayer.ts:1177
+#: src/pixi/prompts/PromptLayer.ts:1178
 #: src/pixi/prompts/TrialPromptLayer.ts:93
 msgid "Pick a target — click an opponent or planeswalker"
 msgstr "攻撃先を選んでください — 対戦相手かプレインズウォーカーをクリック"
@@ -5105,11 +5137,11 @@ msgstr "プレイ"
 msgid "Play a card or pass priority"
 msgstr "カードをプレイするか、優先権をパスしてください"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4505
+#: src/pixi/prompts/PromptModalLayer.ts:4523
 msgid "Play again"
 msgstr "もう一度対戦"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4516
+#: src/pixi/prompts/PromptModalLayer.ts:4534
 msgid "Play again with another deck"
 msgstr "別のデッキでもう一度"
 
@@ -5129,22 +5161,26 @@ msgstr "{LOG_CARDS} を置いた"
 msgid "Player effects"
 msgstr "プレイヤーへの効果"
 
-#: src/components/lobby/TableSetup.tsx:79
+#: src/components/lobby/ChangeNameDialog.tsx:60
+msgid "Player name"
+msgstr "プレイヤー名"
+
+#: src/components/lobby/TableSetup.tsx:78
 msgid "Player's Table"
 msgstr "プレイヤーのテーブル"
 
 #: src/components/lobby/LobbySidePanel.tsx:103
-#: src/components/lobby/TableSetupGameCard.tsx:78
-#: src/components/lobby/UserList.tsx:286
-#: src/views/Lobby.tsx:582
+#: src/components/lobby/TableSetupGameCard.tsx:74
+#: src/components/lobby/UserList.tsx:304
+#: src/views/Lobby.tsx:586
 msgid "Players"
 msgstr "プレイヤー"
 
-#: src/views/Lobby.tsx:582
+#: src/views/Lobby.tsx:586
 msgid "Players & chat"
 msgstr "プレイヤーとチャット"
 
-#: src/views/Lobby.tsx:696
+#: src/views/Lobby.tsx:700
 msgid "Players and chat"
 msgstr "プレイヤーとチャット"
 
@@ -5153,7 +5189,7 @@ msgid "Players in the lobby who aren't at a table."
 msgstr "ロビーにいて、まだテーブルに着いていないプレイヤーです。"
 
 #: src/components/lobby/CreateGameDialog.tsx:100
-#: src/components/lobby/UserList.tsx:314
+#: src/components/lobby/UserList.tsx:332
 msgid "Playing"
 msgstr "プレイ中"
 
@@ -5165,7 +5201,7 @@ msgstr "対戦中 · {modeLabel}"
 msgid "Playing as a guest."
 msgstr "ゲストとしてプレイ中です。"
 
-#: src/components/lobby/UserList.tsx:62
+#: src/components/lobby/UserList.tsx:63
 msgid "Playing solo"
 msgstr "ソロプレイ中"
 
@@ -5183,7 +5219,7 @@ msgid "Plotted"
 msgstr "計画済み"
 
 #. placeholder {0}: option.weight
-#: src/pixi/prompts/PromptModalLayer.ts:924
+#: src/pixi/prompts/PromptModalLayer.ts:925
 msgid "Points: {0}"
 msgstr "{0}点"
 
@@ -5199,7 +5235,7 @@ msgstr "ポート"
 msgid "Power"
 msgstr "パワー"
 
-#: src/components/editor/CardSearch.tsx:1732
+#: src/components/editor/CardSearch.tsx:1730
 msgid "Power comparison"
 msgstr "パワーの比較"
 
@@ -5275,7 +5311,7 @@ msgstr "印刷されたパワーとタフネス"
 msgid "Printing"
 msgstr "印刷版"
 
-#: src/components/editor/CardSearch.tsx:1840
+#: src/components/editor/CardSearch.tsx:1838
 msgid "Printing & Availability"
 msgstr "印刷版と入手可否"
 
@@ -5300,12 +5336,12 @@ msgstr "公開設定"
 msgid "Privacy policy"
 msgstr "プライバシーポリシー"
 
-#: src/components/editor/CardSearch.tsx:1660
+#: src/components/editor/CardSearch.tsx:1658
 msgid "Produces"
 msgstr "生成"
 
 #. placeholder {0}: f.title
-#: src/components/editor/CardSearch.tsx:1668
+#: src/components/editor/CardSearch.tsx:1666
 msgid "Produces {0} mana"
 msgstr "{0}マナを生成"
 
@@ -5313,7 +5349,7 @@ msgstr "{0}マナを生成"
 msgid "Promo"
 msgstr "プロモ"
 
-#: src/pixi/prompts/PromptLayer.ts:1441
+#: src/pixi/prompts/PromptLayer.ts:1442
 msgid "PROMPT"
 msgstr "選択"
 
@@ -5321,19 +5357,19 @@ msgstr "選択"
 msgid "Prompt and dialog default view"
 msgstr "確認と一覧での表示"
 
-#: src/pixi/prompts/PromptLayer.ts:2477
+#: src/pixi/prompts/PromptLayer.ts:2478
 msgid "PROMPT INFO"
 msgstr "選択の詳細"
 
-#: src/pixi/prompts/PromptLayer.ts:1449
+#: src/pixi/prompts/PromptLayer.ts:1450
 msgid "Prompt is open."
 msgstr "選択画面を表示中。"
 
-#: src/pixi/prompts/PromptLayer.ts:1444
+#: src/pixi/prompts/PromptLayer.ts:1445
 msgid "Prompt open"
 msgstr "選択画面を表示中"
 
-#: src/pixi/prompts/PromptLayer.ts:1448
+#: src/pixi/prompts/PromptLayer.ts:1449
 msgid "Prompt required. Click to reopen."
 msgstr "選択が必要です。クリックして再表示。"
 
@@ -5387,7 +5423,7 @@ msgstr "好きな枚数を山札の下に置き、残りを好きな順番で上
 msgid "Put cards back after mulligan"
 msgstr "マリガンの分、山札の下に置くカードを選ぶ"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3194
+#: src/pixi/prompts/PromptModalLayer.ts:3212
 msgid "Put on top"
 msgstr "一番上に置く"
 
@@ -5433,7 +5469,7 @@ msgid "Random deck for {0}"
 msgstr "{0}のデッキをおまかせで選ぶ"
 
 #: src/components/editor/CardSearch.tsx:112
-#: src/components/editor/CardSearch.tsx:1713
+#: src/components/editor/CardSearch.tsx:1711
 msgid "Rarity"
 msgstr "レアリティ"
 
@@ -5443,12 +5479,12 @@ msgstr "到達"
 
 #: src/components/lobby/OpenTableSeats.tsx:108
 #: src/game/postGameStatus.ts:15
-#: src/game/postGameStatus.ts:45
-#: src/pixi/prompts/PromptModalLayer.ts:2008
+#: src/game/postGameStatus.ts:48
+#: src/pixi/prompts/PromptModalLayer.ts:2026
 msgid "Ready"
 msgstr "準備完了"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4505
+#: src/pixi/prompts/PromptModalLayer.ts:4523
 msgid "Ready · cancel"
 msgstr "準備完了・取り消す"
 
@@ -5481,7 +5517,7 @@ msgstr "再接続タイムアウト"
 msgid "Reconnecting to the game…"
 msgstr "ゲームに再接続中…"
 
-#: src/game/postGameStatus.ts:54
+#: src/game/postGameStatus.ts:57
 msgid "Reconnecting to the table…"
 msgstr "テーブルに再接続中…"
 
@@ -5539,7 +5575,7 @@ msgstr "やめる"
 msgid "Release Date"
 msgstr "発売日"
 
-#: src/game/postGameStatus.ts:103
+#: src/game/postGameStatus.ts:106
 msgid "Rematches are unavailable at this table. Update the host and server to play again."
 msgstr "このテーブルでは再戦できません。ホストとサーバーを更新してください。"
 
@@ -5580,15 +5616,15 @@ msgid "Remove from this device"
 msgstr "この端末から削除"
 
 #. placeholder {0}: option.label
-#: src/pixi/prompts/PromptModalLayer.ts:1048
+#: src/pixi/prompts/PromptModalLayer.ts:1049
 msgid "Remove one {0}"
 msgstr "{0}を1つ減らす"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1948
+#: src/pixi/prompts/PromptModalLayer.ts:1966
 msgid "Remove one {color}"
 msgstr "{color}を1つ減らす"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3619
+#: src/pixi/prompts/PromptModalLayer.ts:3637
 msgid "Remove one damage from {label}"
 msgstr "{label}のダメージを1点減らす"
 
@@ -5680,7 +5716,7 @@ msgstr "クエリをリセット"
 msgid "Resize {0}"
 msgstr "{0}の大きさを変える"
 
-#: src/pixi/prompts/PromptModalLayer.ts:2242
+#: src/pixi/prompts/PromptModalLayer.ts:2260
 msgid "RESOLUTION ORDER"
 msgstr "解決の順序"
 
@@ -5692,15 +5728,15 @@ msgstr "解決する"
 msgid "Resolve all"
 msgstr "全部解決"
 
-#: src/pixi/prompts/PromptLayer.ts:1592
+#: src/pixi/prompts/PromptLayer.ts:1593
 msgid "RESOLVE STACK"
 msgstr "スタックを解決"
 
-#: src/components/game/trial/TrialStackPanel.tsx:48
+#: src/components/game/trial/TrialStackPanel.tsx:67
 msgid "Resolves from the top"
 msgstr "上から順に解決"
 
-#: src/components/game/trial/TrialStackRow.tsx:70
+#: src/components/game/trial/TrialStackRow.tsx:81
 msgid "Resolves next"
 msgstr "次に解決"
 
@@ -5717,11 +5753,11 @@ msgstr "ゲームを復元しますか？"
 msgid "Restoring…"
 msgstr "復元中…"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3879
+#: src/pixi/prompts/PromptModalLayer.ts:3897
 msgid "RESULT"
 msgstr "結果"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1226
+#: src/pixi/prompts/PromptModalLayer.ts:1244
 msgid "Results: {resultCount}"
 msgstr "{resultCount}件"
 
@@ -5734,7 +5770,11 @@ msgstr "{resultCount}件"
 msgid "Retry"
 msgstr "再試行"
 
-#: src/views/Game.tsx:2331
+#: src/views/Lobby.tsx:570
+msgid "Retry connection"
+msgstr "もう一度つなぐ"
+
+#: src/views/Game.tsx:2383
 msgid "Retry returning to pool"
 msgstr "もう一度プールに戻る"
 
@@ -5801,16 +5841,16 @@ msgid "Ring-bearer"
 msgstr "指輪所持者"
 
 #. placeholder {0}: rollIndex + 1
-#: src/pixi/prompts/PromptModalLayer.ts:3773
+#: src/pixi/prompts/PromptModalLayer.ts:3791
 msgid "Roll {0}"
 msgstr "{0}回目"
 
 #: src/lib/enginePromptTitle.ts:98
-#: src/pixi/prompts/PromptModalLayer.ts:111
+#: src/pixi/prompts/PromptModalLayer.ts:112
 msgid "Roll for first player"
 msgstr "先攻決めのサイコロ"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3973
+#: src/pixi/prompts/PromptModalLayer.ts:3991
 msgid "Rolling…"
 msgstr "振っています…"
 
@@ -5819,7 +5859,7 @@ msgid "Rotate card"
 msgstr "カードを回す"
 
 #. placeholder {0}: round + 1
-#: src/pixi/prompts/PromptModalLayer.ts:3775
+#: src/pixi/prompts/PromptModalLayer.ts:3793
 msgid "Round {0}"
 msgstr "{0}巡目"
 
@@ -5848,6 +5888,7 @@ msgid "Saga"
 msgstr "英雄譚"
 
 #: src/components/editor/DeckBuilder.tsx:1860
+#: src/components/lobby/ChangeNameDialog.tsx:68
 #: src/components/settings/GuestNamePicker.tsx:54
 #: src/views/Settings.tsx:494
 msgid "Save"
@@ -5950,7 +5991,7 @@ msgid "Scroll {label} right"
 msgstr "{label}を右へスクロール"
 
 #: src/lib/enginePromptTitle.ts:104
-#: src/pixi/prompts/PromptLayer.ts:1984
+#: src/pixi/prompts/PromptLayer.ts:1985
 msgid "Scry"
 msgstr "占術"
 
@@ -5962,12 +6003,12 @@ msgstr "占術１を行いますか？"
 msgid "Scry: choose cards to put on the bottom"
 msgstr "占術：ライブラリーの一番下に置くカードを選んでください"
 
-#: src/components/editor/CardSearch.tsx:1519
+#: src/components/editor/CardSearch.tsx:1517
 #: src/components/game/modals/DialogCardBrowserToolbar.tsx:80
 msgid "Search cards"
 msgstr "カードを検索"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1407
+#: src/pixi/prompts/PromptModalLayer.ts:1425
 msgid "Search cards by name"
 msgstr "カード名で検索"
 
@@ -5975,11 +6016,11 @@ msgstr "カード名で検索"
 msgid "Search cards by name, rules, type or mana"
 msgstr "名前・カード文・タイプ・マナで探す"
 
-#: src/components/editor/CardSearch.tsx:1522
+#: src/components/editor/CardSearch.tsx:1520
 msgid "Search cards…"
 msgstr "カードを検索…"
 
-#: src/pixi/prompts/PromptModalLayer.ts:876
+#: src/pixi/prompts/PromptModalLayer.ts:877
 msgid "Search choices"
 msgstr "選択肢を検索"
 
@@ -5992,16 +6033,16 @@ msgstr "デッキを検索"
 msgid "Search decks…"
 msgstr "デッキを検索…"
 
-#: src/components/editor/CardSearch.tsx:1520
+#: src/components/editor/CardSearch.tsx:1518
 msgid "Search for cards to add"
 msgstr "追加するカードを検索"
 
-#: src/pixi/prompts/PromptModalLayer.ts:876
+#: src/pixi/prompts/PromptModalLayer.ts:877
 msgid "Search in Japanese or English"
 msgstr "日本語名か英語名で検索"
 
 #: src/components/lobby/InvitePlayersDialog.tsx:53
-#: src/components/lobby/UserList.tsx:297
+#: src/components/lobby/UserList.tsx:315
 msgid "Search players…"
 msgstr "プレイヤーを検索…"
 
@@ -6055,7 +6096,7 @@ msgid "Select"
 msgstr "選択"
 
 #: src/pixi/constants.ts:152
-#: src/pixi/prompts/PromptModalLayer.ts:3343
+#: src/pixi/prompts/PromptModalLayer.ts:3361
 msgid "SELECT"
 msgstr "選択"
 
@@ -6123,11 +6164,11 @@ msgstr "選択中"
 msgid "Selecting…"
 msgstr "選択中…"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3196
+#: src/pixi/prompts/PromptModalLayer.ts:3214
 msgid "Send to bottom"
 msgstr "一番下に置く"
 
-#: src/components/game/modals/ConcedeGameModal.tsx:50
+#: src/components/game/modals/ConcedeGameModal.tsx:63
 msgid "Sending concession…"
 msgstr "投了を送信中…"
 
@@ -6149,7 +6190,7 @@ msgid "Server updating, reconnecting…"
 msgstr "サーバー更新中、再接続しています…"
 
 #: src/components/editor/CardSearch.tsx:108
-#: src/components/editor/CardSearch.tsx:1843
+#: src/components/editor/CardSearch.tsx:1841
 msgid "Set"
 msgstr "セット"
 
@@ -6157,11 +6198,11 @@ msgstr "セット"
 msgid "Set playmat"
 msgstr "プレイマットを設定"
 
-#: src/pixi/prompts/PromptModalLayer.ts:2163
+#: src/pixi/prompts/PromptModalLayer.ts:2181
 msgid "Set to maximum {max}"
 msgstr "最大の{max}にする"
 
-#: src/pixi/prompts/PromptModalLayer.ts:2083
+#: src/pixi/prompts/PromptModalLayer.ts:2101
 msgid "Set to minimum {min}"
 msgstr "最小の{min}にする"
 
@@ -6169,7 +6210,7 @@ msgstr "最小の{min}にする"
 msgid "Setting the table — this usually takes a few seconds."
 msgstr "対戦の準備をしています。数秒かかります。"
 
-#: src/components/lobby/TableSetup.tsx:85
+#: src/components/lobby/TableSetup.tsx:84
 #: src/views/Lobby.tsx:352
 msgid "Setting the table…"
 msgstr "テーブルを準備しています…"
@@ -6225,11 +6266,11 @@ msgstr "カード文の表示にする（R）"
 msgid "Show opponent hand fan"
 msgstr "相手の手札を並べて見せる"
 
-#: src/views/Lobby.tsx:580
+#: src/views/Lobby.tsx:584
 msgid "Show players and chat"
 msgstr "プレイヤーとチャットを表示"
 
-#: src/pixi/prompts/PromptLayer.ts:2483
+#: src/pixi/prompts/PromptLayer.ts:2484
 msgid "Show prompt details"
 msgstr "詳細を表示"
 
@@ -6252,6 +6293,10 @@ msgstr "カード文を見る"
 #: src/components/game/panels/MiddleBarDock.tsx:129
 msgid "Show side panel"
 msgstr "サイドパネルを表示"
+
+#: src/components/lobby/ChangeNameDialog.tsx:47
+msgid "Shown in the lobby, in games and in match records."
+msgstr "ロビー、対戦中、対戦の集計に表示されます。"
 
 #: src/lib/cardTerms.ts:23
 msgid "Shroud"
@@ -6303,12 +6348,12 @@ msgstr "シングルプレイヤー"
 msgid "Singleton"
 msgstr "シングルトン"
 
-#: src/views/Game.tsx:900
+#: src/views/Game.tsx:903
 msgid "Skip"
 msgstr "飛ばす"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1102
-#: src/pixi/prompts/PromptModalLayer.ts:1630
+#: src/pixi/prompts/PromptModalLayer.ts:1116
+#: src/pixi/prompts/PromptModalLayer.ts:1648
 msgid "SKIP"
 msgstr "スキップ"
 
@@ -6348,11 +6393,11 @@ msgstr "ソーサリー"
 msgid "Sort"
 msgstr "並び替え"
 
-#: src/components/editor/CardSearch.tsx:1934
+#: src/components/editor/CardSearch.tsx:1932
 msgid "Sort & Order"
 msgstr "並び替えと順序"
 
-#: src/components/editor/CardSearch.tsx:1937
+#: src/components/editor/CardSearch.tsx:1935
 msgid "Sort by"
 msgstr "並び替え"
 
@@ -6361,7 +6406,7 @@ msgstr "並び替え"
 msgid "Sort by: {0}"
 msgstr "並び替え：{0}"
 
-#: src/components/editor/CardSearch.tsx:1940
+#: src/components/editor/CardSearch.tsx:1938
 msgid "Sort cards by"
 msgstr "カードの並び替え"
 
@@ -6369,7 +6414,7 @@ msgstr "カードの並び替え"
 msgid "Sort decks"
 msgstr "デッキを並び替え"
 
-#: src/components/editor/CardSearch.tsx:1955
+#: src/components/editor/CardSearch.tsx:1953
 msgid "Sort direction"
 msgstr "並び順の方向"
 
@@ -6398,7 +6443,7 @@ msgstr "速度"
 msgid "Spell"
 msgstr "呪文"
 
-#: src/components/game/trial/TrialStackRow.tsx:77
+#: src/components/game/trial/TrialStackRow.tsx:93
 msgid "Spell of {owner}"
 msgstr "{owner}の呪文"
 
@@ -6406,13 +6451,12 @@ msgstr "{owner}の呪文"
 msgid "Split"
 msgstr "分割"
 
-#: src/components/game/trial/TrialStackPanel.tsx:34
 #: src/components/game/trial/TrialStackPanel.tsx:45
 msgid "Stack"
 msgstr "スタック"
 
 #. placeholder {0}: items.length
-#: src/components/game/trial/TrialStackPanel.tsx:45
+#: src/components/game/trial/TrialStackPanel.tsx:66
 msgid "Stack ({0})"
 msgstr "スタック（{0}）"
 
@@ -6474,7 +6518,7 @@ msgstr "テーブルが満席になり全員準備完了すると自動で開始
 msgid "Starting multiplayer game..."
 msgstr "対戦を始めています…"
 
-#: src/views/Lobby.tsx:608
+#: src/views/Lobby.tsx:612
 msgid "Starting your game"
 msgstr "ゲームを開始しています"
 
@@ -6492,7 +6536,7 @@ msgstr "開始しています…"
 msgid "Station"
 msgstr "配備"
 
-#: src/components/editor/CardSearch.tsx:1727
+#: src/components/editor/CardSearch.tsx:1725
 msgid "Stats"
 msgstr "ステータス"
 
@@ -6525,7 +6569,7 @@ msgstr "観戦をやめる"
 msgid "Stop watching?"
 msgstr "観戦をやめますか？"
 
-#: src/components/editor/CardSearch.tsx:1599
+#: src/components/editor/CardSearch.tsx:1597
 msgid "Study a set"
 msgstr "セットを調べる"
 
@@ -6581,7 +6625,7 @@ msgstr "システム"
 msgid "Table background"
 msgstr "テーブルの背景"
 
-#: src/components/lobby/TableSetup.tsx:151
+#: src/components/lobby/TableSetup.tsx:152
 msgid "Table name"
 msgstr "テーブル名"
 
@@ -6611,7 +6655,7 @@ msgstr "席に着く"
 msgid "Taking an extra turn"
 msgstr "追加ターンを行っています"
 
-#: src/views/Game.tsx:639
+#: src/views/Game.tsx:642
 msgid "Tap"
 msgstr "タップ"
 
@@ -6638,7 +6682,7 @@ msgstr "「パス」をタップして優先権を渡してください。"
 msgid "Tap: {description}"
 msgstr "タップ：{description}"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1660
+#: src/pixi/prompts/PromptModalLayer.ts:1678
 msgid "Tapped"
 msgstr "タップ状態"
 
@@ -6664,7 +6708,7 @@ msgstr "規約の案内"
 msgid "Terms of use"
 msgstr "利用規約"
 
-#: src/components/editor/CardSearch.tsx:1793
+#: src/components/editor/CardSearch.tsx:1791
 msgid "Text Search"
 msgstr "テキスト検索"
 
@@ -6688,7 +6732,7 @@ msgstr "選べる答えが1つしかない確認（対象、モードなど）�
 msgid "The deck list changed. Reopen Edit as text to review it again."
 msgstr "デッキリストが変更されています。「テキストで編集」を開き直して確認してください。"
 
-#: src/components/lobby/TableSetupGameCard.tsx:38
+#: src/components/lobby/TableSetupGameCard.tsx:34
 msgid "The game"
 msgstr "ゲーム"
 
@@ -6720,7 +6764,7 @@ msgstr "このテーブルの背景は、部屋を作った人が選んだもの
 msgid "The list matches the current deck."
 msgstr "リストは現在のデッキと一致しています。"
 
-#: src/hooks/usePostGame.ts:81
+#: src/hooks/usePostGame.ts:116
 msgid "The next game could not be started."
 msgstr "次のゲームを始められませんでした。"
 
@@ -6737,7 +6781,7 @@ msgstr "繰り返しの{0}回目で失敗しました。繰り返す前の状態
 msgid "The Ring tempts you"
 msgstr "指輪があなたを誘惑する"
 
-#: src/game/postGameStatus.ts:90
+#: src/game/postGameStatus.ts:93
 msgid "The roster changed. Choose another deck to return to table setup and agree on the next game."
 msgstr "メンバーが変わりました。別のデッキを選んでテーブル設定に戻り、次のゲームを決めてください。"
 
@@ -6745,7 +6789,7 @@ msgstr "メンバーが変わりました。別のデッキを選んでテーブ
 msgid "The snapshot for {target} is no longer available."
 msgstr "{target} のスナップショットはもう利用できません。"
 
-#: src/game/postGameStatus.ts:62
+#: src/game/postGameStatus.ts:65
 msgid "The table closed. Return Home to start a new game."
 msgstr "テーブルが閉じました。ホームに戻って新しいゲームを始めてください。"
 
@@ -6754,7 +6798,7 @@ msgstr "テーブルが閉じました。ホームに戻って新しいゲーム
 msgid "Theme"
 msgstr "テーマ"
 
-#: src/components/game/modals/ConcedeGameModal.tsx:39
+#: src/components/game/modals/ConcedeGameModal.tsx:52
 msgid "This app hosts the table. After conceding, stay connected so the remaining players can finish. Leaving later will end their game."
 msgstr "このアプリがテーブルをホストしています。投了後も、残りのプレイヤーが終えられるよう接続を維持してください。後で退出すると彼らのゲームが終了します。"
 
@@ -6770,7 +6814,7 @@ msgstr "このアプリがゲームエンジンをホストしています。退
 msgid "This card can be inspected, but is not available for this action."
 msgstr "このカードは見られますが、この行動には使えません。"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1701
+#: src/pixi/prompts/PromptModalLayer.ts:1719
 msgid "This card is not currently available"
 msgstr "このカードは現在選べません"
 
@@ -6786,6 +6830,10 @@ msgstr "このデッキは別のデバイスで変更されています"
 msgid "This deck is not legal in the room format."
 msgstr "このデッキはルームのフォーマットでは適法ではありません。"
 
+#: src/stores/useServerStore.ts:306
+msgid "This game was opened in another tab, so this tab was disconnected."
+msgstr "別のタブで開いたため、このタブの接続を切りました。"
+
 #: src/components/settings/AccountProfileCard.tsx:43
 msgid "This handle was generated for you — pick your own."
 msgstr "このハンドルは自動生成されました。自分のハンドルを選んでください。"
@@ -6794,11 +6842,11 @@ msgstr "このハンドルは自動生成されました。自分のハンドル
 msgid "This is taking longer than expected. You can keep waiting, or leave and return to the lobby."
 msgstr "思ったより時間がかかっています。このまま待つか、抜けてロビーに戻れます。"
 
-#: src/views/Lobby.tsx:453
+#: src/views/Lobby.tsx:455
 msgid "This room has no draft config — recreate it as a Draft room."
 msgstr "このルームにはドラフト設定がありません。ドラフトルームとして作り直してください。"
 
-#: src/views/Lobby.tsx:510
+#: src/views/Lobby.tsx:512
 msgid "This room has no sealed config — recreate it as a Sealed room."
 msgstr "このルームにはシールド設定がありません。シールドルームとして作り直してください。"
 
@@ -6824,11 +6872,11 @@ msgstr "昼夜"
 msgid "Times to repeat"
 msgstr "繰り返し回数"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3198
+#: src/pixi/prompts/PromptModalLayer.ts:3216
 msgid "To graveyard"
 msgstr "墓地へ"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3202
+#: src/pixi/prompts/PromptModalLayer.ts:3220
 msgid "To hand"
 msgstr "手札へ"
 
@@ -6836,7 +6884,7 @@ msgstr "手札へ"
 msgid "To solve"
 msgstr "解明条件"
 
-#: src/pixi/prompts/PromptLayer.ts:2221
+#: src/pixi/prompts/PromptLayer.ts:2222
 msgid "To the bottom of the library: {selected} of {count} selected"
 msgstr "山札の下へ：{count}枚中{selected}枚を選択"
 
@@ -6858,7 +6906,7 @@ msgstr "\"{name}\" が多すぎます：{count}枚（{limit}枚まで）"
 msgid "Took an action back"
 msgstr "1つ前に戻した"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3131
+#: src/pixi/prompts/PromptModalLayer.ts:3149
 msgid "TOP OF LIBRARY"
 msgstr "ライブラリーの一番上"
 
@@ -6875,7 +6923,7 @@ msgstr "操作の振動"
 msgid "Toughness"
 msgstr "タフネス"
 
-#: src/components/editor/CardSearch.tsx:1753
+#: src/components/editor/CardSearch.tsx:1751
 msgid "Toughness comparison"
 msgstr "タフネスの比較"
 
@@ -6945,12 +6993,12 @@ msgstr "ターンの表示"
 msgid "Turn off"
 msgstr "オフにする"
 
-#: src/components/editor/CardSearch.tsx:1687
+#: src/components/editor/CardSearch.tsx:1685
 #: src/components/editor/DeckViewControls.tsx:12
 msgid "Type"
 msgstr "タイプ"
 
-#: src/pixi/prompts/PromptModalLayer.ts:2139
+#: src/pixi/prompts/PromptModalLayer.ts:2157
 msgid "Type…"
 msgstr "入力…"
 
@@ -6963,7 +7011,7 @@ msgid "Unblocked"
 msgstr "ブロックなし"
 
 #: src/components/game/panels/PhaseBar.tsx:154
-#: src/pixi/prompts/PromptLayer.ts:2544
+#: src/pixi/prompts/PromptLayer.ts:2545
 #: src/pixi/prompts/TrialPromptLayer.ts:222
 #: src/views/DeckEditor.tsx:857
 #: src/views/DeckEditor.tsx:884
@@ -6972,8 +7020,8 @@ msgstr "ブロックなし"
 msgid "Undo"
 msgstr "元に戻す"
 
-#: src/pixi/prompts/PromptLayer.ts:1380
-#: src/pixi/prompts/PromptModalLayer.ts:3387
+#: src/pixi/prompts/PromptLayer.ts:1381
+#: src/pixi/prompts/PromptModalLayer.ts:3405
 msgid "UNDO"
 msgstr "元に戻す"
 
@@ -6983,12 +7031,12 @@ msgid "Undo {0}"
 msgstr "{0}を元に戻す"
 
 #: src/components/game/panels/PhaseBar.tsx:149
-#: src/pixi/prompts/PromptLayer.ts:2543
+#: src/pixi/prompts/PromptLayer.ts:2544
 msgid "Undo last action"
 msgstr "1つ前のアクションを戻す"
 
 #: src/components/game/panels/PhaseBar.tsx:148
-#: src/pixi/prompts/PromptLayer.ts:2542
+#: src/pixi/prompts/PromptLayer.ts:2543
 msgid "Undo last action (asks the other players)"
 msgstr "1つ前のアクションを戻す（相手に確認します）"
 
@@ -7042,7 +7090,7 @@ msgid "Untagged"
 msgstr "タグなし"
 
 #: src/components/game/game.constants.ts:116
-#: src/views/Game.tsx:639
+#: src/views/Game.tsx:642
 msgid "Untap"
 msgstr "アンタップ"
 
@@ -7058,12 +7106,12 @@ msgstr "{name}をアンタップ"
 msgid "Untimed"
 msgstr "制限なし"
 
-#: src/views/Lobby.tsx:457
-#: src/views/Lobby.tsx:514
+#: src/views/Lobby.tsx:459
+#: src/views/Lobby.tsx:516
 msgid "Update the relay before starting a recoverable Limited session."
 msgstr "復旧可能なリミテッドセッションを開始する前にリレーを更新してください。"
 
-#: src/views/Lobby.tsx:461
+#: src/views/Lobby.tsx:463
 msgid "Update the relay before starting a timed draft."
 msgstr "制限時間付きドラフトを開始する前にリレーを更新してください。"
 
@@ -7146,11 +7194,11 @@ msgid "Vigilance"
 msgstr "警戒"
 
 #: src/components/lobby/OpenTableSeats.tsx:109
-#: src/pixi/prompts/PromptLayer.ts:722
+#: src/pixi/prompts/PromptLayer.ts:723
 msgid "Waiting"
 msgstr "待機中"
 
-#: src/pixi/prompts/PromptLayer.ts:1786
+#: src/pixi/prompts/PromptLayer.ts:1787
 msgid "WAITING FOR"
 msgstr "待機中："
 
@@ -7167,7 +7215,7 @@ msgstr "あと{requiredPlayers}人を待っています"
 msgid "Waiting for game synchronization..."
 msgstr "対戦の同期を待っています…"
 
-#: src/pixi/prompts/PromptLayer.ts:1786
+#: src/pixi/prompts/PromptLayer.ts:1787
 msgid "WAITING FOR OTHERS"
 msgstr "他のプレイヤーを待っています"
 
@@ -7188,7 +7236,7 @@ msgstr "返事を待っています…"
 msgid "Waiting for the game to respond…"
 msgstr "対戦の処理を待っています…"
 
-#: src/game/postGameStatus.ts:101
+#: src/game/postGameStatus.ts:104
 msgid "Waiting for the host to finish the game…"
 msgstr "ホストがゲームを終えるのを待っています…"
 
@@ -7200,15 +7248,15 @@ msgstr "ホストの開始を待っています。"
 msgid "Waiting for your next decision"
 msgstr "次の決定を待っています"
 
-#: src/game/postGameStatus.ts:125
+#: src/game/postGameStatus.ts:128
 msgid "Waiting on {waitingNames}"
 msgstr "{waitingNames} を待っています"
 
-#: src/pixi/prompts/PromptLayer.ts:1987
+#: src/pixi/prompts/PromptLayer.ts:1988
 msgid "Waiting..."
 msgstr "待っています…"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4460
+#: src/pixi/prompts/PromptModalLayer.ts:4478
 msgid "Wants to play again"
 msgstr "再戦を希望"
 
@@ -7229,7 +7277,7 @@ msgstr "ワープ"
 msgid "Watch"
 msgstr "観戦"
 
-#: src/views/Game.tsx:2941
+#: src/views/Game.tsx:2991
 msgid "Watching · Public board only"
 msgstr "観戦中・公開情報だけ"
 
@@ -7237,7 +7285,7 @@ msgstr "観戦中・公開情報だけ"
 msgid "WATERBEND"
 msgstr "水の技"
 
-#: src/views/Game.tsx:678
+#: src/views/Game.tsx:681
 msgid "Waterbend (pays 1)"
 msgstr "ウォーターベンド（1を支払う）"
 
@@ -7255,7 +7303,7 @@ msgstr "切ると、同時に誘発した能力は自動で並べます。"
 msgid "White"
 msgstr "白"
 
-#: src/pixi/prompts/PromptModalLayer.ts:2177
+#: src/pixi/prompts/PromptModalLayer.ts:2195
 msgid "Whole number from {min} to {max}"
 msgstr "{min}～{max}の整数"
 
@@ -7263,7 +7311,7 @@ msgstr "{min}～{max}の整数"
 msgid "Whole word"
 msgstr "単語全体"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4477
+#: src/pixi/prompts/PromptModalLayer.ts:4495
 msgid "WINNER"
 msgstr "勝ち"
 
@@ -7271,7 +7319,7 @@ msgstr "勝ち"
 msgid "Wrong password"
 msgstr "パスワードが違います"
 
-#: src/components/editor/CardSearch.tsx:1852
+#: src/components/editor/CardSearch.tsx:1850
 msgid "Year"
 msgstr "年"
 
@@ -7284,39 +7332,51 @@ msgstr "はい"
 #: src/components/game/modals/PhaseStopsHelpModal.tsx:37
 #: src/components/game/trial/TrialLog.tsx:30
 #: src/components/game/trial/TrialPhaseBar.tsx:47
-#: src/components/game/trial/TrialStackPanel.tsx:60
+#: src/components/game/trial/TrialStackPanel.tsx:78
 #: src/components/game/trial/TrialStackTargets.tsx:17
 #: src/components/game/trial/TrialZonePeek.tsx:75
 #: src/components/lobby/DeckVsSelector.tsx:115
-#: src/components/lobby/TableSetup.tsx:91
-#: src/pixi/prompts/PromptModalLayer.ts:158
-#: src/pixi/prompts/PromptModalLayer.ts:3772
-#: src/pixi/prompts/PromptModalLayer.ts:4373
-#: src/pixi/prompts/PromptModalLayer.ts:4448
+#: src/components/lobby/TableSetup.tsx:92
+#: src/pixi/prompts/PromptModalLayer.ts:159
+#: src/pixi/prompts/PromptModalLayer.ts:3790
+#: src/pixi/prompts/PromptModalLayer.ts:4391
+#: src/pixi/prompts/PromptModalLayer.ts:4466
 #: src/pixi/prompts/PromptPhaseControls.ts:71
-#: src/views/Game.tsx:1733
+#: src/views/Game.tsx:1785
 msgid "You"
 msgstr "あなた"
+
+#: src/stores/useServerStore.ts:286
+msgid "You are hosting a game in another tab. Finish or close it first."
+msgstr "別のタブで対戦を主催しています。先にそちらを終えるか、閉じてください。"
 
 #. placeholder {0}: stripUsernameTag(serverUsername)
 #: src/components/play/GuestNudge.tsx:41
 msgid "You are playing as {0}."
 msgstr "{0} としてプレイ中です。"
 
+#: src/stores/useServerStore.ts:188
+msgid "You are signed in in another tab of this browser. Close it, or connect here to take over."
+msgstr "このブラウザの別のタブで接続中です。そちらを閉じるか、ここで「もう一度つなぐ」を押してください。"
+
 #: src/components/game/panels/MiddleBarDock.tsx:95
 msgid "You can replay when you have priority and the stack is empty."
 msgstr "優先権を持ち、スタックが空のときに再生できます。"
 
-#: src/views/Game.tsx:3064
+#: src/views/Game.tsx:3117
 msgid "You conceded"
 msgstr "投了しました"
 
 #. placeholder {0}: gameOver.turn
-#: src/pixi/prompts/PromptModalLayer.ts:4377
+#: src/pixi/prompts/PromptModalLayer.ts:4395
 msgid "You conceded on turn {0}"
 msgstr "ターン{0}に投了しました"
 
-#: src/components/game/modals/ConcedeGameModal.tsx:35
+#: src/stores/useServerStore.ts:682
+msgid "You connected as this player somewhere else. This session was signed out."
+msgstr "同じプレイヤーで別の場所から接続したため、こちらの接続を切りました。"
+
+#: src/components/game/modals/ConcedeGameModal.tsx:47
 msgid "You forfeit the game. This cannot be undone."
 msgstr "このゲームに敗北します。取り消せません。"
 
@@ -7344,15 +7404,15 @@ msgstr "デッキに未保存の変更があります。保存せずに離れま
 msgid "You haven’t published a deck yet. Use the share action on any deck."
 msgstr "まだデッキを公開していません。デッキの共有アクションを使ってください。"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4369
+#: src/pixi/prompts/PromptModalLayer.ts:4387
 msgid "You lose"
 msgstr "負け"
 
-#: src/views/Game.tsx:3065
+#: src/views/Game.tsx:3118
 msgid "You lost"
 msgstr "負けました"
 
-#: src/views/Game.tsx:1392
+#: src/views/Game.tsx:1440
 msgid "You no longer have priority."
 msgstr "優先権がありません。"
 
@@ -7364,7 +7424,7 @@ msgstr "優先権が来るたびにパスします。"
 msgid "You will leave your seat and will not be able to rejoin this match."
 msgstr "席を離れ、この対戦には再参加できなくなります。"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4366
+#: src/pixi/prompts/PromptModalLayer.ts:4384
 msgid "You win"
 msgstr "勝ち"
 
@@ -7417,7 +7477,7 @@ msgstr "あなたのサーバー"
 msgid "Your table is open for others to join."
 msgstr "あなたのテーブルは他の人が参加できます。"
 
-#: src/views/Game.tsx:2545
+#: src/views/Game.tsx:2597
 msgid "Your turn"
 msgstr "あなたのターン"
 

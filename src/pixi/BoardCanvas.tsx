@@ -33,6 +33,7 @@ import { useGameDevStore } from "@/stores/useGameDevStore";
 import { useServerStore } from "@/stores/useServerStore";
 import { boardBackgroundDarken, boardBackgroundUrl } from "@/pixi/board/boardBackgrounds";
 import { setAnimationsEnabled } from "./effects/enabled";
+import { BOARD_RESOLUTION } from "./constants";
 import { withAlpha } from "@/themes/gameTheme";
 import { bindPreviewScroll } from "./cardPreview/previewScroll";
 
@@ -267,7 +268,9 @@ export function BoardCanvasSurface({
           backgroundAlpha: 0,
           antialias: true,
           autoDensity: true,
-          resolution: Math.min(2, window.devicePixelRatio || 1),
+          // Card text turns to mush at one pixel per pixel, so the board is drawn
+          // finer than a standard screen and scaled down.
+          resolution: BOARD_RESOLUTION,
         });
         initSettled = true;
         if (disposed || appRef.current !== app) {
