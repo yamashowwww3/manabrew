@@ -139,7 +139,8 @@ FROM builder AS frontend
 # Build WASM + Vite bundle (outputs to dist/). Dependencies come precompiled
 # from the chef cook layers above (cache mounts would shadow them and don't
 # survive CI runners anyway), so this compiles workspace crates only.
-RUN yarn build:web
+# Bundling peaks at about 4 GB, which is Node's default heap limit.
+RUN NODE_OPTIONS=--max-old-space-size=6144 yarn build:web
 
 FROM scratch AS sourcemaps
 COPY --from=frontend /build/target/faro-sourcemaps/ /
