@@ -18,4 +18,8 @@ describe("engine prompt wording", () => {
     expect(enginePromptText("Draw a card?")).toBe("Draw a card?");
     expect(enginePromptText(undefined)).toBeUndefined();
   });
+
+  it("says what a player chose without the tag on their name", () => {
+    expect(enginePromptText("Kai@1234 picked Plains")).toBe("Kai chose Plains");
+  });
 });

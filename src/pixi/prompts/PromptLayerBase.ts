@@ -304,7 +304,10 @@ function runtimeActionView(
 }
 export function actionViewKey(action: PromptOverlaySpec["action"]): PromptActionViewKey {
   if (action.promptActionOverride != null) return action.promptActionOverride;
-  return action.isWaitingForOthers ? "noAction" : runtimeActionView(action.promptType);
+  if (action.isWaitingForOthers) return "noAction";
+  const view = runtimeActionView(action.promptType);
+  // An answered dialog is closed, and the opponent may still have to answer theirs.
+  return view === "promptRequired" && action.isWaitingForResponse ? "noAction" : view;
 }
 
 export function promptTypeForView(

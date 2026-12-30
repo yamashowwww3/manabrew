@@ -39,6 +39,7 @@ import {
 import type {
   CardDto,
   ChooseCombatDamageAssignmentInput,
+  Prompt,
   PromptPresentation,
   ReorderItem,
   ScryDestination,
@@ -80,6 +81,15 @@ import {
 } from "./PromptLayerBase";
 import { promptCardSections } from "./promptCardSections";
 import { i18n } from "@/i18n/i18n";
+import {
+  cardNameChoice,
+  cardNameMatcher,
+  compareCardNames,
+  NAME_A_CARD_TITLE,
+  unlistedCardNames,
+  type CardNameChoice,
+} from "@/lib/cardNameChoice";
+import { loadCardNames } from "@/lib/displayCardNames";
 import { engineOptionLabel, enginePromptText } from "@/lib/enginePromptTitle";
 import { localizedCardName } from "@/lib/localizedCardText";
 import { peekCard, useScryfallStore } from "@/stores/useScryfallStore";
@@ -104,6 +114,7 @@ function rollTitle(title: string | undefined): string {
 export abstract class PromptModalLayer extends PromptLayerBase {
   protected rematchBadges: Array<{ container: Container; face: Container; baseY: number }> = [];
   protected announcedRematchRequests = new Set<string>();
+  private namedPrompt: Prompt | null = null;
 
   private get successForeground(): string {
     return ensureTextContrast(
@@ -191,6 +202,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
         break;
     }
     this.finalizeModalScroll();
+    this.placeChoiceSearchInput();
     this.animateReorderLayout();
     this.animateScryLayout();
   }
@@ -808,15 +820,26 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     submit?: (chosenIndices: number[]) => void,
   ): void {
     const showFilter = options.length > 5;
-    const indexedOptions = options.map((option, index) => ({
-      option: { ...option, label: engineOptionLabel(option.label) },
-      index,
-    }));
+    const namesCard = presentation.title === NAME_A_CARD_TITLE;
+    const indexedOptions = options.map(
+      (option, index): { option: SelectionOption & CardNameChoice; index: number } => ({
+        option: {
+          ...option,
+          ...(namesCard
+            ? cardNameChoice(option.label)
+            : { label: engineOptionLabel(option.label) }),
+        },
+        index,
+      }),
+    );
+    if (namesCard)
+      indexedOptions.sort((left, right) => compareCardNames(left.option, right.option));
     const normalizedFilter = this.selectionFilter.toLocaleLowerCase();
+    const matches = namesCard
+      ? cardNameMatcher(this.selectionFilter)
+      : ({ label }: CardNameChoice) => label.toLocaleLowerCase().includes(normalizedFilter);
     const visibleOptions = showFilter
-      ? indexedOptions.filter(({ option }) =>
-          option.label.toLocaleLowerCase().includes(normalizedFilter),
-        )
+      ? indexedOptions.filter(({ option }) => matches(option))
       : indexedOptions;
     const compactSelection = this.layerPresentation.actionStyle === "minimal";
     const visibleRowCount = Math.max(1, Math.min(visibleOptions.length, 7));
@@ -850,7 +873,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
         availableWidth,
         state.bodyTop - CHOICE_SEARCH_HEIGHT,
         visibleOptions.length,
-        i18n._(msg`Search choices`),
+        namesCard ? i18n._(msg`Search in Japanese or English`) : i18n._(msg`Search choices`),
         compactSelection,
         PANEL_PADDING,
       );
@@ -898,8 +921,9 @@ export abstract class PromptModalLayer extends PromptLayerBase {
         ),
         { weight: "600" },
       );
+      const meta = showWeights ? i18n._(msg`Points: ${option.weight}`) : option.englishName;
       const labelBlockHeight =
-        label.height + (showWeights ? Math.ceil(getUiFontSize("meta") * 1.35) + 4 : 0);
+        label.height + (meta ? Math.ceil(getUiFontSize("meta") * 1.35) + 4 : 0);
       const rowHeight = Math.max(
         optionRowHeight,
         labelBlockHeight + 20 + (option.canRepeat && stackedQuantity ? controlSize + 8 : 0),
@@ -978,15 +1002,15 @@ export abstract class PromptModalLayer extends PromptLayerBase {
           : Math.max(10, Math.round((rowHeight - labelBlockHeight) / 2));
       label.position.set(42, textBlockTop);
       row.addChild(label);
-      if (showWeights) {
-        const weight = promptText(
-          i18n._(msg`Points: ${option.weight}`),
+      if (meta) {
+        const metaText = promptText(
+          meta,
           compactSelection ? 12 : 10,
           selected ? this.theme.gameTheme.cardSelection : this.theme.appTheme["muted-foreground"],
           { weight: "600" },
         );
-        weight.position.set(42, textBlockTop + label.height + 4);
-        row.addChild(weight);
+        metaText.position.set(42, textBlockTop + label.height + 4);
+        row.addChild(metaText);
       }
 
       const increment = () => {
@@ -1095,6 +1119,17 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     confirm.position.set(availableWidth - confirm.buttonWidth, 0);
     status.position.set(2, Math.round((confirm.buttonHeight - status.height) / 2));
     footer.addChild(status, confirm);
+    if (namesCard) void this.startNamingCard(options);
+  }
+
+  /** Runs once a prompt: the list is long enough that typing is the way to a name. */
+  private async startNamingCard(options: SelectionOption[]): Promise<void> {
+    const prompt = this.spec?.currentPrompt;
+    if (!prompt || this.namedPrompt === prompt) return;
+    this.namedPrompt = prompt;
+    if (!isTouchUi()) this.choiceSearchInput?.focus({ preventScroll: true });
+    const loaded = await loadCardNames(unlistedCardNames(options.map(({ label }) => label)));
+    if (loaded && this.spec?.currentPrompt === prompt) this.rebuild();
   }
 
   protected selectionTotal(options: SelectionOption[]): number {
@@ -1236,6 +1271,17 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     this.setSelectionFilterFocused(this.selectionFilterFocused);
   }
 
+  /** An input method opens its candidates at the input, so it sits where the drawn one is. */
+  private placeChoiceSearchInput(): void {
+    const filter = this.selectionFilterView?.container;
+    if (!filter || !this.choiceSearchInput) return;
+    const canvas = this.app.canvas.getBoundingClientRect();
+    const scale = canvas.width / this.app.screen.width;
+    const { x, y } = filter.toGlobal({ x: 30, y: getUiControlHeight() });
+    this.choiceSearchInput.style.left = `${canvas.left + x * scale}px`;
+    this.choiceSearchInput.style.top = `${canvas.top + y * scale}px`;
+  }
+
   protected renderCards(
     presentation: PromptPresentation,
     cards: CardDto[],
@@ -1247,7 +1293,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     // Library search flow: Forge first reveals the whole library, then asks
     // for a choice. Make that explicit instead of "Look at these cards".
     const fromLibrary = zone === "library" || cards.some((card) => card.zone === "library");
-    if (reveal && fromLibrary) {
+    if (reveal && cards.length > 0 && fromLibrary) {
       presentation = {
         ...presentation,
         title:
@@ -1341,7 +1387,9 @@ export abstract class PromptModalLayer extends PromptLayerBase {
       reveal
         ? {
             ...presentation,
-            description: presentation.description ?? i18n._(msg`${cards.length} cards shown`),
+            description:
+              presentation.description ??
+              (cards.length === 0 ? undefined : i18n._(msg`${cards.length} cards shown`)),
           }
         : presentation,
       true,
@@ -1566,7 +1614,9 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     const canConfirm = reveal || (chosen.length >= min && chosen.length <= max);
     const status = promptText(
       reveal
-        ? i18n._(msg`${cards.length} cards revealed`)
+        ? cards.length === 0
+          ? ""
+          : i18n._(msg`${cards.length} cards revealed`)
         : i18n._(msg`${chosen.length} of ${max} selected`),
       11,
       canConfirm ? this.successForeground : this.theme.appTheme["muted-foreground"],

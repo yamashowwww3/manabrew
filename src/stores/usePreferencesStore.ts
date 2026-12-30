@@ -92,6 +92,9 @@ export interface PreferencesState {
   setOpponentHandFan: (mode: OpponentHandFanMode) => void;
   phaseStopLayout: "compact" | "per-player";
   setPhaseStopLayout: (layout: "compact" | "per-player") => void;
+  /** Plays matches between two people on the trial board, on this side only. */
+  trialBoardInMatches: boolean;
+  setTrialBoardInMatches: (enabled: boolean) => void;
   turnBanner: boolean;
   setTurnBanner: (enabled: boolean) => void;
 
@@ -211,6 +214,7 @@ const PERSISTED_PREFERENCE_KEYS = [
   "opponentLayout",
   "opponentHandFan",
   "phaseStopLayout",
+  "trialBoardInMatches",
   "turnBanner",
   "cardSizeMultiplier",
   "lockZoneTiles",
@@ -418,6 +422,8 @@ export const usePreferencesStore = create<PreferencesState>()(
           phaseStopLayout: "compact",
           setPhaseStopLayout: (phaseStopLayout) => set({ phaseStopLayout }),
 
+          trialBoardInMatches: false,
+          setTrialBoardInMatches: (trialBoardInMatches) => set({ trialBoardInMatches }),
           turnBanner: true,
           setTurnBanner: (turnBanner) => set({ turnBanner }),
 

@@ -4,6 +4,7 @@ import { LibraryBig, LogOut, Swords } from "lucide-react";
 import { OpenTableSeats } from "@/components/lobby/OpenTableSeats";
 import { tableController, tableStartsAutomatically } from "@/components/lobby/tables.utils";
 import { TableRoomHeader } from "@/components/lobby/TableRoomHeader";
+import { TrialBoardToggle } from "@/components/lobby/TrialBoardToggle";
 import { InvitePlayersDialog } from "@/components/lobby/InvitePlayersDialog";
 import { Button } from "@/components/ui/button";
 import { RELAY_FEATURE, type GameFormat, type RoomInfo } from "@/types/server";
@@ -280,6 +281,7 @@ export function TableRoom({
             </div>
           )}
           <div className="flex flex-wrap items-center justify-end gap-2">
+            {room.max_players === 2 && !isLimitedRoom && <TrialBoardToggle />}
             <Button
               variant="ghost"
               size="sm"

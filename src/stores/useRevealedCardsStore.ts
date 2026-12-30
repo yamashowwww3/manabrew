@@ -8,6 +8,8 @@ interface RevealedCardsState {
   startGame: (gameId: string) => void;
   add: (entries: RevealedCard[]) => void;
   remove: (cardId: string) => void;
+  /** Takes back a card that only looked revealed, and the panel it opened. */
+  withdraw: (cardId: string) => void;
   clear: () => void;
 }
 
@@ -26,5 +28,10 @@ export const useRevealedCardsStore = create<RevealedCardsState>((set, get) => ({
   },
   remove: (cardId) =>
     set((state) => ({ entries: state.entries.filter((entry) => entry.card.id !== cardId) })),
+  withdraw: (cardId) => {
+    if (!get().entries.some((entry) => entry.card.id === cardId)) return;
+    get().remove(cardId);
+    if (get().entries.length === 0) useTrialSidebarStore.getState().setRevealedOpen(false);
+  },
   clear: () => set({ entries: [] }),
 }));

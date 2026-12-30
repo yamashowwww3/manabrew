@@ -1,5 +1,5 @@
 import type { CardDto, ZoneKind } from "@/protocol/game";
-import type { PromptInput } from "@/protocol";
+import type { Prompt, PromptInput } from "@/protocol";
 import type { ClientGameView } from "@/stores/gameStore.types";
 
 export interface RevealedCard {
@@ -42,6 +42,17 @@ export function revealedByPrompt(
   if (input.type === "chooseCards" || input.type === "scry")
     return fromCards(input.cards, localId, turn, (card) => card.zone);
   return [];
+}
+
+/**
+ * A choice made while a card enters shows that card in its owner's hand until
+ * it lands. The engine announces such a choice with the card and nothing else.
+ */
+export function announcedCardId(prompt: Prompt): string | null {
+  const { input, sourceCard } = prompt;
+  return input.type === "revealCards" && input.cards.length === 0 && sourceCard?.zone === "hand"
+    ? sourceCard.id
+    : null;
 }
 
 /** Cards in opposing hands that came into view between two states. */

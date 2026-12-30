@@ -2,6 +2,7 @@ import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 import { i18n } from "@/i18n/i18n";
 import { basicLandName, cardTerm } from "@/lib/cardTerms";
+import { stripUsernameTag } from "@/lib/username";
 
 const TARGET_TITLES: Record<string, MessageDescriptor> = {
   Hostile: msg`Choose a target`,
@@ -26,6 +27,7 @@ const TARGET_TITLES: Record<string, MessageDescriptor> = {
 const PLAYER_TITLE = /^Choose (a player$|player to )/;
 const OTHERWISE = /^otherwise: "([\s\S]*)"$/;
 const PAY_LIFE_TITLE = /^Pay (\d+) \{LIFE\}\?$/;
+const PICKED_TITLE = /^(.+?) picked (.+)$/;
 const USE_TRIGGER_TITLE = /^Use triggered ability of .+\?$/;
 const PAY_TITLE = /^Pay ((?:\{[^}]+\}|\d+| )+)\?$/;
 
@@ -93,6 +95,7 @@ const TITLES: Record<string, MessageDescriptor> = {
   "Put cards back after mulligan": msg`Put cards back after mulligan`,
   "Put on top of library?": msg`Put on top of library?`,
   "Name a card": msg`Name a card`,
+  "Roll for first player": msg`Roll for first player`,
   "Confirm action?": msg`Confirm action?`,
   "Confirm?": msg`Confirm?`,
   Discard: msg`Discard`,
@@ -113,6 +116,12 @@ export function enginePromptText<T extends string | undefined>(text: T): T | str
   const life = PAY_LIFE_TITLE.exec(text)?.[1];
   if (life) return i18n._(msg`Pay ${life} life?`);
   if (USE_TRIGGER_TITLE.test(text)) return i18n._(msg`Use this triggered ability?`);
+  const picked = PICKED_TITLE.exec(text);
+  if (picked) {
+    const name = stripUsernameTag(picked[1]!);
+    const choice = engineOptionLabel(picked[2]!);
+    return i18n._(msg`${name} chose ${choice}`);
+  }
   const cost = PAY_TITLE.exec(text)?.[1];
   if (cost) return i18n._(msg`Pay ${cost}?`);
   const pattern = PATTERNS.find(([wording]) => wording.test(text));

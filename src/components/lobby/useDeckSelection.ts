@@ -187,6 +187,9 @@ export function useDeckSelection({
     }
   }, [forcedFormatId]);
   useEffect(() => {
+    // Confirming a deck makes it the last played one, which lands here before
+    // the relay answers. Dropping the request then leaves the dialog waiting.
+    if (startingRef.current) return;
     if (preSelectedDeckId && !preSelectedDeck) {
       hubSelectionRequestIdRef.current += 1;
       setLoadingHubDeckId(null);

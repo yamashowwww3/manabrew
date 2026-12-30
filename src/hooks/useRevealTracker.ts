@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { localPlayerIdOf } from "@/hooks/useLocalPlayerId";
-import { revealedByPrompt, revealedByView } from "@/lib/revealedCards";
+import { announcedCardId, revealedByPrompt, revealedByView } from "@/lib/revealedCards";
 import type { GameState } from "@/stores/gameStore.types";
 import { useGameStore } from "@/stores/useGameStore";
 import { useRevealedCardsStore } from "@/stores/useRevealedCardsStore";
@@ -16,8 +16,11 @@ export function useRevealTracker(): void {
       revealed.startGame(gameView.gameId);
       if (gameView !== previous?.gameView)
         revealed.add(revealedByView(previous?.gameView ?? null, gameView, localId));
-      if (currentPrompt && currentPrompt !== previous?.currentPrompt)
+      if (currentPrompt && currentPrompt !== previous?.currentPrompt) {
         revealed.add(revealedByPrompt(currentPrompt.input, localId, gameView.turn));
+        const announced = announcedCardId(currentPrompt);
+        if (announced) revealed.withdraw(announced);
+      }
     };
     track(useGameStore.getState(), null);
     return useGameStore.subscribe(track);

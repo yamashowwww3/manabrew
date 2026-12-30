@@ -13,6 +13,7 @@ import { recordedGamesForMatch, usePlayLogStore } from "@/stores/usePlayLogStore
 import { useGameStore } from "@/stores/useGameStore";
 import { useNicknameAccountStore } from "@/stores/useNicknameAccountStore";
 import { useIsTrialGame } from "@/hooks/useIsTrialGame";
+import { useTrialBoard } from "@/hooks/useTrialBoard";
 import { useServerStore } from "@/stores/useServerStore";
 import { stripUsernameTag } from "@/lib/username";
 import { cn } from "@/lib/utils";
@@ -29,6 +30,7 @@ function download(filename: string, content: string, type: string) {
 
 export function PlayLogExportBar({ match }: { match?: MatchInfo }) {
   const trial = useIsTrialGame();
+  const trialBoard = useTrialBoard();
   const gameCount = usePlayLogStore((state) => state.order.length);
   const [busy, setBusy] = useState(false);
   const [reportStatus, setReportStatus] = useState<"idle" | "sent" | "failed">("idle");
@@ -149,7 +151,7 @@ export function PlayLogExportBar({ match }: { match?: MatchInfo }) {
     <div
       className={cn(
         "absolute z-50 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card p-2 shadow-lg",
-        trial ? "right-40 top-1" : "left-4 top-4",
+        trial ? "right-40 top-1" : trialBoard ? "right-52 top-1" : "left-4 top-4",
       )}
     >
       <span className="text-ui-label font-semibold">プレイログ</span>

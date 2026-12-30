@@ -162,7 +162,7 @@ msgstr "{0} asks to go back to {1}."
 
 #. placeholder {0}: attacker.identity.name
 #. placeholder {1}: input.totalDamage
-#: src/pixi/prompts/PromptModalLayer.ts:3373
+#: src/pixi/prompts/PromptModalLayer.ts:3423
 msgid "{0} assigns {1} combat damage."
 msgstr "{0} assigns {1} combat damage."
 
@@ -180,17 +180,17 @@ msgid "{0} cards · {1} entries"
 msgstr "{0} cards · {1} entries"
 
 #. placeholder {0}: cards.length
-#: src/pixi/prompts/PromptModalLayer.ts:1569
+#: src/pixi/prompts/PromptModalLayer.ts:1619
 msgid "{0} cards revealed"
 msgstr "{0} cards revealed"
 
 #. placeholder {0}: cards.length
-#: src/pixi/prompts/PromptModalLayer.ts:1344
+#: src/pixi/prompts/PromptModalLayer.ts:1392
 msgid "{0} cards shown"
 msgstr "{0} cards shown"
 
 #. placeholder {0}: formatCombo(viewCombo)
-#: src/pixi/prompts/PromptLayerBase.ts:1094
+#: src/pixi/prompts/PromptLayerBase.ts:1097
 msgid "{0} changes view"
 msgstr "{0} changes view"
 
@@ -200,8 +200,8 @@ msgid "{0} damage"
 msgstr "{0} damage"
 
 #. placeholder {0}: card.damage
-#: src/pixi/prompts/PromptModalLayer.ts:3286
-#: src/pixi/prompts/PromptModalLayer.ts:3482
+#: src/pixi/prompts/PromptModalLayer.ts:3336
+#: src/pixi/prompts/PromptModalLayer.ts:3532
 msgid "{0} damage marked"
 msgstr "{0} damage marked"
 
@@ -222,24 +222,24 @@ msgid "{0} disconnected. Waiting for them to reconnect…"
 msgstr "{0} disconnected. Waiting for them to reconnect…"
 
 #. placeholder {0}: formatCombo(flipCombo)
-#: src/pixi/prompts/PromptLayerBase.ts:1095
+#: src/pixi/prompts/PromptLayerBase.ts:1098
 msgid "{0} flips or rotates card"
 msgstr "{0} flips or rotates card"
 
 #. placeholder {0}: label ?? fallbackName
 #. placeholder {1}: ignoredIndex + 1
-#: src/pixi/prompts/PromptModalLayer.ts:3746
+#: src/pixi/prompts/PromptModalLayer.ts:3796
 msgid "{0} ignored {1}"
 msgstr "{0} ignored {1}"
 
 #. placeholder {0}: damageOrder.attackerName
 #. placeholder {1}: damageOrder.blockerCards.length
-#: src/pixi/prompts/PromptModalLayer.ts:3179
+#: src/pixi/prompts/PromptModalLayer.ts:3229
 msgid "{0} is blocked by {1} creatures. Choose which blocker receives damage first."
 msgstr "{0} is blocked by {1} creatures. Choose which blocker receives damage first."
 
 #. placeholder {0}: amount - total
-#: src/pixi/prompts/PromptModalLayer.ts:1958
+#: src/pixi/prompts/PromptModalLayer.ts:2008
 msgid "{0} left"
 msgstr "{0} left"
 
@@ -266,12 +266,12 @@ msgstr "{0} of {1} cards"
 
 #. placeholder {0}: cards.length - poolIds.length
 #. placeholder {1}: cards.length
-#: src/pixi/prompts/PromptModalLayer.ts:2861
+#: src/pixi/prompts/PromptModalLayer.ts:2911
 msgid "{0} of {1} placed"
 msgstr "{0} of {1} placed"
 
 #. placeholder {0}: chosen.length
-#: src/pixi/prompts/PromptModalLayer.ts:1570
+#: src/pixi/prompts/PromptModalLayer.ts:1620
 msgid "{0} of {max} selected"
 msgstr "{0} of {max} selected"
 
@@ -389,7 +389,7 @@ msgid "{addedCount} added · {removedCount} removed"
 msgstr "{addedCount} added · {removedCount} removed"
 
 #. placeholder {0}: input.totalDamage
-#: src/pixi/prompts/PromptModalLayer.ts:3382
+#: src/pixi/prompts/PromptModalLayer.ts:3432
 msgid "{assigned} of {0} assigned"
 msgstr "{assigned} of {0} assigned"
 
@@ -417,7 +417,7 @@ msgstr "{count} creatures"
 msgid "{count} players"
 msgstr "{count} players"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1878
+#: src/pixi/prompts/PromptModalLayer.ts:1928
 msgid "{count} selected"
 msgstr "{count} selected"
 
@@ -520,6 +520,10 @@ msgstr "{name} (table host)"
 msgid "{name} can be blocked by at most {0} ({1} assigned)."
 msgstr "{name} can be blocked by at most {0} ({1} assigned)."
 
+#: src/lib/enginePromptTitle.ts:123
+msgid "{name} chose {choice}"
+msgstr "{name} chose {choice}"
+
 #. placeholder {0}: format?.name ?? room.format
 #: src/components/lobby/RoomInviteCard.tsx:34
 msgid "{name} invited you to a {0} game"
@@ -584,7 +588,7 @@ msgid "{playerName}: life {from} → {to}"
 msgstr "{playerName}: life {from} → {to}"
 
 #. placeholder {0}: room.players.length
-#: src/components/lobby/TableRoom.tsx:248
+#: src/components/lobby/TableRoom.tsx:249
 msgid "{readyCount}/{0} ready"
 msgstr "{readyCount}/{0} ready"
 
@@ -600,15 +604,15 @@ msgstr "{selected} of {count} selected"
 msgid "{selectedCount} selected · {status}"
 msgstr "{selectedCount} selected · {status}"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1067
+#: src/pixi/prompts/PromptModalLayer.ts:1091
 msgid "{selectedTotal} · need {minTotal}–{maxTotal}"
 msgstr "{selectedTotal} · need {minTotal}–{maxTotal}"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1069
+#: src/pixi/prompts/PromptModalLayer.ts:1093
 msgid "{selectedTotal} of {maxTotal} selected"
 msgstr "{selectedTotal} of {maxTotal} selected"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1070
+#: src/pixi/prompts/PromptModalLayer.ts:1094
 msgid "{selectedTotal} selected · choose {minTotal}–{maxTotal}"
 msgstr "{selectedTotal} selected · choose {minTotal}–{maxTotal}"
 
@@ -659,7 +663,7 @@ msgid "{visibleCount} of {totalCount} cards"
 msgstr "{visibleCount} of {totalCount} cards"
 
 #. placeholder {0}: gameOver.turn
-#: src/pixi/prompts/PromptModalLayer.ts:4329
+#: src/pixi/prompts/PromptModalLayer.ts:4379
 msgid "{winnerName} won on turn {0}"
 msgstr "{winnerName} won on turn {0}"
 
@@ -724,7 +728,7 @@ msgstr "About the combo recorder"
 msgid "About this app"
 msgstr "About this app"
 
-#: src/lib/enginePromptTitle.ts:66
+#: src/lib/enginePromptTitle.ts:68
 msgid "Accept"
 msgstr "Accept"
 
@@ -755,7 +759,7 @@ msgstr "Action rejected ({0}) — try again"
 msgid "Action rejected:"
 msgstr "Action rejected:"
 
-#: src/pixi/prompts/PromptLayerBase.ts:342
+#: src/pixi/prompts/PromptLayerBase.ts:345
 msgid "Action Required"
 msgstr "Action Required"
 
@@ -776,13 +780,13 @@ msgstr "Activate an ability"
 msgid "Activate the selected action in a focused rules preview."
 msgstr "Activate the selected action in a focused rules preview."
 
-#: src/pixi/prompts/PromptModalLayer.ts:1654
-#: src/pixi/prompts/PromptModalLayer.ts:1730
+#: src/pixi/prompts/PromptModalLayer.ts:1704
+#: src/pixi/prompts/PromptModalLayer.ts:1780
 msgid "Activate to deselect this card"
 msgstr "Activate to deselect this card"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1655
-#: src/pixi/prompts/PromptModalLayer.ts:1731
+#: src/pixi/prompts/PromptModalLayer.ts:1705
+#: src/pixi/prompts/PromptModalLayer.ts:1781
 msgid "Activate to select this card"
 msgstr "Activate to select this card"
 
@@ -828,11 +832,11 @@ msgid "Add mana"
 msgstr "Add mana"
 
 #. placeholder {0}: option.label
-#: src/pixi/prompts/PromptModalLayer.ts:1044
+#: src/pixi/prompts/PromptModalLayer.ts:1068
 msgid "Add one {0}"
 msgstr "Add one {0}"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1924
+#: src/pixi/prompts/PromptModalLayer.ts:1974
 msgid "Add one {color}"
 msgstr "Add one {color}"
 
@@ -874,7 +878,7 @@ msgstr "All types"
 msgid "Allow spectators"
 msgstr "Allow spectators"
 
-#: src/components/game/modals/GameSettingsModal.tsx:255
+#: src/components/game/modals/GameSettingsModal.tsx:268
 msgid "Always"
 msgstr "Always"
 
@@ -914,7 +918,7 @@ msgstr "App Theme Colors"
 msgid "Application language"
 msgstr "Application language"
 
-#: src/components/game/modals/GameSettingsModal.tsx:230
+#: src/components/game/modals/GameSettingsModal.tsx:243
 msgid "Applies to battlefield cards. Hand, stack and dialog view settings are independent."
 msgstr "Applies to battlefield cards. Hand, stack and dialog view settings are independent."
 
@@ -922,11 +926,11 @@ msgstr "Applies to battlefield cards. Hand, stack and dialog view settings are i
 msgid "Apply changes"
 msgstr "Apply changes"
 
-#: src/lib/enginePromptTitle.ts:71
+#: src/lib/enginePromptTitle.ts:73
 msgid "Apply replacement effect?"
 msgstr "Apply replacement effect?"
 
-#: src/lib/enginePromptTitle.ts:72
+#: src/lib/enginePromptTitle.ts:74
 msgid "Apply static effect?"
 msgstr "Apply static effect?"
 
@@ -940,7 +944,7 @@ msgstr "Are you sure you want to clear \"{0}\"? This will remove all cards and d
 msgid "Are you sure you want to delete “{0}”? This action cannot be undone."
 msgstr "Are you sure you want to delete “{0}”? This action cannot be undone."
 
-#: src/lib/enginePromptTitle.ts:103
+#: src/lib/enginePromptTitle.ts:106
 msgid "Arrange these cards in order."
 msgstr "Arrange these cards in order."
 
@@ -973,7 +977,7 @@ msgstr "Ascending"
 msgid "Ask before passing priority or ending the turn while you have mana in your pool and the stack is empty. Also pauses autopass while mana is floating."
 msgstr "Ask before passing priority or ending the turn while you have mana in your pool and the stack is empty. Also pauses autopass while mana is floating."
 
-#: src/components/game/modals/GameSettingsModal.tsx:181
+#: src/components/game/modals/GameSettingsModal.tsx:185
 msgid "Ask before passing with an empty stack while mana is in your pool. Pauses autopass while mana is floating."
 msgstr "Ask before passing with an empty stack while mana is in your pool. Pauses autopass while mana is floating."
 
@@ -981,19 +985,19 @@ msgstr "Ask before passing with an empty stack while mana is in your pool. Pause
 msgid "Assign combat damage"
 msgstr "Assign combat damage"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3371
+#: src/pixi/prompts/PromptModalLayer.ts:3421
 msgid "Assign Combat Damage"
 msgstr "Assign Combat Damage"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3615
+#: src/pixi/prompts/PromptModalLayer.ts:3665
 msgid "ASSIGN DAMAGE"
 msgstr "ASSIGN DAMAGE"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3541
+#: src/pixi/prompts/PromptModalLayer.ts:3591
 msgid "Assign lethal damage to {label}"
 msgstr "Assign lethal damage to {label}"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3595
+#: src/pixi/prompts/PromptModalLayer.ts:3645
 msgid "Assign one damage to {label}"
 msgstr "Assign one damage to {label}"
 
@@ -1084,12 +1088,12 @@ msgstr "Auto"
 
 #: src/pixi/prompts/PromptLayer.ts:1367
 #: src/pixi/prompts/PromptLayer.ts:2583
-#: src/pixi/prompts/PromptModalLayer.ts:3329
-#: src/pixi/prompts/PromptModalLayer.ts:3629
+#: src/pixi/prompts/PromptModalLayer.ts:3379
+#: src/pixi/prompts/PromptModalLayer.ts:3679
 msgid "AUTO"
 msgstr "AUTO"
 
-#: src/components/game/modals/GameSettingsModal.tsx:238
+#: src/components/game/modals/GameSettingsModal.tsx:251
 msgid "Auto-arrange"
 msgstr "Auto-arrange"
 
@@ -1106,11 +1110,11 @@ msgstr "AUTO-PASSING"
 msgid "Auto-skip optional costs"
 msgstr "Auto-skip optional costs"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3635
+#: src/pixi/prompts/PromptModalLayer.ts:3685
 msgid "Automatically distribute combat damage"
 msgstr "Automatically distribute combat damage"
 
-#: src/components/game/modals/GameSettingsModal.tsx:164
+#: src/components/game/modals/GameSettingsModal.tsx:168
 msgid "Autopass"
 msgstr "Autopass"
 
@@ -1173,11 +1177,11 @@ msgstr "Background"
 msgid "Base ability"
 msgstr "Base ability"
 
-#: src/components/game/modals/GameSettingsModal.tsx:234
+#: src/components/game/modals/GameSettingsModal.tsx:247
 msgid "Battlefield arrangement"
 msgstr "Battlefield arrangement"
 
-#: src/components/game/modals/GameSettingsModal.tsx:225
+#: src/components/game/modals/GameSettingsModal.tsx:238
 msgid "Battlefield card style"
 msgstr "Battlefield card style"
 
@@ -1246,19 +1250,19 @@ msgstr "Blockers"
 msgid "Blue"
 msgstr "Blue"
 
-#: src/components/game/modals/GameSettingsModal.tsx:201
+#: src/components/game/modals/GameSettingsModal.tsx:205
 msgid "Board appearance"
 msgstr "Board appearance"
 
-#: src/components/game/modals/GameSettingsModal.tsx:153
+#: src/components/game/modals/GameSettingsModal.tsx:157
 msgid "Board hover preview view"
 msgstr "Board hover preview view"
 
-#: src/components/game/modals/GameSettingsModal.tsx:311
+#: src/components/game/modals/GameSettingsModal.tsx:324
 msgid "Board preview trigger"
 msgstr "Board preview trigger"
 
-#: src/components/game/modals/GameSettingsModal.tsx:115
+#: src/components/game/modals/GameSettingsModal.tsx:119
 #: src/components/game/panels/MiddleBarDock.tsx:133
 msgid "Board settings"
 msgstr "Board settings"
@@ -1275,7 +1279,7 @@ msgstr "Borderless"
 msgid "Bot {index}"
 msgstr "Bot {index}"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3083
+#: src/pixi/prompts/PromptModalLayer.ts:3133
 msgid "BOTTOM OF LIBRARY"
 msgstr "BOTTOM OF LIBRARY"
 
@@ -1392,7 +1396,7 @@ msgstr "Card Properties"
 msgid "Card Size"
 msgstr "Card Size"
 
-#: src/components/game/modals/GameSettingsModal.tsx:211
+#: src/components/game/modals/GameSettingsModal.tsx:224
 msgid "Card size ·"
 msgstr "Card size ·"
 
@@ -1421,7 +1425,7 @@ msgstr "Card types in graveyard · Delirium"
 msgid "Card-play flash duration."
 msgstr "Card-play flash duration."
 
-#: src/components/game/modals/GameSettingsModal.tsx:123
+#: src/components/game/modals/GameSettingsModal.tsx:127
 msgid "Cards and previews"
 msgstr "Cards and previews"
 
@@ -1447,11 +1451,11 @@ msgstr "Cards in Hand"
 msgid "Cards in this view"
 msgstr "Cards in this view"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1259
+#: src/pixi/prompts/PromptModalLayer.ts:1305
 msgid "Cards shown from your library. Press Continue, then choose."
 msgstr "Cards shown from your library. Press Continue, then choose."
 
-#: src/pixi/prompts/PromptModalLayer.ts:2626
+#: src/pixi/prompts/PromptModalLayer.ts:2676
 msgid "CARDS TO PLACE"
 msgstr "CARDS TO PLACE"
 
@@ -1510,7 +1514,7 @@ msgstr "Change name"
 msgid "Changeling"
 msgstr "Changeling"
 
-#: src/components/game/modals/GameSettingsModal.tsx:118
+#: src/components/game/modals/GameSettingsModal.tsx:122
 msgid "Changes apply immediately. Card view and front/back face are separate controls."
 msgstr "Changes apply immediately. Card view and front/back face are separate controls."
 
@@ -1551,7 +1555,7 @@ msgstr "Checking brackets"
 msgid "Checking browser engine support…"
 msgstr "Checking browser engine support…"
 
-#: src/lib/enginePromptTitle.ts:69
+#: src/lib/enginePromptTitle.ts:71
 msgid "Choose"
 msgstr "Choose"
 
@@ -1559,24 +1563,24 @@ msgstr "Choose"
 msgid "Choose \"Copy Plain Text\" and copy it to your clipboard."
 msgstr "Choose \"Copy Plain Text\" and copy it to your clipboard."
 
-#: src/lib/enginePromptTitle.ts:76
+#: src/lib/enginePromptTitle.ts:78
 msgid "Choose a basic land type"
 msgstr "Choose a basic land type"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1266
+#: src/pixi/prompts/PromptModalLayer.ts:1312
 msgid "Choose a card from your library"
 msgstr "Choose a card from your library"
 
-#: src/lib/enginePromptTitle.ts:78
+#: src/lib/enginePromptTitle.ts:80
 msgid "Choose a card type"
 msgstr "Choose a card type"
 
 #: src/components/game/game.constants.ts:223
-#: src/lib/enginePromptTitle.ts:82
+#: src/lib/enginePromptTitle.ts:84
 msgid "Choose a color"
 msgstr "Choose a color"
 
-#: src/lib/enginePromptTitle.ts:77
+#: src/lib/enginePromptTitle.ts:79
 msgid "Choose a creature type"
 msgstr "Choose a creature type"
 
@@ -1603,31 +1607,31 @@ msgstr "Choose a deck to fill the commander slots."
 
 #: src/components/lobby/ChooseFormatDialog.tsx:35
 #: src/components/lobby/FormatPicker.tsx:14
-#: src/components/lobby/TableRoom.tsx:110
+#: src/components/lobby/TableRoom.tsx:111
 msgid "Choose a format"
 msgstr "Choose a format"
 
 #: src/components/game/game.constants.ts:226
-#: src/lib/enginePromptTitle.ts:84
+#: src/lib/enginePromptTitle.ts:86
 msgid "Choose a number"
 msgstr "Choose a number"
 
-#: src/lib/enginePromptTitle.ts:34
+#: src/lib/enginePromptTitle.ts:36
 msgid "Choose a permanent to put a counter on"
 msgstr "Choose a permanent to put a counter on"
 
-#: src/lib/enginePromptTitle.ts:137
+#: src/lib/enginePromptTitle.ts:146
 msgid "Choose a player"
 msgstr "Choose a player"
 
-#: src/lib/enginePromptTitle.ts:70
+#: src/lib/enginePromptTitle.ts:72
 msgid "Choose a result"
 msgstr "Choose a result"
 
 #: src/components/game/game.constants.ts:202
-#: src/lib/enginePromptTitle.ts:7
 #: src/lib/enginePromptTitle.ts:8
-#: src/lib/enginePromptTitle.ts:138
+#: src/lib/enginePromptTitle.ts:9
+#: src/lib/enginePromptTitle.ts:147
 #: src/pixi/prompts/PromptLayer.ts:1982
 msgid "Choose a target"
 msgstr "Choose a target"
@@ -1641,13 +1645,13 @@ msgstr "Choose action"
 msgid "Choose an action"
 msgstr "Choose an action"
 
-#: src/lib/enginePromptTitle.ts:81
+#: src/lib/enginePromptTitle.ts:83
 msgid "Choose an option"
 msgstr "Choose an option"
 
 #. placeholder {0}: selectedCount + 1
 #. placeholder {1}: damageOrder.blockerCards.length
-#: src/pixi/prompts/PromptModalLayer.ts:3212
+#: src/pixi/prompts/PromptModalLayer.ts:3262
 msgid "Choose blocker {0} of {1}"
 msgstr "Choose blocker {0} of {1}"
 
@@ -1656,40 +1660,40 @@ msgid "Choose Bot Deck"
 msgstr "Choose Bot Deck"
 
 #: src/components/game/game.constants.ts:217
-#: src/lib/enginePromptTitle.ts:79
+#: src/lib/enginePromptTitle.ts:81
 #: src/pixi/prompts/PromptLayer.ts:1986
 msgid "Choose cards"
 msgstr "Choose cards"
 
-#: src/lib/enginePromptTitle.ts:51
+#: src/lib/enginePromptTitle.ts:53
 msgid "Choose cards from the graveyard"
 msgstr "Choose cards from the graveyard"
 
-#: src/lib/enginePromptTitle.ts:52
+#: src/lib/enginePromptTitle.ts:54
 msgid "Choose cards from the hand"
 msgstr "Choose cards from the hand"
 
-#: src/lib/enginePromptTitle.ts:50
+#: src/lib/enginePromptTitle.ts:52
 msgid "Choose cards from the library"
 msgstr "Choose cards from the library"
 
-#: src/lib/enginePromptTitle.ts:85
+#: src/lib/enginePromptTitle.ts:87
 msgid "Choose cards to discard"
 msgstr "Choose cards to discard"
 
-#: src/lib/enginePromptTitle.ts:40
+#: src/lib/enginePromptTitle.ts:42
 msgid "Choose cards to exile"
 msgstr "Choose cards to exile"
 
-#: src/lib/enginePromptTitle.ts:39
+#: src/lib/enginePromptTitle.ts:41
 msgid "Choose cards to put into the graveyard"
 msgstr "Choose cards to put into the graveyard"
 
-#: src/lib/enginePromptTitle.ts:37
+#: src/lib/enginePromptTitle.ts:39
 msgid "Choose cards to put into your hand"
 msgstr "Choose cards to put into your hand"
 
-#: src/lib/enginePromptTitle.ts:38
+#: src/lib/enginePromptTitle.ts:40
 msgid "Choose cards to put into your library"
 msgstr "Choose cards to put into your library"
 
@@ -1697,28 +1701,28 @@ msgstr "Choose cards to put into your library"
 msgid "Choose cards to put on bottom"
 msgstr "Choose cards to put on bottom"
 
-#: src/lib/enginePromptTitle.ts:47
+#: src/lib/enginePromptTitle.ts:49
 msgid "Choose cards to put on the bottom of the library"
 msgstr "Choose cards to put on the bottom of the library"
 
-#: src/lib/enginePromptTitle.ts:49
+#: src/lib/enginePromptTitle.ts:51
 msgid "Choose cards to put on top of the library"
 msgstr "Choose cards to put on top of the library"
 
-#: src/lib/enginePromptTitle.ts:43
+#: src/lib/enginePromptTitle.ts:45
 msgid "Choose cards to put onto the battlefield"
 msgstr "Choose cards to put onto the battlefield"
 
-#: src/lib/enginePromptTitle.ts:83
+#: src/lib/enginePromptTitle.ts:85
 msgid "Choose colors"
 msgstr "Choose colors"
 
-#: src/lib/enginePromptTitle.ts:36
+#: src/lib/enginePromptTitle.ts:38
 msgid "Choose creatures to tap"
 msgstr "Choose creatures to tap"
 
 #: src/components/lobby/OpenTableSeats.tsx:110
-#: src/components/lobby/TableRoom.tsx:270
+#: src/components/lobby/TableRoom.tsx:271
 msgid "Choose deck"
 msgstr "Choose deck"
 
@@ -1739,23 +1743,23 @@ msgstr "Choose from options"
 msgid "CHOOSE HOW TO PAY"
 msgstr "CHOOSE HOW TO PAY"
 
-#: src/lib/enginePromptTitle.ts:86
+#: src/lib/enginePromptTitle.ts:88
 msgid "Choose permanents to sacrifice"
 msgstr "Choose permanents to sacrifice"
 
-#: src/components/game/modals/GameSettingsModal.tsx:185
+#: src/components/game/modals/GameSettingsModal.tsx:189
 msgid "Choose simultaneous trigger order"
 msgstr "Choose simultaneous trigger order"
 
-#: src/lib/enginePromptTitle.ts:80
+#: src/lib/enginePromptTitle.ts:82
 msgid "Choose targets"
 msgstr "Choose targets"
 
-#: src/pixi/prompts/PromptLayerBase.ts:333
+#: src/pixi/prompts/PromptLayerBase.ts:336
 msgid "Choose Targets"
 msgstr "Choose Targets"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3211
+#: src/pixi/prompts/PromptModalLayer.ts:3261
 msgid "Choose the first blocker"
 msgstr "Choose the first blocker"
 
@@ -1763,7 +1767,7 @@ msgstr "Choose the first blocker"
 msgid "Choose the initial Manabrew or Realistic view for stack cards. Switching views does not flip the card's front/back face."
 msgstr "Choose the initial Manabrew or Realistic view for stack cards. Switching views does not flip the card's front/back face."
 
-#: src/lib/enginePromptTitle.ts:35
+#: src/lib/enginePromptTitle.ts:37
 msgid "Choose the value of X"
 msgstr "Choose the value of X"
 
@@ -1771,63 +1775,63 @@ msgstr "Choose the value of X"
 msgid "Choose this target"
 msgstr "Choose this target"
 
-#: src/lib/enginePromptTitle.ts:22
+#: src/lib/enginePromptTitle.ts:23
 msgid "Choose what to attach to"
 msgstr "Choose what to attach to"
 
-#: src/lib/enginePromptTitle.ts:18
+#: src/lib/enginePromptTitle.ts:19
 msgid "Choose what to copy"
 msgstr "Choose what to copy"
 
-#: src/lib/enginePromptTitle.ts:15
+#: src/lib/enginePromptTitle.ts:16
 msgid "Choose what to counter"
 msgstr "Choose what to counter"
 
-#: src/lib/enginePromptTitle.ts:9
+#: src/lib/enginePromptTitle.ts:10
 msgid "Choose what to damage"
 msgstr "Choose what to damage"
 
-#: src/lib/enginePromptTitle.ts:10
+#: src/lib/enginePromptTitle.ts:11
 msgid "Choose what to destroy"
 msgstr "Choose what to destroy"
 
-#: src/lib/enginePromptTitle.ts:12
+#: src/lib/enginePromptTitle.ts:13
 msgid "Choose what to exile"
 msgstr "Choose what to exile"
 
-#: src/lib/enginePromptTitle.ts:13
+#: src/lib/enginePromptTitle.ts:14
 msgid "Choose what to return"
 msgstr "Choose what to return"
 
-#: src/lib/enginePromptTitle.ts:11
+#: src/lib/enginePromptTitle.ts:12
 msgid "Choose what to sacrifice"
 msgstr "Choose what to sacrifice"
 
-#: src/lib/enginePromptTitle.ts:19
+#: src/lib/enginePromptTitle.ts:20
 msgid "Choose what to strengthen"
 msgstr "Choose what to strengthen"
 
-#: src/lib/enginePromptTitle.ts:14
+#: src/lib/enginePromptTitle.ts:15
 msgid "Choose what to take"
 msgstr "Choose what to take"
 
-#: src/lib/enginePromptTitle.ts:23
+#: src/lib/enginePromptTitle.ts:24
 msgid "Choose what to take control of"
 msgstr "Choose what to take control of"
 
-#: src/lib/enginePromptTitle.ts:16
+#: src/lib/enginePromptTitle.ts:17
 msgid "Choose what to tap"
 msgstr "Choose what to tap"
 
-#: src/lib/enginePromptTitle.ts:17
+#: src/lib/enginePromptTitle.ts:18
 msgid "Choose what to untap"
 msgstr "Choose what to untap"
 
-#: src/lib/enginePromptTitle.ts:20
+#: src/lib/enginePromptTitle.ts:21
 msgid "Choose what to weaken"
 msgstr "Choose what to weaken"
 
-#: src/lib/enginePromptTitle.ts:21
+#: src/lib/enginePromptTitle.ts:22
 msgid "Choose what will fight"
 msgstr "Choose what will fight"
 
@@ -1835,11 +1839,11 @@ msgstr "Choose what will fight"
 msgid "Choose who pilots computer opponents in Forge games. ManaBot is fast. Forge bot makes stronger decisions, but can take 10+ seconds per bot on large Commander boards."
 msgstr "Choose who pilots computer opponents in Forge games. ManaBot is fast. Forge bot makes stronger decisions, but can take 10+ seconds per bot on large Commander boards."
 
-#: src/pixi/prompts/PromptModalLayer.ts:153
+#: src/pixi/prompts/PromptModalLayer.ts:164
 msgid "Choose who plays first"
 msgstr "Choose who plays first"
 
-#: src/components/lobby/TableRoom.tsx:278
+#: src/components/lobby/TableRoom.tsx:279
 msgid "Choose your deck"
 msgstr "Choose your deck"
 
@@ -1929,7 +1933,7 @@ msgstr "Clear deck for {0}"
 msgid "Clear deck search"
 msgstr "Clear deck search"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1225
+#: src/pixi/prompts/PromptModalLayer.ts:1260
 msgid "Clear filter"
 msgstr "Clear filter"
 
@@ -2135,7 +2139,7 @@ msgstr "Concede"
 msgid "Concede the game?"
 msgstr "Concede the game?"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4429
+#: src/pixi/prompts/PromptModalLayer.ts:4479
 msgid "CONCEDED"
 msgstr "CONCEDED"
 
@@ -2154,15 +2158,15 @@ msgid "Confirm"
 msgstr "Confirm"
 
 #: src/pixi/prompts/PromptLayer.ts:2232
-#: src/pixi/prompts/PromptModalLayer.ts:1078
-#: src/pixi/prompts/PromptModalLayer.ts:1581
-#: src/pixi/prompts/PromptModalLayer.ts:1966
-#: src/pixi/prompts/PromptModalLayer.ts:2135
-#: src/pixi/prompts/PromptModalLayer.ts:2869
+#: src/pixi/prompts/PromptModalLayer.ts:1102
+#: src/pixi/prompts/PromptModalLayer.ts:1631
+#: src/pixi/prompts/PromptModalLayer.ts:2016
+#: src/pixi/prompts/PromptModalLayer.ts:2185
+#: src/pixi/prompts/PromptModalLayer.ts:2919
 msgid "CONFIRM"
 msgstr "CONFIRM"
 
-#: src/lib/enginePromptTitle.ts:96
+#: src/lib/enginePromptTitle.ts:99
 msgid "Confirm action?"
 msgstr "Confirm action?"
 
@@ -2175,17 +2179,17 @@ msgid "Confirm import"
 msgstr "Confirm import"
 
 #: src/pixi/prompts/PromptLayer.ts:1398
-#: src/pixi/prompts/PromptModalLayer.ts:2354
-#: src/pixi/prompts/PromptModalLayer.ts:3344
+#: src/pixi/prompts/PromptModalLayer.ts:2404
+#: src/pixi/prompts/PromptModalLayer.ts:3394
 msgid "CONFIRM ORDER"
 msgstr "CONFIRM ORDER"
 
-#: src/components/game/modals/GameSettingsModal.tsx:173
+#: src/components/game/modals/GameSettingsModal.tsx:177
 #: src/components/prompts/internal/PromptPreferencesPanel.tsx:73
 msgid "Confirm passing with unspent mana"
 msgstr "Confirm passing with unspent mana"
 
-#: src/lib/enginePromptTitle.ts:97
+#: src/lib/enginePromptTitle.ts:100
 msgid "Confirm?"
 msgstr "Confirm?"
 
@@ -2222,8 +2226,8 @@ msgstr "Connection lost"
 msgid "Constructed"
 msgstr "Constructed"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1578
-#: src/pixi/prompts/PromptModalLayer.ts:3933
+#: src/pixi/prompts/PromptModalLayer.ts:1628
+#: src/pixi/prompts/PromptModalLayer.ts:3983
 msgid "CONTINUE"
 msgstr "CONTINUE"
 
@@ -2442,7 +2446,7 @@ msgstr "Cycling"
 msgid "Damage"
 msgstr "Damage"
 
-#: src/pixi/prompts/PromptLayerBase.ts:335
+#: src/pixi/prompts/PromptLayerBase.ts:338
 msgid "Damage Order"
 msgstr "Damage Order"
 
@@ -2613,7 +2617,7 @@ msgstr "Deck vs AI on the new board"
 msgid "Declare attackers"
 msgstr "Declare attackers"
 
-#: src/pixi/prompts/PromptLayerBase.ts:329
+#: src/pixi/prompts/PromptLayerBase.ts:332
 msgid "Declare Attackers"
 msgstr "Declare Attackers"
 
@@ -2621,15 +2625,15 @@ msgstr "Declare Attackers"
 msgid "Declare blockers"
 msgstr "Declare blockers"
 
-#: src/pixi/prompts/PromptLayerBase.ts:331
+#: src/pixi/prompts/PromptLayerBase.ts:334
 msgid "Declare Blockers"
 msgstr "Declare Blockers"
 
-#: src/lib/enginePromptTitle.ts:67
+#: src/lib/enginePromptTitle.ts:69
 msgid "Decline"
 msgstr "Decline"
 
-#: src/components/game/modals/GameSettingsModal.tsx:303
+#: src/components/game/modals/GameSettingsModal.tsx:316
 msgid "Decorative animations"
 msgstr "Decorative animations"
 
@@ -2637,7 +2641,7 @@ msgstr "Decorative animations"
 msgid "Decorative board effects — creature entrance stomp + dust, stat and damage pops, glow pulses. Turn these off to save performance on weaker hardware; the board still works (cards move, state indicators and damage numbers stay)."
 msgstr "Decorative board effects — creature entrance stomp + dust, stat and damage pops, glow pulses. Turn these off to save performance on weaker hardware; the board still works (cards move, state indicators and damage numbers stay)."
 
-#: src/pixi/prompts/PromptModalLayer.ts:2043
+#: src/pixi/prompts/PromptModalLayer.ts:2093
 msgid "Decrease value"
 msgstr "Decrease value"
 
@@ -2668,7 +2672,7 @@ msgstr "Defender"
 
 #. placeholder {0}: defender.life
 #. placeholder {1}: defender.life - damage
-#: src/pixi/prompts/PromptModalLayer.ts:3480
+#: src/pixi/prompts/PromptModalLayer.ts:3530
 msgid "Defender · life {0} → {1}"
 msgstr "Defender · life {0} → {1}"
 
@@ -2740,8 +2744,8 @@ msgstr "Dev debug card."
 msgid "Developer tools"
 msgstr "Developer tools"
 
-#: src/pixi/prompts/PromptModalLayer.ts:100
-#: src/pixi/prompts/PromptModalLayer.ts:3756
+#: src/pixi/prompts/PromptModalLayer.ts:110
+#: src/pixi/prompts/PromptModalLayer.ts:3806
 msgid "Dice roll"
 msgstr "Dice roll"
 
@@ -2764,7 +2768,7 @@ msgstr "Disable {0} {1} stop"
 msgid "Disable your {0} stop"
 msgstr "Disable your {0} stop"
 
-#: src/lib/enginePromptTitle.ts:98
+#: src/lib/enginePromptTitle.ts:101
 msgid "Discard"
 msgstr "Discard"
 
@@ -2785,11 +2789,11 @@ msgstr "Dismiss"
 msgid "Dismiss terms notice"
 msgstr "Dismiss terms notice"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3406
+#: src/pixi/prompts/PromptModalLayer.ts:3456
 msgid "Divide combat damage among the blockers as you choose."
 msgstr "Divide combat damage among the blockers as you choose."
 
-#: src/pixi/prompts/PromptModalLayer.ts:3405
+#: src/pixi/prompts/PromptModalLayer.ts:3455
 msgid "Divide damage freely. Assign lethal to all blockers before the defender."
 msgstr "Divide damage freely. Assign lethal to all blockers before the defender."
 
@@ -2797,7 +2801,7 @@ msgstr "Divide damage freely. Assign lethal to all blockers before the defender.
 msgid "Do not attack"
 msgstr "Do not attack"
 
-#: src/lib/enginePromptTitle.ts:60
+#: src/lib/enginePromptTitle.ts:62
 msgid "Do you want to scry?"
 msgstr "Do you want to scry?"
 
@@ -2806,7 +2810,7 @@ msgstr "Do you want to scry?"
 msgid "Doctor's companion"
 msgstr "Doctor's companion"
 
-#: src/components/game/modals/GameSettingsModal.tsx:341
+#: src/components/game/modals/GameSettingsModal.tsx:354
 #: src/components/game/modals/SoundSettingsModal.tsx:20
 #: src/pixi/prompts/PromptLayer.ts:1423
 #: src/pixi/prompts/PromptLayer.ts:1993
@@ -2855,7 +2859,7 @@ msgstr "Drag cards sideways for a custom order, or keep every hand sorted automa
 msgid "Drag cards within your hand to keep the order that works for you."
 msgstr "Drag cards within your hand to keep the order that works for you."
 
-#: src/pixi/prompts/PromptModalLayer.ts:2182
+#: src/pixi/prompts/PromptModalLayer.ts:2232
 msgid "Drag to reorder · Leftmost resolves first"
 msgstr "Drag to reorder · Leftmost resolves first"
 
@@ -2863,11 +2867,11 @@ msgstr "Drag to reorder · Leftmost resolves first"
 msgid "Draw"
 msgstr "Draw"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4432
+#: src/pixi/prompts/PromptModalLayer.ts:4482
 msgid "DRAW"
 msgstr "DRAW"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4308
+#: src/pixi/prompts/PromptModalLayer.ts:4358
 msgid "Draw game"
 msgstr "Draw game"
 
@@ -2988,7 +2992,7 @@ msgstr "Engine"
 msgid "Engine crashed"
 msgstr "Engine crashed"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4311
+#: src/pixi/prompts/PromptModalLayer.ts:4361
 msgid "Engine Crashed"
 msgstr "Engine Crashed"
 
@@ -3021,7 +3025,7 @@ msgstr "Enter password"
 msgid "Enter the password to join {0}."
 msgstr "Enter the password to join {0}."
 
-#: src/lib/enginePromptTitle.ts:74
+#: src/lib/enginePromptTitle.ts:76
 msgid "enters tapped."
 msgstr "enters tapped."
 
@@ -3050,7 +3054,7 @@ msgstr "Every other player must accept the repeat."
 msgid "Every shortcut can be changed in Preferences under Shortcuts."
 msgstr "Every shortcut can be changed in Preferences under Shortcuts."
 
-#: src/components/lobby/TableRoom.tsx:204
+#: src/components/lobby/TableRoom.tsx:205
 msgid "Everyone at the table needs to be ready."
 msgstr "Everyone at the table needs to be ready."
 
@@ -3080,17 +3084,17 @@ msgid "Exerted"
 msgstr "Exerted"
 
 #: src/components/game/game.constants.ts:154
-#: src/lib/enginePromptTitle.ts:99
-#: src/pixi/prompts/PromptModalLayer.ts:3150
+#: src/lib/enginePromptTitle.ts:102
+#: src/pixi/prompts/PromptModalLayer.ts:3200
 #: src/views/Settings.tsx:603
 msgid "Exile"
 msgstr "Exile"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3087
+#: src/pixi/prompts/PromptModalLayer.ts:3137
 msgid "EXILE"
 msgstr "EXILE"
 
-#: src/lib/enginePromptTitle.ts:89
+#: src/lib/enginePromptTitle.ts:91
 msgid "Exile for cost"
 msgstr "Exile for cost"
 
@@ -3361,7 +3365,7 @@ msgstr "Focus on one opponent, or keep every opponent field equally visible."
 msgid "Focus, hover or tap a card to inspect it. Arrow keys browse"
 msgstr "Focus, hover or tap a card to inspect it. Arrow keys browse"
 
-#: src/components/game/modals/GameSettingsModal.tsx:246
+#: src/components/game/modals/GameSettingsModal.tsx:259
 msgid "Focused"
 msgstr "Focused"
 
@@ -3398,7 +3402,7 @@ msgstr "Format legality"
 msgid "Frame"
 msgstr "Frame"
 
-#: src/components/game/modals/GameSettingsModal.tsx:237
+#: src/components/game/modals/GameSettingsModal.tsx:250
 msgid "Free placement"
 msgstr "Free placement"
 
@@ -3431,7 +3435,7 @@ msgstr "Full Art"
 msgid "Full card support. Other players join from the lobby."
 msgstr "Full card support. Other players join from the lobby."
 
-#: src/components/game/modals/GameSettingsModal.tsx:165
+#: src/components/game/modals/GameSettingsModal.tsx:169
 #: src/components/prompts/internal/PromptPreferencesPanel.tsx:55
 msgid "Full control"
 msgstr "Full control"
@@ -3440,7 +3444,7 @@ msgstr "Full control"
 msgid "Full control — you stop at every priority window{hint}"
 msgstr "Full control — you stop at every priority window{hint}"
 
-#: src/components/game/modals/GameSettingsModal.tsx:169
+#: src/components/game/modals/GameSettingsModal.tsx:173
 msgid "Full control stops at every window. Autopass skips windows with only mana abilities after a short delay."
 msgstr "Full control stops at every window. Autopass skips windows with only mana abilities after a short delay."
 
@@ -3474,7 +3478,7 @@ msgid "Game could not be resumed — the room did not come back."
 msgstr "Game could not be resumed — the room did not come back."
 
 #. placeholder {0}: gameOver.turn
-#: src/pixi/prompts/PromptModalLayer.ts:4330
+#: src/pixi/prompts/PromptModalLayer.ts:4380
 msgid "Game ended in a draw on turn {0}"
 msgstr "Game ended in a draw on turn {0}"
 
@@ -3486,7 +3490,7 @@ msgstr "Game ended unexpectedly — returning the room to the lobby."
 msgid "Game finished. Your Limited session could not be updated."
 msgstr "Game finished. Your Limited session could not be updated."
 
-#: src/components/lobby/TableRoom.tsx:102
+#: src/components/lobby/TableRoom.tsx:103
 msgid "Game in progress"
 msgstr "Game in progress"
 
@@ -3495,7 +3499,7 @@ msgid "Game log"
 msgstr "Game log"
 
 #: src/components/game/game.constants.ts:238
-#: src/pixi/prompts/PromptModalLayer.ts:4314
+#: src/pixi/prompts/PromptModalLayer.ts:4364
 msgid "Game Over"
 msgstr "Game Over"
 
@@ -3523,7 +3527,7 @@ msgstr "Game Theme Colors"
 msgid "Game will be aborted in"
 msgstr "Game will be aborted in"
 
-#: src/components/game/modals/GameSettingsModal.tsx:149
+#: src/components/game/modals/GameSettingsModal.tsx:153
 msgid "Generated cards use Card Glint frames with current game information. Original shows the printed scan. Individual cards can still be switched."
 msgstr "Generated cards use Card Glint frames with current game information. Original shows the printed scan. Individual cards can still be switched."
 
@@ -3553,7 +3557,7 @@ msgstr "Gold"
 msgid "Graveyard"
 msgstr "Graveyard"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3085
+#: src/pixi/prompts/PromptModalLayer.ts:3135
 msgid "GRAVEYARD"
 msgstr "GRAVEYARD"
 
@@ -3569,7 +3573,7 @@ msgstr "Grey out a hovered card so its actions no longer stop autopass. Press ag
 msgid "Grid"
 msgstr "Grid"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1594
+#: src/pixi/prompts/PromptModalLayer.ts:1644
 msgid "GRID"
 msgstr "GRID"
 
@@ -3591,7 +3595,7 @@ msgstr "Group by: {0}"
 msgid "Guest profile"
 msgstr "Guest profile"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3089
+#: src/pixi/prompts/PromptModalLayer.ts:3139
 msgid "HAND"
 msgstr "HAND"
 
@@ -3599,7 +3603,7 @@ msgstr "HAND"
 msgid "Hand Card Style"
 msgstr "Hand Card Style"
 
-#: src/components/game/modals/GameSettingsModal.tsx:132
+#: src/components/game/modals/GameSettingsModal.tsx:136
 msgid "Hand default view"
 msgstr "Hand default view"
 
@@ -3645,7 +3649,7 @@ msgstr "Hide playmat"
 msgid "Hide prompt details"
 msgstr "Hide prompt details"
 
-#: src/pixi/prompts/PromptModalLayer.ts:435
+#: src/pixi/prompts/PromptModalLayer.ts:447
 msgid "Hide prompt to inspect battlefield"
 msgstr "Hide prompt to inspect battlefield"
 
@@ -3653,7 +3657,7 @@ msgstr "Hide prompt to inspect battlefield"
 msgid "Hide side panel"
 msgstr "Hide side panel"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4477
+#: src/pixi/prompts/PromptModalLayer.ts:4527
 msgid "Home"
 msgstr "Home"
 
@@ -3675,11 +3679,11 @@ msgstr "Hosting"
 msgid "Hosting on your network"
 msgstr "Hosting on your network"
 
-#: src/components/game/modals/GameSettingsModal.tsx:314
+#: src/components/game/modals/GameSettingsModal.tsx:327
 msgid "Hover"
 msgstr "Hover"
 
-#: src/components/game/modals/GameSettingsModal.tsx:324
+#: src/components/game/modals/GameSettingsModal.tsx:337
 msgid "Hover delay ·"
 msgstr "Hover delay ·"
 
@@ -3756,7 +3760,7 @@ msgstr "Inactive level"
 msgid "Incompatible"
 msgstr "Incompatible"
 
-#: src/pixi/prompts/PromptModalLayer.ts:2100
+#: src/pixi/prompts/PromptModalLayer.ts:2150
 msgid "Increase value"
 msgstr "Increase value"
 
@@ -3784,7 +3788,7 @@ msgstr "Inspect {name}"
 msgid "Inspect the card, then choose an available action. Viewing another face does not change the action you choose."
 msgstr "Inspect the card, then choose an available action. Viewing another face does not change the action you choose."
 
-#: src/components/game/modals/GameSettingsModal.tsx:309
+#: src/components/game/modals/GameSettingsModal.tsx:322
 msgid "Inspection input"
 msgstr "Inspection input"
 
@@ -3969,7 +3973,7 @@ msgid "Leave game"
 msgstr "Leave game"
 
 #: src/components/game/modals/LeaveGameModal.tsx:30
-#: src/components/lobby/TableRoom.tsx:289
+#: src/components/lobby/TableRoom.tsx:291
 msgid "Leave table"
 msgstr "Leave table"
 
@@ -3990,7 +3994,7 @@ msgstr "Leave Without Saving"
 msgid "Leaving…"
 msgstr "Leaving…"
 
-#: src/components/game/modals/GameSettingsModal.tsx:266
+#: src/components/game/modals/GameSettingsModal.tsx:279
 #: src/game/postGameStatus.ts:41
 msgid "Left"
 msgstr "Left"
@@ -3999,8 +4003,8 @@ msgstr "Left"
 msgid "Legal"
 msgstr "Legal"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3484
 #: src/pixi/prompts/PromptModalLayer.ts:3534
+#: src/pixi/prompts/PromptModalLayer.ts:3584
 msgid "Lethal {lethal}"
 msgstr "Lethal {lethal}"
 
@@ -4044,7 +4048,7 @@ msgid "LIFE"
 msgstr "LIFE"
 
 #. placeholder {0}: player.life
-#: src/pixi/prompts/PromptModalLayer.ts:4413
+#: src/pixi/prompts/PromptModalLayer.ts:4463
 msgid "Life: {0}"
 msgstr "Life: {0}"
 
@@ -4125,12 +4129,12 @@ msgstr "Loads every card image of every deck before the game starts, so cards ne
 msgid "Local checkpoints"
 msgstr "Local checkpoints"
 
-#: src/components/game/modals/GameSettingsModal.tsx:295
+#: src/components/game/modals/GameSettingsModal.tsx:308
 #: src/pixi/cardPreview/previewMechanics.ts:104
 msgid "Locked"
 msgstr "Locked"
 
-#: src/components/game/modals/GameSettingsModal.tsx:299
+#: src/components/game/modals/GameSettingsModal.tsx:312
 msgid "Locking prevents dragging piles; viewing their cards remains available."
 msgstr "Locking prevents dragging piles; viewing their cards remains available."
 
@@ -4146,8 +4150,8 @@ msgstr "Long-press a card to keep its preview open without triggering its tap ac
 msgid "Look at cards"
 msgstr "Look at cards"
 
-#: src/lib/enginePromptTitle.ts:75
-#: src/pixi/prompts/PromptModalLayer.ts:1255
+#: src/lib/enginePromptTitle.ts:77
+#: src/pixi/prompts/PromptModalLayer.ts:1301
 msgid "Look at these cards"
 msgstr "Look at these cards"
 
@@ -4159,7 +4163,7 @@ msgstr "Look up a name, use a Scryfall query, or narrow with filters."
 msgid "Lore"
 msgstr "Lore"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4431
+#: src/pixi/prompts/PromptModalLayer.ts:4481
 msgid "LOST"
 msgstr "LOST"
 
@@ -4235,7 +4239,7 @@ msgstr "Manabrew shows current rules and game information. Realistic shows the p
 msgid "Manage card tags"
 msgstr "Manage card tags"
 
-#: src/components/game/modals/GameSettingsModal.tsx:129
+#: src/components/game/modals/GameSettingsModal.tsx:133
 msgid "Manual preserves your placement; automatic modes arrange new cards."
 msgstr "Manual preserves your placement; automatic modes arrange new cards."
 
@@ -4247,7 +4251,7 @@ msgstr "Match case"
 msgid "Match in progress"
 msgstr "Match in progress"
 
-#: src/pixi/prompts/PromptModalLayer.ts:2112
+#: src/pixi/prompts/PromptModalLayer.ts:2162
 msgid "MAX"
 msgstr "MAX"
 
@@ -4297,7 +4301,7 @@ msgstr "Menace"
 msgid "Merged ×{0}"
 msgstr "Merged ×{0}"
 
-#: src/pixi/prompts/PromptModalLayer.ts:2032
+#: src/pixi/prompts/PromptModalLayer.ts:2082
 msgid "MIN"
 msgstr "MIN"
 
@@ -4330,7 +4334,7 @@ msgstr "More ways to play and tools"
 msgid "Morph"
 msgstr "Morph"
 
-#: src/components/game/modals/GameSettingsModal.tsx:294
+#: src/components/game/modals/GameSettingsModal.tsx:307
 msgid "Movable"
 msgstr "Movable"
 
@@ -4338,7 +4342,7 @@ msgstr "Movable"
 msgid "Move between available actions in a focused rules preview."
 msgstr "Move between available actions in a focused rules preview."
 
-#: src/pixi/prompts/PromptModalLayer.ts:2278
+#: src/pixi/prompts/PromptModalLayer.ts:2328
 msgid "Move earlier"
 msgstr "Move earlier"
 
@@ -4346,7 +4350,7 @@ msgstr "Move earlier"
 msgid "Move focus between opponent battlefields in multiplayer games."
 msgstr "Move focus between opponent battlefields in multiplayer games."
 
-#: src/pixi/prompts/PromptModalLayer.ts:2292
+#: src/pixi/prompts/PromptModalLayer.ts:2342
 msgid "Move later"
 msgstr "Move later"
 
@@ -4366,7 +4370,7 @@ msgstr "Moving {0} cards"
 
 #: src/pixi/prompts/PromptLayer.ts:1482
 #: src/pixi/prompts/PromptLayer.ts:1513
-#: src/pixi/prompts/PromptLayerBase.ts:340
+#: src/pixi/prompts/PromptLayerBase.ts:343
 msgid "Mulligan"
 msgstr "Mulligan"
 
@@ -4421,7 +4425,7 @@ msgstr "My Decks"
 msgid "Name"
 msgstr "Name"
 
-#: src/lib/enginePromptTitle.ts:95
+#: src/lib/enginePromptTitle.ts:97
 msgid "Name a card"
 msgstr "Name a card"
 
@@ -4433,7 +4437,7 @@ msgstr "Name this server"
 msgid "Named card: {label}"
 msgstr "Named card: {label}"
 
-#: src/components/game/modals/GameSettingsModal.tsx:257
+#: src/components/game/modals/GameSettingsModal.tsx:270
 msgid "Never"
 msgstr "Never"
 
@@ -4493,11 +4497,11 @@ msgstr "No cards match these filters. Try another color or reset your filters."
 msgid "No cards match this search."
 msgstr "No cards match this search."
 
-#: src/pixi/prompts/PromptModalLayer.ts:1370
+#: src/pixi/prompts/PromptModalLayer.ts:1418
 msgid "No cards match your search"
 msgstr "No cards match your search"
 
-#: src/pixi/prompts/PromptModalLayer.ts:861
+#: src/pixi/prompts/PromptModalLayer.ts:884
 msgid "No choices match your search"
 msgstr "No choices match your search"
 
@@ -4637,7 +4641,7 @@ msgstr "Not Owned First"
 msgid "Not prototyped"
 msgstr "Not prototyped"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1878
+#: src/pixi/prompts/PromptModalLayer.ts:1928
 msgid "Not selected"
 msgstr "Not selected"
 
@@ -4669,7 +4673,7 @@ msgstr "Nothing to undo"
 msgid "Nothing waiting"
 msgstr "Nothing waiting"
 
-#: src/components/game/modals/GameSettingsModal.tsx:88
+#: src/components/game/modals/GameSettingsModal.tsx:90
 msgid "Off"
 msgstr "Off"
 
@@ -4699,7 +4703,7 @@ msgstr "Oil"
 msgid "Old"
 msgstr "Old"
 
-#: src/components/game/modals/GameSettingsModal.tsx:87
+#: src/components/game/modals/GameSettingsModal.tsx:89
 msgid "On"
 msgstr "On"
 
@@ -4732,9 +4736,14 @@ msgstr "On your network · nearby host"
 msgid "One line was not recognized and will be skipped."
 msgstr "One line was not recognized and will be skipped."
 
-#: src/components/game/modals/GameSettingsModal.tsx:256
+#: src/components/game/modals/GameSettingsModal.tsx:269
 msgid "Only when revealed"
 msgstr "Only when revealed"
+
+#: src/components/game/modals/GameSettingsModal.tsx:212
+#: src/components/lobby/TrialBoardToggle.tsx:26
+msgid "Only your side changes. Your opponent can use either board."
+msgstr "Only your side changes. Your opponent can use either board."
 
 #. placeholder {0}: deck.deck.name
 #: src/components/deck/DeckGridCard.tsx:80
@@ -4800,11 +4809,11 @@ msgstr "Open the game log"
 msgid "Open your deck on Moxfield."
 msgstr "Open your deck on Moxfield."
 
-#: src/components/lobby/TableRoom.tsx:103
+#: src/components/lobby/TableRoom.tsx:104
 msgid "Opening the game table..."
 msgstr "Opening the game table..."
 
-#: src/components/game/modals/GameSettingsModal.tsx:243
+#: src/components/game/modals/GameSettingsModal.tsx:256
 #: src/views/Settings.tsx:878
 msgid "Opponent layout"
 msgstr "Opponent layout"
@@ -4826,7 +4835,7 @@ msgid "Oracle"
 msgstr "Oracle"
 
 #. placeholder {0}: index + 1
-#: src/pixi/prompts/PromptModalLayer.ts:3293
+#: src/pixi/prompts/PromptModalLayer.ts:3343
 msgid "ORDER {0}"
 msgstr "ORDER {0}"
 
@@ -4834,15 +4843,15 @@ msgstr "ORDER {0}"
 msgid "Order blockers for damage assignment"
 msgstr "Order blockers for damage assignment"
 
-#: src/lib/enginePromptTitle.ts:88
+#: src/lib/enginePromptTitle.ts:90
 msgid "Order cards or abilities"
 msgstr "Order cards or abilities"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3177
+#: src/pixi/prompts/PromptModalLayer.ts:3227
 msgid "Order Combat Damage"
 msgstr "Order Combat Damage"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3209
+#: src/pixi/prompts/PromptModalLayer.ts:3259
 msgid "Order complete"
 msgstr "Order complete"
 
@@ -4850,7 +4859,7 @@ msgstr "Order complete"
 msgid "Order set — confirm to deal damage."
 msgstr "Order set — confirm to deal damage."
 
-#: src/lib/enginePromptTitle.ts:87
+#: src/lib/enginePromptTitle.ts:89
 msgid "Order triggered abilities"
 msgstr "Order triggered abilities"
 
@@ -4868,7 +4877,7 @@ msgstr "Other"
 msgid "Other players see this name at the table."
 msgstr "Other players see this name at the table."
 
-#: src/lib/enginePromptTitle.ts:123
+#: src/lib/enginePromptTitle.ts:132
 msgid "Otherwise: {effect}"
 msgstr "Otherwise: {effect}"
 
@@ -4876,7 +4885,7 @@ msgstr "Otherwise: {effect}"
 msgid "Our terms have changed. "
 msgstr "Our terms have changed. "
 
-#: src/components/game/modals/GameSettingsModal.tsx:247
+#: src/components/game/modals/GameSettingsModal.tsx:260
 msgid "Overview"
 msgstr "Overview"
 
@@ -5000,7 +5009,7 @@ msgstr "Paste a decklist copied from Moxfield or elsewhere."
 msgid "Paste a list"
 msgstr "Paste a list"
 
-#: src/lib/enginePromptTitle.ts:68
+#: src/lib/enginePromptTitle.ts:70
 msgid "Pay"
 msgstr "Pay"
 
@@ -5009,23 +5018,23 @@ msgstr "Pay"
 msgid "Pay {0} life"
 msgstr "Pay {0} life"
 
-#: src/lib/enginePromptTitle.ts:117
+#: src/lib/enginePromptTitle.ts:126
 msgid "Pay {cost}?"
 msgstr "Pay {cost}?"
 
-#: src/lib/enginePromptTitle.ts:114
+#: src/lib/enginePromptTitle.ts:117
 msgid "Pay {life} life?"
 msgstr "Pay {life} life?"
 
-#: src/lib/enginePromptTitle.ts:91
+#: src/lib/enginePromptTitle.ts:93
 msgid "Pay cost"
 msgstr "Pay cost"
 
-#: src/lib/enginePromptTitle.ts:92
+#: src/lib/enginePromptTitle.ts:94
 msgid "Pay cost?"
 msgstr "Pay cost?"
 
-#: src/pixi/prompts/PromptLayerBase.ts:337
+#: src/pixi/prompts/PromptLayerBase.ts:340
 msgid "Pay Mana"
 msgstr "Pay Mana"
 
@@ -5076,7 +5085,7 @@ msgstr "Pick clock"
 msgid "Picks per pass"
 msgstr "Picks per pass"
 
-#: src/components/game/modals/GameSettingsModal.tsx:270
+#: src/components/game/modals/GameSettingsModal.tsx:283
 msgid "Pins compact touch controls to the chosen bottom corner. Desktop layout is unaffected."
 msgstr "Pins compact touch controls to the chosen bottom corner. Desktop layout is unaffected."
 
@@ -5096,11 +5105,11 @@ msgstr "Play"
 msgid "Play a card or pass priority"
 msgstr "Play a card or pass priority"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4455
+#: src/pixi/prompts/PromptModalLayer.ts:4505
 msgid "Play again"
 msgstr "Play again"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4466
+#: src/pixi/prompts/PromptModalLayer.ts:4516
 msgid "Play again with another deck"
 msgstr "Play again with another deck"
 
@@ -5174,7 +5183,7 @@ msgid "Plotted"
 msgstr "Plotted"
 
 #. placeholder {0}: option.weight
-#: src/pixi/prompts/PromptModalLayer.ts:983
+#: src/pixi/prompts/PromptModalLayer.ts:924
 msgid "Points: {0}"
 msgstr "Points: {0}"
 
@@ -5203,7 +5212,7 @@ msgstr "Pre-built themed decks — always legal, great for testing mechanics."
 msgid "Preferences"
 msgstr "Preferences"
 
-#: src/components/game/modals/GameSettingsModal.tsx:262
+#: src/components/game/modals/GameSettingsModal.tsx:275
 msgid "Preferred hand"
 msgstr "Preferred hand"
 
@@ -5271,15 +5280,15 @@ msgid "Printing & Availability"
 msgstr "Printing & Availability"
 
 #: src/components/prompts/internal/PromptPreferencesPanel.tsx:45
-#: src/pixi/prompts/PromptLayerBase.ts:327
+#: src/pixi/prompts/PromptLayerBase.ts:330
 msgid "Priority"
 msgstr "Priority"
 
-#: src/components/game/modals/GameSettingsModal.tsx:159
+#: src/components/game/modals/GameSettingsModal.tsx:163
 msgid "Priority and prompts"
 msgstr "Priority and prompts"
 
-#: src/components/game/modals/GameSettingsModal.tsx:161
+#: src/components/game/modals/GameSettingsModal.tsx:165
 msgid "Priority windows"
 msgstr "Priority windows"
 
@@ -5308,7 +5317,7 @@ msgstr "Promo"
 msgid "PROMPT"
 msgstr "PROMPT"
 
-#: src/components/game/modals/GameSettingsModal.tsx:144
+#: src/components/game/modals/GameSettingsModal.tsx:148
 msgid "Prompt and dialog default view"
 msgstr "Prompt and dialog default view"
 
@@ -5366,23 +5375,23 @@ msgstr "Pull up a chair."
 msgid "Put {LOG_CARDS} onto the battlefield"
 msgstr "Put {LOG_CARDS} onto the battlefield"
 
-#: src/lib/enginePromptTitle.ts:105
+#: src/lib/enginePromptTitle.ts:108
 msgid "Put any number into your graveyard; the rest on top in any order."
 msgstr "Put any number into your graveyard; the rest on top in any order."
 
-#: src/lib/enginePromptTitle.ts:104
+#: src/lib/enginePromptTitle.ts:107
 msgid "Put any number on the bottom; the rest on top in any order."
 msgstr "Put any number on the bottom; the rest on top in any order."
 
-#: src/lib/enginePromptTitle.ts:93
+#: src/lib/enginePromptTitle.ts:95
 msgid "Put cards back after mulligan"
 msgstr "Put cards back after mulligan"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3144
+#: src/pixi/prompts/PromptModalLayer.ts:3194
 msgid "Put on top"
 msgstr "Put on top"
 
-#: src/lib/enginePromptTitle.ts:94
+#: src/lib/enginePromptTitle.ts:96
 msgid "Put on top of library?"
 msgstr "Put on top of library?"
 
@@ -5435,11 +5444,11 @@ msgstr "Reach"
 #: src/components/lobby/OpenTableSeats.tsx:108
 #: src/game/postGameStatus.ts:15
 #: src/game/postGameStatus.ts:45
-#: src/pixi/prompts/PromptModalLayer.ts:1958
+#: src/pixi/prompts/PromptModalLayer.ts:2008
 msgid "Ready"
 msgstr "Ready"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4455
+#: src/pixi/prompts/PromptModalLayer.ts:4505
 msgid "Ready · cancel"
 msgstr "Ready · cancel"
 
@@ -5447,12 +5456,12 @@ msgstr "Ready · cancel"
 msgid "Ready to play?"
 msgstr "Ready to play?"
 
-#: src/components/lobby/TableRoom.tsx:118
-#: src/components/lobby/TableRoom.tsx:131
+#: src/components/lobby/TableRoom.tsx:119
+#: src/components/lobby/TableRoom.tsx:132
 msgid "Ready up"
 msgstr "Ready up"
 
-#: src/components/lobby/TableRoom.tsx:277
+#: src/components/lobby/TableRoom.tsx:278
 msgid "Ready when you are"
 msgstr "Ready when you are"
 
@@ -5571,15 +5580,15 @@ msgid "Remove from this device"
 msgstr "Remove from this device"
 
 #. placeholder {0}: option.label
-#: src/pixi/prompts/PromptModalLayer.ts:1024
+#: src/pixi/prompts/PromptModalLayer.ts:1048
 msgid "Remove one {0}"
 msgstr "Remove one {0}"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1898
+#: src/pixi/prompts/PromptModalLayer.ts:1948
 msgid "Remove one {color}"
 msgstr "Remove one {color}"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3569
+#: src/pixi/prompts/PromptModalLayer.ts:3619
 msgid "Remove one damage from {label}"
 msgstr "Remove one damage from {label}"
 
@@ -5671,7 +5680,7 @@ msgstr "Reset query"
 msgid "Resize {0}"
 msgstr "Resize {0}"
 
-#: src/pixi/prompts/PromptModalLayer.ts:2192
+#: src/pixi/prompts/PromptModalLayer.ts:2242
 msgid "RESOLUTION ORDER"
 msgstr "RESOLUTION ORDER"
 
@@ -5708,11 +5717,11 @@ msgstr "Restore the game?"
 msgid "Restoring…"
 msgstr "Restoring…"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3829
+#: src/pixi/prompts/PromptModalLayer.ts:3879
 msgid "RESULT"
 msgstr "RESULT"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1191
+#: src/pixi/prompts/PromptModalLayer.ts:1226
 msgid "Results: {resultCount}"
 msgstr "Results: {resultCount}"
 
@@ -5733,11 +5742,11 @@ msgstr "Retry returning to pool"
 msgid "Return to combat"
 msgstr "Return to combat"
 
-#: src/lib/enginePromptTitle.ts:62
+#: src/lib/enginePromptTitle.ts:64
 msgid "Reveal cards to other players?"
 msgstr "Reveal cards to other players?"
 
-#: src/lib/enginePromptTitle.ts:90
+#: src/lib/enginePromptTitle.ts:92
 msgid "Reveal for cost"
 msgstr "Reveal for cost"
 
@@ -5775,11 +5784,11 @@ msgstr "Rewind the game?"
 msgid "Rewind to this point"
 msgstr "Rewind to this point"
 
-#: src/components/game/modals/GameSettingsModal.tsx:265
+#: src/components/game/modals/GameSettingsModal.tsx:278
 msgid "Right"
 msgstr "Right"
 
-#: src/components/game/modals/GameSettingsModal.tsx:315
+#: src/components/game/modals/GameSettingsModal.tsx:328
 msgid "Right click"
 msgstr "Right click"
 
@@ -5792,15 +5801,16 @@ msgid "Ring-bearer"
 msgstr "Ring-bearer"
 
 #. placeholder {0}: rollIndex + 1
-#: src/pixi/prompts/PromptModalLayer.ts:3723
+#: src/pixi/prompts/PromptModalLayer.ts:3773
 msgid "Roll {0}"
 msgstr "Roll {0}"
 
-#: src/pixi/prompts/PromptModalLayer.ts:101
+#: src/lib/enginePromptTitle.ts:98
+#: src/pixi/prompts/PromptModalLayer.ts:111
 msgid "Roll for first player"
 msgstr "Roll for first player"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3923
+#: src/pixi/prompts/PromptModalLayer.ts:3973
 msgid "Rolling…"
 msgstr "Rolling…"
 
@@ -5809,7 +5819,7 @@ msgid "Rotate card"
 msgstr "Rotate card"
 
 #. placeholder {0}: round + 1
-#: src/pixi/prompts/PromptModalLayer.ts:3725
+#: src/pixi/prompts/PromptModalLayer.ts:3775
 msgid "Round {0}"
 msgstr "Round {0}"
 
@@ -5821,11 +5831,11 @@ msgstr "Rules"
 msgid "Rules view shows live counters, damage, and current power and toughness."
 msgstr "Rules view shows live counters, damage, and current power and toughness."
 
-#: src/lib/enginePromptTitle.ts:100
+#: src/lib/enginePromptTitle.ts:103
 msgid "Sacrifice"
 msgstr "Sacrifice"
 
-#: src/lib/enginePromptTitle.ts:58
+#: src/lib/enginePromptTitle.ts:60
 msgid "Sacrifice it?"
 msgstr "Sacrifice it?"
 
@@ -5939,12 +5949,12 @@ msgstr "Scroll {label} left"
 msgid "Scroll {label} right"
 msgstr "Scroll {label} right"
 
-#: src/lib/enginePromptTitle.ts:101
+#: src/lib/enginePromptTitle.ts:104
 #: src/pixi/prompts/PromptLayer.ts:1984
 msgid "Scry"
 msgstr "Scry"
 
-#: src/lib/enginePromptTitle.ts:73
+#: src/lib/enginePromptTitle.ts:75
 msgid "Scry 1 after mulligan?"
 msgstr "Scry 1 after mulligan?"
 
@@ -5957,7 +5967,7 @@ msgstr "Scry: choose cards to put on the bottom"
 msgid "Search cards"
 msgstr "Search cards"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1359
+#: src/pixi/prompts/PromptModalLayer.ts:1407
 msgid "Search cards by name"
 msgstr "Search cards by name"
 
@@ -5969,7 +5979,7 @@ msgstr "Search cards by name, rules, type or mana"
 msgid "Search cards…"
 msgstr "Search cards…"
 
-#: src/pixi/prompts/PromptModalLayer.ts:853
+#: src/pixi/prompts/PromptModalLayer.ts:876
 msgid "Search choices"
 msgstr "Search choices"
 
@@ -5985,6 +5995,10 @@ msgstr "Search decks…"
 #: src/components/editor/CardSearch.tsx:1520
 msgid "Search for cards to add"
 msgstr "Search for cards to add"
+
+#: src/pixi/prompts/PromptModalLayer.ts:876
+msgid "Search in Japanese or English"
+msgstr "Search in Japanese or English"
 
 #: src/components/lobby/InvitePlayersDialog.tsx:53
 #: src/components/lobby/UserList.tsx:297
@@ -6004,11 +6018,11 @@ msgstr "Search tables"
 msgid "Search tables…"
 msgstr "Search tables…"
 
-#: src/lib/enginePromptTitle.ts:53
+#: src/lib/enginePromptTitle.ts:55
 msgid "Search the library?"
 msgstr "Search the library?"
 
-#: src/lib/enginePromptTitle.ts:56
+#: src/lib/enginePromptTitle.ts:58
 msgid "Search your library? It will then be shuffled."
 msgstr "Search your library? It will then be shuffled."
 
@@ -6041,15 +6055,15 @@ msgid "Select"
 msgstr "Select"
 
 #: src/pixi/constants.ts:152
-#: src/pixi/prompts/PromptModalLayer.ts:3293
+#: src/pixi/prompts/PromptModalLayer.ts:3343
 msgid "SELECT"
 msgstr "SELECT"
 
-#: src/components/lobby/TableRoom.tsx:256
+#: src/components/lobby/TableRoom.tsx:257
 msgid "Select a bot to choose its deck. Hover or tap + for seat actions."
 msgstr "Select a bot to choose its deck. Hover or tap + for seat actions."
 
-#: src/components/lobby/TableRoom.tsx:111
+#: src/components/lobby/TableRoom.tsx:112
 msgid "Select a format above to continue."
 msgstr "Select a format above to continue."
 
@@ -6109,7 +6123,7 @@ msgstr "Selecting"
 msgid "Selecting…"
 msgstr "Selecting…"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3146
+#: src/pixi/prompts/PromptModalLayer.ts:3196
 msgid "Send to bottom"
 msgstr "Send to bottom"
 
@@ -6143,11 +6157,11 @@ msgstr "Set"
 msgid "Set playmat"
 msgstr "Set playmat"
 
-#: src/pixi/prompts/PromptModalLayer.ts:2113
+#: src/pixi/prompts/PromptModalLayer.ts:2163
 msgid "Set to maximum {max}"
 msgstr "Set to maximum {max}"
 
-#: src/pixi/prompts/PromptModalLayer.ts:2033
+#: src/pixi/prompts/PromptModalLayer.ts:2083
 msgid "Set to minimum {min}"
 msgstr "Set to minimum {min}"
 
@@ -6173,7 +6187,7 @@ msgstr "Settings section"
 msgid "Setup progress"
 msgstr "Setup progress"
 
-#: src/components/game/modals/GameSettingsModal.tsx:197
+#: src/components/game/modals/GameSettingsModal.tsx:201
 msgid "Short vibrations on long-press recognition, placements, and rejected drops. Only takes effect on devices that support it."
 msgstr "Short vibrations on long-press recognition, placements, and rejected drops. Only takes effect on devices that support it."
 
@@ -6207,7 +6221,7 @@ msgstr "Show Manabrew card"
 msgid "Show Manabrew card (R)"
 msgstr "Show Manabrew card (R)"
 
-#: src/components/game/modals/GameSettingsModal.tsx:252
+#: src/components/game/modals/GameSettingsModal.tsx:265
 msgid "Show opponent hand fan"
 msgstr "Show opponent hand fan"
 
@@ -6243,7 +6257,7 @@ msgstr "Show side panel"
 msgid "Shroud"
 msgstr "Shroud"
 
-#: src/lib/enginePromptTitle.ts:61
+#: src/lib/enginePromptTitle.ts:63
 msgid "Shuffle the library?"
 msgstr "Shuffle the library?"
 
@@ -6293,8 +6307,8 @@ msgstr "Singleton"
 msgid "Skip"
 msgstr "Skip"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1078
-#: src/pixi/prompts/PromptModalLayer.ts:1580
+#: src/pixi/prompts/PromptModalLayer.ts:1102
+#: src/pixi/prompts/PromptModalLayer.ts:1630
 msgid "SKIP"
 msgstr "SKIP"
 
@@ -6359,7 +6373,7 @@ msgstr "Sort decks"
 msgid "Sort direction"
 msgstr "Sort direction"
 
-#: src/components/game/modals/GameSettingsModal.tsx:125
+#: src/components/game/modals/GameSettingsModal.tsx:129
 msgid "Sort hand"
 msgstr "Sort hand"
 
@@ -6402,7 +6416,7 @@ msgstr "Stack"
 msgid "Stack ({0})"
 msgstr "Stack ({0})"
 
-#: src/components/game/modals/GameSettingsModal.tsx:138
+#: src/components/game/modals/GameSettingsModal.tsx:142
 msgid "Stack default view"
 msgstr "Stack default view"
 
@@ -6418,16 +6432,16 @@ msgstr "Stacks view"
 msgid "Start a match your way, or open a deck from your collection."
 msgstr "Start a match your way, or open a deck from your collection."
 
-#: src/components/lobby/TableRoom.tsx:167
+#: src/components/lobby/TableRoom.tsx:168
 msgid "Start draft"
 msgstr "Start draft"
 
-#: src/components/lobby/TableRoom.tsx:118
-#: src/components/lobby/TableRoom.tsx:192
+#: src/components/lobby/TableRoom.tsx:119
+#: src/components/lobby/TableRoom.tsx:193
 msgid "Start game"
 msgstr "Start game"
 
-#: src/components/lobby/TableRoom.tsx:180
+#: src/components/lobby/TableRoom.tsx:181
 msgid "Start sealed"
 msgstr "Start sealed"
 
@@ -6452,7 +6466,7 @@ msgstr "Starter deck — read only"
 msgid "Starter Decks"
 msgstr "Starter Decks"
 
-#: src/components/lobby/TableRoom.tsx:142
+#: src/components/lobby/TableRoom.tsx:143
 msgid "Starting automatically once the table is full and everyone is ready."
 msgstr "Starting automatically once the table is full and everyone is ready."
 
@@ -6464,9 +6478,9 @@ msgstr "Starting multiplayer game..."
 msgid "Starting your game"
 msgstr "Starting your game"
 
-#: src/components/lobby/TableRoom.tsx:167
-#: src/components/lobby/TableRoom.tsx:180
-#: src/components/lobby/TableRoom.tsx:192
+#: src/components/lobby/TableRoom.tsx:168
+#: src/components/lobby/TableRoom.tsx:181
+#: src/components/lobby/TableRoom.tsx:193
 msgid "Starting..."
 msgstr "Starting..."
 
@@ -6519,11 +6533,11 @@ msgstr "Study a set"
 msgid "Stun"
 msgstr "Stun"
 
-#: src/lib/enginePromptTitle.ts:102
+#: src/lib/enginePromptTitle.ts:105
 msgid "Surveil"
 msgstr "Surveil"
 
-#: src/lib/enginePromptTitle.ts:59
+#: src/lib/enginePromptTitle.ts:61
 msgid "Surveil?"
 msgstr "Surveil?"
 
@@ -6563,7 +6577,7 @@ msgstr "Synced"
 msgid "System"
 msgstr "System"
 
-#: src/components/game/modals/GameSettingsModal.tsx:274
+#: src/components/game/modals/GameSettingsModal.tsx:287
 msgid "Table background"
 msgstr "Table background"
 
@@ -6624,7 +6638,7 @@ msgstr "Tap PASS to pass priority."
 msgid "Tap: {description}"
 msgstr "Tap: {description}"
 
-#: src/pixi/prompts/PromptModalLayer.ts:1610
+#: src/pixi/prompts/PromptModalLayer.ts:1660
 msgid "Tapped"
 msgstr "Tapped"
 
@@ -6698,7 +6712,7 @@ msgstr "The game failed to start"
 msgid "The game will continue from the same turn and prompt after they reconnect."
 msgstr "The game will continue from the same turn and prompt after they reconnect."
 
-#: src/components/game/modals/GameSettingsModal.tsx:284
+#: src/components/game/modals/GameSettingsModal.tsx:297
 msgid "The host picked this table's background when creating it."
 msgstr "The host picked this table's background when creating it."
 
@@ -6756,7 +6770,7 @@ msgstr "This app is hosting the game engine. Leaving shuts it down and ends the 
 msgid "This card can be inspected, but is not available for this action."
 msgstr "This card can be inspected, but is not available for this action."
 
-#: src/pixi/prompts/PromptModalLayer.ts:1651
+#: src/pixi/prompts/PromptModalLayer.ts:1701
 msgid "This card is not currently available"
 msgstr "This card is not currently available"
 
@@ -6810,11 +6824,11 @@ msgstr "Time"
 msgid "Times to repeat"
 msgstr "Times to repeat"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3148
+#: src/pixi/prompts/PromptModalLayer.ts:3198
 msgid "To graveyard"
 msgstr "To graveyard"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3152
+#: src/pixi/prompts/PromptModalLayer.ts:3202
 msgid "To hand"
 msgstr "To hand"
 
@@ -6844,7 +6858,7 @@ msgstr "Too many copies of \"{name}\": {count} (max {limit})"
 msgid "Took an action back"
 msgstr "Took an action back"
 
-#: src/pixi/prompts/PromptModalLayer.ts:3081
+#: src/pixi/prompts/PromptModalLayer.ts:3131
 msgid "TOP OF LIBRARY"
 msgstr "TOP OF LIBRARY"
 
@@ -6853,7 +6867,7 @@ msgstr "TOP OF LIBRARY"
 msgid "Top of your library"
 msgstr "Top of your library"
 
-#: src/components/game/modals/GameSettingsModal.tsx:192
+#: src/components/game/modals/GameSettingsModal.tsx:196
 msgid "Touch feedback"
 msgstr "Touch feedback"
 
@@ -6923,7 +6937,7 @@ msgstr "Turn {turn}: revealed"
 msgid "Turn {turn}: seen in hand"
 msgstr "Turn {turn}: seen in hand"
 
-#: src/components/game/modals/GameSettingsModal.tsx:204
+#: src/components/game/modals/GameSettingsModal.tsx:217
 msgid "Turn banner"
 msgstr "Turn banner"
 
@@ -6936,7 +6950,7 @@ msgstr "Turn off"
 msgid "Type"
 msgstr "Type"
 
-#: src/pixi/prompts/PromptModalLayer.ts:2089
+#: src/pixi/prompts/PromptModalLayer.ts:2139
 msgid "Type…"
 msgstr "Type…"
 
@@ -6959,7 +6973,7 @@ msgid "Undo"
 msgstr "Undo"
 
 #: src/pixi/prompts/PromptLayer.ts:1380
-#: src/pixi/prompts/PromptModalLayer.ts:3337
+#: src/pixi/prompts/PromptModalLayer.ts:3387
 msgid "UNDO"
 msgstr "UNDO"
 
@@ -6998,7 +7012,7 @@ msgstr "Unlocked"
 msgid "Unofficial fan project, not affiliated with Wizards of the Coast. Built on Manabrew (AGPL-3.0) and the Forge engine; card images and data via Scryfall."
 msgstr "Unofficial fan project, not affiliated with Wizards of the Coast. Built on Manabrew (AGPL-3.0) and the Forge engine; card images and data via Scryfall."
 
-#: src/components/lobby/TableRoom.tsx:152
+#: src/components/lobby/TableRoom.tsx:153
 msgid "Unready"
 msgstr "Unready"
 
@@ -7085,7 +7099,12 @@ msgstr "Use system language"
 msgid "Use the account version"
 msgstr "Use the account version"
 
-#: src/lib/enginePromptTitle.ts:115
+#: src/components/game/modals/GameSettingsModal.tsx:208
+#: src/components/lobby/TrialBoardToggle.tsx:23
+msgid "Use the new board (trial version)"
+msgstr "Use the new board (trial version)"
+
+#: src/lib/enginePromptTitle.ts:118
 msgid "Use this triggered ability?"
 msgstr "Use this triggered ability?"
 
@@ -7093,7 +7112,7 @@ msgstr "Use this triggered ability?"
 msgid "Used in games when the deck you're playing has no custom playmat of its own."
 msgstr "Used in games when the deck you're playing has no custom playmat of its own."
 
-#: src/components/game/modals/GameSettingsModal.tsx:286
+#: src/components/game/modals/GameSettingsModal.tsx:299
 msgid "Used when a table does not provide its own background, including offline games."
 msgstr "Used when a table does not provide its own background, including offline games."
 
@@ -7140,7 +7159,7 @@ msgstr "WAITING FOR"
 msgid "Waiting for {0}…"
 msgstr "Waiting for {0}…"
 
-#: src/components/lobby/TableRoom.tsx:199
+#: src/components/lobby/TableRoom.tsx:200
 msgid "Waiting for {requiredPlayers} more"
 msgstr "Waiting for {requiredPlayers} more"
 
@@ -7156,7 +7175,7 @@ msgstr "WAITING FOR OTHERS"
 msgid "Waiting for player…"
 msgstr "Waiting for player…"
 
-#: src/components/lobby/TableRoom.tsx:199
+#: src/components/lobby/TableRoom.tsx:200
 msgid "Waiting for players"
 msgstr "Waiting for players"
 
@@ -7173,7 +7192,7 @@ msgstr "Waiting for the game to respond…"
 msgid "Waiting for the host to finish the game…"
 msgstr "Waiting for the host to finish the game…"
 
-#: src/components/lobby/TableRoom.tsx:143
+#: src/components/lobby/TableRoom.tsx:144
 msgid "Waiting for the host to start."
 msgstr "Waiting for the host to start."
 
@@ -7189,7 +7208,7 @@ msgstr "Waiting on {waitingNames}"
 msgid "Waiting..."
 msgstr "Waiting..."
 
-#: src/pixi/prompts/PromptModalLayer.ts:4410
+#: src/pixi/prompts/PromptModalLayer.ts:4460
 msgid "Wants to play again"
 msgstr "Wants to play again"
 
@@ -7227,7 +7246,7 @@ msgstr "Waterbend (pays 1)"
 msgid "Website"
 msgstr "Website"
 
-#: src/components/game/modals/GameSettingsModal.tsx:189
+#: src/components/game/modals/GameSettingsModal.tsx:193
 msgid "When off, simultaneous triggers are ordered automatically."
 msgstr "When off, simultaneous triggers are ordered automatically."
 
@@ -7236,7 +7255,7 @@ msgstr "When off, simultaneous triggers are ordered automatically."
 msgid "White"
 msgstr "White"
 
-#: src/pixi/prompts/PromptModalLayer.ts:2127
+#: src/pixi/prompts/PromptModalLayer.ts:2177
 msgid "Whole number from {min} to {max}"
 msgstr "Whole number from {min} to {max}"
 
@@ -7244,7 +7263,7 @@ msgstr "Whole number from {min} to {max}"
 msgid "Whole word"
 msgstr "Whole word"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4427
+#: src/pixi/prompts/PromptModalLayer.ts:4477
 msgid "WINNER"
 msgstr "WINNER"
 
@@ -7270,10 +7289,10 @@ msgstr "Yes"
 #: src/components/game/trial/TrialZonePeek.tsx:75
 #: src/components/lobby/DeckVsSelector.tsx:115
 #: src/components/lobby/TableSetup.tsx:91
-#: src/pixi/prompts/PromptModalLayer.ts:147
-#: src/pixi/prompts/PromptModalLayer.ts:3722
-#: src/pixi/prompts/PromptModalLayer.ts:4323
-#: src/pixi/prompts/PromptModalLayer.ts:4398
+#: src/pixi/prompts/PromptModalLayer.ts:158
+#: src/pixi/prompts/PromptModalLayer.ts:3772
+#: src/pixi/prompts/PromptModalLayer.ts:4373
+#: src/pixi/prompts/PromptModalLayer.ts:4448
 #: src/pixi/prompts/PromptPhaseControls.ts:71
 #: src/views/Game.tsx:1733
 msgid "You"
@@ -7293,7 +7312,7 @@ msgid "You conceded"
 msgstr "You conceded"
 
 #. placeholder {0}: gameOver.turn
-#: src/pixi/prompts/PromptModalLayer.ts:4327
+#: src/pixi/prompts/PromptModalLayer.ts:4377
 msgid "You conceded on turn {0}"
 msgstr "You conceded on turn {0}"
 
@@ -7325,7 +7344,7 @@ msgstr "You have unsaved changes to your deck. Do you want to leave without savi
 msgid "You haven’t published a deck yet. Use the share action on any deck."
 msgstr "You haven’t published a deck yet. Use the share action on any deck."
 
-#: src/pixi/prompts/PromptModalLayer.ts:4319
+#: src/pixi/prompts/PromptModalLayer.ts:4369
 msgid "You lose"
 msgstr "You lose"
 
@@ -7345,11 +7364,11 @@ msgstr "You pass priority each time it comes to you."
 msgid "You will leave your seat and will not be able to rejoin this match."
 msgstr "You will leave your seat and will not be able to rejoin this match."
 
-#: src/pixi/prompts/PromptModalLayer.ts:4316
+#: src/pixi/prompts/PromptModalLayer.ts:4366
 msgid "You win"
 msgstr "You win"
 
-#: src/components/lobby/TableRoom.tsx:139
+#: src/components/lobby/TableRoom.tsx:140
 msgid "You're ready"
 msgstr "You're ready"
 
@@ -7366,7 +7385,7 @@ msgstr "You're still seated in an online match."
 msgid "Your choices are paused. We’ll restore the current turn and prompt automatically."
 msgstr "Your choices are paused. We’ll restore the current turn and prompt automatically."
 
-#: src/components/lobby/TableRoom.tsx:274
+#: src/components/lobby/TableRoom.tsx:275
 msgid "Your deck"
 msgstr "Your deck"
 
@@ -7394,7 +7413,7 @@ msgstr "Your seat was forfeited while you were disconnected."
 msgid "Your servers"
 msgstr "Your servers"
 
-#: src/components/lobby/TableRoom.tsx:203
+#: src/components/lobby/TableRoom.tsx:204
 msgid "Your table is open for others to join."
 msgstr "Your table is open for others to join."
 
@@ -7410,7 +7429,7 @@ msgstr "Your vote could not be sent: {error}"
 msgid "Zone and stack browsers can search, sort, and filter visible cards."
 msgstr "Zone and stack browsers can search, sort, and filter visible cards."
 
-#: src/components/game/modals/GameSettingsModal.tsx:319
+#: src/components/game/modals/GameSettingsModal.tsx:332
 msgid "Zone explorers support persistent tap and keyboard inspection independently."
 msgstr "Zone explorers support persistent tap and keyboard inspection independently."
 
@@ -7418,7 +7437,7 @@ msgstr "Zone explorers support persistent tap and keyboard inspection independen
 msgid "Zone order"
 msgstr "Zone order"
 
-#: src/components/game/modals/GameSettingsModal.tsx:291
+#: src/components/game/modals/GameSettingsModal.tsx:304
 msgid "Zone piles"
 msgstr "Zone piles"
 
