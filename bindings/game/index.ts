@@ -62,6 +62,7 @@ export type CardDto = {
   attachedTo?: string;
   attachmentIds: Array<string>;
   mergedCardIds: Array<string>;
+  exiledCardIds?: Array<string>;
   flashbackCost?: string;
   kickerCost?: string;
   effectiveManaCost?: string;

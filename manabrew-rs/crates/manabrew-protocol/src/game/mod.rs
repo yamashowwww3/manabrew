@@ -445,6 +445,10 @@ pub struct CardDto {
     // Mutate pile: the card ids merged under this top card.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub merged_card_ids: Vec<String>,
+    // Cards still in exile because of this permanent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub exiled_card_ids: Option<Vec<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub flashback_cost: Option<String>,

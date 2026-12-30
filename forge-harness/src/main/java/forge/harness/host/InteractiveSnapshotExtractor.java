@@ -647,6 +647,19 @@ public final class InteractiveSnapshotExtractor {
         return ids;
     }
 
+    private static List<String> exiledCardIds(final Card card) {
+        if (!card.isInPlay()) {
+            return null;
+        }
+        final List<String> ids = new ArrayList<>();
+        for (final Card exiled : card.getExiledCards()) {
+            if (exiled.isInZone(ZoneType.Exile)) {
+                ids.add(SnapshotExtractor.javaCardId(exiled));
+            }
+        }
+        return ids.isEmpty() ? null : ids;
+    }
+
     private static ManaColor manaColor(final String color) {
         if (color.equalsIgnoreCase("W") || color.equalsIgnoreCase("White")) {
             return ManaColor.W;
@@ -830,6 +843,7 @@ public final class InteractiveSnapshotExtractor {
         keywords(keywords, dto);
         dto.counters = counterMap(card);
         dto.mergedCardIds = mergedCardIds(card);
+        dto.exiledCardIds = exiledCardIds(card);
         dto.damage = card.getDamage();
         dto.summoningSick = card.hasSickness();
         dto.isCopy = card.isCloned() || card.getCopiedPermanent() != null;

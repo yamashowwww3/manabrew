@@ -806,6 +806,7 @@ fn card_to_dto_with_face_visibility(
             .iter()
             .map(|&mid| card_id_str(mid))
             .collect(),
+        exiled_card_ids: None,
         phased_out: card.phased_out,
         exerted: card.exerted,
         is_ring_bearer: game.player(card.controller).ring_bearer == Some(cid),
