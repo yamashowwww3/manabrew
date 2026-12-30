@@ -41,11 +41,15 @@ function withInstanceCosmetics(card: DeckCard, gameCard: CardDto): DeckCard {
   };
 }
 
+const warnedMissing = new Set<string>();
+
 function missingDeckCard(gameCard: CardDto): DeckCard {
   const { name, setCode, cardNumber } = gameCard.identity;
-  console.warn(
-    `asDeckCard: no deck match for "${name}" (${setCode}#${cardNumber}), falling back to Scryfall`,
-  );
+  const card = `"${name}" (${setCode}#${cardNumber})`;
+  if (!warnedMissing.has(card)) {
+    warnedMissing.add(card);
+    console.warn(`asDeckCard: no deck match for ${card}, falling back to Scryfall`);
+  }
   return {
     identity: { id: "", name, setCode, cardNumber },
     uris: {},

@@ -3,7 +3,7 @@ import { i18n } from "@/i18n/i18n";
 import { msg } from "@lingui/core/macro";
 import { ZONE_TILE_KEY, zoneLabel } from "@/components/game/game.constants";
 import { useLocalPlayerId } from "@/hooks/useLocalPlayerId";
-import { stripUsernameTag } from "@/lib/username";
+import { usePlayerLabel } from "@/hooks/usePlayerLabel";
 import type { TrialLanes } from "@/pixi/board/trialLanes";
 import type { CardDto, CardIdentity } from "@/protocol/game";
 import { useGameStore } from "@/stores/useGameStore";
@@ -40,6 +40,7 @@ function peekGrid(count: number): { columns: number; width: number } {
 export function TrialZonePeek({ lanes }: { lanes: TrialLanes }) {
   const peek = useTrialZonePeekStore((s) => s.peek);
   const localId = useLocalPlayerId();
+  const playerLabel = usePlayerLabel();
   const player = useGameStore((s) =>
     s.gameView?.players.find((candidate) => candidate.id === peek?.playerId),
   );
@@ -72,7 +73,7 @@ export function TrialZonePeek({ lanes }: { lanes: TrialLanes }) {
       <h2 className="mb-2 flex items-baseline gap-2 text-ui-label font-bold text-foreground">
         {zoneLabel(peek.zone)}
         <span className="text-ui-meta font-normal text-muted-foreground">
-          {mine ? i18n._(msg`You`) : stripUsernameTag(player.name)}
+          {playerLabel(player.id, player.name)}
         </span>
         <span className="ml-auto text-ui-meta font-normal text-muted-foreground">
           {i18n._(msg`Cards: ${cards.length}`)}

@@ -415,6 +415,7 @@ export const useGameStore = create<GameState>()(
       selfConceded: false,
       isMultiplayer: false,
       isSpectator: false,
+      isReplay: false,
       isHost: false,
       myPlayerSlot: null,
       gameDecks: {},

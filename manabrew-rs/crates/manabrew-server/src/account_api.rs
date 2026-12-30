@@ -25,7 +25,8 @@ fn connect() -> Result<postgres::Client, String> {
             "CREATE TABLE IF NOT EXISTS accounts (nickname TEXT PRIMARY KEY, pin_hash TEXT NOT NULL, created_at BIGINT NOT NULL);
              CREATE TABLE IF NOT EXISTS decks (id BIGSERIAL PRIMARY KEY, nickname TEXT NOT NULL REFERENCES accounts(nickname), name TEXT NOT NULL, format TEXT NOT NULL DEFAULT '', deck_json TEXT NOT NULL, updated_at BIGINT NOT NULL);
              CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, nickname TEXT NOT NULL REFERENCES accounts(nickname), expires_at BIGINT NOT NULL);
-             CREATE TABLE IF NOT EXISTS match_reports (match_key TEXT NOT NULL, reporter TEXT NOT NULL, is_bot BOOLEAN NOT NULL DEFAULT FALSE, payload TEXT NOT NULL, created_at BIGINT NOT NULL, PRIMARY KEY (match_key, reporter));",
+             CREATE TABLE IF NOT EXISTS match_reports (match_key TEXT NOT NULL, reporter TEXT NOT NULL, is_bot BOOLEAN NOT NULL DEFAULT FALSE, payload TEXT NOT NULL, created_at BIGINT NOT NULL, PRIMARY KEY (match_key, reporter));
+             CREATE TABLE IF NOT EXISTS replays (id TEXT NOT NULL, game_number INTEGER NOT NULL, payload TEXT NOT NULL, created_at BIGINT NOT NULL, PRIMARY KEY (id, game_number));",
         )
         .map_err(|e| format!("db_init: {e}"))?;
     Ok(client)
@@ -406,6 +407,53 @@ pub fn handle_http(stream: StdTcpStream, peer: SocketAddr) {
                 Err(_) => err(&mut stream, 503, "storage_unavailable"),
             }
         }
+        ("POST", "/api/replays") => {
+            let id = str_field(&body, "id").to_string();
+            let game_number = body["game_number"].as_i64().unwrap_or(0) as i32;
+            let payload = str_field(&body, "payload").to_string();
+            if !valid_replay_id(&id)
+                || !(1..=MAX_REPLAY_GAMES).contains(&game_number)
+                || payload.is_empty()
+                || payload.len() > MAX_REPLAY_GAME
+            {
+                err(&mut stream, 400, "invalid_input");
+                return;
+            }
+            // The id is all a viewer holds, so a stored game is never replaced.
+            match client.execute(
+                "INSERT INTO replays (id, game_number, payload, created_at) VALUES ($1,$2,$3,$4) ON CONFLICT (id, game_number) DO NOTHING",
+                &[&id, &game_number, &payload, &now_secs()],
+            ) {
+                Ok(_) => respond(&mut stream, 201, &json!({"ok": true})),
+                Err(_) => err(&mut stream, 503, "storage_unavailable"),
+            }
+        }
+        ("GET", p) if p.starts_with("/api/replays/") => {
+            let id = p.trim_start_matches("/api/replays/").to_string();
+            if !valid_replay_id(&id) {
+                err(&mut stream, 404, "not_found");
+                return;
+            }
+            match client.query(
+                "SELECT game_number, payload FROM replays WHERE id=$1 ORDER BY game_number ASC",
+                &[&id],
+            ) {
+                Ok(rows) if rows.is_empty() => err(&mut stream, 404, "not_found"),
+                Ok(rows) => {
+                    let games: Vec<Value> = rows
+                        .iter()
+                        .map(|row| {
+                            json!({
+                                "game_number": row.get::<_, i32>(0),
+                                "payload": row.get::<_, String>(1),
+                            })
+                        })
+                        .collect();
+                    respond(&mut stream, 200, &json!({"games": games}));
+                }
+                Err(_) => err(&mut stream, 503, "storage_unavailable"),
+            }
+        }
         ("GET", "/api/match-records") => {
             let viewer = if export_authorized(&req) {
                 None
@@ -446,6 +494,12 @@ pub fn handle_http(stream: StdTcpStream, peer: SocketAddr) {
 // The server merges reports that share a match_key into one record.
 
 const MAX_MATCH_REPORT: usize = 1_800_000;
+const MAX_REPLAY_GAME: usize = 1_800_000;
+const MAX_REPLAY_GAMES: i32 = 9;
+
+fn valid_replay_id(id: &str) -> bool {
+    id.len() == 32 && id.bytes().all(|b| b.is_ascii_hexdigit())
+}
 
 fn str_field<'a>(v: &'a Value, key: &str) -> &'a str {
     v.get(key).and_then(|x| x.as_str()).unwrap_or("")
@@ -862,6 +916,14 @@ mod tests {
         assert!(validate_pin("1234"));
         assert!(!validate_pin("123"));
     }
+
+    #[test]
+    fn replay_ids_are_32_hex_digits() {
+        assert!(valid_replay_id("0123456789abcdef0123456789abcdef"));
+        assert!(!valid_replay_id("0123456789abcdef"));
+        assert!(!valid_replay_id("0123456789abcdef0123456789abcde/"));
+    }
+
     #[test]
     fn merge_takes_the_score_from_the_furthest_report() {
         let early = json!({"match_key":"m1","reporter":"alice","winner":"",

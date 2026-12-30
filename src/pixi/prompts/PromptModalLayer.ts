@@ -4405,7 +4405,7 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     const rowHeight = Math.max(60, Math.ceil(getUiFontSize("meta") * 1.35) * 2 + 20);
     const buttonHeight = Math.max(44, getUiControlFloor());
     const buttonGap = 8;
-    const footerContentHeight = buttonHeight * 3 + buttonGap * 2;
+    const footerContentHeight = buttonHeight * 4 + buttonGap * 3;
     const {
       panel: group,
       body,
@@ -4542,6 +4542,18 @@ export abstract class PromptModalLayer extends PromptLayerBase {
       },
     );
     changeDeck.y = buttonHeight + buttonGap;
+    const shareReplay = this.makeButton(
+      gameOver.sharingReplay ? i18n._(msg`Making the link...`) : i18n._(msg`Copy replay link`),
+      () => this.spec?.gameOver?.onShareReplay(),
+      {
+        width,
+        height: buttonHeight,
+        variant: "secondary",
+        outline: true,
+        disabled: gameOver.sharingReplay,
+      },
+    );
+    shareReplay.y = (buttonHeight + buttonGap) * 2;
     const home = this.makeButton(i18n._(msg`Home`), () => this.spec?.gameOver?.onHome(), {
       width,
       height: buttonHeight,
@@ -4550,8 +4562,8 @@ export abstract class PromptModalLayer extends PromptLayerBase {
       disabled: gameOver.busy,
       icon: "lucide-log-out",
     });
-    home.y = (buttonHeight + buttonGap) * 2;
-    footer.addChild(playAgain, changeDeck, home);
+    home.y = (buttonHeight + buttonGap) * 3;
+    footer.addChild(playAgain, changeDeck, shareReplay, home);
     this.finalizeModalScroll();
   }
 

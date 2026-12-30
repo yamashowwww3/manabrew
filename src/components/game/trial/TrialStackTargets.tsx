@@ -1,20 +1,19 @@
 import { Fragment } from "react";
 import { i18n } from "@/i18n/i18n";
 import { msg } from "@lingui/core/macro";
-import { useLocalPlayerId } from "@/hooks/useLocalPlayerId";
-import { stripUsernameTag } from "@/lib/username";
+import { usePlayerLabel } from "@/hooks/usePlayerLabel";
 import { useGameStore } from "@/stores/useGameStore";
 import { TrialCardName } from "./TrialCardName";
 
 export function TrialStackTargets({ stackId }: { stackId: string }) {
   const view = useGameStore((s) => s.gameView);
-  const localId = useLocalPlayerId();
+  const playerLabel = usePlayerLabel();
   const targets = view?.stack.find((item) => item.id === stackId)?.targets ?? [];
   const names = targets.flatMap((target) => {
     if (target.kind === "player") {
       const player = view!.players.find((candidate) => candidate.id === target.id);
       if (!player) return [];
-      const name = player.id === localId ? i18n._(msg`You`) : stripUsernameTag(player.name);
+      const name = playerLabel(player.id, player.name);
       return [<Fragment key={target.id}>{name}</Fragment>];
     }
     const card = view!.zones

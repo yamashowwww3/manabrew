@@ -104,6 +104,8 @@ export interface GameState {
   selfConceded: boolean;
   isMultiplayer: boolean;
   isSpectator: boolean;
+  /** Recorded states are being shown; there is no engine and nobody to answer. */
+  isReplay: boolean;
   isHost: boolean;
   myPlayerSlot: string | null;
   /** Active game's decks keyed by player slot id ("player-0", "player-1", ...).

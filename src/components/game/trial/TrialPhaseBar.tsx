@@ -1,8 +1,8 @@
 import { i18n } from "@/i18n/i18n";
 import { msg } from "@lingui/core/macro";
 import { useLocalPlayerId } from "@/hooks/useLocalPlayerId";
+import { usePlayerLabel } from "@/hooks/usePlayerLabel";
 import { shownPhase, TRIAL_PHASES, trialPhaseLabel } from "@/lib/trialPhases";
-import { stripUsernameTag } from "@/lib/username";
 import { cn } from "@/lib/utils";
 import type { PlayZoneRect } from "@/pixi/types";
 import type { StepKind } from "@/protocol";
@@ -17,6 +17,7 @@ export function TrialPhaseBar({ lane }: { lane: PlayZoneRect }) {
   const activeName = useGameStore(
     (s) => s.gameView?.players.find((player) => player.id === activeId)?.name ?? "",
   );
+  const playerLabel = usePlayerLabel();
   const mine = useLocalPlayerId() === activeId;
   const selfStops = usePhaseStopStore((s) => s.selfStops);
   const opponentStops = usePhaseStopStore((s) => s.opponentStops.get(activeId));
@@ -44,7 +45,7 @@ export function TrialPhaseBar({ lane }: { lane: PlayZoneRect }) {
         )}
       >
         {i18n._(msg`Turn ${turn}`)}
-        <span className="ml-3">{mine ? i18n._(msg`You`) : stripUsernameTag(activeName)}</span>
+        <span className="ml-3">{playerLabel(activeId, activeName)}</span>
       </span>
       <ol className="flex h-7 min-w-0 max-w-[68rem] flex-1 items-stretch gap-1.5">
         {TRIAL_PHASES.map((phase) => (

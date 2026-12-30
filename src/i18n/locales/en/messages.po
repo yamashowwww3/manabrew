@@ -150,7 +150,7 @@ msgstr "(Not available in \"{0}\")"
 
 #. placeholder {0}: nameOf(a.attackerId)
 #. placeholder {1}: a.minBlockers
-#: src/views/Game.tsx:876
+#: src/views/Game.tsx:878
 msgid "{0} (needs {1})"
 msgstr "{0} (needs {1})"
 
@@ -190,7 +190,7 @@ msgid "{0} cards shown"
 msgstr "{0} cards shown"
 
 #. placeholder {0}: formatCombo(viewCombo)
-#: src/pixi/prompts/PromptLayerBase.ts:1099
+#: src/pixi/prompts/PromptLayerBase.ts:1100
 msgid "{0} changes view"
 msgstr "{0} changes view"
 
@@ -222,7 +222,7 @@ msgid "{0} disconnected. Waiting for them to reconnect…"
 msgstr "{0} disconnected. Waiting for them to reconnect…"
 
 #. placeholder {0}: formatCombo(flipCombo)
-#: src/pixi/prompts/PromptLayerBase.ts:1100
+#: src/pixi/prompts/PromptLayerBase.ts:1101
 msgid "{0} flips or rotates card"
 msgstr "{0} flips or rotates card"
 
@@ -291,7 +291,7 @@ msgid "{0} paper cards loaded"
 msgstr "{0} paper cards loaded"
 
 #. placeholder {0}: stripUsernameTag(name)
-#: src/stores/gameStore.constants.ts:217
+#: src/stores/gameStore.constants.ts:218
 msgid "{0} rewound the game"
 msgstr "{0} rewound the game"
 
@@ -364,7 +364,7 @@ msgid "{0}: show phase stops"
 msgstr "{0}: show phase stops"
 
 #. placeholder {0}: stripUsernameTag(turnHandoffPlayer.name)
-#: src/views/Game.tsx:2598
+#: src/views/Game.tsx:2604
 msgid "{0}'s turn"
 msgstr "{0}'s turn"
 
@@ -409,7 +409,7 @@ msgstr "{collectionGaps} gaps"
 msgid "{commanderCount} command zone · "
 msgstr "{commanderCount} command zone · "
 
-#: src/views/Game.tsx:842
+#: src/views/Game.tsx:844
 msgid "{count} creatures"
 msgstr "{count} creatures"
 
@@ -516,7 +516,7 @@ msgstr "{name} (table host)"
 
 #. placeholder {0}: creatures(blockRequirement.count)
 #. placeholder {1}: blockRequirement.assigned
-#: src/views/Game.tsx:848
+#: src/views/Game.tsx:850
 msgid "{name} can be blocked by at most {0} ({1} assigned)."
 msgstr "{name} can be blocked by at most {0} ({1} assigned)."
 
@@ -551,7 +551,7 @@ msgstr "{name} invited you to a sealed game"
 
 #. placeholder {0}: creatures(blockRequirement.count)
 #. placeholder {1}: blockRequirement.assigned
-#: src/views/Game.tsx:845
+#: src/views/Game.tsx:847
 msgid "{name} must be blocked by {0} ({1} assigned)."
 msgstr "{name} must be blocked by {0} ({1} assigned)."
 
@@ -687,7 +687,7 @@ msgstr "1st Strike"
 msgid "60-card constructed, Future Standard sets"
 msgstr "60-card constructed, Future Standard sets"
 
-#: src/views/Game.tsx:855
+#: src/views/Game.tsx:857
 msgid "A creature"
 msgstr "A creature"
 
@@ -695,7 +695,7 @@ msgstr "A creature"
 msgid "A Manabrew node hosts this table, under its own name. Anyone in the lobby can take a seat."
 msgstr "A Manabrew node hosts this table, under its own name. Anyone in the lobby can take a seat."
 
-#: src/views/Game.tsx:1786
+#: src/views/Game.tsx:1790
 msgid "A player"
 msgstr "A player"
 
@@ -755,7 +755,7 @@ msgstr "Action available"
 msgid "Action rejected ({0}) — try again"
 msgstr "Action rejected ({0}) — try again"
 
-#: src/views/Game.tsx:3258
+#: src/views/Game.tsx:3268
 msgid "Action rejected:"
 msgstr "Action rejected:"
 
@@ -886,7 +886,7 @@ msgstr "Always"
 msgid "An account keeps your decks and Community publications yours wherever you play. Playing never requires one."
 msgstr "An account keeps your decks and Community publications yours wherever you play. Playing never requires one."
 
-#: src/views/Game.tsx:869
+#: src/views/Game.tsx:871
 msgid "An attacker"
 msgstr "An attacker"
 
@@ -1348,7 +1348,7 @@ msgstr "Cache"
 #: src/pixi/prompts/PromptLayer.ts:2155
 #: src/views/DeckEditor.tsx:1233
 #: src/views/DeckEditor.tsx:1488
-#: src/views/Game.tsx:893
+#: src/views/Game.tsx:895
 #: src/views/Settings.tsx:497
 msgid "Cancel"
 msgstr "Cancel"
@@ -1465,7 +1465,7 @@ msgid "Cards you have seen are listed here."
 msgstr "Cards you have seen are listed here."
 
 #. placeholder {0}: cards.length
-#: src/components/game/trial/TrialZonePeek.tsx:78
+#: src/components/game/trial/TrialZonePeek.tsx:79
 msgid "Cards: {0}"
 msgstr "Cards: {0}"
 
@@ -1984,7 +1984,7 @@ msgid "Click to edit color value"
 msgstr "Click to edit color value"
 
 #: src/components/game/modals/RestoreRequestModal.tsx:87
-#: src/components/game/trial/TrialSidebar.tsx:71
+#: src/components/game/trial/TrialSidebar.tsx:75
 msgid "Close"
 msgstr "Close"
 
@@ -2134,9 +2134,9 @@ msgstr "Complete"
 #: src/components/game/modals/ConcedeGameModal.tsx:86
 #: src/components/game/modals/LeaveGameModal.tsx:42
 #: src/components/game/panels/MiddleBarDock.tsx:215
-#: src/components/game/trial/TrialSidebar.tsx:51
-#: src/components/game/trial/TrialSidebar.tsx:77
-#: src/views/Game.tsx:3017
+#: src/components/game/trial/TrialSidebar.tsx:54
+#: src/components/game/trial/TrialSidebar.tsx:82
+#: src/views/Game.tsx:3027
 msgid "Concede"
 msgstr "Concede"
 
@@ -2150,7 +2150,7 @@ msgstr "Concede match"
 
 #: src/components/game/modals/ConcedeGameModal.tsx:39
 #: src/components/game/modals/LeaveGameModal.tsx:40
-#: src/views/Game.tsx:3013
+#: src/views/Game.tsx:3023
 msgid "Concede the game?"
 msgstr "Concede the game?"
 
@@ -2307,6 +2307,10 @@ msgstr "Copy logs"
 #: src/components/lobby/TableRoomHeader.tsx:141
 msgid "Copy password"
 msgstr "Copy password"
+
+#: src/pixi/prompts/PromptModalLayer.ts:4546
+msgid "Copy replay link"
+msgstr "Copy replay link"
 
 #: src/hooks/usePostGame.ts:192
 msgid "Could not cancel deck selection."
@@ -2721,7 +2725,7 @@ msgstr "Deleting…"
 msgid "Delve"
 msgstr "Delve"
 
-#: src/views/Game.tsx:1553
+#: src/views/Game.tsx:1557
 msgid "Delve — Your Graveyard"
 msgstr "Delve — Your Graveyard"
 
@@ -2755,7 +2759,7 @@ msgstr "Details"
 msgid "Dev"
 msgstr "Dev"
 
-#: src/views/Game.tsx:188
+#: src/views/Game.tsx:189
 msgid "Dev debug card."
 msgstr "Dev debug card."
 
@@ -2833,7 +2837,7 @@ msgstr "Doctor's companion"
 #: src/components/game/modals/SoundSettingsModal.tsx:20
 #: src/pixi/prompts/PromptLayer.ts:1424
 #: src/pixi/prompts/PromptLayer.ts:1994
-#: src/views/Game.tsx:903
+#: src/views/Game.tsx:905
 msgid "Done"
 msgstr "Done"
 
@@ -3156,7 +3160,7 @@ msgstr "Extra turns queued"
 
 #: src/components/game/cardPresentation.ts:229
 #: src/components/game/game.utils.ts:205
-#: src/components/game/trial/TrialZonePeek.tsx:94
+#: src/components/game/trial/TrialZonePeek.tsx:95
 msgid "Face down"
 msgstr "Face down"
 
@@ -3323,7 +3327,7 @@ msgstr "First Print"
 msgid "First strike"
 msgstr "First strike"
 
-#: src/views/Game.tsx:3196
+#: src/views/Game.tsx:3206
 msgid "First Strike Damage"
 msgstr "First Strike Damage"
 
@@ -3480,9 +3484,14 @@ msgid "Future"
 msgstr "Future"
 
 #: src/components/editor/CardSearch.tsx:1891
-#: src/components/game/trial/TrialClock.tsx:40
+#: src/components/game/trial/TrialClock.tsx:42
 msgid "Game"
 msgstr "Game"
+
+#. placeholder {0}: game.gameNumber
+#: src/components/replay/ReplayControls.tsx:54
+msgid "Game {0}"
+msgstr "Game {0}"
 
 #: src/hooks/useGameEventListeners.ts:496
 msgid "Game aborted — a player did not reconnect."
@@ -3506,7 +3515,7 @@ msgstr "Game ended in a draw on turn {0}"
 msgid "Game ended unexpectedly — returning the room to the lobby."
 msgstr "Game ended unexpectedly — returning the room to the lobby."
 
-#: src/views/Game.tsx:2377
+#: src/views/Game.tsx:2383
 msgid "Game finished. Your Limited session could not be updated."
 msgstr "Game finished. Your Limited session could not be updated."
 
@@ -3514,7 +3523,7 @@ msgstr "Game finished. Your Limited session could not be updated."
 msgid "Game in progress"
 msgstr "Game in progress"
 
-#: src/components/game/trial/TrialLog.tsx:42
+#: src/components/game/trial/TrialLog.tsx:41
 msgid "Game log"
 msgstr "Game log"
 
@@ -3563,6 +3572,10 @@ msgstr "Global game state"
 #: src/stores/usePhaseStopStore.ts:123
 msgid "GO TO {0}"
 msgstr "GO TO {0}"
+
+#: src/views/Replay.tsx:62
+msgid "Go to the lobby"
+msgstr "Go to the lobby"
 
 #: src/components/game/trial/TrialRewindNotice.tsx:15
 msgid "Going back one step…"
@@ -3677,7 +3690,7 @@ msgstr "Hide prompt to inspect battlefield"
 msgid "Hide side panel"
 msgstr "Hide side panel"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4545
+#: src/pixi/prompts/PromptModalLayer.ts:4557
 msgid "Home"
 msgstr "Home"
 
@@ -3820,7 +3833,7 @@ msgstr "Instant"
 msgid "Instants"
 msgstr "Instants"
 
-#: src/views/Game.tsx:3303
+#: src/views/Game.tsx:3313
 msgid "Invalid drop."
 msgstr "Invalid drop."
 
@@ -3977,7 +3990,8 @@ msgid "Last played"
 msgstr "Last played"
 
 #: src/components/game/panels/MiddleBarDock.tsx:215
-#: src/views/Game.tsx:2993
+#: src/components/replay/ReplayControls.tsx:58
+#: src/views/Game.tsx:3003
 msgid "Leave"
 msgstr "Leave"
 
@@ -4136,6 +4150,10 @@ msgstr "Loading preset decks…"
 msgid "Loading published decks…"
 msgstr "Loading published decks…"
 
+#: src/views/Replay.tsx:58
+msgid "Loading the replay..."
+msgstr "Loading the replay..."
+
 #: src/views/DeckEditor.tsx:1006
 msgid "Loading your decks"
 msgstr "Loading your decks"
@@ -4229,6 +4247,10 @@ msgstr "Main phase 2"
 msgid "Make a choice"
 msgstr "Make a choice"
 
+#: src/pixi/prompts/PromptModalLayer.ts:4546
+msgid "Making the link..."
+msgstr "Making the link..."
+
 #: src/components/editor/CardSearch.tsx:1673
 msgid "Mana"
 msgstr "Mana"
@@ -4267,7 +4289,7 @@ msgstr "Manage card tags"
 msgid "Manual preserves your placement; automatic modes arrange new cards."
 msgstr "Manual preserves your placement; automatic modes arrange new cards."
 
-#: src/components/game/trial/TrialClock.tsx:44
+#: src/components/game/trial/TrialClock.tsx:46
 msgid "Match"
 msgstr "Match"
 
@@ -4418,7 +4440,7 @@ msgstr "Multiplayer"
 msgid "Multiplayer settings"
 msgstr "Multiplayer settings"
 
-#: src/views/Game.tsx:864
+#: src/views/Game.tsx:866
 msgid "Must attack if able — {attackers}"
 msgstr "Must attack if able — {attackers}"
 
@@ -4499,6 +4521,11 @@ msgstr "Next"
 msgid "Next card"
 msgstr "Next card"
 
+#: src/components/replay/ReplayControls.tsx:113
+#: src/components/replay/ReplayControls.tsx:114
+msgid "Next turn"
+msgstr "Next turn"
+
 #: src/pixi/prompts/PromptLayer.ts:1592
 #: src/pixi/prompts/TrialPromptLayer.ts:163
 msgid "NEXT TURN"
@@ -4578,7 +4605,7 @@ msgstr "No exact card name found."
 msgid "No exact match for \"{0}\"."
 msgstr "No exact match for \"{0}\"."
 
-#: src/views/Game.tsx:730
+#: src/views/Game.tsx:732
 msgid "No game card to cast: {cardId}"
 msgstr "No game card to cast: {cardId}"
 
@@ -4824,7 +4851,7 @@ msgstr "Open table"
 msgid "Open the complete shortcut list from anywhere."
 msgstr "Open the complete shortcut list from anywhere."
 
-#: src/components/game/trial/TrialSidebar.tsx:35
+#: src/components/game/trial/TrialSidebar.tsx:37
 msgid "Open the game log"
 msgstr "Open the game log"
 
@@ -5032,6 +5059,11 @@ msgstr "Paste a decklist copied from Moxfield or elsewhere."
 msgid "Paste a list"
 msgstr "Paste a list"
 
+#: src/components/replay/ReplayControls.tsx:95
+#: src/components/replay/ReplayControls.tsx:96
+msgid "Pause"
+msgstr "Pause"
+
 #: src/lib/enginePromptTitle.ts:70
 msgid "Pay"
 msgstr "Pay"
@@ -5121,6 +5153,8 @@ msgid "Planeswalkers"
 msgstr "Planeswalkers"
 
 #: src/components/lobby/CreateGameDialog.tsx:139
+#: src/components/replay/ReplayControls.tsx:95
+#: src/components/replay/ReplayControls.tsx:96
 msgid "Play"
 msgstr "Play"
 
@@ -5143,6 +5177,10 @@ msgstr "Play modes"
 #: src/components/lobby/ChooseFormatDialog.tsx:15
 msgid "Play with an existing deck. To open packs, create a Limited table."
 msgstr "Play with an existing deck. To open packs, create a Limited table."
+
+#: src/components/replay/ReplayControls.tsx:122
+msgid "Playback speed"
+msgstr "Playback speed"
 
 #: src/lib/trialLog.ts:157
 msgid "Played {LOG_CARDS}"
@@ -5222,6 +5260,10 @@ msgstr "Poison Counters"
 msgid "Port"
 msgstr "Port"
 
+#: src/components/replay/ReplayControls.tsx:66
+msgid "Position in the game"
+msgstr "Position in the game"
+
 #: src/components/editor/CardSearch.tsx:116
 msgid "Power"
 msgstr "Power"
@@ -5273,6 +5315,11 @@ msgstr "Previous"
 #: src/components/game/CardPreview.tsx:697
 msgid "Previous card"
 msgstr "Previous card"
+
+#: src/components/replay/ReplayControls.tsx:77
+#: src/components/replay/ReplayControls.tsx:78
+msgid "Previous turn"
+msgstr "Previous turn"
 
 #: src/components/editor/CardSearch.tsx:124
 msgid "Price (EUR)"
@@ -5673,9 +5720,21 @@ msgstr "Replace all"
 msgid "Replace this device’s working deck with the latest account copy."
 msgstr "Replace this device’s working deck with the latest account copy."
 
+#: src/components/replay/ReplayControls.tsx:42
+msgid "Replay"
+msgstr "Replay"
+
 #: src/components/game/panels/MiddleBarDock.tsx:112
 msgid "Replay combo"
 msgstr "Replay combo"
+
+#: src/hooks/useShareReplay.ts:19
+msgid "Replay link"
+msgstr "Replay link"
+
+#: src/hooks/useShareReplay.ts:17
+msgid "Replay link copied"
+msgstr "Replay link copied"
 
 #: src/components/game/panels/CheckpointsPanel.tsx:58
 msgid "Replaying the game…"
@@ -5723,7 +5782,7 @@ msgstr "Resolve all"
 msgid "RESOLVE STACK"
 msgstr "RESOLVE STACK"
 
-#: src/components/game/trial/TrialStackPanel.tsx:67
+#: src/components/game/trial/TrialStackPanel.tsx:66
 msgid "Resolves from the top"
 msgstr "Resolves from the top"
 
@@ -5765,7 +5824,7 @@ msgstr "Retry"
 msgid "Retry connection"
 msgstr "Retry connection"
 
-#: src/views/Game.tsx:2383
+#: src/views/Game.tsx:2389
 msgid "Retry returning to pool"
 msgstr "Retry returning to pool"
 
@@ -6206,8 +6265,8 @@ msgstr "Setting the table — this usually takes a few seconds."
 msgid "Setting the table…"
 msgstr "Setting the table…"
 
-#: src/components/game/trial/TrialSidebar.tsx:43
-#: src/components/game/trial/TrialSidebar.tsx:74
+#: src/components/game/trial/TrialSidebar.tsx:45
+#: src/components/game/trial/TrialSidebar.tsx:78
 msgid "Settings"
 msgstr "Settings"
 
@@ -6339,7 +6398,7 @@ msgstr "Singleplayer"
 msgid "Singleton"
 msgstr "Singleton"
 
-#: src/views/Game.tsx:903
+#: src/views/Game.tsx:905
 msgid "Skip"
 msgstr "Skip"
 
@@ -6442,12 +6501,12 @@ msgstr "Spell of {owner}"
 msgid "Split"
 msgstr "Split"
 
-#: src/components/game/trial/TrialStackPanel.tsx:45
+#: src/components/game/trial/TrialStackPanel.tsx:44
 msgid "Stack"
 msgstr "Stack"
 
 #. placeholder {0}: items.length
-#: src/components/game/trial/TrialStackPanel.tsx:66
+#: src/components/game/trial/TrialStackPanel.tsx:65
 msgid "Stack ({0})"
 msgstr "Stack ({0})"
 
@@ -6536,11 +6595,21 @@ msgstr "Stats"
 msgid "Stay"
 msgstr "Stay"
 
+#: src/components/replay/ReplayControls.tsx:86
+#: src/components/replay/ReplayControls.tsx:87
+msgid "Step back"
+msgstr "Step back"
+
+#: src/components/replay/ReplayControls.tsx:104
+#: src/components/replay/ReplayControls.tsx:105
+msgid "Step forward"
+msgstr "Step forward"
+
 #: src/components/prompts/internal/PromptPreferencesPanel.tsx:58
 msgid "Stop at every priority window, even when you have no possible response. When off, windows where you can only tap for mana pass automatically after a short delay."
 msgstr "Stop at every priority window, even when you have no possible response. When off, windows where you can only tap for mana pass automatically after a short delay."
 
-#: src/components/game/trial/TrialPhaseBar.tsx:56
+#: src/components/game/trial/TrialPhaseBar.tsx:57
 msgid "Stop here: click to turn on or off"
 msgstr "Stop here: click to turn on or off"
 
@@ -6646,7 +6715,7 @@ msgstr "Take your seat"
 msgid "Taking an extra turn"
 msgstr "Taking an extra turn"
 
-#: src/views/Game.tsx:642
+#: src/views/Game.tsx:644
 msgid "Tap"
 msgstr "Tap"
 
@@ -6682,7 +6751,7 @@ msgid "Target"
 msgstr "Target"
 
 #: src/components/game/trial/TrialLogRow.tsx:62
-#: src/components/game/trial/TrialStackTargets.tsx:34
+#: src/components/game/trial/TrialStackTargets.tsx:33
 msgid "Target:"
 msgstr "Target:"
 
@@ -6768,6 +6837,14 @@ msgstr "The relay could not be reached. You can remove this match from this devi
 msgid "The repeat failed in iteration {0}. The game went back to before the repeat."
 msgstr "The repeat failed in iteration {0}. The game went back to before the repeat."
 
+#: src/views/Replay.tsx:57
+msgid "The replay could not be loaded. Reload the page to try again."
+msgstr "The replay could not be loaded. Reload the page to try again."
+
+#: src/hooks/useShareReplay.ts:23
+msgid "The replay link could not be made. Try again."
+msgstr "The replay link could not be made. Try again."
+
 #: src/components/game/panels/playerHudBadges.ts:113
 msgid "The Ring tempts you"
 msgstr "The Ring tempts you"
@@ -6832,6 +6909,10 @@ msgstr "This handle was generated for you — pick your own."
 #: src/components/game/GameLoadingScreen.tsx:94
 msgid "This is taking longer than expected. You can keep waiting, or leave and return to the lobby."
 msgstr "This is taking longer than expected. You can keep waiting, or leave and return to the lobby."
+
+#: src/views/Replay.tsx:55
+msgid "This replay does not exist."
+msgstr "This replay does not exist."
 
 #: src/views/Lobby.tsx:455
 msgid "This room has no draft config — recreate it as a Draft room."
@@ -6943,8 +7024,10 @@ msgstr "Transformed"
 msgid "trusted"
 msgstr "trusted"
 
+#. placeholder {0}: player.turnNumber
 #. placeholder {0}: turn.turn
-#: src/components/game/trial/TrialLog.tsx:56
+#: src/components/game/trial/TrialLog.tsx:55
+#: src/components/replay/ReplayControls.tsx:62
 msgid "Turn {0}"
 msgstr "Turn {0}"
 
@@ -6959,7 +7042,7 @@ msgid "Turn {round}"
 msgstr "Turn {round}"
 
 #: src/components/game/panels/CheckpointsPanel.tsx:75
-#: src/components/game/trial/TrialPhaseBar.tsx:46
+#: src/components/game/trial/TrialPhaseBar.tsx:47
 msgid "Turn {turn}"
 msgstr "Turn {turn}"
 
@@ -7076,7 +7159,7 @@ msgid "Untagged"
 msgstr "Untagged"
 
 #: src/components/game/game.constants.ts:116
-#: src/views/Game.tsx:642
+#: src/views/Game.tsx:644
 msgid "Untap"
 msgstr "Untap"
 
@@ -7258,7 +7341,7 @@ msgstr "Warped"
 msgid "Watch"
 msgstr "Watch"
 
-#: src/views/Game.tsx:2991
+#: src/views/Game.tsx:3001
 msgid "Watching · Public board only"
 msgstr "Watching · Public board only"
 
@@ -7266,7 +7349,7 @@ msgstr "Watching · Public board only"
 msgid "WATERBEND"
 msgstr "WATERBEND"
 
-#: src/views/Game.tsx:681
+#: src/views/Game.tsx:683
 msgid "Waterbend (pays 1)"
 msgstr "Waterbend (pays 1)"
 
@@ -7311,19 +7394,15 @@ msgstr "Yes"
 #: src/components/game/GameBoard.tsx:357
 #: src/components/game/GameBoard.tsx:1802
 #: src/components/game/modals/PhaseStopsHelpModal.tsx:37
-#: src/components/game/trial/TrialLog.tsx:30
-#: src/components/game/trial/TrialPhaseBar.tsx:47
-#: src/components/game/trial/TrialStackPanel.tsx:78
-#: src/components/game/trial/TrialStackTargets.tsx:17
-#: src/components/game/trial/TrialZonePeek.tsx:75
 #: src/components/lobby/DeckVsSelector.tsx:115
 #: src/components/lobby/TableSetup.tsx:92
+#: src/hooks/usePlayerLabel.ts:18
 #: src/pixi/prompts/PromptModalLayer.ts:159
 #: src/pixi/prompts/PromptModalLayer.ts:3790
 #: src/pixi/prompts/PromptModalLayer.ts:4391
 #: src/pixi/prompts/PromptModalLayer.ts:4466
 #: src/pixi/prompts/PromptPhaseControls.ts:71
-#: src/views/Game.tsx:1785
+#: src/views/Game.tsx:1789
 msgid "You"
 msgstr "You"
 
@@ -7344,7 +7423,7 @@ msgstr "You are signed in in another tab of this browser. Close it, or connect h
 msgid "You can replay when you have priority and the stack is empty."
 msgstr "You can replay when you have priority and the stack is empty."
 
-#: src/views/Game.tsx:3117
+#: src/views/Game.tsx:3127
 msgid "You conceded"
 msgstr "You conceded"
 
@@ -7389,11 +7468,11 @@ msgstr "You haven’t published a deck yet. Use the share action on any deck."
 msgid "You lose"
 msgstr "You lose"
 
-#: src/views/Game.tsx:3118
+#: src/views/Game.tsx:3128
 msgid "You lost"
 msgstr "You lost"
 
-#: src/views/Game.tsx:1440
+#: src/views/Game.tsx:1442
 msgid "You no longer have priority."
 msgstr "You no longer have priority."
 
@@ -7458,7 +7537,7 @@ msgstr "Your servers"
 msgid "Your table is open for others to join."
 msgstr "Your table is open for others to join."
 
-#: src/views/Game.tsx:2597
+#: src/views/Game.tsx:2603
 msgid "Your turn"
 msgstr "Your turn"
 

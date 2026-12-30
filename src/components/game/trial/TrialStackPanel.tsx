@@ -1,7 +1,6 @@
 import { i18n } from "@/i18n/i18n";
 import { msg } from "@lingui/core/macro";
-import { useLocalPlayerId } from "@/hooks/useLocalPlayerId";
-import { stripUsernameTag } from "@/lib/username";
+import { usePlayerLabel } from "@/hooks/usePlayerLabel";
 import { cn } from "@/lib/utils";
 import {
   TRIAL_STACK_CENTER_WIDTH_PX,
@@ -28,7 +27,7 @@ export function TrialStackPanel({
   onTargetSpell,
   onHoverCard,
 }: TrialStackPanelProps) {
-  const localId = useLocalPlayerId();
+  const playerLabel = usePlayerLabel();
   const players = useGameStore((s) => s.gameView?.players);
   // The stack sits over the middle of the board. While targets or mana sources
   // are being picked there it steps aside, so it never covers them.
@@ -73,13 +72,10 @@ export function TrialStackPanel({
             item={item}
             next={index === 0}
             large={!aside}
-            owner={
-              item.controllerId === localId
-                ? i18n._(msg`You`)
-                : stripUsernameTag(
-                    players?.find((player) => player.id === item.controllerId)?.name ?? "",
-                  )
-            }
+            owner={playerLabel(
+              item.controllerId,
+              players?.find((player) => player.id === item.controllerId)?.name,
+            )}
             className={cn(item.isDimmed && "opacity-45")}
             onHoverStack={onHoverStack}
             onTargetSpell={onTargetSpell}

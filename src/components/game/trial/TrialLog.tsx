@@ -2,9 +2,9 @@ import { useLayoutEffect, useMemo, useRef } from "react";
 import { i18n } from "@/i18n/i18n";
 import { msg } from "@lingui/core/macro";
 import { useLocalPlayerId } from "@/hooks/useLocalPlayerId";
+import { usePlayerLabel } from "@/hooks/usePlayerLabel";
 import type { PublicEvent } from "@/lib/playLog";
 import { trialLogTurns } from "@/lib/trialLog";
-import { stripUsernameTag } from "@/lib/username";
 import { useGameStore } from "@/stores/useGameStore";
 import { usePlayLogStore } from "@/stores/usePlayLogStore";
 import { TrialLogRow } from "./TrialLogRow";
@@ -25,10 +25,9 @@ export function TrialLog({ onHoverCard }: { onHoverCard: TrialHoverCard }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [players?.map((player) => player.name).join("\n")],
   );
+  const playerLabel = usePlayerLabel();
   const nameOf = (id: string | undefined) =>
-    id && id === localId
-      ? i18n._(msg`You`)
-      : stripUsernameTag(players?.find((player) => player.id === id)?.name ?? "");
+    playerLabel(id, players?.find((player) => player.id === id)?.name);
 
   const listRef = useRef<HTMLDivElement>(null);
   const following = useRef(true);

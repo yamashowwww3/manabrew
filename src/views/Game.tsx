@@ -27,6 +27,7 @@ import { SideboardDialog } from "@/components/lobby/SideboardDialog";
 import { PlayLogExportBar } from "@/components/game/PlayLogExportBar";
 import { usePlayLogStore } from "@/stores/usePlayLogStore";
 import { usePostGame } from "@/hooks/usePostGame";
+import { useShareReplay } from "@/hooks/useShareReplay";
 import { matchScoreLabel } from "@/lib/matchScore";
 import { GameFailedScreen } from "@/components/game/GameFailedScreen";
 import { WaitingForPlayerScreen } from "@/components/game/WaitingForPlayerScreen";
@@ -286,6 +287,7 @@ export default function Game({ exitTo }: GameProps = {}) {
   const rawGameView = useGameStore((s) => s.gameView);
   const myPlayerSlot = useGameStore((s) => s.myPlayerSlot);
   const isSpectator = useGameStore((s) => s.isSpectator);
+  const isReplay = useGameStore((s) => s.isReplay);
   const gauntletId = useGameStore((s) => s.gauntletId);
   const currentPrompt = useGameStore((s) => s.currentPrompt);
   const protocolError = useGameStore((s) => s.protocolError);
@@ -1466,7 +1468,9 @@ export default function Game({ exitTo }: GameProps = {}) {
         ? "seat"
         : "solo";
   // Browser back/forward mid-game asks the same question as the Leave button.
-  const navigationBlocker = useLiveGameNavigationGuard(isGameActive && !gameOverNow && !fatalError);
+  const navigationBlocker = useLiveGameNavigationGuard(
+    isGameActive && !isReplay && !gameOverNow && !fatalError,
+  );
   const navigationBlocked = navigationBlocker.state === "blocked";
   useEffect(() => {
     if (navigationBlocked) setLeaveGameModalOpen(true);
@@ -2349,9 +2353,11 @@ export default function Game({ exitTo }: GameProps = {}) {
     zoneCardPreview && externalPreviewActive ? { "toggle-card-view": togglePreviewView } : {},
     zonePreviewScope,
   );
-  const completed = (gameView?.gameOver ?? false) || activePrompt?.input.type === "gameOver";
+  const completed =
+    !isReplay && ((gameView?.gameOver ?? false) || activePrompt?.input.type === "gameOver");
   const managedReturn = !!peekGauntletMatch(gauntletId) || !!peekLimitedMatchReturn();
   const postGame = usePostGame(completed, managedReturn, concedingMatch);
+  const replayShare = useShareReplay(gameView?.gameId, postGame.match?.match_id);
   const setPlayLogMatchContext = usePlayLogStore((state) => state.setMatchContext);
   useEffect(() => {
     setPlayLogMatchContext(postGame.match?.match_id, postGame.match?.game_number);
@@ -2721,7 +2727,7 @@ export default function Game({ exitTo }: GameProps = {}) {
         }
       : null,
     gameOver:
-      gameView.gameOver || promptType === "gameOver"
+      !isReplay && (gameView.gameOver || promptType === "gameOver")
         ? {
             spectator: isSpectator,
             winnerId: gameView.winnerId,
@@ -2736,6 +2742,8 @@ export default function Game({ exitTo }: GameProps = {}) {
             busy: postGame.busy,
             onPlayAgain: postGame.onPlayAgain,
             onChangeDeck: postGame.onChangeDeck,
+            sharingReplay: replayShare.sharing,
+            onShareReplay: () => void replayShare.share(),
             onHome: postGame.onHome,
           }
         : null,
@@ -2955,22 +2963,24 @@ export default function Game({ exitTo }: GameProps = {}) {
 
       {manualApi && <ManualTabletopControls gameView={gameView} api={manualApi} />}
 
-      <RightActionPanel
-        showChat={isMultiplayer}
-        collapsed={isActionPanelCollapsed}
-        onLeftEdgeChange={setRightPanelLeft}
-        onToggleCollapse={toggleActionPanel}
-        resolvePlayerName={(playerId) => playerNameById.get(playerId) ?? playerId}
-        resolvePlayerColor={(playerId) =>
-          playerColorMap.get(playerId) ?? themeColors.playerColors.self
-        }
-        checkpoints={gameView.checkpoints}
-        decisionHistory={gameView.decisionHistory}
-        canRequestRestore={
-          !iAmEliminated && !gameView.gameOver && !gameView.decisionHistory?.rewinding
-        }
-        onRequestRestore={setRestoreTarget}
-      />
+      {!isReplay && (
+        <RightActionPanel
+          showChat={isMultiplayer}
+          collapsed={isActionPanelCollapsed}
+          onLeftEdgeChange={setRightPanelLeft}
+          onToggleCollapse={toggleActionPanel}
+          resolvePlayerName={(playerId) => playerNameById.get(playerId) ?? playerId}
+          resolvePlayerColor={(playerId) =>
+            playerColorMap.get(playerId) ?? themeColors.playerColors.self
+          }
+          checkpoints={gameView.checkpoints}
+          decisionHistory={gameView.decisionHistory}
+          canRequestRestore={
+            !iAmEliminated && !gameView.gameOver && !gameView.decisionHistory?.rewinding
+          }
+          onRequestRestore={setRestoreTarget}
+        />
+      )}
 
       {boardSurfaceEl &&
         createPortal(
@@ -2986,7 +2996,7 @@ export default function Game({ exitTo }: GameProps = {}) {
                   }
                 />
               )}
-              {isSpectator && (
+              {isSpectator && !isReplay && (
                 <div className="pointer-events-auto absolute left-3 top-3 z-20 flex items-center gap-3 rounded-lg border bg-background px-3 py-2 text-ui-meta text-foreground shadow-sm">
                   <span>{i18n._(msg`Watching · Public board only`)}</span>
                   <Button variant="ghost" size="sm" onClick={() => void endGame()}>

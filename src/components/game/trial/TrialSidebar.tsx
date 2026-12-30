@@ -4,6 +4,7 @@ import { msg } from "@lingui/core/macro";
 import { Button } from "@/components/ui/button";
 import { useRevealTracker } from "@/hooks/useRevealTracker";
 import { APP_NAME } from "@/lib/constants";
+import { useGameStore } from "@/stores/useGameStore";
 import { useTrialSidebarStore } from "@/stores/useTrialSidebarStore";
 import { TrialLog } from "./TrialLog";
 import { TrialRevealedCards } from "./TrialRevealedCards";
@@ -23,6 +24,7 @@ export function TrialSidebar({
   onConcede,
 }: TrialSidebarProps) {
   useRevealTracker();
+  const replay = useGameStore((s) => s.isReplay);
   const open = useTrialSidebarStore((s) => s.open);
   const setOpen = useTrialSidebarStore((s) => s.setOpen);
 
@@ -45,15 +47,17 @@ export function TrialSidebar({
         >
           <Settings />
         </Button>
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          aria-label={i18n._(msg`Concede`)}
-          disabled={!canConcede}
-          onClick={onConcede}
-        >
-          <Flag />
-        </Button>
+        {!replay && (
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label={i18n._(msg`Concede`)}
+            disabled={!canConcede}
+            onClick={onConcede}
+          >
+            <Flag />
+          </Button>
+        )}
       </aside>
     );
   }
@@ -73,9 +77,11 @@ export function TrialSidebar({
         <Button variant="outline" size="xs" onClick={onOpenSettings}>
           {i18n._(msg`Settings`)}
         </Button>
-        <Button variant="destructive-quiet" size="xs" disabled={!canConcede} onClick={onConcede}>
-          {i18n._(msg`Concede`)}
-        </Button>
+        {!replay && (
+          <Button variant="destructive-quiet" size="xs" disabled={!canConcede} onClick={onConcede}>
+            {i18n._(msg`Concede`)}
+          </Button>
+        )}
       </footer>
     </aside>
   );

@@ -9,7 +9,7 @@ export function useTrialBoard(): boolean {
   const mobile = useIsMobileGame();
   const headsUp = useGameStore(
     (s) =>
-      !s.isSpectator &&
+      (!s.isSpectator || s.isReplay) &&
       s.singlePlayerSetup?.runtimeKind !== "manual-tabletop" &&
       s.gameView?.players.length === 2,
   );

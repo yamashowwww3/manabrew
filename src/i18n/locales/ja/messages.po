@@ -150,7 +150,7 @@ msgstr "（「{0}」では利用不可）"
 
 #. placeholder {0}: nameOf(a.attackerId)
 #. placeholder {1}: a.minBlockers
-#: src/views/Game.tsx:876
+#: src/views/Game.tsx:878
 msgid "{0} (needs {1})"
 msgstr "{0}（あと{1}）"
 
@@ -190,7 +190,7 @@ msgid "{0} cards shown"
 msgstr "{0}枚を表示中"
 
 #. placeholder {0}: formatCombo(viewCombo)
-#: src/pixi/prompts/PromptLayerBase.ts:1099
+#: src/pixi/prompts/PromptLayerBase.ts:1100
 msgid "{0} changes view"
 msgstr "{0} で表示を切り替え"
 
@@ -222,7 +222,7 @@ msgid "{0} disconnected. Waiting for them to reconnect…"
 msgstr "{0} の接続が切れました。再接続を待っています…"
 
 #. placeholder {0}: formatCombo(flipCombo)
-#: src/pixi/prompts/PromptLayerBase.ts:1100
+#: src/pixi/prompts/PromptLayerBase.ts:1101
 msgid "{0} flips or rotates card"
 msgstr "{0} で裏返す・回す"
 
@@ -291,7 +291,7 @@ msgid "{0} paper cards loaded"
 msgstr "紙のカード{0}件を読み込み済み"
 
 #. placeholder {0}: stripUsernameTag(name)
-#: src/stores/gameStore.constants.ts:217
+#: src/stores/gameStore.constants.ts:218
 msgid "{0} rewound the game"
 msgstr "{0} がゲームを巻き戻しました"
 
@@ -364,7 +364,7 @@ msgid "{0}: show phase stops"
 msgstr "{0}：フェイズ・ストップを表示"
 
 #. placeholder {0}: stripUsernameTag(turnHandoffPlayer.name)
-#: src/views/Game.tsx:2598
+#: src/views/Game.tsx:2604
 msgid "{0}'s turn"
 msgstr "{0}のターン"
 
@@ -409,7 +409,7 @@ msgstr "不足{collectionGaps}件"
 msgid "{commanderCount} command zone · "
 msgstr "統率領域{commanderCount}枚 · "
 
-#: src/views/Game.tsx:842
+#: src/views/Game.tsx:844
 msgid "{count} creatures"
 msgstr "クリーチャー{count}体"
 
@@ -516,7 +516,7 @@ msgstr "{name}（テーブルホスト）"
 
 #. placeholder {0}: creatures(blockRequirement.count)
 #. placeholder {1}: blockRequirement.assigned
-#: src/views/Game.tsx:848
+#: src/views/Game.tsx:850
 msgid "{name} can be blocked by at most {0} ({1} assigned)."
 msgstr "{name}をブロックできるのは最大{0}です（現在{1}体）。"
 
@@ -551,7 +551,7 @@ msgstr "{name}がシールドに招待しています"
 
 #. placeholder {0}: creatures(blockRequirement.count)
 #. placeholder {1}: blockRequirement.assigned
-#: src/views/Game.tsx:845
+#: src/views/Game.tsx:847
 msgid "{name} must be blocked by {0} ({1} assigned)."
 msgstr "{name}は{0}でブロックしなければなりません（現在{1}体）。"
 
@@ -687,7 +687,7 @@ msgstr "先制攻撃ダメージ"
 msgid "60-card constructed, Future Standard sets"
 msgstr "60枚構築、新スタンダード"
 
-#: src/views/Game.tsx:855
+#: src/views/Game.tsx:857
 msgid "A creature"
 msgstr "クリーチャー"
 
@@ -695,7 +695,7 @@ msgstr "クリーチャー"
 msgid "A Manabrew node hosts this table, under its own name. Anyone in the lobby can take a seat."
 msgstr "Manabrewノードがこのテーブルをホストします。ロビーの誰でも席に着けます。"
 
-#: src/views/Game.tsx:1786
+#: src/views/Game.tsx:1790
 msgid "A player"
 msgstr "プレイヤー"
 
@@ -755,7 +755,7 @@ msgstr "使える行動があります"
 msgid "Action rejected ({0}) — try again"
 msgstr "操作が受け付けられませんでした（{0}）。もう一度お試しください"
 
-#: src/views/Game.tsx:3258
+#: src/views/Game.tsx:3268
 msgid "Action rejected:"
 msgstr "操作が受け付けられませんでした："
 
@@ -886,7 +886,7 @@ msgstr "常に"
 msgid "An account keeps your decks and Community publications yours wherever you play. Playing never requires one."
 msgstr "アカウントがあれば、どこでプレイしてもデッキとコミュニティ投稿を保持できます。プレイにアカウントは必須ではありません。"
 
-#: src/views/Game.tsx:869
+#: src/views/Game.tsx:871
 msgid "An attacker"
 msgstr "攻撃クリーチャー"
 
@@ -1348,7 +1348,7 @@ msgstr "キャッシュ"
 #: src/pixi/prompts/PromptLayer.ts:2155
 #: src/views/DeckEditor.tsx:1233
 #: src/views/DeckEditor.tsx:1488
-#: src/views/Game.tsx:893
+#: src/views/Game.tsx:895
 #: src/views/Settings.tsx:497
 msgid "Cancel"
 msgstr "キャンセル"
@@ -1465,7 +1465,7 @@ msgid "Cards you have seen are listed here."
 msgstr "見たカードがここに並びます。"
 
 #. placeholder {0}: cards.length
-#: src/components/game/trial/TrialZonePeek.tsx:78
+#: src/components/game/trial/TrialZonePeek.tsx:79
 msgid "Cards: {0}"
 msgstr "{0}枚"
 
@@ -1984,7 +1984,7 @@ msgid "Click to edit color value"
 msgstr "クリックして色の値を編集"
 
 #: src/components/game/modals/RestoreRequestModal.tsx:87
-#: src/components/game/trial/TrialSidebar.tsx:71
+#: src/components/game/trial/TrialSidebar.tsx:75
 msgid "Close"
 msgstr "閉じる"
 
@@ -2134,9 +2134,9 @@ msgstr "揃っています"
 #: src/components/game/modals/ConcedeGameModal.tsx:86
 #: src/components/game/modals/LeaveGameModal.tsx:42
 #: src/components/game/panels/MiddleBarDock.tsx:215
-#: src/components/game/trial/TrialSidebar.tsx:51
-#: src/components/game/trial/TrialSidebar.tsx:77
-#: src/views/Game.tsx:3017
+#: src/components/game/trial/TrialSidebar.tsx:54
+#: src/components/game/trial/TrialSidebar.tsx:82
+#: src/views/Game.tsx:3027
 msgid "Concede"
 msgstr "投了"
 
@@ -2150,7 +2150,7 @@ msgstr "マッチを投了"
 
 #: src/components/game/modals/ConcedeGameModal.tsx:39
 #: src/components/game/modals/LeaveGameModal.tsx:40
-#: src/views/Game.tsx:3013
+#: src/views/Game.tsx:3023
 msgid "Concede the game?"
 msgstr "投了しますか？"
 
@@ -2307,6 +2307,10 @@ msgstr "ログをコピー"
 #: src/components/lobby/TableRoomHeader.tsx:141
 msgid "Copy password"
 msgstr "パスワードをコピー"
+
+#: src/pixi/prompts/PromptModalLayer.ts:4546
+msgid "Copy replay link"
+msgstr "リプレイのURLをコピー"
 
 #: src/hooks/usePostGame.ts:192
 msgid "Could not cancel deck selection."
@@ -2721,7 +2725,7 @@ msgstr "削除中…"
 msgid "Delve"
 msgstr "探査"
 
-#: src/views/Game.tsx:1553
+#: src/views/Game.tsx:1557
 msgid "Delve — Your Graveyard"
 msgstr "探査 — あなたの墓地"
 
@@ -2755,7 +2759,7 @@ msgstr "詳しく"
 msgid "Dev"
 msgstr "開発"
 
-#: src/views/Game.tsx:188
+#: src/views/Game.tsx:189
 msgid "Dev debug card."
 msgstr "開発用のカードです。"
 
@@ -2833,7 +2837,7 @@ msgstr "ドクターのコンパニオン"
 #: src/components/game/modals/SoundSettingsModal.tsx:20
 #: src/pixi/prompts/PromptLayer.ts:1424
 #: src/pixi/prompts/PromptLayer.ts:1994
-#: src/views/Game.tsx:903
+#: src/views/Game.tsx:905
 msgid "Done"
 msgstr "完了"
 
@@ -3156,7 +3160,7 @@ msgstr "追加ターンが控えています"
 
 #: src/components/game/cardPresentation.ts:229
 #: src/components/game/game.utils.ts:205
-#: src/components/game/trial/TrialZonePeek.tsx:94
+#: src/components/game/trial/TrialZonePeek.tsx:95
 msgid "Face down"
 msgstr "裏向き"
 
@@ -3323,7 +3327,7 @@ msgstr "初版"
 msgid "First strike"
 msgstr "先制攻撃"
 
-#: src/views/Game.tsx:3196
+#: src/views/Game.tsx:3206
 msgid "First Strike Damage"
 msgstr "先制攻撃のダメージ"
 
@@ -3480,9 +3484,14 @@ msgid "Future"
 msgstr "未来枠"
 
 #: src/components/editor/CardSearch.tsx:1891
-#: src/components/game/trial/TrialClock.tsx:40
+#: src/components/game/trial/TrialClock.tsx:42
 msgid "Game"
 msgstr "ゲーム"
+
+#. placeholder {0}: game.gameNumber
+#: src/components/replay/ReplayControls.tsx:54
+msgid "Game {0}"
+msgstr "ゲーム{0}"
 
 #: src/hooks/useGameEventListeners.ts:496
 msgid "Game aborted — a player did not reconnect."
@@ -3506,7 +3515,7 @@ msgstr "ターン{0}に引き分けになりました"
 msgid "Game ended unexpectedly — returning the room to the lobby."
 msgstr "対戦が途中で終わりました。部屋をロビーに戻します。"
 
-#: src/views/Game.tsx:2377
+#: src/views/Game.tsx:2383
 msgid "Game finished. Your Limited session could not be updated."
 msgstr "対戦が終わりました。リミテッドの記録を更新できませんでした。"
 
@@ -3514,7 +3523,7 @@ msgstr "対戦が終わりました。リミテッドの記録を更新できま
 msgid "Game in progress"
 msgstr "ゲーム進行中"
 
-#: src/components/game/trial/TrialLog.tsx:42
+#: src/components/game/trial/TrialLog.tsx:41
 msgid "Game log"
 msgstr "ゲームログ"
 
@@ -3563,6 +3572,10 @@ msgstr "対戦全体の状態"
 #: src/stores/usePhaseStopStore.ts:123
 msgid "GO TO {0}"
 msgstr "{0}へ"
+
+#: src/views/Replay.tsx:62
+msgid "Go to the lobby"
+msgstr "ロビーへ"
 
 #: src/components/game/trial/TrialRewindNotice.tsx:15
 msgid "Going back one step…"
@@ -3677,7 +3690,7 @@ msgstr "選択画面を隠して盤面を見る"
 msgid "Hide side panel"
 msgstr "サイドパネルを隠す"
 
-#: src/pixi/prompts/PromptModalLayer.ts:4545
+#: src/pixi/prompts/PromptModalLayer.ts:4557
 msgid "Home"
 msgstr "ホームへ"
 
@@ -3820,7 +3833,7 @@ msgstr "インスタント"
 msgid "Instants"
 msgstr "インスタント"
 
-#: src/views/Game.tsx:3303
+#: src/views/Game.tsx:3313
 msgid "Invalid drop."
 msgstr "そこには置けません。"
 
@@ -3977,7 +3990,8 @@ msgid "Last played"
 msgstr "前回プレイ"
 
 #: src/components/game/panels/MiddleBarDock.tsx:215
-#: src/views/Game.tsx:2993
+#: src/components/replay/ReplayControls.tsx:58
+#: src/views/Game.tsx:3003
 msgid "Leave"
 msgstr "退出"
 
@@ -4136,6 +4150,10 @@ msgstr "プリセットデッキを読み込み中…"
 msgid "Loading published decks…"
 msgstr "公開デッキを読み込み中…"
 
+#: src/views/Replay.tsx:58
+msgid "Loading the replay..."
+msgstr "リプレイを読み込み中…"
+
 #: src/views/DeckEditor.tsx:1006
 msgid "Loading your decks"
 msgstr "デッキを読み込み中"
@@ -4229,6 +4247,10 @@ msgstr "メイン2"
 msgid "Make a choice"
 msgstr "選択してください"
 
+#: src/pixi/prompts/PromptModalLayer.ts:4546
+msgid "Making the link..."
+msgstr "URLを作成中…"
+
 #: src/components/editor/CardSearch.tsx:1673
 msgid "Mana"
 msgstr "マナ"
@@ -4267,7 +4289,7 @@ msgstr "カードタグを管理"
 msgid "Manual preserves your placement; automatic modes arrange new cards."
 msgstr "手動は置いた場所を保ちます。自動は新しいカードを並べます。"
 
-#: src/components/game/trial/TrialClock.tsx:44
+#: src/components/game/trial/TrialClock.tsx:46
 msgid "Match"
 msgstr "マッチ"
 
@@ -4418,7 +4440,7 @@ msgstr "マルチプレイヤー"
 msgid "Multiplayer settings"
 msgstr "マルチプレイヤーの設定"
 
-#: src/views/Game.tsx:864
+#: src/views/Game.tsx:866
 msgid "Must attack if able — {attackers}"
 msgstr "可能なら必ず攻撃：{attackers}"
 
@@ -4499,6 +4521,11 @@ msgstr "次へ"
 msgid "Next card"
 msgstr "次のカード"
 
+#: src/components/replay/ReplayControls.tsx:113
+#: src/components/replay/ReplayControls.tsx:114
+msgid "Next turn"
+msgstr "次のターン"
+
 #: src/pixi/prompts/PromptLayer.ts:1592
 #: src/pixi/prompts/TrialPromptLayer.ts:163
 msgid "NEXT TURN"
@@ -4578,7 +4605,7 @@ msgstr "完全一致するカード名が見つかりません。"
 msgid "No exact match for \"{0}\"."
 msgstr "「{0}」に完全一致するカードがありません。"
 
-#: src/views/Game.tsx:730
+#: src/views/Game.tsx:732
 msgid "No game card to cast: {cardId}"
 msgstr "唱えるカードがありません：{cardId}"
 
@@ -4824,7 +4851,7 @@ msgstr "公開テーブル"
 msgid "Open the complete shortcut list from anywhere."
 msgstr "ショートカットの一覧をどこからでも開けます。"
 
-#: src/components/game/trial/TrialSidebar.tsx:35
+#: src/components/game/trial/TrialSidebar.tsx:37
 msgid "Open the game log"
 msgstr "ゲームログを開く"
 
@@ -5032,6 +5059,11 @@ msgstr "Moxfieldなどからコピーしたデッキリストを貼り付けま�
 msgid "Paste a list"
 msgstr "リストを貼り付け"
 
+#: src/components/replay/ReplayControls.tsx:95
+#: src/components/replay/ReplayControls.tsx:96
+msgid "Pause"
+msgstr "一時停止"
+
 #: src/lib/enginePromptTitle.ts:70
 msgid "Pay"
 msgstr "支払う"
@@ -5121,6 +5153,8 @@ msgid "Planeswalkers"
 msgstr "プレインズウォーカー"
 
 #: src/components/lobby/CreateGameDialog.tsx:139
+#: src/components/replay/ReplayControls.tsx:95
+#: src/components/replay/ReplayControls.tsx:96
 msgid "Play"
 msgstr "プレイ"
 
@@ -5143,6 +5177,10 @@ msgstr "対戦モード"
 #: src/components/lobby/ChooseFormatDialog.tsx:15
 msgid "Play with an existing deck. To open packs, create a Limited table."
 msgstr "既存のデッキで対戦。パックを開けるにはリミテッドテーブルを作成してください。"
+
+#: src/components/replay/ReplayControls.tsx:122
+msgid "Playback speed"
+msgstr "再生の速さ"
 
 #: src/lib/trialLog.ts:157
 msgid "Played {LOG_CARDS}"
@@ -5222,6 +5260,10 @@ msgstr "毒カウンター"
 msgid "Port"
 msgstr "ポート"
 
+#: src/components/replay/ReplayControls.tsx:66
+msgid "Position in the game"
+msgstr "再生位置"
+
 #: src/components/editor/CardSearch.tsx:116
 msgid "Power"
 msgstr "パワー"
@@ -5273,6 +5315,11 @@ msgstr "前へ"
 #: src/components/game/CardPreview.tsx:697
 msgid "Previous card"
 msgstr "前のカード"
+
+#: src/components/replay/ReplayControls.tsx:77
+#: src/components/replay/ReplayControls.tsx:78
+msgid "Previous turn"
+msgstr "前のターン"
 
 #: src/components/editor/CardSearch.tsx:124
 msgid "Price (EUR)"
@@ -5673,9 +5720,21 @@ msgstr "すべて置換"
 msgid "Replace this device’s working deck with the latest account copy."
 msgstr "このデバイスの作業中デッキを最新のアカウント版に置き換えます。"
 
+#: src/components/replay/ReplayControls.tsx:42
+msgid "Replay"
+msgstr "リプレイ"
+
 #: src/components/game/panels/MiddleBarDock.tsx:112
 msgid "Replay combo"
 msgstr "コンボを繰り返す"
+
+#: src/hooks/useShareReplay.ts:19
+msgid "Replay link"
+msgstr "リプレイのURL"
+
+#: src/hooks/useShareReplay.ts:17
+msgid "Replay link copied"
+msgstr "リプレイのURLをコピーしました"
 
 #: src/components/game/panels/CheckpointsPanel.tsx:58
 msgid "Replaying the game…"
@@ -5723,7 +5782,7 @@ msgstr "全部解決"
 msgid "RESOLVE STACK"
 msgstr "スタックを解決"
 
-#: src/components/game/trial/TrialStackPanel.tsx:67
+#: src/components/game/trial/TrialStackPanel.tsx:66
 msgid "Resolves from the top"
 msgstr "上から順に解決"
 
@@ -5765,7 +5824,7 @@ msgstr "再試行"
 msgid "Retry connection"
 msgstr "もう一度つなぐ"
 
-#: src/views/Game.tsx:2383
+#: src/views/Game.tsx:2389
 msgid "Retry returning to pool"
 msgstr "もう一度プールに戻る"
 
@@ -6206,8 +6265,8 @@ msgstr "対戦の準備をしています。数秒かかります。"
 msgid "Setting the table…"
 msgstr "テーブルを準備しています…"
 
-#: src/components/game/trial/TrialSidebar.tsx:43
-#: src/components/game/trial/TrialSidebar.tsx:74
+#: src/components/game/trial/TrialSidebar.tsx:45
+#: src/components/game/trial/TrialSidebar.tsx:78
 msgid "Settings"
 msgstr "設定"
 
@@ -6339,7 +6398,7 @@ msgstr "シングルプレイヤー"
 msgid "Singleton"
 msgstr "シングルトン"
 
-#: src/views/Game.tsx:903
+#: src/views/Game.tsx:905
 msgid "Skip"
 msgstr "飛ばす"
 
@@ -6442,12 +6501,12 @@ msgstr "{owner}の呪文"
 msgid "Split"
 msgstr "分割"
 
-#: src/components/game/trial/TrialStackPanel.tsx:45
+#: src/components/game/trial/TrialStackPanel.tsx:44
 msgid "Stack"
 msgstr "スタック"
 
 #. placeholder {0}: items.length
-#: src/components/game/trial/TrialStackPanel.tsx:66
+#: src/components/game/trial/TrialStackPanel.tsx:65
 msgid "Stack ({0})"
 msgstr "スタック（{0}）"
 
@@ -6536,11 +6595,21 @@ msgstr "ステータス"
 msgid "Stay"
 msgstr "とどまる"
 
+#: src/components/replay/ReplayControls.tsx:86
+#: src/components/replay/ReplayControls.tsx:87
+msgid "Step back"
+msgstr "1手戻る"
+
+#: src/components/replay/ReplayControls.tsx:104
+#: src/components/replay/ReplayControls.tsx:105
+msgid "Step forward"
+msgstr "1手進む"
+
 #: src/components/prompts/internal/PromptPreferencesPanel.tsx:58
 msgid "Stop at every priority window, even when you have no possible response. When off, windows where you can only tap for mana pass automatically after a short delay."
 msgstr "できることが無くても、優先権が来るたびに止まります。切ると、マナを出すことしかできないときは少し待って自動でパスします。"
 
-#: src/components/game/trial/TrialPhaseBar.tsx:56
+#: src/components/game/trial/TrialPhaseBar.tsx:57
 msgid "Stop here: click to turn on or off"
 msgstr "ここで止まる（押すと切り替え）"
 
@@ -6646,7 +6715,7 @@ msgstr "席に着く"
 msgid "Taking an extra turn"
 msgstr "追加ターンを行っています"
 
-#: src/views/Game.tsx:642
+#: src/views/Game.tsx:644
 msgid "Tap"
 msgstr "タップ"
 
@@ -6682,7 +6751,7 @@ msgid "Target"
 msgstr "対象にする"
 
 #: src/components/game/trial/TrialLogRow.tsx:62
-#: src/components/game/trial/TrialStackTargets.tsx:34
+#: src/components/game/trial/TrialStackTargets.tsx:33
 msgid "Target:"
 msgstr "対象："
 
@@ -6768,6 +6837,14 @@ msgstr "リレーに接続できませんでした。この端末から対戦を
 msgid "The repeat failed in iteration {0}. The game went back to before the repeat."
 msgstr "繰り返しの{0}回目で失敗しました。繰り返す前の状態に戻しました。"
 
+#: src/views/Replay.tsx:57
+msgid "The replay could not be loaded. Reload the page to try again."
+msgstr "リプレイを読み込めませんでした。ページを読み込み直してください。"
+
+#: src/hooks/useShareReplay.ts:23
+msgid "The replay link could not be made. Try again."
+msgstr "リプレイのURLを作れませんでした。もう一度お試しください。"
+
 #: src/components/game/panels/playerHudBadges.ts:113
 msgid "The Ring tempts you"
 msgstr "指輪があなたを誘惑する"
@@ -6832,6 +6909,10 @@ msgstr "このハンドルは自動生成されました。自分のハンドル
 #: src/components/game/GameLoadingScreen.tsx:94
 msgid "This is taking longer than expected. You can keep waiting, or leave and return to the lobby."
 msgstr "思ったより時間がかかっています。このまま待つか、抜けてロビーに戻れます。"
+
+#: src/views/Replay.tsx:55
+msgid "This replay does not exist."
+msgstr "このリプレイは見つかりません。"
 
 #: src/views/Lobby.tsx:455
 msgid "This room has no draft config — recreate it as a Draft room."
@@ -6943,8 +7024,10 @@ msgstr "変身"
 msgid "trusted"
 msgstr "信頼済み"
 
+#. placeholder {0}: player.turnNumber
 #. placeholder {0}: turn.turn
-#: src/components/game/trial/TrialLog.tsx:56
+#: src/components/game/trial/TrialLog.tsx:55
+#: src/components/replay/ReplayControls.tsx:62
 msgid "Turn {0}"
 msgstr "ターン{0}"
 
@@ -6959,7 +7042,7 @@ msgid "Turn {round}"
 msgstr "ターン{round}"
 
 #: src/components/game/panels/CheckpointsPanel.tsx:75
-#: src/components/game/trial/TrialPhaseBar.tsx:46
+#: src/components/game/trial/TrialPhaseBar.tsx:47
 msgid "Turn {turn}"
 msgstr "ターン{turn}"
 
@@ -7076,7 +7159,7 @@ msgid "Untagged"
 msgstr "タグなし"
 
 #: src/components/game/game.constants.ts:116
-#: src/views/Game.tsx:642
+#: src/views/Game.tsx:644
 msgid "Untap"
 msgstr "アンタップ"
 
@@ -7258,7 +7341,7 @@ msgstr "ワープ"
 msgid "Watch"
 msgstr "観戦"
 
-#: src/views/Game.tsx:2991
+#: src/views/Game.tsx:3001
 msgid "Watching · Public board only"
 msgstr "観戦中・公開情報だけ"
 
@@ -7266,7 +7349,7 @@ msgstr "観戦中・公開情報だけ"
 msgid "WATERBEND"
 msgstr "水の技"
 
-#: src/views/Game.tsx:681
+#: src/views/Game.tsx:683
 msgid "Waterbend (pays 1)"
 msgstr "ウォーターベンド（1を支払う）"
 
@@ -7311,19 +7394,15 @@ msgstr "はい"
 #: src/components/game/GameBoard.tsx:357
 #: src/components/game/GameBoard.tsx:1802
 #: src/components/game/modals/PhaseStopsHelpModal.tsx:37
-#: src/components/game/trial/TrialLog.tsx:30
-#: src/components/game/trial/TrialPhaseBar.tsx:47
-#: src/components/game/trial/TrialStackPanel.tsx:78
-#: src/components/game/trial/TrialStackTargets.tsx:17
-#: src/components/game/trial/TrialZonePeek.tsx:75
 #: src/components/lobby/DeckVsSelector.tsx:115
 #: src/components/lobby/TableSetup.tsx:92
+#: src/hooks/usePlayerLabel.ts:18
 #: src/pixi/prompts/PromptModalLayer.ts:159
 #: src/pixi/prompts/PromptModalLayer.ts:3790
 #: src/pixi/prompts/PromptModalLayer.ts:4391
 #: src/pixi/prompts/PromptModalLayer.ts:4466
 #: src/pixi/prompts/PromptPhaseControls.ts:71
-#: src/views/Game.tsx:1785
+#: src/views/Game.tsx:1789
 msgid "You"
 msgstr "あなた"
 
@@ -7344,7 +7423,7 @@ msgstr "このブラウザの別のタブで接続中です。そちらを閉じ
 msgid "You can replay when you have priority and the stack is empty."
 msgstr "優先権を持ち、スタックが空のときに再生できます。"
 
-#: src/views/Game.tsx:3117
+#: src/views/Game.tsx:3127
 msgid "You conceded"
 msgstr "投了しました"
 
@@ -7389,11 +7468,11 @@ msgstr "まだデッキを公開していません。デッキの共有アクシ
 msgid "You lose"
 msgstr "負け"
 
-#: src/views/Game.tsx:3118
+#: src/views/Game.tsx:3128
 msgid "You lost"
 msgstr "負けました"
 
-#: src/views/Game.tsx:1440
+#: src/views/Game.tsx:1442
 msgid "You no longer have priority."
 msgstr "優先権がありません。"
 
@@ -7458,7 +7537,7 @@ msgstr "あなたのサーバー"
 msgid "Your table is open for others to join."
 msgstr "あなたのテーブルは他の人が参加できます。"
 
-#: src/views/Game.tsx:2597
+#: src/views/Game.tsx:2603
 msgid "Your turn"
 msgstr "あなたのターン"
 

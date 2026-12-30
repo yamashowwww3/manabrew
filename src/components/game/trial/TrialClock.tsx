@@ -22,6 +22,7 @@ function clockText(ms: number): string {
 export function TrialClock() {
   const instanceId = useGameStore((s) => s.gameInstanceId);
   const multiplayer = useGameStore((s) => s.isMultiplayer);
+  const replay = useGameStore((s) => s.isReplay);
   const over = useGameStore((s) => s.gameView?.gameOver ?? false);
   const roomGameId = useServerStore((s) => s.gameId);
   const matchId = useServerStore((s) => s.currentRoom?.match_info?.match_id);
@@ -31,6 +32,7 @@ export function TrialClock() {
     const timer = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(timer);
   }, [over]);
+  if (replay) return null;
   const gameId = (multiplayer && roomGameId) || `solo-${instanceId}`;
   const game = clockText(now - startedAt(gameId));
   const match = multiplayer && matchId ? clockText(now - startedAt(matchId)) : null;

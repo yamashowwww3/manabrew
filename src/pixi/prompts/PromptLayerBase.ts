@@ -509,7 +509,8 @@ export function sameGameOverPresentation(
     left.ready === right.ready &&
     left.busy === right.busy &&
     !!left.onPlayAgain === !!right.onPlayAgain &&
-    !!left.onChangeDeck === !!right.onChangeDeck
+    !!left.onChangeDeck === !!right.onChangeDeck &&
+    left.sharingReplay === right.sharingReplay
   );
 }
 

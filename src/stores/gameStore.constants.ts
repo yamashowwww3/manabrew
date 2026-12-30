@@ -14,6 +14,7 @@ import { flashItemOf, gameViewTransitions } from "@/lib/gameViewTransitions";
 import { playSound, type SoundName } from "@/lib/soundRuntime";
 import { normalizeCardCosmetics } from "@/lib/cardCosmetics";
 import { usePlayLogStore } from "@/stores/usePlayLogStore";
+import { captureReplayState } from "@/lib/replayCapture";
 import { toast } from "sonner";
 import { i18n } from "@/i18n/i18n";
 import { msg } from "@lingui/core/macro";
@@ -34,7 +35,7 @@ function visibleCardsOf(zone: ZoneDto): ClientCardDto[] {
   );
 }
 
-function normalizeGameView(
+export function normalizeGameView(
   nextView: GameViewDto,
   currentView: ClientGameView | null,
 ): ClientGameView {
@@ -218,6 +219,11 @@ export function applyState(
   }
   const view = normalizeGameView(gameView, get().gameView);
   usePlayLogStore.getState().recordView(view);
+  const slot = get().myPlayerSlot;
+  if (slot && !get().isSpectator) {
+    const { matchId, gameNumber } = usePlayLogStore.getState().games[view.gameId] ?? {};
+    captureReplayState(gameView, { slot, matchId, gameNumber });
+  }
   route(
     {
       transitions: gameViewTransitions(latestRoutedView(get), view, get().myPlayerSlot),
