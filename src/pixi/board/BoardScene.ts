@@ -641,6 +641,18 @@ export class BoardScene {
           this.collapseVeil.rect(left, this.topHeight - COLUMN_FLOOR_PX, bandW, COLUMN_FLOOR_PX);
           this.collapseVeil.fill({ color: floorColor, alpha: frac });
         }
+        const fixed = this.presentation.playerBarRect?.(rec.zone, false);
+        if (fixed) {
+          this.playerBars.setRect(
+            this.opponentIds[i]!,
+            fixed.x,
+            fixed.y,
+            fixed.width,
+            fixed.height,
+            false,
+          );
+          continue;
+        }
         const field = rec.region.getPlaymatRect();
         const column = this.presentation.hudUsesColumn(field.width);
         const availableWidth = Math.max(1, field.width);
@@ -669,6 +681,18 @@ export class BoardScene {
     if (!this.barsEnabled || !this.localPlayerId) return;
     const record = this.regions.get(this.localPlayerId);
     if (!record) return;
+    const fixed = this.presentation.playerBarRect?.(record.zone, true);
+    if (fixed) {
+      this.playerBars.setRect(
+        this.localPlayerId,
+        fixed.x,
+        fixed.y,
+        fixed.width,
+        fixed.height,
+        false,
+      );
+      return;
+    }
     const field = record.region.getPlaymatRect();
     const hand = this.presentation.selfHudHandBlocker(this.hand);
     const preferredHeight = this.preferredPlayerHudHeight();
@@ -1589,6 +1613,7 @@ export class BoardScene {
       getEntries: () => region.getEntries(),
       applyRing: (sprite) => region.applyBaseRing(sprite),
       canRefreshRings: () => region.hasLastState(),
+      keepsClickedCard: () => this.presentation.keepsClickedCard,
       getBadgeX: (badgeWidth) =>
         this.presentation.selectionBadgeX(
           this.localZone() ?? { x: 0, y: 0, width: 0, height: 0 },
@@ -2363,7 +2388,10 @@ export class BoardScene {
           this.domCenterCanvasLocal(`[data-player-id="${CSS.escape(ep.id)}"]`, canvasRect)
         );
       case "stack":
-        return this.stackProvider?.getAnchor(ep.id) ?? null;
+        return (
+          this.stackProvider?.getAnchor(ep.id) ??
+          this.domCenterCanvasLocal(`[data-stack-anchor="${CSS.escape(ep.id)}"]`, canvasRect)
+        );
       case "placement-ghost": {
         const region = ep.playerId ? this.regions.get(ep.playerId)?.region : this.localRegion();
         return region?.getPlacementGhostCenter() ?? null;

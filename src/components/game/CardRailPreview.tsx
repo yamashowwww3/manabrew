@@ -4,6 +4,8 @@ import { GameIcon } from "@/components/game/GameIcon";
 import type { CardRailEffect, CardRailState } from "./cardRailState";
 import { getCardRailNotchAttributes, getCardRailRootAttributes } from "./cardRailState";
 import { cn } from "@/lib/utils";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 const RAIL_KIND_CLASSES: Record<CardRailState["kind"], string> = {
   saga: "border-counter-lore/70",
   class: "border-counter-level/70",
@@ -76,11 +78,11 @@ export function CardRailPreview({
           <span className="block text-ui-meta font-semibold">
             {state.kind === "saga"
               ? state.current > 0
-                ? `Chapter ${state.current} of ${state.max}`
-                : `Awaiting first chapter`
+                ? i18n._(msg`Chapter ${state.current} of ${state.max}`)
+                : i18n._(msg`Awaiting first chapter`)
               : state.current > 0
-                ? `Level ${state.current} of ${state.max}`
-                : `Awaiting first level`}
+                ? i18n._(msg`Level ${state.current} of ${state.max}`)
+                : i18n._(msg`Awaiting first level`)}
           </span>
         </span>
       </header>
@@ -160,7 +162,9 @@ export function CardRailPreview({
                       </kbd>
                     )}
                     <span className="text-ui-meta font-bold uppercase tracking-wide text-muted-foreground">
-                      {state.kind === "saga" ? `Chapter ${notch.label}` : `Level ${notch.label}`}
+                      {state.kind === "saga"
+                        ? i18n._(msg`Chapter ${notch.label}`)
+                        : i18n._(msg`Level ${notch.label}`)}
                     </span>
                   </span>
                   {effect?.cost && (
@@ -186,7 +190,7 @@ export function CardRailPreview({
                   {effect?.text ? (
                     <DynamicTextRender text={effect.text} />
                   ) : (
-                    <span>Effect text unavailable</span>
+                    <span>{i18n._(msg`Effect text unavailable`)}</span>
                   )}
                 </div>
               </div>

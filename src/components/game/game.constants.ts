@@ -106,37 +106,62 @@ export const ZONE_TILE_KEY = {
   command: "cmd",
   attractions: "attr",
   junkyard: "junk",
+  revealed: "rev",
 } as const;
 /** Localized display label for a turn step. Evaluated at call time so it
  * follows the active locale (module constants are frozen at load). */
 export function phaseLabel(step: StepKind | string): string {
   switch (step) {
-    case "untap": return i18n._(msg`Untap`);
-    case "upkeep": return i18n._(msg`Upkeep`);
-    case "draw": return i18n._(msg`Draw`);
-    case "main1": return i18n._(msg`Main 1`);
-    case "combatBegin": return i18n._(msg`Begin Combat`);
-    case "combatDeclareAttackers": return i18n._(msg`Attackers`);
-    case "combatDeclareBlockers": return i18n._(msg`Blockers`);
-    case "combatFirstStrikeDamage": return i18n._(msg`1st Strike`);
-    case "combatDamage": return i18n._(msg`Damage`);
-    case "combatEnd": return i18n._(msg`End Combat`);
-    case "main2": return i18n._(msg`Main 2`);
-    case "endOfTurn": return i18n._(msg`End`);
-    case "cleanup": return i18n._(msg`Cleanup`);
-    case "combat": return i18n._(msg`Combat`);
-    default: return step;
+    case "untap":
+      return i18n._(msg`Untap`);
+    case "upkeep":
+      return i18n._(msg`Upkeep`);
+    case "draw":
+      return i18n._(msg`Draw`);
+    case "main1":
+      return i18n._(msg`Main 1`);
+    case "combatBegin":
+      return i18n._(msg`Begin Combat`);
+    case "combatDeclareAttackers":
+      return i18n._(msg`Attackers`);
+    case "combatDeclareBlockers":
+      return i18n._(msg`Blockers`);
+    case "combatFirstStrikeDamage":
+      return i18n._(msg`1st Strike`);
+    case "combatDamage":
+      return i18n._(msg`Damage`);
+    case "combatEnd":
+      return i18n._(msg`End Combat`);
+    case "main2":
+      return i18n._(msg`Main 2`);
+    case "endOfTurn":
+      return i18n._(msg`End`);
+    case "cleanup":
+      return i18n._(msg`Cleanup`);
+    case "combat":
+      return i18n._(msg`Combat`);
+    default:
+      return step;
   }
 }
 export function zoneLabel(zoneKey: string): string {
   switch (zoneKey) {
-    case ZONE_TILE_KEY.library: return i18n._(msg`Library`);
-    case ZONE_TILE_KEY.graveyard: return i18n._(msg`Graveyard`);
-    case ZONE_TILE_KEY.exile: return i18n._(msg`Exile`);
-    case ZONE_TILE_KEY.command: return i18n._(msg`Command zone`);
-    case ZONE_TILE_KEY.attractions: return i18n._(msg`Attraction deck`);
-    case ZONE_TILE_KEY.junkyard: return i18n._(msg`Junkyard`);
-    default: return ZONE_BADGES[zoneKey]?.label ?? zoneKey;
+    case ZONE_TILE_KEY.library:
+      return i18n._(msg`Library`);
+    case ZONE_TILE_KEY.graveyard:
+      return i18n._(msg`Graveyard`);
+    case ZONE_TILE_KEY.exile:
+      return i18n._(msg`Exile`);
+    case ZONE_TILE_KEY.command:
+      return i18n._(msg`Command zone`);
+    case ZONE_TILE_KEY.attractions:
+      return i18n._(msg`Attraction deck`);
+    case ZONE_TILE_KEY.junkyard:
+      return i18n._(msg`Junkyard`);
+    case ZONE_TILE_KEY.revealed:
+      return i18n._(msg`Revealed`);
+    default:
+      return ZONE_BADGES[zoneKey]?.label ?? zoneKey;
   }
 }
 export const zoneBadgeId = (zoneKey: string): string => `zone-${zoneKey}`;
@@ -148,6 +173,7 @@ export const ZONE_BADGES: Record<string, { icon: string; label: string }> = {
   [ZONE_TILE_KEY.command]: { icon: "overlord-helm", label: "Command zone" },
   [ZONE_TILE_KEY.attractions]: { icon: "carousel", label: "Attraction deck" },
   [ZONE_TILE_KEY.junkyard]: { icon: "trash-can", label: "Junkyard" },
+  [ZONE_TILE_KEY.revealed]: { icon: "eyeball", label: "Revealed" },
 };
 /** Standard MTG card back image, served by Scryfall's canonical backs CDN.
  *  UUID `0aeebaf5-8c7d-4636-9e82-8c27447861f7` is the default `card_back_id`

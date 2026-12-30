@@ -35,7 +35,9 @@ export function ConcedeGameModal({ onConfirm, onCancel, hosting = false }: Conce
         <p>{i18n._(msg`You forfeit the game. This cannot be undone.`)}</p>
         {hosting && (
           <p className="text-muted-foreground">
-            {i18n._(msg`This app hosts the table. After conceding, stay connected so the remaining players can finish. Leaving later will end their game.`)}
+            {i18n._(
+              msg`This app hosts the table. After conceding, stay connected so the remaining players can finish. Leaving later will end their game.`,
+            )}
           </p>
         )}
         {error && (
@@ -51,7 +53,7 @@ export function ConcedeGameModal({ onConfirm, onCancel, hosting = false }: Conce
       </Modal.Body>
       <Modal.Footer className="justify-between">
         <Modal.Close data-autofocus variant="ghost" disabled={pending} onClose={onCancel}>
-          Cancel
+          {i18n._(msg`Cancel`)}
         </Modal.Close>
         <Button variant="destructive" disabled={pending} onClick={() => void confirm()}>
           {pending ? i18n._(msg`Conceding…`) : i18n._(msg`Concede`)}

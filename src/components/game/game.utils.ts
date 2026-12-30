@@ -189,7 +189,7 @@ export function deriveCardChoiceIndicators(card: Pick<CardDto, "choices">): Card
           key: `color-${index}`,
           kind: choice.kind,
           label,
-          description: `Chosen color: ${label}`,
+          description: i18n._(msg`Chosen color: ${label}`),
           colors: choice.colors,
         };
       }
@@ -199,7 +199,7 @@ export function deriveCardChoiceIndicators(card: Pick<CardDto, "choices">): Card
           key: `type-${index}`,
           kind: choice.kind,
           label,
-          description: `Chosen type: ${label}`,
+          description: i18n._(msg`Chosen type: ${label}`),
           colors: [],
         };
       }
@@ -209,7 +209,7 @@ export function deriveCardChoiceIndicators(card: Pick<CardDto, "choices">): Card
           key: `named-card-${index}`,
           kind: choice.kind,
           label,
-          description: `Named card: ${label}`,
+          description: i18n._(msg`Named card: ${label}`),
           colors: [],
         };
       }
@@ -219,7 +219,7 @@ export function deriveCardChoiceIndicators(card: Pick<CardDto, "choices">): Card
           key: `chosen-card-${index}`,
           kind: choice.kind,
           label,
-          description: `Chosen cards: ${choice.count}`,
+          description: i18n._(msg`Chosen cards: ${choice.count}`),
           colors: [],
         };
       }
@@ -228,7 +228,7 @@ export function deriveCardChoiceIndicators(card: Pick<CardDto, "choices">): Card
           key: `number-${index}`,
           kind: choice.kind,
           label: `#${choice.value}`,
-          description: `Chosen number: ${choice.value}`,
+          description: i18n._(msg`Chosen number: ${choice.value}`),
           colors: [],
         };
       case "mode":
@@ -236,7 +236,7 @@ export function deriveCardChoiceIndicators(card: Pick<CardDto, "choices">): Card
           key: `mode-${index}`,
           kind: choice.kind,
           label: choice.value,
-          description: `Chosen mode: ${choice.value}`,
+          description: i18n._(msg`Chosen mode: ${choice.value}`),
           colors: [],
         };
       case "player":
@@ -244,7 +244,7 @@ export function deriveCardChoiceIndicators(card: Pick<CardDto, "choices">): Card
           key: `player-${choice.playerId}`,
           kind: choice.kind,
           label: choice.name,
-          description: `Chosen player: ${choice.name}`,
+          description: i18n._(msg`Chosen player: ${choice.name}`),
           colors: [],
         };
     }
@@ -257,7 +257,9 @@ export function stepLabel(step: CheckpointDto["step"]): string {
 
 export function checkpointLabel(checkpoint: CheckpointDto): string {
   if (checkpoint.decision) {
-    return i18n._(msg`Decision #${checkpoint.checkpointId}, ${checkpoint.decision.toLowerCase()} (turn ${checkpoint.turn}, ${stepLabel(checkpoint.step)})`);
+    return i18n._(
+      msg`Decision #${checkpoint.checkpointId}, ${checkpoint.decision.toLowerCase()} (turn ${checkpoint.turn}, ${stepLabel(checkpoint.step)})`,
+    );
   }
   return i18n._(msg`Turn ${checkpoint.turn}, ${stepLabel(checkpoint.step)}`);
 }

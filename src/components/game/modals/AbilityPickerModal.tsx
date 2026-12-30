@@ -61,8 +61,9 @@ export function ActionPickerModal({
         />
         <div className="min-w-0 space-y-3">
           <p className="text-ui-body text-muted-foreground">
-            Inspect the card, then choose an available action. Viewing another face does not change
-            the action you choose.
+            {i18n._(
+              msg`Inspect the card, then choose an available action. Viewing another face does not change the action you choose.`,
+            )}
           </p>
           {error && (
             <p
@@ -113,20 +114,20 @@ export function ActionPickerModal({
             ))}
             {!options.length && (
               <p role="status" className="p-4 text-ui-meta text-muted-foreground">
-                No actions are currently available for this card.
+                {i18n._(msg`No actions are currently available for this card.`)}
               </p>
             )}
           </div>
           {pending && (
             <p role="status" className="text-ui-meta text-muted-foreground">
-              Waiting for the game to respond…
+              {i18n._(msg`Waiting for the game to respond…`)}
             </p>
           )}
         </div>
       </Modal.Body>
       <Modal.Footer>
         <Modal.Close onClose={onCancel} disabled={pending} variant="ghost">
-          Back
+          {i18n._(msg`Back`)}
         </Modal.Close>
       </Modal.Footer>
     </Modal>

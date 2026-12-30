@@ -45,6 +45,8 @@ import { usePreferencesStore } from "@/stores/usePreferencesStore";
 import { gameCardFaceIndex } from "@/lib/gameCard";
 import { previewActionFace } from "@/pixi/cardPreview/previewMechanics";
 import type { CardLightingMode, CardPose } from "@/lib/cardLighting";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface CardPreviewProps {
   card: CardDto;
   mouseX: number;
@@ -52,6 +54,7 @@ interface CardPreviewProps {
   anchorRect?: DOMRect | null;
   placement?: "auto" | "top-center" | "pinned";
   viewportRight?: number;
+  viewportBottom?: number;
   viewportBounds?: DOMRect;
   phase?: "open" | "closing";
   suppressed?: boolean;
@@ -165,6 +168,7 @@ export function CardPreview({
   anchorRect,
   placement = "auto",
   viewportRight,
+  viewportBottom,
   viewportBounds,
   phase = "open",
   suppressed = false,
@@ -460,6 +464,7 @@ export function CardPreview({
       portalBounds ? portalLeft + portalTarget!.clientWidth : Infinity,
     ),
     viewportBottom: Math.min(
+      viewportBottom ?? Infinity,
       viewportBounds?.bottom ?? Infinity,
       portalBounds ? portalTop + portalTarget!.clientHeight : Infinity,
     ),
@@ -689,7 +694,7 @@ export function CardPreview({
                     <div className="absolute inset-x-2 bottom-2 z-20 flex items-center justify-between">
                       <button
                         type="button"
-                        aria-label="Previous card"
+                        aria-label={i18n._(msg`Previous card`)}
                         disabled={!onNavigatePrevious}
                         onClick={(event) => {
                           event.stopPropagation();
@@ -701,7 +706,7 @@ export function CardPreview({
                       </button>
                       <button
                         type="button"
-                        aria-label="Next card"
+                        aria-label={i18n._(msg`Next card`)}
                         disabled={!onNavigateNext}
                         onClick={(event) => {
                           event.stopPropagation();
@@ -751,9 +756,9 @@ export function CardPreview({
                     )}
                     <div className="flex-1 text-xs text-foreground/80 whitespace-pre-wrap">
                       {hasDoubleFace && showBackFace
-                        ? `Back face: ${doubleFacedData!.backName}`
+                        ? i18n._(msg`Back face: ${doubleFacedData!.backName}`)
                         : hasDoubleFace && !showBackFace
-                          ? `Front face: ${doubleFacedData!.frontName}`
+                          ? i18n._(msg`Front face: ${doubleFacedData!.frontName}`)
                           : replaceCardName(card.text, card.identity.name)}
                     </div>
                     {fallbackCounters && <CounterDisplay counters={fallbackCounters} size="md" />}
@@ -776,8 +781,16 @@ export function CardPreview({
                     "inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/65 text-white shadow hover:bg-black/85 touch:min-h-11 touch:min-w-11",
                     interactive ? "pointer-events-auto" : "pointer-events-none",
                   )}
-                  aria-label={generatedView ? "Show Realistic card" : "Show Manabrew card"}
-                  title={generatedView ? "Show Realistic card (R)" : "Show Manabrew card (R)"}
+                  aria-label={
+                    generatedView
+                      ? i18n._(msg`Show Realistic card`)
+                      : i18n._(msg`Show Manabrew card`)
+                  }
+                  title={
+                    generatedView
+                      ? i18n._(msg`Show Realistic card (R)`)
+                      : i18n._(msg`Show Manabrew card (R)`)
+                  }
                 >
                   <GameIcon name="spell-book" className="h-3.5 w-3.5" />
                 </button>
@@ -792,10 +805,12 @@ export function CardPreview({
                       "inline-flex min-h-8 touch:min-h-11 touch:min-w-11 items-center gap-1 rounded-full bg-black/65 px-2 py-1 text-ui-label font-semibold uppercase tracking-wide text-white shadow hover:bg-black/85 touch:px-3",
                       interactive ? "pointer-events-auto" : "pointer-events-none",
                     )}
-                    title={`Flip card (F) — ${showBackFace ? doubleFacedData.frontName : doubleFacedData.backName}`}
+                    title={i18n._(
+                      msg`Flip card (F) — ${showBackFace ? doubleFacedData.frontName : doubleFacedData.backName}`,
+                    )}
                   >
                     <RotateCw className="h-3 w-3" />
-                    {showBackFace ? `Front` : `Back`}
+                    {showBackFace ? i18n._(msg`Front`) : i18n._(msg`Back`)}
                   </button>
                 )}
               </div>

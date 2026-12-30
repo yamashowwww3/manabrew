@@ -4,6 +4,8 @@ import { cn } from "@/lib/utils";
 import type { CardInspectionState } from "./cardInspection";
 import type { CardBrowserItem } from "./cardBrowser";
 import { DialogCardInspector } from "./DialogCardInspector";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 interface DialogCardBrowserInspectorPaneProps {
   active?: CardBrowserItem;
@@ -45,7 +47,7 @@ export function DialogCardBrowserInspectorPane({
     >
       {open && active && !desktop && (
         <Button variant="ghost" size="sm" className="mb-2 md:hidden" onClick={onClose}>
-          Back to cards
+          {i18n._(msg`Back to cards`)}
         </Button>
       )}
       {active && inspection ? (
@@ -66,11 +68,13 @@ export function DialogCardBrowserInspectorPane({
                   if (!pending && (active.legal || active.selected)) onActivate(active);
                 }}
               >
-                {pending ? "Waiting for response…" : (actionLabel?.(active) ?? defaultActionLabel)}
+                {pending
+                  ? i18n._(msg`Waiting for response…`)
+                  : (actionLabel?.(active) ?? defaultActionLabel)}
               </Button>
               {!active.legal && !active.selected && (
                 <p className="text-ui-meta text-muted-foreground">
-                  This card can be inspected, but is not available for this action.
+                  {i18n._(msg`This card can be inspected, but is not available for this action.`)}
                 </p>
               )}
             </>
@@ -78,7 +82,8 @@ export function DialogCardBrowserInspectorPane({
         </DialogCardInspector>
       ) : (
         <p className="rounded-xl border border-dashed p-8 text-center text-ui-body text-muted-foreground">
-          Focus, hover or tap a card to inspect it. Arrow keys browse{searchHint}.
+          {i18n._(msg`Focus, hover or tap a card to inspect it. Arrow keys browse`)}
+          {searchHint}.
         </p>
       )}
     </div>

@@ -39,6 +39,7 @@ import {
   PHASES,
   phaseLabel,
 } from "@/components/game/game.constants";
+import { engineTargetTitle } from "@/lib/enginePromptTitle";
 import { passPriorityLabel, usePhaseStopStore } from "@/stores/usePhaseStopStore";
 import { usePromptPreferencesStore } from "@/stores/usePromptPreferencesStore";
 import { useGameStore } from "@/stores/useGameStore";
@@ -51,10 +52,7 @@ import {
   normalizeCombo,
   setVirtualTextInputActive,
 } from "@/lib/keybindings";
-import {
-  attackDragHint,
-  getPromptContextLines,
-} from "@/components/game/panels/promptContextHints";
+import { attackDragHint, getPromptContextLines } from "@/components/game/panels/promptContextHints";
 import type { CardDto, StepKind } from "@/protocol";
 import { PromptButton } from "./PromptButton";
 import { PromptGlow, promptPanelOutline } from "./PromptGlow";
@@ -124,7 +122,7 @@ export class PromptLayer extends PromptModalLayer {
   private readonly turnBanner: PromptTurnBanner;
   private phaseLayout: ((progress: number) => void) | null = null;
   private priorityBadge: { container: Container; baseY: number } | null = null;
-  private priorityViewHeight: number | null = null;
+  protected priorityViewHeight: number | null = null;
   private readonly unsubscribePromptPreferences: () => void;
   private readonly unsubscribeIgnoredCards: () => void;
   private readonly unsubscribePhaseStops: () => void;
@@ -336,7 +334,7 @@ export class PromptLayer extends PromptModalLayer {
       !sameGameOverPresentation(previousSpec?.gameOver, spec?.gameOver);
     const overrideChanged =
       previousSpec?.action.promptActionOverride !== spec?.action.promptActionOverride;
-    const autopassChanged = isAutopassWindow(previousSpec) !== isAutopassWindow(spec);
+    const autopassChanged = this.autopasses(previousSpec) !== this.autopasses(spec);
     const presentationChanged = promptChanged || !samePromptPresentation(previousSpec, spec);
     if (promptChanged) {
       this.resetLocalState(spec);
@@ -466,9 +464,8 @@ export class PromptLayer extends PromptModalLayer {
         ...Object.fromEntries(input.zones.map((_, index) => [`zone-${index}`, []])),
       };
     }
-    if (isAutopassWindow(spec)) {
-      this.autopassTotalMs =
-        AUTOPASS_DELAY_MIN_MS + Math.random() * (AUTOPASS_DELAY_MAX_MS - AUTOPASS_DELAY_MIN_MS);
+    if (this.autopasses(spec)) {
+      this.autopassTotalMs = this.autopassDelayMs(spec);
       this.autopassRemainingMs = this.autopassTotalMs;
     }
   }
@@ -679,7 +676,10 @@ export class PromptLayer extends PromptModalLayer {
     const width = fixedWidth ?? Math.min(this.viewportWidth - 12, Math.max(40, contentWidth + 12));
     const modeButton = !minimal && showPriorityMode ? this.makePriorityModePill(preview) : null;
     const undoButton =
-      !minimal && action.onUndoLastAction && !action.spectator
+      !minimal &&
+      action.onUndoLastAction &&
+      !action.spectator &&
+      this.showsHeaderUndo(effectivePromptType)
         ? this.makeUndoButton(preview)
         : null;
     const menuButton = !minimal ? this.makeActionMenuButton(false) : null;
@@ -697,10 +697,11 @@ export class PromptLayer extends PromptModalLayer {
         }
       : spec;
     const gameView = phaseSpec.gameView;
-    const phaseTabHeight = minimal
+    const showPhaseTab = !minimal && this.layerPresentation.phaseTab !== false;
+    const phaseTabHeight = !showPhaseTab
       ? 0
       : Math.max(PHASE_TAB_HEIGHT, getUiControlFloor(), getUiFontFloor("label") * 1.35 + 8);
-    const phaseTabRise = minimal ? 0 : phaseTabHeight - PHASE_TAB_OVERLAP;
+    const phaseTabRise = !showPhaseTab ? 0 : phaseTabHeight - PHASE_TAB_OVERLAP;
     const titleRowHeight = Math.max(
       TITLE_ROW_MIN_HEIGHT,
       Math.max(
@@ -793,11 +794,13 @@ export class PromptLayer extends PromptModalLayer {
     const phaseTiles = phaseTileLayout(width);
     if (!minimal) this.phaseColumns = phaseTiles;
     const phaseTabX = phaseTiles.columnX(this.phaseTabIndex);
-    const phaseTab = minimal
+    const phaseTab = !showPhaseTab
       ? null
       : new PromptButton(this.theme, {
           label: phase?.short ?? "",
-          title: this.phaseControlsOpen ? i18n._(msg`${phaseLabel(gameView.step)}: hide phase stops`) : i18n._(msg`${phaseLabel(gameView.step)}: show phase stops`),
+          title: this.phaseControlsOpen
+            ? i18n._(msg`${phaseLabel(gameView.step)}: hide phase stops`)
+            : i18n._(msg`${phaseLabel(gameView.step)}: show phase stops`),
           width: phaseTiles.phaseWidth,
           height: phaseTabHeight,
           fontSize: 11,
@@ -829,13 +832,16 @@ export class PromptLayer extends PromptModalLayer {
     const phaseSurfaces: Container[] = [];
     const border = minimal ? null : new Graphics();
     if (border) border.eventMode = "none";
-    const drawBorder = () =>
+    const drawBorder = () => {
       border!
         .clear()
         .path(new GraphicsPath(promptPanelOutline(panelShape)))
-        .stroke({ color: hexToNum(turnColor), width: TURN_BORDER_WIDTH })
-        .rect(panelShape.tab!.x, 0, panelShape.tab!.width, TURN_BORDER_WIDTH / 2)
+        .stroke({ color: hexToNum(turnColor), width: TURN_BORDER_WIDTH });
+      if (!panelShape.tab) return;
+      border!
+        .rect(panelShape.tab.x, 0, panelShape.tab.width, TURN_BORDER_WIDTH / 2)
         .fill({ color: hexToNum(turnColor) });
+    };
     if (border) drawBorder();
     if (hasAction && !minimal) {
       const attacking =
@@ -1002,7 +1008,7 @@ export class PromptLayer extends PromptModalLayer {
     panel.addChild(actionBody);
     const pass = this.priorityButtons?.pass;
     if (
-      !minimal &&
+      showPhaseTab &&
       pass &&
       effectivePromptType === "chooseAction" &&
       !action.isWaitingForResponse &&
@@ -1114,7 +1120,11 @@ export class PromptLayer extends PromptModalLayer {
     if (minimal && action.dimmed) this.container.visible = false;
   }
 
-  private buildActionView(
+  protected showsHeaderUndo(_promptType: string | undefined): boolean {
+    return true;
+  }
+
+  protected buildActionView(
     viewKey: PromptActionViewKey,
     availableWidth: number,
     minimal: boolean,
@@ -1163,7 +1173,9 @@ export class PromptLayer extends PromptModalLayer {
         if (!minimal) {
           const pending = action.pendingAttackers.length > 0;
           const hint = promptText(
-            pending ? i18n._(msg`Pick a target — click an opponent or planeswalker`) : attackDragHint(),
+            pending
+              ? i18n._(msg`Pick a target — click an opponent or planeswalker`)
+              : attackDragHint(),
             11,
             pending ? this.theme.appTheme.foreground : muted,
             {
@@ -1210,7 +1222,9 @@ export class PromptLayer extends PromptModalLayer {
             touch,
           ),
           this.makeActionButton(
-            !minimal && attackCount > 0 ? i18n._(msg`Attack (${attackCount})`) : i18n._(msg`Attack`),
+            !minimal && attackCount > 0
+              ? i18n._(msg`Attack (${attackCount})`)
+              : i18n._(msg`Attack`),
             "lucide-sword",
             action.onSubmitAttack,
             "attackAction",
@@ -1244,9 +1258,9 @@ export class PromptLayer extends PromptModalLayer {
         let width = 0;
         const error = action.blockError ?? action.blockRequirementError;
         const hint = action.pendingAttacker
-          ? "Attacker selected — click your blocker."
+          ? i18n._(msg`Attacker selected — click your blocker.`)
           : action.pendingBlocker
-            ? "Blocker selected — click the attacker to block."
+            ? i18n._(msg`Blocker selected — click the attacker to block.`)
             : null;
         if (error) {
           const textWidth = minimal ? Math.min(192, availableWidth) : availableWidth;
@@ -1291,7 +1305,7 @@ export class PromptLayer extends PromptModalLayer {
         if (action.blockAssignments.length > 0) {
           buttons.push(
             this.makeActionButton(
-              `Block ${action.blockAssignments.length}`,
+              i18n._(msg`Block with ${action.blockAssignments.length}`),
               "lucide-shield",
               () => action.onDeclareBlockers(action.blockAssignments),
               "defenseAction",
@@ -1335,10 +1349,12 @@ export class PromptLayer extends PromptModalLayer {
           action.damageOrderCount >= action.damageOrderTotal && action.damageOrderTotal > 0;
         const instruction = promptText(
           action.damageOrderCount === 0
-            ? "Click blockers in the order damage is dealt."
+            ? i18n._(msg`Click blockers in the order damage is dealt.`)
             : complete
-              ? "Order set — confirm to deal damage."
-              : `Click the next blocker (${action.damageOrderCount}/${action.damageOrderTotal}).`,
+              ? i18n._(msg`Order set — confirm to deal damage.`)
+              : i18n._(
+                  msg`Click the next blocker (${action.damageOrderCount}/${action.damageOrderTotal}).`,
+                ),
           12,
           muted,
           { style: "italic", width, align: "center", role: "body" },
@@ -1421,10 +1437,16 @@ export class PromptLayer extends PromptModalLayer {
       case "promptRequired": {
         const hidden = this.spec!.modalHidden;
         const button = this.makeButton(
-          minimal ? i18n._(msg`PROMPT`) : hidden ? i18n._(msg`Open prompt`) : i18n._(msg`Prompt open`),
+          minimal
+            ? i18n._(msg`PROMPT`)
+            : hidden
+              ? i18n._(msg`Open prompt`)
+              : i18n._(msg`Prompt open`),
           this.spec!.onShowModal,
           {
-            title: hidden ? i18n._(msg`Prompt required. Click to reopen.`) : i18n._(msg`Prompt is open.`),
+            title: hidden
+              ? i18n._(msg`Prompt required. Click to reopen.`)
+              : i18n._(msg`Prompt is open.`),
             action: "priority",
             flat: true,
             radius: minimal ? 20 : ACTION_CONTROL_RADIUS,
@@ -1556,14 +1578,18 @@ export class PromptLayer extends PromptModalLayer {
     return this.layoutWrappedActionButtons(buttons, maxWidth, gap);
   }
 
-  private buildChooseActionView(
+  protected buildChooseActionView(
     availableWidth: number,
     minimal: boolean,
     disabled: boolean,
   ): ActionViewLayout {
     const action = this.spec!.action;
     const stackEmpty = this.spec!.gameView.stack.length === 0;
-    const endLabel = stackEmpty ? (action.isMyTurn ? i18n._(msg`END TURN`) : i18n._(msg`NEXT TURN`)) : i18n._(msg`RESOLVE STACK`);
+    const endLabel = stackEmpty
+      ? action.isMyTurn
+        ? i18n._(msg`END TURN`)
+        : i18n._(msg`NEXT TURN`)
+      : i18n._(msg`RESOLVE STACK`);
     const endTitle = stackEmpty
       ? action.isMyTurn
         ? i18n._(msg`Pass until end of turn`)
@@ -1580,7 +1606,7 @@ export class PromptLayer extends PromptModalLayer {
           ? i18n._(msg`PASSING`)
           : i18n._(msg`PASS`)
         : counting
-          ? "AUTO-PASSING"
+          ? i18n._(msg`AUTO-PASSING`)
           : passPriorityLabel(
               this.spec!.gameView,
               this.spec!.localPlayerId,
@@ -1756,11 +1782,16 @@ export class PromptLayer extends PromptModalLayer {
       const waitingFor = this.spec?.action.waitingFor;
       const avatar = waitingFor ? this.makeWaitingAvatar(waitingFor) : null;
       const avatarWidth = avatar ? WAITING_AVATAR_DIAMETER + labelGap : 0;
-      const label = promptText(waitingFor ? i18n._(msg`WAITING FOR`) : i18n._(msg`WAITING FOR OTHERS`), 11, color, {
-        weight: "600",
-        letterSpacing: 1.54,
-        width: Math.max(1, width - hourglassWidth - labelGap - avatarWidth),
-      });
+      const label = promptText(
+        waitingFor ? i18n._(msg`WAITING FOR`) : i18n._(msg`WAITING FOR OTHERS`),
+        11,
+        color,
+        {
+          weight: "600",
+          letterSpacing: 1.54,
+          width: Math.max(1, width - hourglassWidth - labelGap - avatarWidth),
+        },
+      );
       label.anchor.set(0, 0.5);
       label.alpha = 0.9;
       const groupWidth = hourglassWidth + labelGap + label.width + avatarWidth;
@@ -1946,14 +1977,14 @@ export class PromptLayer extends PromptModalLayer {
     const input = this.spec!.currentPrompt?.input;
     const label =
       input?.type === "chooseBoardTargets"
-        ? input.presentation.title
+        ? engineTargetTitle(input.presentation.title)
         : action.promptType === "chooseBoardTargets"
           ? i18n._(msg`Choose a target`)
           : action.promptType === "scry"
             ? i18n._(msg`Scry`)
             : action.promptType === "chooseCards"
               ? i18n._(msg`Choose cards`)
-              : "Waiting...";
+              : i18n._(msg`Waiting...`);
     const container = new Container();
     const sourceCard = this.promptSourceCard();
     const source = sourceCard ? this.makeActionCardThumbnail(sourceCard) : null;
@@ -2107,7 +2138,7 @@ export class PromptLayer extends PromptModalLayer {
     if (info?.lifeToPay != null && info.onPayLife) {
       buttons.push(
         this.makeActionButton(
-          `${info.lifeToPay} Life`,
+          i18n._(msg`Pay ${info.lifeToPay} life`),
           "lucide-heart-crack",
           info.onPayLife,
           "attackAction",
@@ -2156,7 +2187,7 @@ export class PromptLayer extends PromptModalLayer {
     const canConfirm = !disabled && selected === count;
     if (minimal) {
       const label = promptText(
-        `${selected}/${count} selected`,
+        i18n._(msg`${selected} of ${count} selected`),
         10,
         this.theme.appTheme["muted-foreground"],
         {
@@ -2187,7 +2218,7 @@ export class PromptLayer extends PromptModalLayer {
     const width = Math.max(120, availableWidth * 0.6);
     const container = new Container();
     const label = promptText(
-      `SELECTED ${selected} OF ${count} · LIBRARY BOTTOM`,
+      i18n._(msg`To the bottom of the library: ${selected} of ${count} selected`),
       10,
       canConfirm ? this.theme.appTheme.foreground : this.theme.appTheme["muted-foreground"],
       {
@@ -2482,9 +2513,9 @@ export class PromptLayer extends PromptModalLayer {
       const manaInPool = Object.values(info.manaPool).reduce((total, amount) => total + amount, 0);
       lines.push(
         info.canConfirmFromPool
-          ? `PAYMENT READY · ${manaInPool} MANA IN POOL`
+          ? i18n._(msg`PAYMENT READY · ${manaInPool} MANA IN POOL`)
           : manaInPool > 0
-            ? `${manaInPool} MANA IN POOL · CHOOSE PAYMENT`
+            ? i18n._(msg`${manaInPool} MANA IN POOL · CHOOSE PAYMENT`)
             : i18n._(msg`CHOOSE HOW TO PAY`),
       );
     }
@@ -2516,9 +2547,7 @@ export class PromptLayer extends PromptModalLayer {
       iconSize: minimal ? 16 : 12,
       labelPlacement: minimal ? "stacked" : undefined,
       outline: true,
-      foreground: minimal
-        ? this.theme.gameTheme.textOnTinted
-        : this.theme.appTheme.foreground,
+      foreground: minimal ? this.theme.gameTheme.textOnTinted : this.theme.appTheme.foreground,
       backgroundColor: this.theme.appTheme.foreground,
       backgroundAlpha: minimal ? 0 : 0.06,
       borderColor: this.theme.appTheme.border,
@@ -2548,15 +2577,21 @@ export class PromptLayer extends PromptModalLayer {
     const hint = combo ? ` (${formatCombo(combo)})` : "";
     const iconOnly = !minimal && getUiControlHeight() >= 44;
     const button = this.makeButton(
-      minimal ? (fullControl ? i18n._(msg`FULL`) : i18n._(msg`AUTO`)) : fullControl ? i18n._(msg`FULL CTRL`) : i18n._(msg`AUTOPASS`),
+      minimal
+        ? fullControl
+          ? i18n._(msg`FULL`)
+          : i18n._(msg`AUTO`)
+        : fullControl
+          ? i18n._(msg`FULL CTRL`)
+          : i18n._(msg`AUTOPASS`),
       () => {
         const next = !usePromptPreferencesStore.getState().fullControl;
         usePromptPreferencesStore.getState().setFullControl(next);
       },
       {
         title: fullControl
-          ? `Full control — you stop at every priority window${hint}`
-          : `Autopass: dead priority windows pass automatically${hint}`,
+          ? i18n._(msg`Full control — you stop at every priority window${hint}`)
+          : i18n._(msg`Autopass: dead priority windows pass automatically${hint}`),
         icon: fullControl ? "lucide-hand" : "lucide-zap",
         iconSize: iconOnly ? 20 : minimal ? 16 : 12,
         labelPlacement: iconOnly ? "hidden" : minimal ? "stacked" : undefined,
@@ -2649,7 +2684,7 @@ export class PromptLayer extends PromptModalLayer {
     return container;
   }
 
-  private addAutopassFill(
+  protected addAutopassFill(
     button: PromptButton,
     width: number,
     height: number,
@@ -2693,10 +2728,17 @@ export class PromptLayer extends PromptModalLayer {
   private resetAutopassState(): void {
     this.autopassRemainingMs = null;
     this.autopassTotalMs = 0;
-    if (!isAutopassWindow(this.spec)) return;
-    this.autopassTotalMs =
-      AUTOPASS_DELAY_MIN_MS + Math.random() * (AUTOPASS_DELAY_MAX_MS - AUTOPASS_DELAY_MIN_MS);
+    if (!this.autopasses(this.spec)) return;
+    this.autopassTotalMs = this.autopassDelayMs(this.spec);
     this.autopassRemainingMs = this.autopassTotalMs;
+  }
+
+  protected autopasses(spec: PromptOverlaySpec | null): boolean {
+    return isAutopassWindow(spec);
+  }
+
+  protected autopassDelayMs(_spec: PromptOverlaySpec | null): number {
+    return AUTOPASS_DELAY_MIN_MS + Math.random() * (AUTOPASS_DELAY_MAX_MS - AUTOPASS_DELAY_MIN_MS);
   }
 
   private bumpActionPanel(endTurn = false): void {
@@ -2749,7 +2791,7 @@ export class PromptLayer extends PromptModalLayer {
         width: availableWidth - 16,
       });
       const defender = promptText(
-        `${pairing.attacker === "You" ? "attack" : "attacks"} ${pairing.defender}${pairing.count > 1 ? ` ×${pairing.count}` : ""}`,
+        `${i18n._(msg`Attacking ${pairing.defender}`)}${pairing.count > 1 ? ` ×${pairing.count}` : ""}`,
         12,
         destructive,
         { weight: "600", width: availableWidth - 16 },
@@ -2795,13 +2837,15 @@ export class PromptLayer extends PromptModalLayer {
         ),
         ...(showIncoming
           ? [
-              promptText(`${blockedCount} blocked · ${unblockedCount} open`, 12, muted, {
+              promptText(i18n._(msg`${blockedCount} blocked · ${unblockedCount} open`), 12, muted, {
                 width: availableWidth - 32,
               }),
             ]
           : []),
         promptText(
-          showIncoming ? i18n._(msg`Est. ${incomingDamage}${lethal ? " · LETHAL?" : ""}`) : i18n._(msg`Open ${incomingDamage}${lethal ? " · LETHAL?" : ""}`),
+          showIncoming
+            ? i18n._(msg`Est. ${incomingDamage}${lethal ? " · LETHAL?" : ""}`)
+            : i18n._(msg`Open ${incomingDamage}${lethal ? " · LETHAL?" : ""}`),
           12,
           lethal ? destructive : this.theme.appTheme.foreground,
           {
@@ -3197,7 +3241,7 @@ export class PromptLayer extends PromptModalLayer {
     }
 
     if (this.autopassRemainingMs != null) {
-      const canAutopass = isAutopassWindow(this.spec);
+      const canAutopass = this.autopasses(this.spec);
       if (!canAutopass) {
         this.autopassRemainingMs = null;
         this.autopassTotalMs = 0;

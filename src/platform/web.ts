@@ -936,6 +936,7 @@ class WebGameApi implements IGameApi {
       opponentDecks: params.opponentDecks,
       engine: params.engine,
       forgeAi,
+      spareEngine: journalRewind && params.spareEngine === true,
       decisionJournal: journalRewind,
       journalRewind,
       ...(journalRewind && forgeAi && FORGE_AI_REWIND_OPTIONS),

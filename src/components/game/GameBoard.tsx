@@ -26,6 +26,7 @@ import { PlayerSheetModal } from "@/components/game/panels/PlayerSheetModal";
 import { CardInspectModal } from "@/components/game/modals/CardInspectModal";
 import { GlobalStateRail } from "@/components/game/panels/GlobalStateRail";
 import { DesktopGameScene } from "@/components/game/DesktopGameScene";
+import { TrialGameScene } from "@/components/game/trial/TrialGameScene";
 import { MobileGameScene } from "@/components/game/MobileGameScene";
 import type { ZoneTileSpec } from "@/pixi/board/BoardZoneTiles";
 import { usePreferencesStore } from "@/stores/usePreferencesStore";
@@ -42,14 +43,19 @@ import { useTheme } from "@/hooks/useTheme";
 import { isBotSeat, manaAbilityInfos, relayAvatarUrl } from "@/components/game/game.utils";
 import { useHandScale } from "@/hooks/useHandScale";
 import { useIsMobileGame } from "@/hooks/useBreakpoints";
+import { useTrialBoard } from "@/hooks/useTrialBoard";
 import { useHandOrder } from "@/hooks/useHandOrder";
 import type { HandDragStart } from "@/hooks/useHandDrag";
 import { HAND_CARD_BASE } from "@/components/game/game.styles";
 import { ZONE_TILE_KEY } from "@/components/game/game.constants";
+import { useRevealedCardsStore } from "@/stores/useRevealedCardsStore";
+import { useTrialSidebarStore } from "@/stores/useTrialSidebarStore";
 import { GAP, HAND_BOTTOM_SINK_FRAC, HAND_RESERVE_TRIM } from "@/pixi/constants";
 import type { HandActionOption } from "@/stores/useGameUIStore";
 import { ReconnectBanner } from "@/components/lobby/ReconnectBanner";
 import { GameBoardAccessibility } from "@/components/game/GameBoardAccessibility";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 function promptOf<TType extends PromptType>(
   prompt: Prompt | null | undefined,
   type: TType,
@@ -327,6 +333,8 @@ export function GameBoard({
   const toggleSelfStop = usePhaseStopStore((s) => s.toggleSelfStop);
   const vScale = useHandScale();
   const compactBoard = useIsMobileGame();
+  const trialBoard = useTrialBoard();
+  const revealedCards = useRevealedCardsStore((s) => s.entries);
   const selfBottomReserve = Math.round(
     ((1 - HAND_BOTTOM_SINK_FRAC) * HAND_CARD_BASE.cardH * vScale + GAP) * HAND_RESERVE_TRIM,
   );
@@ -345,7 +353,7 @@ export function GameBoard({
   const [inspectedHandCard, setInspectedHandCard] = useState<CardDto | null>(null);
   const closePlayerSheet = useCallback(() => setSheetPlayerId(null), [setSheetPlayerId]);
   const isSpectator = useGameStore((state) => state.isSpectator);
-  const selfZoneOwner = isSpectator ? `${stripUsernameTag(me.name)}’s` : "Your";
+  const selfZoneOwner = isSpectator ? stripUsernameTag(me.name) : i18n._(msg`You`);
   const gameOver = useGameStore((state) => state.gameView?.gameOver);
 
   // On our turn, one opponent field stays expanded (sticky) instead of an even
@@ -469,13 +477,17 @@ export function GameBoard({
                   a.attackerId === pendingAttacker && a.validBlockerIds.length >= a.minBlockers,
               )?.validBlockerIds ?? [])
             : (pendingBlocker ?? dragBlockerId)
-              ? (chooseBlockersPrompt?.input.attackers
-                  .filter(
-                    (a) =>
-                      a.validBlockerIds.length >= a.minBlockers &&
-                      a.validBlockerIds.includes((pendingBlocker ?? dragBlockerId)!),
-                  )
-                  .map((a) => a.attackerId) ?? [])
+              ? [
+                  // A pressed blocker stays clickable, or its release would not count as a click.
+                  ...(!pendingBlocker && dragBlockerId ? [dragBlockerId] : []),
+                  ...(chooseBlockersPrompt?.input.attackers
+                    .filter(
+                      (a) =>
+                        a.validBlockerIds.length >= a.minBlockers &&
+                        a.validBlockerIds.includes((pendingBlocker ?? dragBlockerId)!),
+                    )
+                    .map((a) => a.attackerId) ?? []),
+                ]
               : chooseBlockersPrompt?.input.availableBlockerIds
           : promptType === "chooseDamageAssignmentOrder"
             ? damageOrderBlockerIds
@@ -901,7 +913,7 @@ export function GameBoard({
                 id: "cmd-dev",
                 icon: "crossed-swords",
                 color: gameTheme.badges.commanderDamage,
-                label: `Commander Damage Taken`,
+                label: i18n._(msg`Commander Damage Taken`),
                 count: dev.cmdDamage,
                 lethal: dev.cmdDamage >= 21,
               },
@@ -937,7 +949,9 @@ export function GameBoard({
           id: "incoming-damage",
           icon: "bleeding-wound",
           color: gameTheme.pt.lethal,
-          label: lethal ? `Lethal combat damage incoming` : `Combat damage incoming`,
+          label: lethal
+            ? i18n._(msg`Lethal combat damage incoming`)
+            : i18n._(msg`Combat damage incoming`),
           count: incoming,
           lethal,
         },
@@ -978,7 +992,9 @@ export function GameBoard({
                 id: "extra-turn",
                 icon: "hourglass",
                 color: gameTheme.activeAction.active,
-                label: isExtraTurn ? "Taking an extra turn" : "Extra turns queued",
+                label: isExtraTurn
+                  ? i18n._(msg`Taking an extra turn`)
+                  : i18n._(msg`Extra turns queued`),
                 count: Math.max(extraTurnCount, isExtraTurn ? 1 : 0),
               },
             ]
@@ -989,7 +1005,7 @@ export function GameBoard({
                 id: "controlled-player",
                 icon: "overlord-helm",
                 color: gameTheme.activeAction.active,
-                label: `Controlled by ${controlledByName}`,
+                label: i18n._(msg`Controlled by ${controlledByName}`),
               },
             ]
           : []),
@@ -999,7 +1015,7 @@ export function GameBoard({
                 id: "damage-prevention",
                 icon: "round-shield",
                 color: gameTheme.promptAction.defenseAction,
-                label: "Damage prevention",
+                label: i18n._(msg`Damage prevention`),
                 count: damagePrevention,
               },
             ]
@@ -1011,8 +1027,8 @@ export function GameBoard({
                 icon: "deck",
                 color: gameTheme.textMuted,
                 label: unlimitedLandPlays
-                  ? `${landsPlayed} land plays · unlimited`
-                  : `${landsPlayed} of ${maxLandPlays} land plays`,
+                  ? i18n._(msg`${landsPlayed} land plays · unlimited`)
+                  : i18n._(msg`${landsPlayed} of ${maxLandPlays} land plays`),
                 count: landsPlayed,
               },
             ]
@@ -1024,8 +1040,8 @@ export function GameBoard({
                 icon: "card-pickup",
                 color: gameTheme.textMuted,
                 label: unlimitedHandSize
-                  ? "Unlimited hand size"
-                  : `Maximum hand size: ${maxHandSize}`,
+                  ? i18n._(msg`Unlimited hand size`)
+                  : i18n._(msg`Maximum hand size: ${maxHandSize}`),
                 count: unlimitedHandSize ? undefined : maxHandSize,
               },
             ]
@@ -1036,7 +1052,7 @@ export function GameBoard({
                 id: "cards-drawn",
                 icon: "card-pickup",
                 color: gameTheme.textMuted,
-                label: "Cards drawn this turn",
+                label: i18n._(msg`Cards drawn this turn`),
                 count: cardsDrawn,
               },
             ]
@@ -1049,8 +1065,8 @@ export function GameBoard({
                 color: gameTheme.textMuted,
                 label:
                   graveyardTypes >= 4
-                    ? "Card types in graveyard · Delirium"
-                    : "Card types in graveyard",
+                    ? i18n._(msg`Card types in graveyard · Delirium`)
+                    : i18n._(msg`Card types in graveyard`),
                 count: graveyardTypes,
               },
             ]
@@ -1071,7 +1087,7 @@ export function GameBoard({
                 id: "commander-casts",
                 icon: "crossed-swords",
                 color: gameTheme.badges.commanderDamage,
-                label: "Commander casts",
+                label: i18n._(msg`Commander casts`),
                 count: dev.commanderCasts,
               },
             ]
@@ -1103,13 +1119,13 @@ export function GameBoard({
       const ruleFacts: PlayerHudFact[] = [
         {
           id: "max-hand",
-          label: "Maximum hand size",
+          label: i18n._(msg`Maximum hand size`),
           value: unlimitedHandSize ? "Unlimited" : String(maxHandSize),
           emphasized: unlimitedHandSize || maxHandSize !== 7,
         },
         {
           id: "land-plays",
-          label: "Lands played this turn",
+          label: i18n._(msg`Lands played this turn`),
           value: unlimitedLandPlays
             ? `${landsPlayed} / Unlimited`
             : `${landsPlayed} / ${maxLandPlays}`,
@@ -1117,12 +1133,12 @@ export function GameBoard({
         },
         {
           id: "cards-drawn",
-          label: "Cards drawn this turn",
+          label: i18n._(msg`Cards drawn this turn`),
           value: String(cardsDrawn),
         },
         {
           id: "graveyard-types",
-          label: "Card types in graveyard",
+          label: i18n._(msg`Card types in graveyard`),
           value: graveyardTypes >= 4 ? `${graveyardTypes} · Delirium` : String(graveyardTypes),
           emphasized: graveyardTypes >= 4,
         },
@@ -1130,7 +1146,7 @@ export function GameBoard({
       if (damagePrevention > 0) {
         ruleFacts.push({
           id: "damage-prevention",
-          label: "Damage prevention",
+          label: i18n._(msg`Damage prevention`),
           value: String(damagePrevention),
           emphasized: true,
         });
@@ -1138,7 +1154,7 @@ export function GameBoard({
       if (isExtraTurn || extraTurnCount > 0) {
         ruleFacts.push({
           id: "extra-turns",
-          label: "Extra turns",
+          label: i18n._(msg`Extra turns`),
           value: isExtraTurn ? `Current · ${extraTurnCount} queued` : `${extraTurnCount} queued`,
           emphasized: true,
         });
@@ -1146,7 +1162,7 @@ export function GameBoard({
       if (controlledByName) {
         ruleFacts.push({
           id: "controlled-by",
-          label: "Controlled by",
+          label: i18n._(msg`Controlled by`),
           value: controlledByName,
           emphasized: true,
         });
@@ -1154,7 +1170,7 @@ export function GameBoard({
       if (playerKeywords.length > 0) {
         ruleFacts.push({
           id: "player-keywords",
-          label: "Player effects",
+          label: i18n._(msg`Player effects`),
           value: playerKeywords.join(" · "),
           emphasized: true,
         });
@@ -1162,7 +1178,7 @@ export function GameBoard({
       if (player.dungeonState) {
         ruleFacts.push({
           id: "dungeon",
-          label: "Dungeon",
+          label: i18n._(msg`Dungeon`),
           value: [player.dungeonState.name, player.dungeonState.room].filter(Boolean).join(" · "),
           emphasized: true,
         });
@@ -1170,7 +1186,10 @@ export function GameBoard({
       if (player.activeSchemeNames?.length) {
         ruleFacts.push({
           id: "active-schemes",
-          label: player.activeSchemeNames.length === 1 ? "Active scheme" : "Active schemes",
+          label:
+            player.activeSchemeNames.length === 1
+              ? i18n._(msg`Active scheme`)
+              : i18n._(msg`Active schemes`),
           value: player.activeSchemeNames.join(" · "),
           emphasized: true,
         });
@@ -1178,7 +1197,7 @@ export function GameBoard({
       if (player.teamNumber != null) {
         ruleFacts.push({
           id: "team",
-          label: "Team",
+          label: i18n._(msg`Team`),
           value: String(player.teamNumber),
         });
       }
@@ -1186,7 +1205,9 @@ export function GameBoard({
         ruleFacts.push({
           id: `commander-casts-${cardId}`,
           label:
-            cardId === "dev" ? "Commander casts" : `${cardNames.get(cardId) ?? "Commander"} casts`,
+            cardId === "dev"
+              ? i18n._(msg`Commander casts`)
+              : `${cardNames.get(cardId) ?? "Commander"} casts`,
           value: String(casts),
           emphasized: casts > 0,
         });
@@ -1268,7 +1289,7 @@ export function GameBoard({
     if (!myCommandZone || myCommandZone.length === 0) return;
     if (isTargetingPrompt && commandTargetIds.length > 0) {
       onOpenZone(
-        `${selfZoneOwner} Command Zone`,
+        i18n._(msg`${selfZoneOwner}: command zone`),
         myCommandZone,
         onTargetFromZone,
         commandTargetIds,
@@ -1278,13 +1299,13 @@ export function GameBoard({
     }
     if (promptType === "chooseAction" || (commandPlayableIds?.length ?? 0) > 0) {
       onOpenZoneAndCast(
-        `${selfZoneOwner} Command Zone`,
+        i18n._(msg`${selfZoneOwner}: command zone`),
         myCommandZone,
         closePlayerSheet,
         commandPlayableIds,
       );
     } else {
-      onOpenZone(`${selfZoneOwner} Command Zone`, myCommandZone);
+      onOpenZone(i18n._(msg`${selfZoneOwner}: command zone`), myCommandZone);
     }
   }, [
     selfZoneOwner,
@@ -1306,7 +1327,7 @@ export function GameBoard({
     }
     if (isTargetingPrompt && graveyardTargetIds.length > 0) {
       onOpenZone(
-        `${selfZoneOwner} Graveyard`,
+        i18n._(msg`${selfZoneOwner}: graveyard`),
         graveyard,
         onTargetFromZone,
         graveyardTargetIds,
@@ -1316,13 +1337,13 @@ export function GameBoard({
     }
     if (graveyardPlayableIds.length > 0 && promptType === "chooseAction") {
       onOpenZoneAndCast(
-        `${selfZoneOwner} Graveyard`,
+        i18n._(msg`${selfZoneOwner}: graveyard`),
         graveyard,
         (_cardId) => {},
         graveyardPlayableIds,
       );
     } else {
-      onOpenZone(`${selfZoneOwner} Graveyard`, graveyard);
+      onOpenZone(i18n._(msg`${selfZoneOwner}: graveyard`), graveyard);
     }
   }, [
     selfZoneOwner,
@@ -1341,15 +1362,20 @@ export function GameBoard({
   const openLibrary = useCallback(() => {
     if (library.length === 0) return;
     if (libraryPlayableIds.length > 0 && promptType === "chooseAction") {
-      onOpenZoneAndCast("Top of Library", library, (_cardId) => {}, libraryPlayableIds);
+      onOpenZoneAndCast(
+        i18n._(msg`Top of your library`),
+        library,
+        (_cardId) => {},
+        libraryPlayableIds,
+      );
     } else {
-      onOpenZone("Top of Library", library);
+      onOpenZone(i18n._(msg`Top of your library`), library);
     }
   }, [library, libraryPlayableIds, promptType, onOpenZoneAndCast, onOpenZone]);
   const openExile = useCallback(() => {
     if (isTargetingPrompt && exileTargetIds.length > 0) {
       onOpenZone(
-        `${selfZoneOwner} Exile`,
+        i18n._(msg`${selfZoneOwner}: exile`),
         exile,
         onTargetFromZone,
         exileTargetIds,
@@ -1358,9 +1384,14 @@ export function GameBoard({
       return;
     }
     if (exilePlayableIds.length > 0 && promptType === "chooseAction") {
-      onOpenZoneAndCast(`${selfZoneOwner} Exile`, exile, (_cardId) => {}, exilePlayableIds);
+      onOpenZoneAndCast(
+        i18n._(msg`${selfZoneOwner}: exile`),
+        exile,
+        (_cardId) => {},
+        exilePlayableIds,
+      );
     } else {
-      onOpenZone(`${selfZoneOwner} Exile`, exile);
+      onOpenZone(i18n._(msg`${selfZoneOwner}: exile`), exile);
     }
   }, [
     selfZoneOwner,
@@ -1457,7 +1488,7 @@ export function GameBoard({
         key: ZONE_TILE_KEY.junkyard,
         count: me.junkyard.length,
         topCard: top(me.junkyard),
-        onOpen: () => onOpenZone(`${selfZoneOwner} Junkyard`, me.junkyard),
+        onOpen: () => onOpenZone(i18n._(msg`${selfZoneOwner}: junkyard`), me.junkyard),
       });
     }
     const byPlayer: Record<string, ZoneTileSpec[]> = { [me.id]: self };
@@ -1466,6 +1497,7 @@ export function GameBoard({
         ? validCardIdsInCards(boardTargets.zone.validCardIds, cards)
         : [];
     for (const [oppIndex, op] of opponents.entries()) {
+      const opponentName = stripUsernameTag(op.name);
       const gyTargets = opZoneTargetIds("Graveyard", op.graveyard);
       const exTargets = opZoneTargetIds("Exile", op.exile);
       const cmdTargets = opZoneTargetIds("Command", op.commandZone);
@@ -1499,7 +1531,7 @@ export function GameBoard({
           back: op.library.length === 0,
           onOpen:
             op.library.length > 0
-              ? () => onOpenZone(`Top of ${stripUsernameTag(op.name)}'s Library`, op.library)
+              ? () => onOpenZone(i18n._(msg`${opponentName}: top of library`), op.library)
               : undefined,
         },
         {
@@ -1507,14 +1539,14 @@ export function GameBoard({
           count: op.graveyard.length,
           topCard: top(op.graveyard),
           onOpen: () =>
-            openOpZone(`${stripUsernameTag(op.name)}'s Graveyard`, op.graveyard, gyTargets),
+            openOpZone(i18n._(msg`${opponentName}: graveyard`), op.graveyard, gyTargets),
           highlightColor: gyTargets.length > 0 ? targetColor : gyPlayable ? available : undefined,
         },
         {
           key: ZONE_TILE_KEY.exile,
           count: op.exile.length,
           topCard: top(op.exile),
-          onOpen: () => openOpZone(`${stripUsernameTag(op.name)}'s Exile`, op.exile, exTargets),
+          onOpen: () => openOpZone(i18n._(msg`${opponentName}: exile`), op.exile, exTargets),
           highlightColor: exTargets.length > 0 ? targetColor : exPlayable ? available : undefined,
         },
       ];
@@ -1525,7 +1557,7 @@ export function GameBoard({
           topCard: top(op.commandZone),
           previewCards: op.commandZone,
           onOpen: () =>
-            openOpZone(`${stripUsernameTag(op.name)}'s Command Zone`, op.commandZone, cmdTargets),
+            openOpZone(i18n._(msg`${opponentName}: command zone`), op.commandZone, cmdTargets),
           highlightColor: cmdTargets.length > 0 ? targetColor : cmdPlayable ? available : undefined,
           commander: playerColors[OPPONENT_SEATS[oppIndex] ?? "opponent1"],
           commanderTax: top(op.commandZone)?.commanderTax,
@@ -1539,13 +1571,24 @@ export function GameBoard({
           key: ZONE_TILE_KEY.junkyard,
           count: op.junkyard.length,
           topCard: top(op.junkyard),
-          onOpen: () => onOpenZone(`${stripUsernameTag(op.name)}'s Junkyard`, op.junkyard),
+          onOpen: () => onOpenZone(i18n._(msg`${opponentName}: junkyard`), op.junkyard),
+        });
+      }
+      if (trialBoard) {
+        const revealed = revealedCards.filter((entry) => entry.ownerId === op.id);
+        tiles.push({
+          key: ZONE_TILE_KEY.revealed,
+          count: revealed.length,
+          topCard: revealed.at(-1)?.card,
+          onOpen: useTrialSidebarStore.getState().toggleRevealed,
         });
       }
       byPlayer[op.id] = tiles;
     }
     return byPlayer;
   }, [
+    trialBoard,
+    revealedCards,
     selfZoneOwner,
     me.id,
     me.libraryCount,
@@ -1582,12 +1625,14 @@ export function GameBoard({
       new Map(
         opponents.map((op) => [
           op.id,
-          opponentHandFan === "always" || (opponentHandFan === "revealed" && op.hand.length > 0)
+          trialBoard ||
+          opponentHandFan === "always" ||
+          (opponentHandFan === "revealed" && op.hand.length > 0)
             ? handWithHiddenCards(op)
             : [],
         ]),
       ),
-    [opponents, opponentHandFan],
+    [opponents, opponentHandFan, trialBoard],
   );
   const unifiedRegions = useMemo((): BoardCanvasRegion[] => {
     const rowFields = (combatRow?: CombatRow): Partial<BattlefieldState> => ({
@@ -1749,7 +1794,7 @@ export function GameBoard({
   const combatA11y = useMemo(() => {
     const nameOf = (id: string) =>
       id === me.id && !isSpectator
-        ? "You"
+        ? i18n._(msg`You`)
         : stripUsernameTag(
             id === me.id ? me.name : (opponents.find((o) => o.id === id)?.name ?? "a player"),
           );
@@ -1966,6 +2011,13 @@ export function GameBoard({
           onDismissHoverPreview={onDismissHoverPreview}
           onClosePlayerSheet={closePlayerSheet}
           phaseStops={phaseStops}
+        />
+      ) : trialBoard ? (
+        <TrialGameScene
+          battlefieldContainerRef={battlefieldContainerRef}
+          board={boardSceneProps}
+          onHoverCard={onHoverCard}
+          overlay={{ ...overlaySceneProps, promptSpec: promptOverlaySpec ?? null }}
         />
       ) : (
         <DesktopGameScene

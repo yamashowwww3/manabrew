@@ -27,6 +27,7 @@ export class DesktopBoardScenePresentation implements BoardScenePresentation {
   readonly hudMinWidth = SELF_PLAYER_HUD_MIN_WIDTH_PX;
   readonly cardHeight = CARD_H;
   readonly showsOpponentHands = true;
+  readonly keepsClickedCard: boolean = true;
   readonly edgeAnchoredPlayerBars = true;
 
   configurePlayerBars(layer: PlayerHudLayer): void {

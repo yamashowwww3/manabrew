@@ -1,0 +1,74 @@
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
+
+import { isAbilitySource } from "@/lib/stackSource";
+import { cn } from "@/lib/utils";
+import type { StackCardSpec } from "@/pixi/stack/stack.types";
+import { TrialCardName } from "./TrialCardName";
+import { TrialCardThumb } from "./TrialCardThumb";
+import { TrialStackTargets } from "./TrialStackTargets";
+import type { TrialHoverCard } from "./trial.types";
+
+interface TrialStackRowProps {
+  item: StackCardSpec;
+  next: boolean;
+  owner: string;
+  className?: string;
+  onHoverStack: (stackObjectId: string | null) => void;
+  onTargetSpell: (spellId: string) => void;
+  onHoverCard: TrialHoverCard;
+}
+
+export function TrialStackRow({
+  item,
+  next,
+  owner,
+  className,
+  onHoverStack,
+  onTargetSpell,
+  onHoverCard,
+}: TrialStackRowProps) {
+  const ability = !item.isCasting && isAbilitySource(item.card);
+  return (
+    <li
+      className={cn(
+        "relative flex gap-2 rounded-lg border bg-background p-1.5",
+        next ? "border-warning" : "border-border",
+        item.isValidTarget && "cursor-pointer ring-2 ring-targeting-hostile",
+        className,
+      )}
+      onClick={item.isValidTarget ? () => onTargetSpell(item.id) : undefined}
+      onMouseEnter={(event) => {
+        onHoverStack(item.id);
+        onHoverCard(item.card, undefined, {
+          useAnchor: true,
+          anchorOverride: event.currentTarget.getBoundingClientRect(),
+        });
+      }}
+      onMouseLeave={() => {
+        onHoverStack(null);
+        onHoverCard(null);
+      }}
+    >
+      <span
+        aria-hidden
+        className="absolute inset-y-1 left-0 w-1 rounded-full"
+        style={{ backgroundColor: item.seatColor }}
+      />
+      <span data-stack-anchor={item.id} aria-hidden className="absolute left-0 top-1/2 size-px" />
+      <TrialCardThumb identity={item.card.identity} className="ml-1 w-11" />
+      <div className="min-w-0 flex-1 text-ui-meta leading-snug text-muted-foreground">
+        {next && (
+          <span className="mb-0.5 inline-block rounded bg-warning px-1.5 font-bold text-background">
+            {i18n._(msg`Resolves next`)}
+          </span>
+        )}
+        <p className="line-clamp-2 text-ui-label font-bold text-foreground">
+          <TrialCardName name={item.card.identity.name} />
+        </p>
+        <p>{ability ? i18n._(msg`Ability of ${owner}`) : i18n._(msg`Spell of ${owner}`)}</p>
+        <TrialStackTargets stackId={item.id} />
+      </div>
+    </li>
+  );
+}

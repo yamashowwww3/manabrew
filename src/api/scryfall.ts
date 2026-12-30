@@ -7,6 +7,8 @@ import {
   type ScryfallRulingsResponse,
   type ScryfallSet,
 } from "@/types/scryfall";
+import { dropReadings } from "@/lib/cardReadings";
+import { enqueueLocalizedPrinting } from "./localizedPrintingBatch";
 import { platformFetch } from "@/lib/platformFetch";
 import { getPlatformType } from "@/platform";
 import { loadScryfallImage } from "@/lib/scryfallImageSource";
@@ -118,7 +120,7 @@ export async function scryfallFetch<T>(
     if (!response.ok) {
       throw new Error(`${errorMsg} (HTTP ${response.status})`);
     }
-    return response.json();
+    return dropReadings((await response.json()) as T);
   }
   throw new Error(errorMsg);
 }
@@ -285,14 +287,7 @@ export async function getLocalizedCardPrinting(
   language: ScryfallLanguage,
 ): Promise<ScryfallCard> {
   if (language === DEFAULT_SCRYFALL_LANGUAGE || card.lang === language) return card;
-  try {
-    return await scryfallFetch<ScryfallCard>(
-      `${SCRYFALL_API}/cards/${encodeURIComponent(card.set)}/${encodeURIComponent(card.collector_number)}/${language}`,
-      `No ${language} printing exists for ${card.name}`,
-    );
-  } catch {
-    return card;
-  }
+  return (await enqueueLocalizedPrinting(card, language)) ?? card;
 }
 export async function fetchCardCollection(
   cards: { name: string; setCode?: string; collectorNumber?: string }[],

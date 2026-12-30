@@ -1,9 +1,5 @@
 import { create } from "zustand";
-import {
-  extractPublicEvents,
-  mergeCheckpoints,
-  type GameLogRecord,
-} from "@/lib/playLog";
+import { extractPublicEvents, mergeCheckpoints, type GameLogRecord } from "@/lib/playLog";
 import type { ClientGameView } from "@/stores/gameStore.types";
 
 interface PlayLogState {
@@ -73,10 +69,7 @@ export const usePlayLogStore = create<PlayLogState>((set, get) => ({
     }
     const life = Object.fromEntries(view.players.map((player) => [player.id, player.life]));
     const lastLife = lifeHistory.at(-1);
-    if (
-      !lastLife ||
-      view.players.some((player) => lastLife.life[player.id] !== player.life)
-    ) {
+    if (!lastLife || view.players.some((player) => lastLife.life[player.id] !== player.life)) {
       lifeHistory = [...lifeHistory, { turn: view.turn, step: view.step, life }];
     }
     const game: GameLogRecord = {
@@ -110,8 +103,8 @@ export function recordedGamesForMatch(matchId?: string): GameLogRecord[] {
     .map((gameId) => state.games[gameId])
     .filter((game): game is GameLogRecord => Boolean(game));
   if (matchId) {
-    const matched = games.filter((game) => game.matchId === matchId || !game.matchId);
+    const matched = games.filter((game) => game.matchId === matchId);
     if (matched.length > 0) return matched.slice(-3);
   }
-  return games.slice(-3);
+  return games.slice(-1);
 }

@@ -12,6 +12,7 @@ interface HoverCardPreviewProps {
   pinned?: boolean;
   onToggleView?: () => void;
   viewportRight?: number;
+  viewportBottom?: number;
   viewportBounds?: DOMRect;
   slot?: HTMLElement | null;
   imageSize?: "normal" | "large";
@@ -28,6 +29,7 @@ export function HoverCardPreview({
   pinned,
   onToggleView,
   viewportRight,
+  viewportBottom,
   viewportBounds,
   slot,
   imageSize,
@@ -45,6 +47,7 @@ export function HoverCardPreview({
       anchorRect={preview.anchorRect}
       placement={pinned ? "pinned" : preview.placement}
       viewportRight={viewportRight}
+      viewportBottom={viewportBottom}
       viewportBounds={viewportBounds}
       phase={preview.phase === "closing" ? "closing" : "open"}
       suppressed={suppressed}

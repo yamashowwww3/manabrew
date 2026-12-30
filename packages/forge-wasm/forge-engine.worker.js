@@ -1,5 +1,6 @@
 const SAB_SIZE = 256 * 1024;
 const DIRECTIVE_LANE_BYTES = 4096;
+const SPARE_BOOT_DELAY_MS = 3000;
 let launcherUrl = null;
 let wasmUrl = null;
 
@@ -35,9 +36,46 @@ function supervise(command) {
   let ended = false;
   let started = false;
   let directiveLanes;
+  let spare;
+  let spareTimer;
+
+  const dropSpare = () => {
+    clearTimeout(spareTimer);
+    spare?.worker.terminate();
+    spare = null;
+  };
+  // Booting the engine is most of a short rewind, so one can be kept booted and waiting.
+  const prepareSpare = () => {
+    if (!command.args?.spareEngine || ended) return;
+    clearTimeout(spareTimer);
+    spareTimer = setTimeout(() => {
+      if (ended || spare || candidate) return;
+      const worker = new Worker(self.location.href);
+      spare = { worker, initialized: false };
+      worker.onerror = (event) => {
+        event.preventDefault();
+        if (spare?.worker === worker) dropSpare();
+      };
+      worker.onmessage = ({ data }) => {
+        if (spare?.worker !== worker || data.event !== "worker:init") return;
+        spare.initialized = true;
+        worker.postMessage({
+          type: "command",
+          command: "wasm_init",
+          requestId: "spare",
+          args: {
+            forgeLauncherUrl: command.args.forgeLauncherUrl,
+            forgeWasmUrl: command.args.forgeWasmUrl,
+          },
+        });
+      };
+    }, SPARE_BOOT_DELAY_MS);
+  };
+
   const stop = () => {
     ended = true;
     clearTimeout(timer);
+    dropSpare();
     candidate?.worker.terminate();
     active?.worker.terminate();
     candidate = active = null;
@@ -57,6 +95,7 @@ function supervise(command) {
     Atomics.store(new Int32Array(active.control), 0, 1);
     Atomics.notify(new Int32Array(active.control), 0);
     postEvent("forge:log", { level: "error", text: `Rewind failed: ${message}` });
+    prepareSpare();
   };
 
   const launch = (snapshot) => {
@@ -64,8 +103,22 @@ function supervise(command) {
     const promptOffset = snapshot
       ? active.promptOffset + snapshot.lastPromptId + 1 - snapshot.prompt.promptId
       : 0;
-    const worker = new Worker(self.location.href);
+    const booted = snapshot ? spare : null;
+    if (booted) spare = null;
+    const worker = booted?.worker ?? new Worker(self.location.href);
     const instance = { worker, control, buffered: [], promptOffset };
+    const start = () =>
+      worker.postMessage({
+        ...command,
+        args: {
+          ...command.args,
+          forgeLeaf: true,
+          rewindControl: control,
+          promptOffset,
+          replaySnapshot: snapshot,
+          rewindDirectiveLanes: snapshot ? directiveLanes : undefined,
+        },
+      });
     if (snapshot) candidate = instance;
     else active = instance;
     worker.onerror = (event) => {
@@ -90,17 +143,7 @@ function supervise(command) {
     worker.onmessage = ({ data }) => {
       if (ended || (instance !== active && instance !== candidate)) return;
       if (data.type === "event" && data.event === "worker:init") {
-        worker.postMessage({
-          ...command,
-          args: {
-            ...command.args,
-            forgeLeaf: true,
-            rewindControl: control,
-            promptOffset,
-            replaySnapshot: snapshot,
-            rewindDirectiveLanes: snapshot ? directiveLanes : undefined,
-          },
-        });
+        start();
         return;
       }
       if (data.type === "event" && data.event === "forge:rewind" && instance === active) {
@@ -127,6 +170,7 @@ function supervise(command) {
           instance.buffered = [];
           Atomics.store(new Int32Array(control), 0, 2);
           Atomics.notify(new Int32Array(control), 0);
+          prepareSpare();
         } else if (["game:sab", "game:remote_sab", "game:directive_lanes"].includes(data.event)) {
           instance.buffered.push(data);
         }
@@ -137,12 +181,13 @@ function supervise(command) {
         if (data.error) {
           stop();
           self.onmessage = handleCommand;
-        }
+        } else prepareSpare();
       }
       if (data.event === "game:directive_lanes") directiveLanes = data.payload;
       if (data.event === "game:forced_end" || data.event === "game:over") stop();
       if (data.event !== "forge:journal") self.postMessage(data);
     };
+    if (booted?.initialized) start();
     return instance;
   };
 
@@ -462,6 +507,8 @@ function handleCommand(e) {
     return void startMultiplayerGame(msg.requestId, msg.args);
   }
   if (msg.command === "wasm_init" || msg.command === "ensure_card_data") {
+    launcherUrl = msg.args?.forgeLauncherUrl || launcherUrl;
+    wasmUrl = msg.args?.forgeWasmUrl || wasmUrl;
     return void boot().then(
       () => postResponse(msg.requestId, "ok"),
       (err) => postError(msg.requestId, err),

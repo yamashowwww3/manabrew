@@ -20,6 +20,8 @@ import {
   type CardBrowserState,
 } from "./cardBrowser";
 import { DialogCardPickerCanvas } from "./DialogCardPickerCanvas";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface DialogCardPickerGridProps {
   items: CardBrowserItem[];
   state: CardBrowserState;
@@ -183,7 +185,7 @@ export function DialogCardPickerGrid({
     <div
       ref={host}
       role="listbox"
-      aria-label="Cards in this view"
+      aria-label={i18n._(msg`Cards in this view`)}
       className="min-h-0 flex-1 overflow-auto overscroll-contain"
       onScroll={(event) => onScroll(event.currentTarget.scrollTop)}
       onKeyDown={(event) => {
@@ -301,7 +303,7 @@ export function DialogCardPickerGrid({
             className="absolute inset-x-0 top-0 p-8 text-center text-ui-body text-muted-foreground"
             role="status"
           >
-            No matching cards. Clear or change the filters.
+            {i18n._(msg`No matching cards. Clear or change the filters.`)}
           </p>
         )}
       </div>

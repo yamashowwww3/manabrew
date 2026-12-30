@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { createDirectiveLane, writeDirectiveLane, createSeat, writeSeatMessage } from "./seat.js";
 
 const source = readFileSync(new URL("./forge-engine.worker.js", import.meta.url), "utf8");
-function fixture(started = true) {
+function fixture(started = true, args = {}) {
   const workers = [],
     output = [],
     timers = new Map();
@@ -51,7 +51,7 @@ function fixture(started = true) {
   });
   vm.runInContext(source, context);
   vm.runInContext(
-    'supervise({type:"command",command:"start_game",requestId:"start",args:{}})',
+    `supervise({type:"command",command:"start_game",requestId:"start",args:${JSON.stringify(args)}})`,
     context,
   );
   const active = workers[0];
@@ -285,4 +285,44 @@ test("normal game end delivers a late final SAB prompt before stopping its reade
   assert.equal(prompts.length, 1);
   assert(seat.cancelled);
   engine.dispose();
+});
+
+test("a booted spare takes over a rewind and is replaced afterwards", () => {
+  const f = fixture(true, { spareEngine: true, forgeWasmUrl: "engine.wasm" });
+  const runTimer = () => {
+    const [[id, fn]] = [...f.timers];
+    f.timers.delete(id);
+    fn();
+  };
+  runTimer();
+  const spare = f.workers[1];
+  spare.event("worker:init", { stage: "ready" });
+  assert.equal(spare.sent[0].command, "wasm_init");
+  assert.equal(spare.sent[0].args.forgeWasmUrl, "engine.wasm");
+
+  f.active.event("forge:rewind", { lastPromptId: 50, prompt: { promptId: 10 } });
+  assert.equal(f.workers.length, 2, "the spare is the candidate");
+  assert.equal(spare.sent[1].command, "start_game");
+  assert.equal(spare.sent[1].args.rewindDirectiveLanes, f.lanes);
+  spare.event("forge:replay_ready");
+  assert(f.active.terminated);
+
+  runTimer();
+  assert.equal(f.workers.length, 3);
+  f.command("end_game");
+  assert(f.workers.every((worker) => worker.terminated));
+  assert.equal(f.timers.size, 0);
+});
+
+test("a rewind works without a spare when it is still missing or failed to boot", () => {
+  const f = fixture(true, { spareEngine: true });
+  const [[id, fn]] = [...f.timers];
+  f.timers.delete(id);
+  fn();
+  assert(f.workers[1].error("out of memory").defaultPrevented);
+  assert(f.workers[1].terminated);
+  const candidate = f.rewind();
+  assert.equal(candidate, f.workers[2]);
+  candidate.event("forge:replay_ready");
+  assert(f.active.terminated);
 });

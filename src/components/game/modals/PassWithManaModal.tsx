@@ -30,11 +30,15 @@ export function PassWithManaModal({
     <Modal maxWidth="max-w-md" onClose={onCancel}>
       <Modal.Header onClose={onCancel}>
         <h2 className="text-base font-semibold">
-          {endingTurn ? i18n._(msg`End turn with unspent mana?`) : i18n._(msg`Pass with unspent mana?`)}
+          {endingTurn
+            ? i18n._(msg`End turn with unspent mana?`)
+            : i18n._(msg`Pass with unspent mana?`)}
         </h2>
       </Modal.Header>
       <Modal.Body className="space-y-3">
-        <p className="text-ui-body text-muted-foreground">{i18n._(msg`Unspent mana empties when the current step or phase ends.`)}</p>
+        <p className="text-ui-body text-muted-foreground">
+          {i18n._(msg`Unspent mana empties when the current step or phase ends.`)}
+        </p>
         <dl className="flex flex-wrap gap-2" aria-label={i18n._(msg`Floating mana`)}>
           {entries.map(({ color, count }) => (
             <div
@@ -57,10 +61,12 @@ export function PassWithManaModal({
           onClick={onOpenSetting}
           title={i18n._(msg`Open board settings to turn off this prompt`)}
         >
-          <Settings className="h-4 w-4" />{i18n._(msg`Turn off`)}</Button>
+          <Settings className="h-4 w-4" />
+          {i18n._(msg`Turn off`)}
+        </Button>
         <div className="flex items-center gap-2">
           <Modal.Close data-autofocus variant="ghost" onClose={onCancel}>
-            Cancel
+            {i18n._(msg`Cancel`)}
           </Modal.Close>
           <Button variant="primary" onClick={onConfirm}>
             {endingTurn ? i18n._(msg`End turn anyway`) : i18n._(msg`Pass anyway`)}

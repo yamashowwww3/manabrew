@@ -1,3 +1,4 @@
+import { i18n } from "@/i18n/i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useIsTouch } from "@/hooks/useBreakpoints";
 import { formatCombo } from "@/lib/keybindings";
@@ -85,7 +86,9 @@ export function GameLoadingTip({ compact = false }: { compact?: boolean }) {
             ))}
           </div>
         )}
-        <p className="min-w-0 flex-1 text-ui-body font-normal text-foreground">{tip.text}</p>
+        <p className="min-w-0 flex-1 text-ui-body font-normal text-foreground">
+          {i18n._(tip.text)}
+        </p>
       </div>
     </div>
   );

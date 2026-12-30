@@ -22,6 +22,8 @@ export interface StartGameParams {
   opponentDecks: Deck[] | null;
   engine?: EngineKind;
   aiController?: AiController;
+  /** Keeps a second engine booted so that rewinding starts at once. */
+  spareEngine?: boolean;
 }
 
 export interface StartMultiplayerGameParams {

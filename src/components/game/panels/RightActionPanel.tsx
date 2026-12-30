@@ -80,7 +80,7 @@ export function RightActionPanel({
             }}
           >
             <History className="h-4 w-4 text-primary" />
-            Journal
+            {i18n._(msg`Journal`)}
             <span className="min-w-5 rounded-full bg-muted px-1.5 py-0.5 text-ui-meta font-semibold tabular-nums lining-nums text-foreground">
               {checkpoints.length}
             </span>
@@ -94,7 +94,11 @@ export function RightActionPanel({
     <aside
       ref={panelRef}
       aria-label={
-        activeTab === "chat" ? i18n._(msg`Chat`) : activeTab === "journal" ? i18n._(msg`Journal`) : i18n._(msg`Developer tools`)
+        activeTab === "chat"
+          ? i18n._(msg`Chat`)
+          : activeTab === "journal"
+            ? i18n._(msg`Journal`)
+            : i18n._(msg`Developer tools`)
       }
       className={cn(
         "absolute right-[calc(0.375rem+var(--safe-area-inset-right))] top-[calc(0.375rem+var(--safe-area-inset-top))] bottom-[calc(0.375rem+var(--safe-area-inset-bottom))] z-[9001] rounded-lg bg-card/95 backdrop-blur-sm transition-[width,background-color,border-color] overflow-visible border border-border/70 shadow-[0_20px_60px_rgba(0,0,0,0.45)]",
@@ -112,14 +116,15 @@ export function RightActionPanel({
               className={cn(TAB_BUTTON_BASE, activeTab === "journal" ? TAB_ACTIVE : TAB_INACTIVE)}
               onClick={() => setActiveTab("journal")}
             >
-              Journal ({checkpoints.length})
+              {i18n._(msg`Journal (`)}
+              {checkpoints.length})
             </button>
             {import.meta.env.DEV ? (
               <button
                 className={cn(TAB_BUTTON_BASE, activeTab === "dev" ? TAB_ACTIVE : TAB_INACTIVE)}
                 onClick={() => setActiveTab("dev")}
               >
-                Dev
+                {i18n._(msg`Dev`)}
               </button>
             ) : null}
           </div>

@@ -12,8 +12,10 @@ import {
 import { recordedGamesForMatch, usePlayLogStore } from "@/stores/usePlayLogStore";
 import { useGameStore } from "@/stores/useGameStore";
 import { useNicknameAccountStore } from "@/stores/useNicknameAccountStore";
+import { useIsTrialGame } from "@/hooks/useIsTrialGame";
 import { useServerStore } from "@/stores/useServerStore";
 import { stripUsernameTag } from "@/lib/username";
+import { cn } from "@/lib/utils";
 import type { MatchInfo } from "@/types/server";
 
 function download(filename: string, content: string, type: string) {
@@ -26,6 +28,7 @@ function download(filename: string, content: string, type: string) {
 }
 
 export function PlayLogExportBar({ match }: { match?: MatchInfo }) {
+  const trial = useIsTrialGame();
   const gameCount = usePlayLogStore((state) => state.order.length);
   const [busy, setBusy] = useState(false);
   const [reportStatus, setReportStatus] = useState<"idle" | "sent" | "failed">("idle");
@@ -46,7 +49,7 @@ export function PlayLogExportBar({ match }: { match?: MatchInfo }) {
 
   useEffect(() => {
     try {
-      if (gameCount === 0) return;
+      if (gameCount === 0 || trial) return;
       if (match && !match.winner) return;
       const log = build();
       const server = useServerStore.getState();
@@ -71,10 +74,9 @@ export function PlayLogExportBar({ match }: { match?: MatchInfo }) {
         const includeDecklist = isReporter || isBot;
         return {
           name,
-          deck_name: deckInfo?.deck_name ?? singleDeck?.name ?? roomPlayer?.selected_deck_name ?? "",
-          decklist: includeDecklist
-            ? decklistText(deckInfo?.deck ?? singleDeck?.sourceDeck)
-            : "",
+          deck_name:
+            deckInfo?.deck_name ?? singleDeck?.name ?? roomPlayer?.selected_deck_name ?? "",
+          decklist: includeDecklist ? decklistText(deckInfo?.deck ?? singleDeck?.sourceDeck) : "",
           is_bot: Boolean(single && index > 0) || Boolean(roomPlayer?.is_bot),
         };
       });
@@ -127,7 +129,7 @@ export function PlayLogExportBar({ match }: { match?: MatchInfo }) {
     }
     // build reads current stores; run once per completed match state
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gameCount, match?.match_id, match?.winner]);
+  }, [gameCount, match?.match_id, match?.winner, trial]);
 
   if (gameCount === 0) return null;
 
@@ -144,7 +146,12 @@ export function PlayLogExportBar({ match }: { match?: MatchInfo }) {
   };
 
   return (
-    <div className="absolute left-4 top-4 z-50 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card p-2 shadow-lg">
+    <div
+      className={cn(
+        "absolute z-50 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card p-2 shadow-lg",
+        trial ? "right-40 top-1" : "left-4 top-4",
+      )}
+    >
       <span className="text-ui-label font-semibold">プレイログ</span>
       <Button size="sm" variant="secondary" disabled={busy} onClick={() => void copy()}>
         コピー
@@ -163,9 +170,8 @@ export function PlayLogExportBar({ match }: { match?: MatchInfo }) {
       >
         JSON
       </Button>
-      {reportStatus === "sent" && (
-        <span className="text-ui-meta">集計に送信済み</span>
-      )}
+      {trial && <span className="text-ui-meta">テスト版の対戦は集計に送りません</span>}
+      {reportStatus === "sent" && <span className="text-ui-meta">集計に送信済み</span>}
       {reportStatus === "failed" && (
         <span className="text-ui-meta">集計への送信に失敗（ログ書き出しは使えます）</span>
       )}

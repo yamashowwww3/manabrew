@@ -24,6 +24,10 @@ export interface ScryPromptLayout {
 
 export interface PromptLayerPresentation {
   readonly actionStyle: "full" | "minimal";
+  /** False when the board shows the turn structure elsewhere. */
+  readonly phaseTab?: boolean;
+  /** Picking the only card or option asked for answers the prompt without a confirm click. */
+  readonly answersOnPick?: boolean;
   cardLayout(viewportHeight: number): "grid" | "horizontal-scroll";
   readonly selectionRowHeight: number;
   readonly scryHint: ScryPromptHint;

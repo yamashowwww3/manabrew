@@ -65,6 +65,8 @@ export interface SpriteEntry {
   /** Lerp state for the base (card + hover) scale, kept separate from the
    *  sprite's live scale so the entrance squash multiplier can compose with it. */
   scaleBase: number;
+  /** Size relative to the region's card scale; 1 when absent. */
+  layoutScale?: number;
   shakeFrames: number;
   pose: { y: number; rotation: number; scale: number };
   exitDirection: number;
@@ -155,6 +157,7 @@ export interface SelectionHost {
   getEntries(): ReadonlyMap<string, SpriteEntry>;
   applyRing(sprite: CardSprite): void;
   canRefreshRings(): boolean;
+  keepsClickedCard(): boolean;
   getBadgeX(badgeWidth: number): number;
 }
 

@@ -66,7 +66,12 @@ export class PromptPhaseControls extends Container {
     const opponentColors = [playerColors.opponent1, playerColors.opponent2, playerColors.opponent3];
     const opponents = opponentsInTurnOrder(spec.gameView.players, spec.localPlayerId);
     const players = [
-      { id: spec.localPlayerId, name: "You", color: playerColors.self, stops: stops.selfStops },
+      {
+        id: spec.localPlayerId,
+        name: i18n._(msg`You`),
+        color: playerColors.self,
+        stops: stops.selfStops,
+      },
       ...opponents.map((player, index) => ({
         id: player.id,
         name: stripUsernameTag(player.name),
@@ -76,13 +81,18 @@ export class PromptPhaseControls extends Container {
     ];
     const collapseSize = Math.max(COLLAPSE_SIZE, getUiControlFloor());
     const headerHeight = Math.max(HEADER_HEIGHT, collapseSize + 8);
-    const heading = promptText(i18n._(msg`Phase stops`), getUiFontSize("meta"), theme.appTheme.foreground, {
-      weight: "700",
-    });
+    const heading = promptText(
+      i18n._(msg`Phase stops`),
+      getUiFontSize("meta"),
+      theme.appTheme.foreground,
+      {
+        weight: "700",
+      },
+    );
     heading.anchor.set(0, 0.5);
     heading.position.set(PAD, headerHeight / 2);
     const collapse = new PromptButton(theme, {
-      label: "Hide phase stops",
+      label: i18n._(msg`Hide phase stops`),
       labelPlacement: "hidden",
       icon: "lucide-chevron-down",
       iconSize: 14,
@@ -98,7 +108,7 @@ export class PromptPhaseControls extends Container {
     });
     collapse.position.set(width - PAD - collapseSize, (headerHeight - collapseSize) / 2);
     const help = new PromptButton(theme, {
-      label: "Explain phase stops",
+      label: i18n._(msg`Explain phase stops`),
       labelPlacement: "hidden",
       icon: "lucide-circle-help",
       iconSize: 14,
@@ -187,7 +197,9 @@ export class PromptPhaseControls extends Container {
             : (phaseWidth - Math.max(0, opponents.length - 1) * GAP) / opponents.length;
           const targetWidth = self ? phaseWidth : phaseWidth / opponents.length;
           const button = new PromptButton(theme, {
-            label: enabled ? i18n._(msg`${player.name}: ${phaseLabel(entry.id)}, stop`) : i18n._(msg`${player.name}: ${phaseLabel(entry.id)}, skip`),
+            label: enabled
+              ? i18n._(msg`${player.name}: ${phaseLabel(entry.id)}, stop`)
+              : i18n._(msg`${player.name}: ${phaseLabel(entry.id)}, skip`),
             labelPlacement: "hidden",
             width: targetWidth,
             height: indicatorHeight,

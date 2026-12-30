@@ -8,6 +8,9 @@ import { useGameStore } from "@/stores/useGameStore";
 import { useServerStore } from "@/stores/useServerStore";
 import { RELAY_FEATURE, type PlayerDeckInfo } from "@/types/server";
 import type { SideboardDiff } from "@/lib/sideboard";
+import { ROUTES } from "@/lib/constants";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 const EMPTY_PLAYER_STATUSES: Readonly<Record<string, string>> = {};
 const EMPTY_REMATCH_REQUESTS: readonly string[] = [];
@@ -75,7 +78,7 @@ export function usePostGame(completed: boolean, managedReturn: boolean) {
           run(async () => {
             if (singlePlayerSetup) {
               const started = await useGameStore.getState().restartGame();
-              if (!started) throw new Error("The next game could not be started.");
+              if (!started) throw new Error(i18n._(msg`The next game could not be started.`));
             } else {
               await useServerStore.getState().setRematchIntent(status.ready ? "Deciding" : "Ready");
             }
@@ -86,10 +89,13 @@ export function usePostGame(completed: boolean, managedReturn: boolean) {
         run(async () => {
           if (singlePlayerSetup) {
             await useGameStore.getState().endGame();
-            navigate("/play/offline/constructed", {
-              replace: true,
-              state: { singlePlayerSetup },
-            });
+            navigate(
+              singlePlayerSetup.trial ? ROUTES.PLAY_OFFLINE_TRIAL : ROUTES.PLAY_OFFLINE_CONSTRUCTED,
+              {
+                replace: true,
+                state: { singlePlayerSetup },
+              },
+            );
           } else if (room?.rematch?.cancelled || matchDecided) {
             await useServerStore.getState().returnToLobby();
           } else if (match) {
@@ -115,7 +121,9 @@ export function usePostGame(completed: boolean, managedReturn: boolean) {
         .setRematchIntent("Deciding")
         .catch((failure: unknown) => {
           toast.error(
-            failure instanceof Error ? failure.message : "Could not cancel sideboarding.",
+            failure instanceof Error
+              ? failure.message
+              : i18n._(msg`Could not cancel sideboarding.`),
           );
         });
     }
@@ -156,7 +164,9 @@ export function usePostGame(completed: boolean, managedReturn: boolean) {
         .setRematchIntent("Deciding")
         .catch((failure: unknown) => {
           toast.error(
-            failure instanceof Error ? failure.message : "Could not cancel deck selection.",
+            failure instanceof Error
+              ? failure.message
+              : i18n._(msg`Could not cancel deck selection.`),
           );
         });
     }

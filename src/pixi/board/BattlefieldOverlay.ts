@@ -19,6 +19,7 @@ import {
 } from "@/components/game/manaUtils";
 import { manaColorFor } from "../manaColors";
 import { getManaSymbolTextureSync, loadManaSymbolTexture } from "../manaSymbolCache";
+import { i18n } from "@/i18n/i18n";
 import { OVERLAY_LABEL_STYLE } from "../textStyles";
 import {
   ACTION_BUTTON_ALPHA,
@@ -236,7 +237,7 @@ export class BattlefieldOverlay {
         paintBtn(false);
         overlay.addChild(btn);
 
-        const iconLabels = letters.length > 0 ? letters : [OVERLAY_LABEL_TAP];
+        const iconLabels = letters.length > 0 ? letters : [i18n._(OVERLAY_LABEL_TAP)];
         const iconSize = Math.max(
           getUiFontFloor("label") / scale,
           iconLabels.length > 2 ? 8 : rowEntries.length === 2 ? 10 : 12,
@@ -290,7 +291,7 @@ export class BattlefieldOverlay {
     kind: ActionKind,
   ): void {
     const ring = hexToNum(this.host.getTheme().gameTheme.cardRing);
-    let label = OVERLAY_LABEL_SELECT;
+    let label = i18n._(OVERLAY_LABEL_SELECT);
     let symbol: string | null = null;
     let color = ring;
     let idleAlpha = SELECT_BUTTON_ALPHA;
@@ -303,12 +304,12 @@ export class BattlefieldOverlay {
     const isWaterbent = live.waterbentCardIds?.includes(card.id) ?? false;
 
     if (kind.isTappable) {
-      label = isWaterbend ? OVERLAY_LABEL_WATERBEND : OVERLAY_LABEL_TAP;
+      label = i18n._(isWaterbend ? OVERLAY_LABEL_WATERBEND : OVERLAY_LABEL_TAP);
       symbol = isWaterbend ? null : SYMBOL_TAP;
       idleAlpha = ACTION_BUTTON_ALPHA;
       hoverAlpha = ACTION_BUTTON_HOVER_ALPHA;
     } else if (kind.isUntappable) {
-      label = isWaterbent ? OVERLAY_LABEL_UNWATERBEND : OVERLAY_LABEL_UNTAP;
+      label = i18n._(isWaterbent ? OVERLAY_LABEL_UNWATERBEND : OVERLAY_LABEL_UNTAP);
       symbol = isWaterbent ? null : SYMBOL_UNTAP;
       color = hexToNum(this.host.getTheme().gameTheme.interaction.untap);
       idleAlpha = ACTION_BUTTON_ALPHA;

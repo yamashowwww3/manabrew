@@ -27,6 +27,7 @@ export class MobileBoardScenePresentation implements BoardScenePresentation {
   readonly hudMinWidth = MOBILE_PLAYER_HUD_MIN_WIDTH_PX;
   readonly cardHeight = CARD_W;
   readonly showsOpponentHands = false;
+  readonly keepsClickedCard: boolean = true;
   readonly edgeAnchoredPlayerBars = false;
 
   configurePlayerBars(layer: PlayerHudLayer): void {

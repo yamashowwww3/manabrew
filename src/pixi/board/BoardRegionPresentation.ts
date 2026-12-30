@@ -9,8 +9,28 @@ export interface BoardRegionPoint {
   y: number;
 }
 
+export interface FieldArrangement {
+  positions: Map<string, BoardRegionPoint & { scale: number }>;
+  tiles: { width: number; height: number; placements: Map<string, BoardRegionPoint> };
+  dividerX: number | null;
+  field: PlayZoneRect;
+}
+
+export interface FieldArrangementInput {
+  zone: PlayZoneRect;
+  mirrored: boolean;
+  cards: CardDto[];
+  tuckedCount(cardId: string): number;
+  tileKeys: string[];
+}
+
 export interface BoardRegionPresentation {
   readonly cardHeight: number;
+  /** Whether a card's button turns sideways with the card when it is tapped. */
+  readonly turnsButtonWithCard?: boolean;
+  /** Places the whole side at once instead of on the snapping grid. */
+  arrange?(input: FieldArrangementInput): FieldArrangement;
+  mergesDuplicates?(card: CardDto): boolean;
   configureSprite(sprite: CardSprite): void;
   zoneTilesDraggable(mirrored: boolean, locked: boolean): boolean;
   ignoreZoneTileBlockers(mirrored: boolean): boolean;

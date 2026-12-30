@@ -1,24 +1,32 @@
 import type { ReactNode } from "react";
-import { Boxes, Swords } from "lucide-react";
+import { Boxes, FlaskConical, Swords } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AppSelect, AppSelectOption } from "@/components/ui/AppSelect";
 import { ROUTES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { useIsShortScreen, useIsTouch } from "@/hooks/useBreakpoints";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface OfflinePlayShellProps {
   children: ReactNode | ((modeToggle: ReactNode) => ReactNode);
 }
-const TABS = [
+const tabs = () => [
   {
     to: ROUTES.PLAY_OFFLINE_CONSTRUCTED,
-    label: `Constructed`,
-    hint: `Deck vs AI`,
+    label: i18n._(msg`Constructed`),
+    hint: i18n._(msg`Deck vs AI`),
     icon: Swords,
   },
   {
+    to: ROUTES.PLAY_OFFLINE_TRIAL,
+    label: i18n._(msg`Trial version`),
+    hint: i18n._(msg`Deck vs AI on the new board`),
+    icon: FlaskConical,
+  },
+  {
     to: ROUTES.PLAY_OFFLINE_LIMITED,
-    label: `Limited`,
-    hint: `Draft & sealed`,
+    label: i18n._(msg`Limited`),
+    hint: i18n._(msg`Draft & sealed`),
     icon: Boxes,
   },
 ];
@@ -31,12 +39,12 @@ export function OfflinePlayShell({ children }: OfflinePlayShellProps) {
 
   const modeToggle = compact ? (
     <AppSelect
-      aria-label="Offline play mode"
+      aria-label={i18n._(msg`Offline play mode`)}
       value={location.pathname}
       onValueChange={(value) => navigate(value, { replace: true })}
       className="min-h-11 shrink-0 text-ui-label font-medium"
     >
-      {TABS.map(({ to, label, icon: Icon }) => (
+      {tabs().map(({ to, label, icon: Icon }) => (
         <AppSelectOption key={to} value={to}>
           <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
           {label}
@@ -47,11 +55,11 @@ export function OfflinePlayShell({ children }: OfflinePlayShellProps) {
   const renderTabs = () => (
     <div
       className={cn(
-        "mx-auto grid w-full max-w-xl grid-cols-2 rounded-2xl border border-border/70 bg-background/80 p-1.5 shadow-xl backdrop-blur-md",
+        "mx-auto grid w-full max-w-2xl grid-cols-3 rounded-2xl border border-border/70 bg-background/80 p-1.5 shadow-xl backdrop-blur-md",
         compact && "rounded-xl p-1",
       )}
     >
-      {TABS.map(({ to, label, hint, icon: Icon }) => {
+      {tabs().map(({ to, label, hint, icon: Icon }) => {
         const active = location.pathname === to;
         return (
           <Link
@@ -99,7 +107,10 @@ export function OfflinePlayShell({ children }: OfflinePlayShellProps) {
     <div className="relative h-full min-h-0 overflow-hidden">
       <div className="relative z-10 flex h-full min-h-0 flex-col">
         {!compact && (
-          <nav aria-label="Offline play type" className="shrink-0 px-4 pt-4 sm:px-6 lg:px-8">
+          <nav
+            aria-label={i18n._(msg`Offline play type`)}
+            className="shrink-0 px-4 pt-4 sm:px-6 lg:px-8"
+          >
             {renderTabs()}
           </nav>
         )}

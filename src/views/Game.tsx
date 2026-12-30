@@ -32,7 +32,12 @@ import { WaitingForPlayerScreen } from "@/components/game/WaitingForPlayerScreen
 import { DevViewportFrame } from "@/components/dev/DevViewportFrame";
 import { toast } from "sonner";
 import { ManualTabletopControls } from "@/components/game/ManualTabletopControls";
-import { MiddleBarDock, PhaseBar, RepeatProgress, RightActionPanel } from "@/components/game/panels";
+import {
+  MiddleBarDock,
+  PhaseBar,
+  RepeatProgress,
+  RightActionPanel,
+} from "@/components/game/panels";
 import {
   ConcedeGameModal,
   RepeatRequestModal,
@@ -84,6 +89,8 @@ import { buildCombatRows } from "@/components/game/combatRows";
 import { stripUsernameTag } from "@/lib/username";
 import { readableTextColor, withAlpha } from "@/themes/gameTheme";
 import { useTheme } from "@/hooks/useTheme";
+import { useTrialBoard } from "@/hooks/useTrialBoard";
+import { TrialSidebar } from "@/components/game/trial/TrialSidebar";
 import { boardBackgroundDarken, boardBackgroundUrl } from "@/pixi/board/boardBackgrounds";
 import { Navigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -122,7 +129,10 @@ import { deriveCardRailState, parsePrintedCardRailMetadata } from "@/components/
 import { peekCard, useScryfallStore } from "@/stores/useScryfallStore";
 import { scryfallToSampleGameCard } from "@/lib/sampleGameCard";
 import { haptic } from "@/lib/haptics";
+import { choiceLog } from "@/lib/choiceLog";
 import { undoTargetCheckpoint } from "@/lib/undoTarget";
+import { useRestingPointer } from "@/hooks/useRestingPointer";
+import { trialLanes } from "@/pixi/board/trialLanes";
 import { Flag } from "lucide-react";
 import { i18n } from "@/i18n/i18n";
 import { msg } from "@lingui/core/macro";
@@ -173,7 +183,7 @@ function buildDebugKeywordCard(
     color: definition?.color ?? "C",
     manaCost: definition?.manaCost ?? "",
     cmc: definition?.cmc ?? 0,
-    text: definition?.text ?? "Dev debug card.",
+    text: definition?.text ?? i18n._(msg`Dev debug card.`),
     controllerId,
     ownerId: controllerId,
     zoneId: "dev-zone",
@@ -270,6 +280,7 @@ export default function Game({ exitTo }: GameProps = {}) {
   );
   const interruption = useMultiplayerInterruption();
   useAutoResolvePrompt(interruption.waiting);
+  const trialBoard = useTrialBoard();
   const rawGameView = useGameStore((s) => s.gameView);
   const myPlayerSlot = useGameStore((s) => s.myPlayerSlot);
   const isSpectator = useGameStore((s) => s.isSpectator);
@@ -385,7 +396,11 @@ export default function Game({ exitTo }: GameProps = {}) {
   const [restoreTarget, setRestoreTarget] = useState<CheckpointDto | null>(null);
   const closeRestoreModal = useCallback(() => setRestoreTarget(null), []);
   const undoTarget =
-    gameView && !manualApi ? undoTargetCheckpoint(gameView.checkpoints, myPlayerSlot) : null;
+    !gameView || manualApi
+      ? null
+      : trialBoard
+        ? choiceLog.undoTarget(gameView.checkpoints, myPlayerSlot)
+        : undoTargetCheckpoint(gameView.checkpoints, myPlayerSlot);
   const canUndoLastAction =
     !isSpectator &&
     !selfConceded &&
@@ -621,7 +636,7 @@ export default function Game({ exitTo }: GameProps = {}) {
           {
             kind: "manual-tap",
             cardId: card.id,
-            label: card.tapped ? `Untap` : `Tap`,
+            label: card.tapped ? i18n._(msg`Untap`) : i18n._(msg`Tap`),
             tapped: !card.tapped,
           },
           move(`Move to Hand`, "hand"),
@@ -660,7 +675,7 @@ export default function Game({ exitTo }: GameProps = {}) {
           options.push({
             kind: "ability",
             cardId: card.id,
-            label: `Waterbend (pays {1})`,
+            label: i18n._(msg`Waterbend (pays 1)`),
             actionId: waterbend,
           });
         }
@@ -709,7 +724,7 @@ export default function Game({ exitTo }: GameProps = {}) {
           ...player.commandZone,
         ])
         .find((card) => card.id === cardId);
-      if (!gc) throw new Error(`No game card to cast: ${cardId}`);
+      if (!gc) throw new Error(i18n._(msg`No game card to cast: ${cardId}`));
       openPlayModePicker({
         cardId,
         card: asDeckCard(gameDecks[gc.ownerId], gc),
@@ -820,36 +835,42 @@ export default function Game({ exitTo }: GameProps = {}) {
     const name =
       gameView?.battlefield.find((c) => c.id === blockRequirement.attackerId)?.identity.name ??
       `This attacker`;
-    const creatures = (count: number) => (count === 1 ? `one creature` : `${count} creatures`);
+    const creatures = (count: number) =>
+      count === 1 ? `one creature` : i18n._(msg`${count} creatures`);
     return blockRequirement.kind === "min"
-      ? `${name} must be blocked by ${creatures(blockRequirement.count)} (${blockRequirement.assigned} assigned).`
-      : `${name} can be blocked by at most ${creatures(blockRequirement.count)} (${blockRequirement.assigned} assigned).`;
+      ? i18n._(
+          msg`${name} must be blocked by ${creatures(blockRequirement.count)} (${blockRequirement.assigned} assigned).`,
+        )
+      : i18n._(
+          msg`${name} can be blocked by at most ${creatures(blockRequirement.count)} (${blockRequirement.assigned} assigned).`,
+        );
   }, [blockRequirement, gameView?.battlefield]);
   const mustAttackHint = useMemo<string | null>(() => {
     const must = chooseAttackersInput?.attackers.filter((a) => a.mustAttack) ?? [];
     if (must.length === 0) return null;
     const nameOf = (id: string) =>
-      gameView?.battlefield.find((c) => c.id === id)?.identity.name ?? `A creature`;
-    return `Must attack if able — ${must
+      gameView?.battlefield.find((c) => c.id === id)?.identity.name ?? i18n._(msg`A creature`);
+    const attackers = must
       .map((a) => {
         const target = chooseAttackersInput?.attackTargets.find(
           (t) => t.id === a.suggestedTargetId,
         );
         return target ? `${nameOf(a.attackerId)} → ${target.label}` : nameOf(a.attackerId);
       })
-      .join(", ")}`;
+      .join(", ");
+    return i18n._(msg`Must attack if able — ${attackers}`);
   }, [chooseAttackersInput, gameView?.battlefield]);
   const blockRestrictionHint = useMemo<string | null>(() => {
     const attackers = chooseBlockersInput?.attackers ?? [];
     const nameOf = (id: string) =>
-      gameView?.battlefield.find((c) => c.id === id)?.identity.name ?? `An attacker`;
+      gameView?.battlefield.find((c) => c.id === id)?.identity.name ?? i18n._(msg`An attacker`);
     const parts: string[] = [];
     const menace = attackers.filter(
       (a) => a.minBlockers > 1 && a.validBlockerIds.length >= a.minBlockers,
     );
     if (menace.length > 0) {
       const requirements = menace
-        .map((a) => `${nameOf(a.attackerId)} (needs ${a.minBlockers})`)
+        .map((a) => i18n._(msg`${nameOf(a.attackerId)} (needs ${a.minBlockers})`))
         .join(", ");
       parts.push(`Requires multiple blockers — ${requirements}`);
     }
@@ -866,7 +887,7 @@ export default function Game({ exitTo }: GameProps = {}) {
     if (input.chosenTargets < input.minTargets) {
       return input.cancellable
         ? {
-            label: `Cancel`,
+            label: i18n._(msg`Cancel`),
             kind: "cancel" as const,
             onComplete: cancelTargeting,
           }
@@ -876,7 +897,7 @@ export default function Game({ exitTo }: GameProps = {}) {
       return null;
     }
     return {
-      label: input.chosenTargets === 0 ? `Skip` : `Done`,
+      label: input.chosenTargets === 0 ? i18n._(msg`Skip`) : i18n._(msg`Done`),
       kind: "done" as const,
       onComplete: declineTargets,
     };
@@ -1368,7 +1389,7 @@ export default function Game({ exitTo }: GameProps = {}) {
   const requestRepeat = useCallback(
     async (iterations: number) => {
       if (useGameStore.getState().currentPrompt?.input.type !== "chooseAction") {
-        throw new Error("You no longer have priority.");
+        throw new Error(i18n._(msg`You no longer have priority.`));
       }
       console.info(`[repeat] sending repeat x${iterations}`);
       await sendRepeatRequest(iterations);
@@ -1477,7 +1498,7 @@ export default function Game({ exitTo }: GameProps = {}) {
   );
   const openDelveZone = useCallback(() => {
     openZoneViewer({
-      title: `Delve \u2014 Your Graveyard`,
+      title: i18n._(msg`Delve — Your Graveyard`),
       cards: me?.graveyard ?? [],
       mode: "cost",
       source: me ? { playerId: me.id, zone: "graveyard" } : undefined,
@@ -1709,8 +1730,8 @@ export default function Game({ exitTo }: GameProps = {}) {
   const combatPairings = useMemo<CombatPairing[]>(() => {
     const nameOf = (id: string) =>
       id === myPlayerSlot
-        ? `You`
-        : (gameView?.players?.find((p) => p.id === id)?.name ?? `A player`);
+        ? i18n._(msg`You`)
+        : (gameView?.players?.find((p) => p.id === id)?.name ?? i18n._(msg`A player`));
     const pairs = new Map<string, CombatPairing>();
     for (const c of gameView?.battlefield ?? []) {
       if (!c.isAttacking || !c.attackingPlayerId) continue;
@@ -1767,10 +1788,11 @@ export default function Game({ exitTo }: GameProps = {}) {
         activeAttackers: attackArrows,
         stack: gameView?.stack ?? [],
         activeStackObjectId: hoveredStackObjectIdForSpecs,
-        stageBlockers: true,
+        stageBlockers: !trialBoard,
         cardZoneTiles,
       }),
     [
+      trialBoard,
       promptType,
       attackerIds,
       blockAssignments,
@@ -1783,6 +1805,7 @@ export default function Game({ exitTo }: GameProps = {}) {
   );
   const debugArrowType = useGameDevStore((s) => s.debugArrowType);
   const arrowSpecs = useMemo(() => {
+    if (trialBoard) return liveArrowSpecs.filter((spec) => spec.type !== "placement");
     if (!debugArrowType || !me?.id || !opponent?.id) return liveArrowSpecs;
     return [
       ...liveArrowSpecs,
@@ -1792,7 +1815,7 @@ export default function Game({ exitTo }: GameProps = {}) {
         type: debugArrowType,
       },
     ];
-  }, [liveArrowSpecs, debugArrowType, me?.id, opponent?.id]);
+  }, [trialBoard, liveArrowSpecs, debugArrowType, me?.id, opponent?.id]);
   const debugBattlefieldKeywords = useGameDevStore((s) => s.debugBattlefieldKeywords);
   const debugCardChoices = useGameDevStore((s) => s.debugCardChoices);
   const debugCardEnabled = useGameDevStore((s) => s.debugCardEnabled);
@@ -2081,6 +2104,9 @@ export default function Game({ exitTo }: GameProps = {}) {
 
   const promptSourceDeckCard = useResolveSourceCard(activePrompt?.sourceCard);
 
+  const pointerIsResting = useRestingPointer(trialBoard && isWaitingForResponse, () => {
+    if (!preview.isSticky) preview.dismiss();
+  });
   const handleHoverCardGuarded = (
     card: CardDto | null,
     e?: React.MouseEvent,
@@ -2101,7 +2127,7 @@ export default function Game({ exitTo }: GameProps = {}) {
     }
     if (card === null) {
       preview.handleMouseLeave();
-    } else {
+    } else if (!pointerIsResting()) {
       preview.handleMouseEnter(card, e, { ...options, useDelay: true });
     }
   };
@@ -2184,7 +2210,7 @@ export default function Game({ exitTo }: GameProps = {}) {
     liveZoneCards.some((card) => card.id === livePreviewCard.id);
   const showInGamePreview =
     livePreviewCard != null &&
-    (livePreviewCard.zoneId !== "hand" || preview.isSticky) &&
+    (livePreviewCard.zoneId !== "hand" || preview.isSticky || trialBoard) &&
     !draggingHandCard &&
     (!viewingZone || zoneCardPreview) &&
     !abilityPickerState &&
@@ -2295,12 +2321,14 @@ export default function Game({ exitTo }: GameProps = {}) {
   if (limitedReturn.error) {
     return (
       <div className="flex h-full min-h-0 flex-col items-center [justify-content:safe_center] gap-3 overflow-y-auto px-4 py-4 text-ui-body [&>*]:shrink-0">
-        <p className="font-semibold">Game finished. Your Limited session could not be updated.</p>
+        <p className="font-semibold">
+          {i18n._(msg`Game finished. Your Limited session could not be updated.`)}
+        </p>
         <p className="text-ui-body text-destructive" role="alert">
           {limitedReturn.error}
         </p>
         <Button variant="primary" onClick={() => void limitedReturn.retry()}>
-          Retry returning to pool
+          {i18n._(msg`Retry returning to pool`)}
         </Button>
       </div>
     );
@@ -2410,6 +2438,9 @@ export default function Game({ exitTo }: GameProps = {}) {
     collapsed: debugStackCard === null && stackCollapsed,
   };
   const boardViewportRight = isActionPanelCollapsed ? undefined : rightPanelLeft;
+  const boardRect = trialBoard ? boardSurfaceEl?.getBoundingClientRect() : undefined;
+  const previewViewportBottom =
+    boardRect && boardRect.top + trialLanes(boardRect.width, boardRect.height).self.lands.y;
   const commandPreview: BoardOverlayCommandPreviewSpec | null =
     commandPreviewSource &&
     showCommandZonePreview &&
@@ -2469,6 +2500,7 @@ export default function Game({ exitTo }: GameProps = {}) {
             anchorRect: preview.anchorRect,
             slotRect: null,
             viewportRight: boardViewportRight,
+            viewportBottom: previewViewportBottom,
             flip: previewFlip.rules,
           }
         : null;
@@ -2502,14 +2534,16 @@ export default function Game({ exitTo }: GameProps = {}) {
       activeFlash?.kind === "turn" && turnHandoffPlayer
         ? {
             turn: activeFlash.turn,
-            round: gameRound(activeFlash.turn, gameView.players.length),
+            round: trialBoard
+              ? activeFlash.turn
+              : gameRound(activeFlash.turn, gameView.players.length),
             playerId: activeFlash.playerId,
             step: activeFlash.step,
             color: playerColorMap.get(activeFlash.playerId) ?? themeColors.playerColors.self,
             label:
               activeFlash.playerId === me.id && !isSpectator
-                ? "Your turn"
-                : `${stripUsernameTag(turnHandoffPlayer.name)}'s turn`,
+                ? i18n._(msg`Your turn`)
+                : i18n._(msg`${stripUsernameTag(turnHandoffPlayer.name)}'s turn`),
             avatarUrl: seatAvatarUrl(turnHandoffPlayer),
           }
         : null,
@@ -2641,7 +2675,7 @@ export default function Game({ exitTo }: GameProps = {}) {
             winnerId: gameView.winnerId,
             me,
             opponents,
-            turn: gameRound(gameView.turn, gameView.players.length),
+            turn: trialBoard ? gameView.turn : gameRound(gameView.turn, gameView.players.length),
             engineCrash,
             statusMessage: postGame.statusMessage,
             playerStatuses: postGame.playerStatuses,
@@ -2706,6 +2740,14 @@ export default function Game({ exitTo }: GameProps = {}) {
       )}
       <LandscapeGate />
       <DevViewportFrame>
+        {trialBoard && (
+          <TrialSidebar
+            canConcede={!isSpectator && !gameView.gameOver && !iAmEliminated}
+            onHoverCard={handleHoverCardGuarded}
+            onOpenSettings={() => setGameSettingsOpen(true)}
+            onConcede={handleConcede}
+          />
+        )}
         <GameBoard
           boardSceneRef={boardSceneRef}
           onLayoutChange={setBoardLayout}
@@ -2896,13 +2938,13 @@ export default function Game({ exitTo }: GameProps = {}) {
               )}
               {isSpectator && (
                 <div className="pointer-events-auto absolute left-3 top-3 z-20 flex items-center gap-3 rounded-lg border bg-background px-3 py-2 text-ui-meta text-foreground shadow-sm">
-                  <span>Watching · Public board only</span>
+                  <span>{i18n._(msg`Watching · Public board only`)}</span>
                   <Button variant="ghost" size="sm" onClick={() => void endGame()}>
-                    Leave
+                    {i18n._(msg`Leave`)}
                   </Button>
                 </div>
               )}
-              {!isSpectator && !gameView.gameOver && (
+              {!trialBoard && !isSpectator && !gameView.gameOver && (
                 <PhaseBar
                   step={gameView.step}
                   turn={gameView.turn}
@@ -2914,7 +2956,7 @@ export default function Game({ exitTo }: GameProps = {}) {
                   onUndo={handleUndoLastAction}
                 />
               )}
-              {!isSpectator && !gameView.gameOver && !iAmEliminated && (
+              {!trialBoard && !isSpectator && !gameView.gameOver && !iAmEliminated && (
                 <button
                   type="button"
                   onClick={handleConcede}
@@ -3017,7 +3059,11 @@ export default function Game({ exitTo }: GameProps = {}) {
       )}
       {eliminatedModalOpen && (
         <EliminatedModal
-          heading={selfConceded || me?.status === "conceded" ? `You conceded` : `You lost`}
+          heading={
+            selfConceded || me?.status === "conceded"
+              ? i18n._(msg`You conceded`)
+              : i18n._(msg`You lost`)
+          }
           hosting={ownsEngine}
           onObserve={() => setEliminatedModalOpen(false)}
           onLeave={() => {
@@ -3092,7 +3138,9 @@ export default function Game({ exitTo }: GameProps = {}) {
       {gameView.step === "combatFirstStrikeDamage" && (
         <div className="pointer-events-none absolute top-[calc(1rem+var(--safe-area-inset-top))] left-1/2 z-50 w-max max-w-[calc(100%-2rem)] -translate-x-1/2">
           <div className="flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-border/70 bg-background/90 px-4 py-2 shadow-lg backdrop-blur">
-            <span className="text-ui-label font-semibold tracking-wide">First Strike Damage</span>
+            <span className="text-ui-label font-semibold tracking-wide">
+              {i18n._(msg`First Strike Damage`)}
+            </span>
             <span className="text-ui-meta text-muted-foreground">
               only first &amp; double strikers deal damage now
             </span>
@@ -3153,7 +3201,7 @@ export default function Game({ exitTo }: GameProps = {}) {
           role="alert"
           className="pointer-events-none absolute bottom-[calc(4rem+var(--safe-area-inset-bottom))] left-1/2 z-[9000] max-w-[min(90vw,34rem)] -translate-x-1/2 rounded-lg border border-destructive/50 bg-card/95 px-4 py-2 text-center text-ui-meta font-semibold text-destructive shadow-xl backdrop-blur-sm"
         >
-          Action rejected: {protocolError.message || protocolError.code}
+          {i18n._(msg`Action rejected:`)} {protocolError.message || protocolError.code}
         </div>
       )}
 
@@ -3198,7 +3246,7 @@ export default function Game({ exitTo }: GameProps = {}) {
             className="pointer-events-none fixed z-[10000] max-w-[min(20rem,84vw)] -translate-x-1/2 -translate-y-full rounded-lg border border-destructive/50 bg-card/95 px-3 py-2 text-center text-ui-meta font-semibold text-foreground shadow-xl backdrop-blur-sm"
             style={{ left: rejectionFeedback.x, top: rejectionFeedback.y - 16 }}
           >
-            Invalid drop. {rejectionFeedback.message}
+            {i18n._(msg`Invalid drop.`)} {rejectionFeedback.message}
           </div>,
           document.body,
         )}
@@ -3238,6 +3286,7 @@ export default function Game({ exitTo }: GameProps = {}) {
           onToggleView={togglePreviewView}
           flip={previewFlip.printed}
           viewportRight={boardViewportRight}
+          viewportBottom={zoneCardPreview ? undefined : previewViewportBottom}
           portalTarget={zoneCardPreview ? zonePreviewPanel : null}
         />
       )}

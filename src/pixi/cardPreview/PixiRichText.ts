@@ -2,6 +2,7 @@ import { CanvasTextMetrics, Container, Graphics, Sprite, Text, Texture, TextStyl
 import { getManaSymbolTextureSync, loadManaSymbolTexture } from "@/pixi/manaSymbolCache";
 import { DYNAMIC_TEXT_TOKEN, ptModifierTone } from "@/lib/dynamicText";
 import { getTheme } from "@/hooks/useTheme";
+import { splitAtLineBreaks } from "@/lib/lineBreak";
 import { hexToNum } from "@/pixi/colorUtils";
 
 const MODIFIER_INSET = 4;
@@ -39,7 +40,11 @@ export class PixiRichText extends Container {
 
     const rawTokens = content
       .split(DYNAMIC_TEXT_TOKEN)
-      .flatMap((part) => (ptModifierTone(part) ? [part] : (part.match(TOKEN_PATTERN) ?? [])));
+      .flatMap((part) =>
+        ptModifierTone(part)
+          ? [part]
+          : (part.match(TOKEN_PATTERN) ?? []).flatMap(splitAtLineBreaks),
+      );
     const lines: RichToken[][] = [[]];
     const maxLines =
       options.maxLines == null ? Number.POSITIVE_INFINITY : Math.max(1, options.maxLines);

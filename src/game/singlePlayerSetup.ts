@@ -10,6 +10,8 @@ export interface SinglePlayerSetup {
   engine: EngineKind;
   runtimeKind?: GameRuntimeKind;
   aiController?: AiController;
+  /** Plays on the trial board and stays out of the match records. */
+  trial?: boolean;
 }
 
 export function singlePlayerDeck(

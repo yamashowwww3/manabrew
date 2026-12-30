@@ -125,6 +125,7 @@ export interface RulesCardPreviewSpec {
   reserveSidePanel: boolean;
   pointer: { x: number; y: number };
   slot: { x: number; y: number; width: number; height: number } | null;
+  viewportBottom?: number;
   embedded?: boolean;
   highlightedEffect?: string;
   flip?: GamePreviewFlipBinding;
@@ -1759,7 +1760,7 @@ export class RulesCardPreviewLayer {
       hasPanel: !this.scanOverlay && spec.reserveSidePanel,
       slot: null,
       viewportRight: this.viewportWidth,
-      viewportBottom: this.viewportHeight,
+      viewportBottom: Math.min(this.viewportHeight, spec.viewportBottom ?? Infinity),
       size: this.previewSize,
     });
   }

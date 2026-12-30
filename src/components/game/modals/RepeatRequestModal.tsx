@@ -46,7 +46,9 @@ export function RepeatRequestModal({
     <Modal maxWidth="max-w-md" onClose={pending ? undefined : onClose}>
       <Modal.Header>
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-base font-semibold">{i18n._(msg`Repeat recorded actions (experimental)`)}</h2>
+          <h2 className="text-base font-semibold">
+            {i18n._(msg`Repeat recorded actions (experimental)`)}
+          </h2>
           <Tooltip open={infoOpen} onOpenChange={setInfoOpen}>
             <TooltipTrigger asChild>
               <Button
@@ -137,7 +139,9 @@ export function RepeatRequestModal({
           </div>
         </div>
         {multiplayer && (
-          <p className="text-muted-foreground">{i18n._(msg`Every other player must accept the repeat.`)}</p>
+          <p className="text-muted-foreground">
+            {i18n._(msg`Every other player must accept the repeat.`)}
+          </p>
         )}
         {error && (
           <p role="alert" className="rounded-lg border border-destructive p-3 text-destructive">
@@ -147,7 +151,7 @@ export function RepeatRequestModal({
       </Modal.Body>
       <Modal.Footer className="justify-between">
         <Modal.Close data-autofocus variant="ghost" disabled={pending} onClose={onClose}>
-          Cancel
+          {i18n._(msg`Cancel`)}
         </Modal.Close>
         <Button variant="primary" disabled={pending} onClick={() => void confirm()}>
           {i18n._(msg`Repeat ${iterations} times`)}

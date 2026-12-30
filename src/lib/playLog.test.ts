@@ -103,9 +103,7 @@ describe("sanitizeForgeLogLine", () => {
     expect(sanitizeForgeLogLine("Alice draws a card: Island")).toBeNull();
     expect(sanitizeForgeLogLine("Bob searches his library for a card")).toBeNull();
     expect(sanitizeForgeLogLine("Alice scries 2")).toBeNull();
-    expect(sanitizeForgeLogLine("Alice casts Lightning Bolt")).toBe(
-      "Alice casts Lightning Bolt",
-    );
+    expect(sanitizeForgeLogLine("Alice casts Lightning Bolt")).toBe("Alice casts Lightning Bolt");
   });
 });
 
@@ -200,6 +198,41 @@ describe("extractPublicEvents", () => {
     expect(kinds).toContain("stackAdd");
     expect(kinds).toContain("attack");
     expect(events.find((event) => event.kind === "stackAdd")?.text).toContain("Alice");
+  });
+
+  it("keeps a cleanup discard in the turn that ended", () => {
+    const zone = (name: string) =>
+      [
+        {
+          zone: name,
+          ownerId: "p1",
+          count: 1,
+          cards: [
+            {
+              visibility: "visible",
+              id: "c1",
+              identity: { name: "Grizzly Bears" },
+              controllerId: "p1",
+              isFaceDown: false,
+            },
+          ],
+        },
+      ] as unknown as ClientGameView["zones"];
+    const previous = view({ turn: 4, step: "cleanup", zones: zone("hand") });
+    const next = view({
+      turn: 5,
+      activePlayerId: "p2",
+      zones: zone("graveyard"),
+      players: [
+        { id: "p1", name: "Alice", life: 19 },
+        { id: "p2", name: "Bob", life: 20 },
+      ] as ClientGameView["players"],
+    });
+    const events = extractPublicEvents(previous, next, 1);
+    expect(events.map((event) => [event.kind, event.turn, event.detail?.activePlayerId])).toEqual([
+      ["zoneMove", 4, "p1"],
+      ["life", 5, "p2"],
+    ]);
   });
 
   it("never names hidden cards in zone moves", () => {

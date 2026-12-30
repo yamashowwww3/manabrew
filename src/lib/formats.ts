@@ -3,6 +3,8 @@
 import { commanderRulebreakers } from "@/lib/rulebreakers";
 import type { DeckLegality } from "@/lib/rulebreakers/rulebreaker";
 import type { Deck, DeckCard, DeckFormat } from "@/protocol/deck";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 export interface GameFormat {
   id: DeckFormat | "duelcommander";
   deckFormat?: DeckFormat;
@@ -96,6 +98,7 @@ export const GAME_FORMATS: GameFormat[] = [
       requiresCommander: false,
     },
     bannedCards: [],
+    cardPool: { scryfallFormat: "future" },
   },
   {
     id: "pioneer",
@@ -479,10 +482,12 @@ export function validateDeck(
   const errors: string[] = [];
   const { minDeckSize, maxCopies } = format.deckRules;
   if (cardNames.length < minDeckSize) {
-    errors.push(`Deck must have at least ${minDeckSize} cards (has ${cardNames.length})`);
+    errors.push(
+      i18n._(msg`Deck must have at least ${minDeckSize} cards (has ${cardNames.length})`),
+    );
   }
   if (maxDeckSize !== null && cardNames.length > maxDeckSize) {
-    errors.push(`Deck must have at most ${maxDeckSize} cards (has ${cardNames.length})`);
+    errors.push(i18n._(msg`Deck must have at most ${maxDeckSize} cards (has ${cardNames.length})`));
   }
   const counts = new Map<string, number>();
   for (const name of cardNames) {
@@ -492,13 +497,13 @@ export function validateDeck(
     if (BASIC_LAND_NAMES.has(name)) continue;
     const limit = copyLimits?.get(name) ?? maxCopies;
     if (count > limit) {
-      errors.push(`Too many copies of "${name}": ${count} (max ${limit})`);
+      errors.push(i18n._(msg`Too many copies of "${name}": ${count} (max ${limit})`));
     }
   }
   const seenBanned = new Set<string>();
   for (const name of cardNames) {
     if (format.bannedCards.includes(name) && !seenBanned.has(name)) {
-      errors.push(`"${name}" is banned in ${format.name}`);
+      errors.push(i18n._(msg`"${name}" is banned in ${format.name}`));
       seenBanned.add(name);
     }
   }
@@ -551,7 +556,7 @@ function isTimeLordDoctor(card?: DeckCard): boolean {
   return subtypes.includes("time lord") && subtypes.includes("doctor");
 }
 export function partnerPairLabel(a: DeckCard, b: DeckCard): string | null {
-  if (hasPartner(a) && hasPartner(b)) return "Partner";
+  if (hasPartner(a) && hasPartner(b)) return i18n._(msg`Partner`);
   const typeA = partnerType(a);
   if (typeA && typeA.toLowerCase() === partnerType(b)?.toLowerCase()) return typeA;
   const pwA = getPartnerWithName(a);
@@ -562,11 +567,11 @@ export function partnerPairLabel(a: DeckCard, b: DeckCard): string | null {
     pwA.toLowerCase() === b.identity.name.toLowerCase() &&
     pwB.toLowerCase() === a.identity.name.toLowerCase()
   )
-    return "Partner with";
-  if (hasChooseBackground(a) && isBackgroundCard(b)) return "Background";
-  if (hasChooseBackground(b) && isBackgroundCard(a)) return "Background";
-  if (hasDoctorsCompanion(a) && isTimeLordDoctor(b)) return "Doctor's companion";
-  if (hasDoctorsCompanion(b) && isTimeLordDoctor(a)) return "Doctor's companion";
+    return i18n._(msg`Partner with`);
+  if (hasChooseBackground(a) && isBackgroundCard(b)) return i18n._(msg`Background`);
+  if (hasChooseBackground(b) && isBackgroundCard(a)) return i18n._(msg`Background`);
+  if (hasDoctorsCompanion(a) && isTimeLordDoctor(b)) return i18n._(msg`Doctor's companion`);
+  if (hasDoctorsCompanion(b) && isTimeLordDoctor(a)) return i18n._(msg`Doctor's companion`);
   return null;
 }
 /**
@@ -630,7 +635,7 @@ export function commanderPairLabel(commanders: DeckCard[], formatId?: string): s
   if (formatId === "oathbreaker") {
     return commanders.some((c) => canBeOathbreaker(c)) &&
       commanders.some((c) => canBeSignatureSpell(c))
-      ? "Signature spell"
+      ? i18n._(msg`Signature spell`)
       : null;
   }
   return partnerPairLabel(commanders[0], commanders[1]);
@@ -653,8 +658,8 @@ export function commanderSlotBadge(
     return {
       label:
         oathbreakers.length > 1 && paired
-          ? `Signature: ${paired.identity.name}`
-          : "Signature spell",
+          ? i18n._(msg`Signature: ${paired.identity.name}`)
+          : i18n._(msg`Signature spell`),
     };
   }
   if (oathbreakers.length !== 2 || oathbreakers.indexOf(card) !== 1) return null;
@@ -692,13 +697,15 @@ function cardPoolErrors(
   rules: NonNullable<GameFormat["cardPool"]>,
   pool: CardPool | undefined,
 ): string[] {
-  if (pool?.error) return [`Could not check ${format.name} card legality: ${pool.error}`];
+  if (pool?.error) {
+    return [i18n._(msg`Could not check ${format.name} card legality: ${pool.error}`)];
+  }
   const lookup = (card: DeckCard) => pool?.cards[cardPoolKey(card.identity.name)];
   const loading =
     [...mainDeck, ...commanders].some((card) => lookup(card) === undefined) ||
     (rules.commanderRarity !== undefined &&
       commanders.some((card) => lookup(card)?.printedRarities === undefined));
-  if (loading) return [`Checking ${format.name} card legality…`];
+  if (loading) return [i18n._(msg`Checking ${format.name} card legality…`)];
   const errors: string[] = [];
   const reported = new Set<string>();
   for (const card of mainDeck) {
@@ -709,17 +716,17 @@ function cardPoolErrors(
     reported.add(name);
     errors.push(
       status === "banned"
-        ? `"${name}" is banned in ${format.name}`
-        : `"${name}" is not legal in ${format.name}`,
+        ? i18n._(msg`"${name}" is banned in ${format.name}`)
+        : i18n._(msg`"${name}" is not legal in ${format.name}`),
     );
   }
   for (const card of commanders) {
     const name = card.identity.name;
     const entry = lookup(card);
     if (entry?.legalities[rules.scryfallFormat] === "banned") {
-      errors.push(`"${name}" is banned in ${format.name}`);
+      errors.push(i18n._(msg`"${name}" is banned in ${format.name}`));
     } else if (rules.commanderRarity && !entry?.printedRarities?.includes(rules.commanderRarity)) {
-      errors.push(`"${name}" has never been printed at ${rules.commanderRarity} rarity`);
+      errors.push(i18n._(msg`"${name}" has never been printed at ${rules.commanderRarity} rarity`));
     }
   }
   return errors;
@@ -776,7 +783,9 @@ export function validateDeckSections(
   errors.push(...baseValidation.errors);
   if (sideboard.length > format.deckRules.sideboardMax) {
     errors.push(
-      `Sideboard must have at most ${format.deckRules.sideboardMax} cards (has ${sideboard.length})`,
+      i18n._(
+        msg`Sideboard must have at most ${format.deckRules.sideboardMax} cards (has ${sideboard.length})`,
+      ),
     );
   }
   const attractions = deck.attractions ?? [];
@@ -785,7 +794,9 @@ export function validateDeckSections(
     const minAttractions = limited ? 3 : 10;
     if (attractions.length < minAttractions) {
       errors.push(
-        `Attraction deck must have at least ${minAttractions} cards, or none (has ${attractions.length})`,
+        i18n._(
+          msg`Attraction deck must have at least ${minAttractions} cards, or none (has ${attractions.length})`,
+        ),
       );
     }
     const duplicate = attractions.find(
@@ -793,14 +804,18 @@ export function validateDeckSections(
         attractions.findIndex((other) => other.identity.name === card.identity.name) !== index,
     );
     if (!limited && duplicate) {
-      errors.push(`Attraction deck can have only one copy of ${duplicate.identity.name}`);
+      errors.push(
+        i18n._(msg`Attraction deck can have only one copy of ${duplicate.identity.name}`),
+      );
     }
   }
   if (format.deckRules.requiresCommander) {
     const expectedMainSize = format.deckRules.minDeckSize - commanders.length;
     if (legality.maxDeckSize !== null && mainDeck.length !== expectedMainSize) {
       errors.push(
-        `${format.name} deck must have exactly ${expectedMainSize} non-commander cards (has ${mainDeck.length})`,
+        i18n._(
+          msg`${format.name} deck must have exactly ${expectedMainSize} non-commander cards (has ${mainDeck.length})`,
+        ),
       );
     }
     if (format.id === "oathbreaker") {
@@ -808,46 +823,58 @@ export function validateDeckSections(
       const spells = commanders.filter((c) => canBeSignatureSpell(c));
       for (const cmd of commanders) {
         if (!canBeOathbreaker(cmd) && !canBeSignatureSpell(cmd)) {
-          errors.push(`"${cmd.identity.name}" is not a legal oathbreaker or signature spell`);
+          errors.push(
+            i18n._(msg`"${cmd.identity.name}" is not a legal oathbreaker or signature spell`),
+          );
         }
       }
-      if (oathbreakers.length === 0) errors.push(`Deck is missing an oathbreaker`);
-      if (spells.length === 0) errors.push(`Deck is missing a signature spell`);
+      if (oathbreakers.length === 0) errors.push(i18n._(msg`Deck is missing an oathbreaker`));
+      if (spells.length === 0) errors.push(i18n._(msg`Deck is missing a signature spell`));
       if (oathbreakers.length > 2) {
-        errors.push(`Deck can have at most 2 oathbreakers (has ${oathbreakers.length})`);
+        errors.push(i18n._(msg`Deck can have at most 2 oathbreakers (has ${oathbreakers.length})`));
       } else if (oathbreakers.length === 2 && !canBePartners(oathbreakers[0], oathbreakers[1])) {
         errors.push(
-          `"${oathbreakers[0].identity.name}" and "${oathbreakers[1].identity.name}" cannot be paired — two oathbreakers must have a compatible partner ability`,
+          i18n._(
+            msg`"${oathbreakers[0].identity.name}" and "${oathbreakers[1].identity.name}" cannot be paired — two oathbreakers must have a compatible partner ability`,
+          ),
         );
       }
       if (spells.length > Math.max(1, oathbreakers.length)) {
         errors.push(
-          `Deck can have one signature spell per oathbreaker (has ${spells.length} for ${oathbreakers.length})`,
+          i18n._(
+            msg`Deck can have one signature spell per oathbreaker (has ${spells.length} for ${oathbreakers.length})`,
+          ),
         );
       }
     } else {
       if (commanders.length === 0) {
-        errors.push(`Deck must have at least 1 commander`);
+        errors.push(i18n._(msg`Deck must have at least 1 commander`));
       } else if (commanders.length > 2) {
-        errors.push(`Deck can have at most 2 commanders (has ${commanders.length})`);
+        errors.push(i18n._(msg`Deck can have at most 2 commanders (has ${commanders.length})`));
       }
       for (const cmd of commanders) {
         if (!isLegalCommander(cmd, format.id)) {
-          errors.push(`"${cmd.identity.name}" is not a legal commander`);
+          errors.push(i18n._(msg`"${cmd.identity.name}" is not a legal commander`));
         }
         if (format.bannedCommanders?.includes(cmd.identity.name.split(" // ")[0])) {
-          errors.push(`"${cmd.identity.name}" is banned as a commander in ${format.name}`);
+          errors.push(
+            i18n._(msg`"${cmd.identity.name}" is banned as a commander in ${format.name}`),
+          );
         }
       }
       if (commanders.length === 2 && !canBePartners(commanders[0], commanders[1])) {
         errors.push(
-          `"${commanders[0].identity.name}" and "${commanders[1].identity.name}" cannot be paired — both commanders must have a compatible partner ability`,
+          i18n._(
+            msg`"${commanders[0].identity.name}" and "${commanders[1].identity.name}" cannot be paired — both commanders must have a compatible partner ability`,
+          ),
         );
       }
     }
     const invalid = legality.offIdentityCards[0];
     if (invalid) {
-      errors.push(`Deck contains cards outside commander color identity: ${invalid.identity.name}`);
+      errors.push(
+        i18n._(msg`Deck contains cards outside commander color identity: ${invalid.identity.name}`),
+      );
     }
   }
   if (format.cardPool) {

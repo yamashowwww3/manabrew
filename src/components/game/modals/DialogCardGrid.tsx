@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 import { GAME_CARD_SIZES } from "@/components/game/game.constants";
 import { getUiFontSize } from "@/themes/typography";
 import type { CardBrowserItem, CardBrowserState } from "./cardBrowser";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 interface Props {
   items: CardBrowserItem[];
@@ -76,7 +78,7 @@ export function DialogCardGrid({ items, state, onInspect, onScroll, intentColor 
     <div
       ref={host}
       role="listbox"
-      aria-label="Cards in this view"
+      aria-label={i18n._(msg`Cards in this view`)}
       className="min-h-0 flex-1 overflow-auto overscroll-contain pr-2"
       onScroll={(event) => onScroll(event.currentTarget.scrollTop)}
       onKeyDown={(event) => {
@@ -167,7 +169,11 @@ export function DialogCardGrid({ items, state, onInspect, onScroll, intentColor 
               <span className="flex shrink-0 items-center justify-center gap-1 text-ui-meta text-muted-foreground">
                 {item.selected && <Check className="h-3 w-3 text-card-selection" />}
                 {item.position ??
-                  (item.selected ? "Selected" : item.legal ? "Action available" : "Inspect")}
+                  (item.selected
+                    ? i18n._(msg`Selected`)
+                    : item.legal
+                      ? i18n._(msg`Action available`)
+                      : i18n._(msg`Inspect`))}
               </span>
             </button>
           );
@@ -175,7 +181,7 @@ export function DialogCardGrid({ items, state, onInspect, onScroll, intentColor 
       </div>
       {!items.length && (
         <p className="p-8 text-center text-ui-body text-muted-foreground" role="status">
-          No matching cards. Clear or change the filters.
+          {i18n._(msg`No matching cards. Clear or change the filters.`)}
         </p>
       )}
     </div>

@@ -2,6 +2,8 @@ const ARC_RADIUS = 900;
 const MAX_ARC_DEG = 30;
 
 export const HOVER_SCALE = 1.8;
+const FLAT_HAND_GAP_PX = 10;
+const FLAT_HAND_HOVER_SCALE = 1.05;
 
 export const HAND_FAN_PARAMS = {
   hoverLift: 70,
@@ -17,6 +19,29 @@ export const COMPACT_HAND_FAN_PARAMS = {
   minSpread: 48,
   spreadWidth: 1080,
 } as const;
+
+export function computeFlatHandLayout(
+  count: number,
+  cardW: number,
+  cardH: number,
+  availableWidth: number,
+  hoveredIndex: number | null,
+): HandCardLayout[] {
+  const spread =
+    count > 1
+      ? Math.min(cardW + FLAT_HAND_GAP_PX, Math.max(0, availableWidth - cardW) / (count - 1))
+      : 0;
+  return Array.from({ length: count }, (_, i) => {
+    const scale = i === hoveredIndex ? FLAT_HAND_HOVER_SCALE : 1;
+    return {
+      x: (i - (count - 1) / 2) * spread,
+      y: 0,
+      rotation: 0,
+      scaleW: cardW * scale,
+      scaleH: cardH * scale,
+    };
+  });
+}
 
 export interface BaseCardLayout {
   x: number;

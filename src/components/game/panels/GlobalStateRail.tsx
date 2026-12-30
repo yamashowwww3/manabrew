@@ -2,6 +2,8 @@ import { Compass, Crown, Map, Moon, Orbit, Sun, Users, type LucideIcon } from "l
 
 import type { DayTime, DungeonStateDto } from "@/protocol/game";
 import { useGameDevStore } from "@/stores/useGameDevStore";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 interface GlobalStateRailProps {
   dayTime: DayTime;
@@ -41,11 +43,17 @@ export function GlobalStateRail({
   const items: RailItem[] = [];
 
   if (effectiveDayTime === "day") {
-    items.push({ id: "day", label: "Time", value: "Day", icon: Sun, emphasis: "warning" });
+    items.push({
+      id: "day",
+      label: i18n._(msg`Time`),
+      value: "Day",
+      icon: Sun,
+      emphasis: "warning",
+    });
   } else if (effectiveDayTime === "night") {
     items.push({
       id: "night",
-      label: "Time",
+      label: i18n._(msg`Time`),
       value: "Night",
       icon: Moon,
       emphasis: "primary",
@@ -56,7 +64,7 @@ export function GlobalStateRail({
   if (effectiveMonarch) {
     items.push({
       id: "monarch",
-      label: "Monarch",
+      label: i18n._(msg`Monarch`),
       value: effectiveMonarch,
       icon: Crown,
       emphasis: "warning",
@@ -67,7 +75,7 @@ export function GlobalStateRail({
   if (effectiveInitiative) {
     items.push({
       id: "initiative",
-      label: "Initiative",
+      label: i18n._(msg`Initiative`),
       value: effectiveInitiative,
       icon: Compass,
       emphasis: "primary",
@@ -80,7 +88,7 @@ export function GlobalStateRail({
       ? "Dark Pool"
       : undefined;
   if (dungeonValue) {
-    items.push({ id: "dungeon", label: "Dungeon", value: dungeonValue, icon: Map });
+    items.push({ id: "dungeon", label: i18n._(msg`Dungeon`), value: dungeonValue, icon: Map });
   }
 
   const planeValue =
@@ -90,7 +98,7 @@ export function GlobalStateRail({
         ? "Naya"
         : undefined;
   if (planeValue) {
-    items.push({ id: "plane", label: "Plane", value: planeValue, icon: Orbit });
+    items.push({ id: "plane", label: i18n._(msg`Plane`), value: planeValue, icon: Orbit });
   }
 
   const schemeValue =
@@ -100,14 +108,14 @@ export function GlobalStateRail({
         ? "Ongoing"
         : undefined;
   if (schemeValue) {
-    items.push({ id: "scheme", label: "Scheme", value: schemeValue, icon: Crown });
+    items.push({ id: "scheme", label: i18n._(msg`Scheme`), value: schemeValue, icon: Crown });
   }
 
   const effectiveTeamNumber = teamNumber ?? (gameStateOverrides.forceTeam ? 1 : undefined);
   if (effectiveTeamNumber != null) {
     items.push({
       id: "team",
-      label: "Team",
+      label: i18n._(msg`Team`),
       value: `Team ${effectiveTeamNumber}`,
       icon: Users,
     });
@@ -139,7 +147,7 @@ export function GlobalStateRail({
 
   return (
     <aside
-      aria-label="Global game state"
+      aria-label={i18n._(msg`Global game state`)}
       className="pointer-events-none absolute inset-x-2 top-[calc(0.5rem+var(--safe-area-inset-top))] z-30 grid grid-cols-[minmax(0,1fr)_clamp(22rem,46vw,42rem)_minmax(0,1fr)] items-center gap-2"
       style={
         dividerY == null

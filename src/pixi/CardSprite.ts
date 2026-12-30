@@ -26,6 +26,7 @@ import { CARD_W, CARD_H, CARD_RADIUS } from "@/components/game/game.constants";
 import { deriveCardChoiceIndicators } from "@/components/game/game.utils";
 import { isHorizontalGameCard } from "@/lib/horizontalGameCard";
 import { gameCardFaceIndex } from "@/lib/gameCard";
+import { localizedCardName, localizedTypeLine } from "@/lib/localizedCardText";
 import type { Theme } from "@/hooks/useTheme";
 import { cardFrameTintHex, readableTextColor, withAlpha } from "@/themes/gameTheme";
 import { getTheme } from "@/hooks/useTheme";
@@ -40,6 +41,7 @@ import { isRealisticOnlySet } from "@/lib/cardLayout";
 import { useGameStore } from "@/stores/useGameStore";
 import { usePreferencesStore, type BattlefieldCardStyle } from "@/stores/usePreferencesStore";
 import { battlefieldKeywords } from "@/lib/battlefieldKeywords";
+import { cardTerm } from "@/lib/cardTerms";
 import { applyManaSymbol, parseManaCost } from "./manaSymbols";
 import { asGameDeckCard } from "@/lib/decks";
 import { cardRenderInputKey, renderCard } from "@/lib/cardRenderer";
@@ -1451,8 +1453,10 @@ export class CardSprite extends Container {
     const shadowHex = activeTheme.gameTheme.canvas.shadow;
     const lightText = activeTheme.gameTheme.textOnTinted;
     this.frameGfx.clear();
-    this.frameNameText.text = this.card.identity.name;
-    this.frameTypeText.text = cardTypeLine(this.card);
+    const { name } = this.card.identity;
+    const info = peekCard(useScryfallStore.getState().cards, this.deckCard().identity);
+    this.frameNameText.text = localizedCardName(info, name);
+    this.frameTypeText.text = localizedTypeLine(info, name, cardTypeLine(this.card));
     const pad = 3;
     this.frameTypeBandH = 0;
     this.frameNameBandH = 0;
@@ -1856,7 +1860,7 @@ export class CardSprite extends Container {
       this.keywordsContainer.addChild(chip);
       offsetY += rowH + 2;
     };
-    shown.forEach((kw) => addChip(truncateChipLabel(kw)));
+    shown.forEach((kw) => addChip(truncateChipLabel(cardTerm(kw))));
     if (hidden > 0) addChip(`+${hidden}`);
   }
   setEntryGlowAlpha(alpha: number): void {
@@ -1974,7 +1978,7 @@ export class CardSprite extends Container {
       return;
     }
     this.badgeContainer.visible = true;
-    this.badgeText.text = rule.label;
+    this.badgeText.text = cardTerm(rule.label);
     const bw = this.badgeText.width + 5;
     const bh = this.badgeText.height + 2;
     this.badgeBg.clear();
@@ -2223,7 +2227,8 @@ export class CardSprite extends Container {
     for (const [type, count] of entries) {
       const color = getCounterColor(type);
       const iconName = counterIconName(type);
-      const textLabel = type.slice(0, 3);
+      const name = cardTerm(type);
+      const textLabel = name === type ? type.slice(0, 3) : name;
       const badge = new Container();
       const bg = new Graphics();
       let contentWidth = 0;

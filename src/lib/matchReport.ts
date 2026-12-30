@@ -33,6 +33,36 @@ export interface MatchReportPayload {
   log: MatchLogRecord;
 }
 
+/** Google Sheets drops a row whose cell holds more than 50,000 characters. */
+const MAX_LOG_CHARS = 48_000;
+
+export function fitLogToSheetCell(log: MatchLogRecord, limit = MAX_LOG_CHARS): MatchLogRecord {
+  const fits = (candidate: MatchLogRecord) => JSON.stringify(candidate).length <= limit;
+  if (fits(log)) return log;
+  const slim: MatchLogRecord = {
+    ...log,
+    games: log.games.map((game) => ({
+      ...game,
+      checkpoints: [],
+      lifeHistory: [],
+      events: game.events.map(({ seq, turn, step, kind, text }) => ({
+        seq,
+        turn,
+        step,
+        kind,
+        text,
+      })),
+    })),
+  };
+  while (!fits(slim)) {
+    const longest = slim.games.reduce((a, b) => (b.events.length > a.events.length ? b : a));
+    if (longest.events.length === 0) break;
+    longest.events = longest.events.slice(Math.ceil(longest.events.length / 10));
+    longest.partialFromStart = true;
+  }
+  return slim;
+}
+
 export function decklistText(deck: Deck | undefined): string {
   if (!deck) return "";
   const section = (cards: Deck["cards"] | undefined) => {
@@ -122,6 +152,6 @@ export function buildMatchReport(input: {
       cards_in: entry.cardsIn ?? [],
       cards_out: entry.cardsOut ?? [],
     })),
-    log: input.log,
+    log: fitLogToSheetCell(input.log),
   };
 }

@@ -69,6 +69,7 @@ import {
   Z_GRID_SKELETON,
   Z_OVERLAY_OFFSET,
 } from "../constants";
+import { PermanentsDivider } from "./PermanentsDivider";
 import type { BlockingRect, RegionHost, SceneCombatStaging, SpriteEntry } from "./types";
 import { COLLAPSED_OPPONENT_WIDTH_PX, type RegionOrientation } from "./boardLayout";
 import { PlaymatLayer, playmatInset } from "./PlaymatLayer";
@@ -97,6 +98,7 @@ interface BoardRegionOptions {
   presentation: BoardRegionPresentation;
 }
 
+const ARRANGED_ATTACK_STEP_PX = 12;
 const ENTRANCE_LAND_PX = 8;
 const GLIDE_LAND_PX = 24;
 
@@ -144,6 +146,8 @@ export class BoardRegion {
     uiParent: Map<string, string>;
   } | null = null;
   private cardScale: number;
+  private arranged = false;
+  private permanentsDivider: PermanentsDivider | null = null;
   private overview = false;
   private seatColor: string;
   private seatName = "";
@@ -308,6 +312,7 @@ export class BoardRegion {
    *  opponents), reserve those cells in `occupied` so cards avoid them, and push
    *  the pixel placements to the tile layer. */
   private placeZoneTiles(grid: GridLayoutInfo, occupied: Set<string>): void {
+    if (this.arrangeCards([])) return;
     const placements = new Map<string, { x: number; y: number }>();
     const taken = new Set<string>();
     const ignoreBlockers = this.presentation.ignoreZoneTileBlockers(this.mirrored);
@@ -492,6 +497,10 @@ export class BoardRegion {
     return this.cardScale;
   }
 
+  private entryScale(entry: SpriteEntry): number {
+    return this.cardScale * (entry.layoutScale ?? 1);
+  }
+
   setDropActive(active: boolean): void {
     if (this.dropActive === active) return;
     this.dropActive = active;
@@ -621,8 +630,9 @@ export class BoardRegion {
     const horizontal = entry.sprite.horizontalFrame;
     const cardWidth = horizontal ? CARD_H : CARD_W;
     const cardHeight = horizontal ? CARD_W : this.cardHeight();
-    const halfW = (cardWidth * this.cardScale) / 2 + pad;
-    const halfH = (cardHeight * this.cardScale) / 2 + pad;
+    const scale = this.entryScale(entry);
+    const halfW = (cardWidth * scale) / 2 + pad;
+    const halfH = (cardHeight * scale) / 2 + pad;
     return Math.abs(canvasX - center.x) <= halfW && Math.abs(canvasY - center.y) <= halfH;
   }
 
@@ -785,8 +795,9 @@ export class BoardRegion {
       s.setEntryGlowAlpha(entry.etbGlowAlpha);
 
       const isHovered = this.hoveredCardId === s.card.id;
+      const restScale = this.entryScale(entry);
       const targetScale =
-        this.cardScale *
+        restScale *
         (dragging ? HOVER_SCALE * DRAG_LIFT_SCALE : isHovered ? HOVER_SCALE : 1) *
         entry.pose.scale;
       if (dragging && motionEnabled) {
@@ -800,7 +811,7 @@ export class BoardRegion {
         dragging
           ? 1
           : isHovered
-            ? Math.min(1, Math.max(0, (entry.scaleBase / this.cardScale - 1) / (HOVER_SCALE - 1)))
+            ? Math.min(1, Math.max(0, (entry.scaleBase / restScale - 1) / (HOVER_SCALE - 1)))
             : 0,
       );
 
@@ -810,6 +821,7 @@ export class BoardRegion {
         if (entry.overlay.visible) {
           entry.overlay.x = s.x;
           entry.overlay.y = s.y;
+          if (this.presentation.turnsButtonWithCard) entry.overlay.rotation = s.rotation;
           entry.overlay.scale.set(entry.scaleBase);
           entry.overlay.zIndex = entry.targetZIndex + Z_OVERLAY_OFFSET;
           entry.overlay.alpha = lerp(
@@ -948,6 +960,7 @@ export class BoardRegion {
         steps.set(child.id, step);
       }
       const hostCenterY = center.y;
+      const hostScale = center.scale ?? this.cardScale;
 
       const topZ = Z_ATTACH_FAN + children.length;
       for (let i = 0; i < children.length; i++) {
@@ -963,10 +976,11 @@ export class BoardRegion {
         this.placeBattlefieldCard(
           child,
           center.x,
-          hostCenterY - steps.get(child.id)! * this.cardScale,
+          hostCenterY - steps.get(child.id)! * hostScale,
           zIndex,
           state,
           guest,
+          hostScale,
         );
       }
 
@@ -977,6 +991,7 @@ export class BoardRegion {
         expanded ? topZ + 1 : children.length + 1,
         state,
         guest,
+        hostScale,
       );
     }
 
@@ -1026,6 +1041,7 @@ export class BoardRegion {
   }
 
   private applyAttackLunge(state: BattlefieldState): void {
+    if (this.arranged) return;
     const staged = this.combatStaging?.attackerIds;
     const frontY = this.frontEdgeY();
     for (const card of state.cards) {
@@ -1040,7 +1056,7 @@ export class BoardRegion {
 
   private applyCombatStaging(): void {
     const staging = this.combatStaging;
-    if (!staging) return;
+    if (!staging || this.arranged) return;
     const frontY = this.frontEdgeY();
     const fanStep = CARD_W * this.cardScale * COMBAT_STAGE_FAN_FRAC;
 
@@ -1076,7 +1092,23 @@ export class BoardRegion {
     });
   }
 
+  private stepAttackersForward(): void {
+    const dy = (this.mirrored ? 1 : -1) * ARRANGED_ATTACK_STEP_PX;
+    for (const id of this.combatForwardIds) {
+      const attacker = this.entries.get(id);
+      if (!attacker) continue;
+      for (const member of [id, ...(this.effectiveChildrenMap.get(id) ?? [])]) {
+        const entry = this.entries.get(member);
+        if (entry) entry.targetY += dy;
+      }
+    }
+  }
+
   private applyCombatForward(): void {
+    if (this.arranged) {
+      this.stepAttackersForward();
+      return;
+    }
     const grid = this.gridInfo;
     if (this.combatForwardIds.size === 0 || !grid) return;
     const step = this.mirrored ? 1 : -1;
@@ -1205,6 +1237,7 @@ export class BoardRegion {
     if (topLevel.length < 2) return;
 
     const isStackable = (c: CardDto): boolean =>
+      (this.presentation.mergesDuplicates?.(c) ?? true) &&
       !c.isAttacking &&
       !this.combatForwardIds.has(c.id) &&
       !this.combatStaging?.blockerIds.has(c.id) &&
@@ -1238,7 +1271,7 @@ export class BoardRegion {
   }
 
   private applyOverflowStacking(topLevelCandidates: CardDto[]): void {
-    if (topLevelCandidates.length === 0) return;
+    if (topLevelCandidates.length === 0 || this.presentation.arrange) return;
     const grid = this.freshGrid();
     const zone = grid.zone;
     let freeCellCount = 0;
@@ -1338,7 +1371,27 @@ export class BoardRegion {
     );
   }
 
-  private computeBattlefieldGrid(cards: CardDto[]): Map<string, Point> {
+  private arrangeCards(cards: CardDto[]): Map<string, Point & { scale?: number }> | null {
+    const arrangement = this.presentation.arrange?.({
+      zone: this.zone,
+      mirrored: this.mirrored,
+      cards,
+      tuckedCount: (id) => this.effectiveChildrenMap.get(id)?.length ?? 0,
+      tileKeys: this.zoneTileKeys,
+    });
+    if (!arrangement) return null;
+    this.arranged = true;
+    this.gridInfo = null;
+    const { tiles, dividerX, field, positions } = arrangement;
+    this.zoneTiles.setGeometry(tiles.width, tiles.height, tiles.placements, 0);
+    this.permanentsDivider ??= new PermanentsDivider(this.container);
+    this.permanentsDivider.draw(dividerX, field, this.host.getTheme().gameTheme.canvas.neutral);
+    return positions;
+  }
+
+  private computeBattlefieldGrid(cards: CardDto[]): Map<string, Point & { scale?: number }> {
+    const arranged = this.arrangeCards(cards);
+    if (arranged) return arranged;
     const positions = new Map<string, Point>();
     const zone = this.playArea();
     const grid = this.freshGrid();
@@ -1526,6 +1579,14 @@ export class BoardRegion {
   }
 
   private findFirstFreeBattlefieldSlot(): Point {
+    if (this.arranged) {
+      const { x, y, width, height } = this.zone;
+      const inset = (this.cardHeight() * this.cardScale) / 2;
+      return {
+        x: x + width / 2 - (CARD_W * this.cardScale) / 2,
+        y: this.mirrored ? y + height - inset * 2 - TABLE_RADIUS : y + TABLE_RADIUS,
+      };
+    }
     const zone = this.playArea();
     const grid = this.gridInfo ?? this.freshGrid();
     const occupied = new Set<string>();
@@ -1588,9 +1649,11 @@ export class BoardRegion {
     zIndex: number,
     state: BattlefieldState,
     guest = false,
+    scale = this.cardScale,
   ): void {
     this.ensureBattlefieldEntry(card);
     const entry = this.entries.get(card.id)!;
+    entry.layoutScale = scale / this.cardScale;
     if (entry.exiting) {
       entry.exiting = false;
       entry.sprite.alpha = 1;

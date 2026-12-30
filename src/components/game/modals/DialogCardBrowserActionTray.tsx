@@ -5,6 +5,8 @@ import { cn } from "@/lib/utils";
 import { isFacelessCard } from "@/lib/gameCard";
 import { animationsEnabled } from "@/pixi/effects/enabled";
 import type { CardBrowserItem } from "./cardBrowser";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 interface DialogCardBrowserActionTrayProps {
   active?: CardBrowserItem;
@@ -54,7 +56,7 @@ export function DialogCardBrowserActionTray({
       <div ref={details} className="min-w-40 flex-1" aria-live="polite">
         <p className="break-words text-ui-label font-medium">{name}</p>
         <p className="text-ui-meta text-muted-foreground">
-          {selectedCount > 0 ? `${selectedCount} selected · ${status}` : status}
+          {selectedCount > 0 ? i18n._(msg`${selectedCount} selected · ${status}`) : status}
         </p>
       </div>
       <Button
@@ -67,7 +69,7 @@ export function DialogCardBrowserActionTray({
       >
         {pending && <LoaderCircle className={cn(animationsEnabled() && "animate-spin")} />}
         {pending
-          ? "Waiting for response…"
+          ? i18n._(msg`Waiting for response…`)
           : active
             ? (actionLabel?.(active) ?? defaultActionLabel)
             : defaultActionLabel}

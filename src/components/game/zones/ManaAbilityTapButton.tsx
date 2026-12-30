@@ -8,6 +8,8 @@ import { useTheme } from "@/hooks/useTheme";
 import { useLongPressPreview } from "@/hooks/useLongPressPreview";
 import { manaSymbolUrl } from "@/api/scryfall";
 import { ScryfallImg } from "@/components/ScryfallImg";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 const MANA_BUTTON_ALPHA = 0.45;
 const MANA_BUTTON_FALLBACK_ALPHA = 0.4;
 export const ManaAbilityTapButton = memo(function ManaAbilityTapButton({
@@ -46,7 +48,7 @@ export const ManaAbilityTapButton = memo(function ManaAbilityTapButton({
         onClick();
       }}
       onMouseDown={(e) => e.preventDefault()}
-      title={`Tap: ${description}`}
+      title={i18n._(msg`Tap: ${description}`)}
       {...longPress}
     >
       <div
@@ -63,12 +65,12 @@ export const ManaAbilityTapButton = memo(function ManaAbilityTapButton({
             loading="lazy"
           />
         ) : (
-          <span className="text-ui-label font-bold text-white">TAP</span>
+          <span className="text-ui-label font-bold text-white">{i18n._(msg`TAP`)}</span>
         )}
       </div>
       {hintRect && (
         <TouchHintPopover anchorRect={hintRect}>
-          <DynamicTextRender className="align-middle" text={`Tap: ${description}`} />
+          <DynamicTextRender className="align-middle" text={i18n._(msg`Tap: ${description}`)} />
         </TouchHintPopover>
       )}
     </button>

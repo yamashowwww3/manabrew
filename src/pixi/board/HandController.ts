@@ -10,6 +10,7 @@ import { hexToNum } from "../colorUtils";
 import {
   COMPACT_HAND_FAN_PARAMS,
   computeBaseLayout,
+  computeFlatHandLayout,
   computeHandLayout,
   HAND_FAN_PARAMS,
 } from "../HandLayout";
@@ -20,6 +21,7 @@ import {
   CAST_DRAG_SCALE,
   GAP,
   HAND_BOTTOM_SINK_FRAC,
+  HAND_BOTTOM_SINK_FRAC_FLAT,
   HAND_BOTTOM_SINK_FRAC_COMPACT,
   HAND_BOTTOM_SINK_FRAC_SHEET,
   HAND_BOTTOM_SINK_FRAC_PEEK,
@@ -56,6 +58,7 @@ export class HandController {
   private compact = false;
   private sheetOpen = false;
   private peek = false;
+  private flat = false;
   private rulesViewDefault = false;
   private reorderIndex: number | null = null;
   private hoverDebugGfx: Graphics;
@@ -119,6 +122,12 @@ export class HandController {
     this.compact = compact;
     if (this.lastState) this.updateHand(this.lastState);
   }
+  setFlat(flat: boolean): void {
+    if (this.flat === flat) return;
+    this.flat = flat;
+    this.relayout();
+  }
+
   setSheetOpen(open: boolean): void {
     if (this.sheetOpen === open) return;
     this.sheetOpen = open;
@@ -132,6 +141,7 @@ export class HandController {
   }
 
   private bottomSinkFrac(): number {
+    if (this.flat) return HAND_BOTTOM_SINK_FRAC_FLAT;
     if (this.peek) return HAND_BOTTOM_SINK_FRAC_PEEK;
     if (this.sheetOpen) return HAND_BOTTOM_SINK_FRAC_SHEET;
     return this.compact ? HAND_BOTTOM_SINK_FRAC_COMPACT : HAND_BOTTOM_SINK_FRAC;
@@ -178,26 +188,32 @@ export class HandController {
     this.host.setHandExclusion(this.getBlockerRect());
 
     const dims = this.getDimensions();
-    const baseLayout = computeBaseLayout(
-      cards.length,
-      dims.cardW,
-      dims.maxSpread,
-      dims.minSpread,
-      dims.spreadWidth,
-    );
-    const layout = computeHandLayout(
-      cards.length,
-      dims.cardW,
-      dims.cardH,
-      dims.maxSpread,
-      dims.minSpread,
-      dims.spreadWidth,
-      this.hoveredIndex,
-      dims.hoverLift,
-      dims.neighborPush,
-    );
-
     const zone = this.host.getPlayZone();
+    const flatLayout = (hovered: number | null) =>
+      computeFlatHandLayout(cards.length, dims.cardW, dims.cardH, zone.width, hovered);
+    const baseLayout = this.flat
+      ? flatLayout(null).map(({ x }) => ({ x, drop: 0, rot: 0 }))
+      : computeBaseLayout(
+          cards.length,
+          dims.cardW,
+          dims.maxSpread,
+          dims.minSpread,
+          dims.spreadWidth,
+        );
+    const layout = this.flat
+      ? flatLayout(this.hoveredIndex)
+      : computeHandLayout(
+          cards.length,
+          dims.cardW,
+          dims.cardH,
+          dims.maxSpread,
+          dims.minSpread,
+          dims.spreadWidth,
+          this.hoveredIndex,
+          dims.hoverLift,
+          dims.neighborPush,
+        );
+
     const centerX = zone.x + zone.width / 2;
     const bottomY = this.getBottomY();
     const hitZones: HandHitZone[] = [];

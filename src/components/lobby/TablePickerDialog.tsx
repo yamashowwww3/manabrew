@@ -15,6 +15,8 @@ import {
 } from "@/pixi/board/boardBackgrounds";
 import { cn } from "@/lib/utils";
 import type { RoomPlayerInfo } from "@/types/server";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 const SEATS: RoomPlayerInfo[] = [
   { username: "You", ready: true, connected: true },
@@ -55,7 +57,7 @@ export function TablePickerDialog({
     >
       <DialogContent className="sm:max-w-3xl overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Choose your table</DialogTitle>
+          <DialogTitle>{i18n._(msg`Choose your table`)}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
         <div className="grid gap-4 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
@@ -97,7 +99,7 @@ export function TablePickerDialog({
                     />
                   ) : (
                     <span className="flex aspect-[16/9] w-full items-center justify-center bg-canvas-background text-ui-label text-text-muted">
-                      None
+                      {i18n._(msg`None`)}
                     </span>
                   )}
                 </button>
@@ -107,7 +109,7 @@ export function TablePickerDialog({
         </div>
         <div className="flex justify-end gap-2">
           <Button variant="ghost" onClick={onCancel}>
-            Back
+            {i18n._(msg`Back`)}
           </Button>
           <Button variant="primary" onClick={onStart}>
             {startLabel}

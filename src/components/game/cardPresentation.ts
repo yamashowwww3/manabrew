@@ -1,3 +1,5 @@
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 import type { CardDto } from "@/protocol/game";
 import type { GameThemeColors } from "@/themes/gameTheme";
 import type { GameIconName } from "./GameIcon";
@@ -219,26 +221,26 @@ function deriveStatuses(card: CardDto): CardStatusPresentation[] {
   const statuses: CardStatusPresentation[] = [];
   const add = (id: string, label: string, tone: CardStatusTone) =>
     statuses.push({ id, label, tone });
-  if (card.wouldDieInCombat) add("doomed", "Dies in combat", "danger");
-  if (card.isAttacking) add("attacking", "Attacking", "danger");
-  if (card.isCrewed) add("crewed", "Crewed", "positive");
-  if (card.phasedOut) add("phased-out", "Phased out", "neutral");
-  if (card.exerted) add("exerted", "Exerted", "exerted");
-  if (card.isFaceDown) add("face-down", "Face down", "morph");
-  if (card.isBestowed) add("bestowed", "Bestowed", "bestow");
-  if (card.isTransformed) add("transformed", "Transformed", "transformed");
-  if (card.isPlotted) add("plotted", "Plotted", "plotted");
-  if (card.isMadnessExiled) add("madness", "Madness", "madness");
-  if (card.isWarpExiled) add("warped", "Warped", "warped");
-  if (card.isCopy) add("copy", "Copy", "copy");
-  if (card.identity.isToken) add("token", "Token", "token");
-  if (card.isRingBearer) add("ring-bearer", "Ring-bearer", "ring");
-  if (card.attachedTo) add("attached", "Attached", "neutral");
+  if (card.wouldDieInCombat) add("doomed", i18n._(msg`Dies in combat`), "danger");
+  if (card.isAttacking) add("attacking", i18n._(msg`Attacking`), "danger");
+  if (card.isCrewed) add("crewed", i18n._(msg`Crewed`), "positive");
+  if (card.phasedOut) add("phased-out", i18n._(msg`Phased out`), "neutral");
+  if (card.exerted) add("exerted", i18n._(msg`Exerted`), "exerted");
+  if (card.isFaceDown) add("face-down", i18n._(msg`Face down`), "morph");
+  if (card.isBestowed) add("bestowed", i18n._(msg`Bestowed`), "bestow");
+  if (card.isTransformed) add("transformed", i18n._(msg`Transformed`), "transformed");
+  if (card.isPlotted) add("plotted", i18n._(msg`Plotted`), "plotted");
+  if (card.isMadnessExiled) add("madness", i18n._(msg`Madness`), "madness");
+  if (card.isWarpExiled) add("warped", i18n._(msg`Warped`), "warped");
+  if (card.isCopy) add("copy", i18n._(msg`Copy`), "copy");
+  if (card.identity.isToken) add("token", i18n._(msg`Token`), "token");
+  if (card.isRingBearer) add("ring-bearer", i18n._(msg`Ring-bearer`), "ring");
+  if (card.attachedTo) add("attached", i18n._(msg`Attached`), "neutral");
   if (card.attachmentIds.length > 0) {
-    add("attachments", `Attachments ×${card.attachmentIds.length}`, "neutral");
+    add("attachments", i18n._(msg`Attachments ×${card.attachmentIds.length}`), "neutral");
   }
   if (card.mergedCardIds.length > 0) {
-    add("merged", `Merged ×${card.mergedCardIds.length}`, "neutral");
+    add("merged", i18n._(msg`Merged ×${card.mergedCardIds.length}`), "neutral");
   }
   for (const choice of deriveCardChoiceIndicators(card)) {
     add(`choice-${choice.key}`, choice.description, "choice");

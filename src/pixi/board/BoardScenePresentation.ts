@@ -14,7 +14,10 @@ export interface BoardScenePresentation {
   readonly hudMinWidth: number;
   readonly cardHeight: number;
   readonly showsOpponentHands: boolean;
+  /** Whether a single clicked card stays selected afterwards. */
+  readonly keepsClickedCard: boolean;
   readonly edgeAnchoredPlayerBars: boolean;
+  playerBarRect?(zone: PlayZoneRect, isLocal: boolean): PlayZoneRect;
   configurePlayerBars(layer: PlayerHudLayer): void;
   configureHand(hand: HandController): void;
   hudUsesColumn(fieldWidth: number): boolean;

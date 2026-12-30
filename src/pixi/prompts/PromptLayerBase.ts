@@ -64,6 +64,7 @@ import type { PromptLayerPresentation } from "./PromptLayerPresentation";
 import { type RollTokenVisual } from "./dice/DiceGeometry";
 import { type RollTrajectory } from "./dice/DiceAnimation";
 import { i18n } from "@/i18n/i18n";
+import { enginePromptText } from "@/lib/enginePromptTitle";
 import { msg } from "@lingui/core/macro";
 
 export const MODAL_TYPES = new Set([
@@ -338,7 +339,7 @@ export function actionTitle(
     case "mulliganPutBack":
       return i18n._(msg`Mulligan`);
     default:
-      return presentationTitle || i18n._(msg`Action Required`);
+      return enginePromptText(presentationTitle) || i18n._(msg`Action Required`);
   }
 }
 export function isAutopassWindow(spec: PromptOverlaySpec | null): boolean {
@@ -1090,8 +1091,8 @@ export abstract class PromptLayerBase {
     const viewCombo = resolveCombo("toggle-card-view", overrides);
     const flipCombo = resolveCombo("flip-card", overrides);
     return [
-      viewCombo ? `${formatCombo(viewCombo)} changes view` : null,
-      flipCombo ? `${formatCombo(flipCombo)} flips or rotates card` : null,
+      viewCombo ? i18n._(msg`${formatCombo(viewCombo)} changes view`) : null,
+      flipCombo ? i18n._(msg`${formatCombo(flipCombo)} flips or rotates card`) : null,
     ]
       .filter((entry): entry is string => entry != null)
       .join(" · ");

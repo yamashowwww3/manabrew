@@ -29,18 +29,18 @@ export function resolveAiOpponent({
   last,
 }: ResolveAiOpponentArgs): ResolvedAiOpponent | null {
   const pool = presets.filter((deck) => (deck.format ?? "standard") === formatId && hasCards(deck));
+  const registered = savedDecks.filter(
+    (entry) => (entry.deck.format ?? "standard") === formatId && hasCards(entry.deck),
+  );
+  if (registered.length > 0) {
+    const saved =
+      registered.find((entry) => last?.kind === "saved" && entry.id === last.id) ??
+      registered[Math.floor(Math.random() * registered.length)]!;
+    return { id: saved.id, deck: saved.deck, source: "saved" };
+  }
   if (last?.kind === "preset") {
     const preset = pool.find((deck) => (deck.id ?? deck.name) === last.id);
     if (preset) return { id: preset.id ?? preset.name, deck: preset, source: "preset" };
-  }
-  if (last?.kind === "saved") {
-    const saved = savedDecks.find(
-      (entry) =>
-        entry.id === last.id &&
-        (entry.deck.format ?? "standard") === formatId &&
-        hasCards(entry.deck),
-    );
-    if (saved) return { id: saved.id, deck: saved.deck, source: "saved" };
   }
   const random = pool[Math.floor(Math.random() * pool.length)];
   return random ? { id: random.id ?? random.name, deck: random, source: "preset" } : null;

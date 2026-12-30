@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro";
 import { CARD_GAP } from "@/components/game/game.constants";
 
 export { CARD_RADIUS } from "@/components/game/game.constants";
@@ -94,6 +95,7 @@ export const HAND_BOTTOM_SINK_FRAC = 0.45;
 export const HAND_BOTTOM_SINK_FRAC_COMPACT = 0.68;
 export const HAND_BOTTOM_SINK_FRAC_SHEET = 0.43;
 export const HAND_BOTTOM_SINK_FRAC_PEEK = 0.08;
+export const HAND_BOTTOM_SINK_FRAC_FLAT = -0.05;
 export const OPPONENT_HAND_SCALE = 0.7;
 export const OPPONENT_HAND_SINK_FRAC = 0.72;
 export const COMBAT_BLOCKER_OVERLAP_FRAC = 0.4;
@@ -143,11 +145,11 @@ export const SELECT_BUTTON_HOVER_ALPHA = 0.55;
 export const ICON_BG_ALPHA = 0.4;
 export const ICON_HOVER_SCALE = 1.12;
 
-export const OVERLAY_LABEL_TAP = "TAP";
-export const OVERLAY_LABEL_UNTAP = "UNTAP";
-export const OVERLAY_LABEL_WATERBEND = "WATERBEND";
-export const OVERLAY_LABEL_UNWATERBEND = "RELEASE";
-export const OVERLAY_LABEL_SELECT = "SELECT";
+export const OVERLAY_LABEL_TAP = msg`TAP`;
+export const OVERLAY_LABEL_UNTAP = msg`UNTAP`;
+export const OVERLAY_LABEL_WATERBEND = msg`WATERBEND`;
+export const OVERLAY_LABEL_UNWATERBEND = msg`RELEASE`;
+export const OVERLAY_LABEL_SELECT = msg`SELECT`;
 
 export const SYMBOL_TAP = "T";
 export const SYMBOL_UNTAP = "Q";

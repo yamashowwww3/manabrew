@@ -36,6 +36,8 @@ import type { CardIdentity, GameViewDto } from "@/protocol/game";
 import { warmLibraryTop } from "@/lib/cardFaceWarmup";
 import { RELAY_FEATURE, SERVER_ERROR_CODE } from "@/types/server";
 import type { AuthResultPayload, GameAbortedPayload, RoomMessagePayload } from "@/types/server";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 type SelfHostedNodeRoomPayload = {
   type?: unknown;
   gameId?: unknown;
@@ -110,7 +112,7 @@ async function rejoinAfterRelayRestart() {
           getState().isGameActive
         ) {
           setReconnectPhase("idle");
-          toast.error(`Your seat was forfeited while you were disconnected.`);
+          toast.error(i18n._(msg`Your seat was forfeited while you were disconnected.`));
           void useGameStore.getState().endGame();
           return;
         }
@@ -119,7 +121,7 @@ async function rejoinAfterRelayRestart() {
     }
     setReconnectPhase("idle");
     if (getState().isGameActive) {
-      toast.error(`Game could not be resumed \u2014 the room did not come back.`);
+      toast.error(i18n._(msg`Game could not be resumed — the room did not come back.`));
       void useGameStore.getState().endGame();
     }
   } finally {
@@ -136,7 +138,7 @@ function toastOpponentPublicAction(entry: GameLogEntry) {
   if (!me || entry.playerId === me.id) return;
   const actor = players.find((p) => p.id === entry.playerId)?.name ?? "Opponent";
   if (entry.message.startsWith(FORETELL_LOG_PREFIX)) {
-    toast.info(`${actor} foretold a card`);
+    toast.info(i18n._(msg`${actor} foretold a card`));
   }
 }
 function isOver(state: Pick<GameState, "gameView" | "currentPrompt">): boolean {
@@ -244,11 +246,13 @@ function noticeRepeatVote(vote: RepeatVoteDto, state: GameState) {
     state.gameView?.players.find((player) => player.id === id)?.name ?? id;
   switch (vote.status.type) {
     case "declined":
-      toast.error(`${playerName(vote.status.playerId)} declined the repeat`);
+      toast.error(i18n._(msg`${playerName(vote.status.playerId)} declined the repeat`));
       break;
     case "failed":
       toast.error(
-        `The repeat failed in iteration ${vote.status.iteration}. The game went back to before the repeat.`,
+        i18n._(
+          msg`The repeat failed in iteration ${vote.status.iteration}. The game went back to before the repeat.`,
+        ),
       );
       break;
   }
@@ -310,7 +314,7 @@ export function useGameEventListeners() {
         platform.events.on<{
           message: string;
         }>("game:fatal", (payload) => {
-          const error = new Error(payload?.message || "Remote engine failed");
+          const error = new Error(payload?.message || i18n._(msg`Remote engine failed`));
           error.stack = "";
           reportClientError(error, "remote-engine");
           setState({
@@ -351,7 +355,7 @@ export function useGameEventListeners() {
       };
       const handleProtocolError = (error: ProtocolError | undefined, source: string) => {
         if ((error?.code as string) === ENGINE_CRASH_CODE) {
-          const failure = new Error(error?.message || "Engine crashed");
+          const failure = new Error(error?.message || i18n._(msg`Engine crashed`));
           failure.stack = "";
           reportClientError(failure, source === "Remote" ? "remote-engine" : "engine-worker", {
             operation: "engine-crash",
@@ -361,7 +365,7 @@ export function useGameEventListeners() {
         }
         if (!error?.code) return;
         applyProtocolError(error, source, setState);
-        toast.error(`Action rejected (${error.code}) — try again`);
+        toast.error(i18n._(msg`Action rejected (${error.code}) — try again`));
       };
       unsubscribers.push(
         platform.events.on<ProtocolError>("game:error", (payload) => {
@@ -489,7 +493,7 @@ export function useGameEventListeners() {
               state.deferredQueue.some((snapshot) => snapshot.gameView?.gameOver))
           )
             return;
-          toast.error(`Game aborted \u2014 a player did not reconnect.`);
+          toast.error(i18n._(msg`Game aborted — a player did not reconnect.`));
           void useGameStore.getState().endGame();
         }),
       );
@@ -528,7 +532,7 @@ export function useGameEventListeners() {
           // Without EndGame the relay room stays InGame and every rematch
           // action bounces off "Game has already started".
           if (isMultiplayer && isHost) {
-            toast.error(`Game ended unexpectedly \u2014 returning the room to the lobby.`);
+            toast.error(i18n._(msg`Game ended unexpectedly — returning the room to the lobby.`));
             void useServerStore.getState().endGame();
           } else if (activeSession?.ownsForgeHost || activeSession?.relayHost) {
             void teardownForgeAiSession(activeSession);

@@ -697,7 +697,10 @@ export class BoardZoneTiles {
       const isDeck = spec.key === ZONE_TILE_KEY.library || spec.key === ZONE_TILE_KEY.attractions;
       const isCommand = spec.key === ZONE_TILE_KEY.command;
       const hasEmptySkeleton =
-        !hasContent && (spec.key === ZONE_TILE_KEY.graveyard || spec.key === ZONE_TILE_KEY.exile);
+        !hasContent &&
+        (spec.key === ZONE_TILE_KEY.graveyard ||
+          spec.key === ZONE_TILE_KEY.exile ||
+          spec.key === ZONE_TILE_KEY.revealed);
       const iconColor =
         spec.key === ZONE_TILE_KEY.graveyard ||
         spec.key === ZONE_TILE_KEY.exile ||

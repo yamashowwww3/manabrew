@@ -43,6 +43,8 @@ import {
   offlineSelectionError,
   prepareOfflineGame,
 } from "./offlineRoster.utils";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface DeckVsSelectorProps {
   preSelectedDeckId?: string;
   preSelectedHubDeckId?: string;
@@ -110,7 +112,7 @@ export function DeckVsSelector({
   const suggestedOpponent = roster.seats.find((seat) => seat.id === FIRST_BOT_SEAT_ID);
   const assignments: DeckAssignment[] = roster.seats.map((seat, index) => ({
     id: seat.id,
-    label: index === 0 ? "You" : `Bot ${index}`,
+    label: index === 0 ? i18n._(msg`You`) : i18n._(msg`Bot ${index}`),
     color: seatColors[index],
   }));
   const assignmentsForDeck = (id: string) =>
@@ -189,12 +191,15 @@ export function DeckVsSelector({
       .catch((err) => {
         if (hubSelectionRequestIdRef.current !== requestId) return;
         restoredHubDeckRef.current = null;
-        toast.error(err instanceof Error ? err.message : `Failed to load Community deck`, {
-          action: {
-            label: `Retry`,
-            onClick: () => setHubRestoreAttempt((attempt) => attempt + 1),
+        toast.error(
+          err instanceof Error ? err.message : i18n._(msg`Failed to load Community deck`),
+          {
+            action: {
+              label: i18n._(msg`Retry`),
+              onClick: () => setHubRestoreAttempt((attempt) => attempt + 1),
+            },
           },
-        });
+        );
       })
       .finally(() => {
         if (hubSelectionRequestIdRef.current === requestId) {
@@ -363,7 +368,9 @@ export function DeckVsSelector({
       const currentFormat = selectedFormatRef.current;
       if (currentFormat && formatId !== (getFormat(currentFormat)?.deckFormat ?? currentFormat)) {
         toast.error(
-          `"${detail.title}" is not a ${getFormat(currentFormat)?.name ?? currentFormat} deck`,
+          i18n._(
+            msg`"${detail.title}" is not a ${getFormat(currentFormat)?.name ?? currentFormat} deck`,
+          ),
         );
         return;
       }
@@ -383,7 +390,7 @@ export function DeckVsSelector({
       );
     } catch (err) {
       if (hubSelectionRequestIdRef.current !== requestId) return;
-      toast.error(err instanceof Error ? err.message : `Failed to load Community deck`);
+      toast.error(err instanceof Error ? err.message : i18n._(msg`Failed to load Community deck`));
     } finally {
       if (hubSelectionRequestIdRef.current === requestId) {
         setLoadingHubDeckId(null);
@@ -415,7 +422,7 @@ export function DeckVsSelector({
     ].filter((selected) => !offlineSelectionError(selected, deckFormat, cardPool));
     const random = pickRandom(candidates);
     if (!random) {
-      toast.error("No playable decks are available for this format.");
+      toast.error(i18n._(msg`No playable decks are available for this format.`));
       return;
     }
     assignDeck(random, seatId);
@@ -472,8 +479,8 @@ export function DeckVsSelector({
       <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
       <input
         type="search"
-        aria-label="Filter decks"
-        placeholder={shortTouch ? "Search decks…" : "Filter decks…"}
+        aria-label={i18n._(msg`Filter decks`)}
+        placeholder={shortTouch ? i18n._(msg`Search decks…`) : i18n._(msg`Filter decks…`)}
         value={deckSearch}
         onChange={(event) => setDeckSearch(event.target.value)}
         className="min-h-9 w-full rounded-md border bg-background pl-9 pr-3 text-ui-input focus:outline-none focus:ring-1 focus:ring-primary touch:min-h-11 touch:min-w-11"
@@ -491,12 +498,12 @@ export function DeckVsSelector({
         <div className="flex shrink-0 items-center gap-2 border-b bg-muted/5 px-4 py-1.5">
           {leadingControl}
           <AppSelect
-            aria-label="Filter decks by format"
+            aria-label={i18n._(msg`Filter decks by format`)}
             value={selectedFormat ?? ""}
             onValueChange={(value) => changeFormat(value || null)}
             className="min-h-11 max-w-44 shrink-0 text-ui-label font-medium"
           >
-            <AppSelectOption value="">All formats</AppSelectOption>
+            <AppSelectOption value="">{i18n._(msg`All formats`)}</AppSelectOption>
             {SELECTABLE_GAME_FORMATS.map((format) => (
               <AppSelectOption key={format.id} value={format.id}>
                 <FormatBadge formatId={format.id} />
@@ -511,10 +518,10 @@ export function DeckVsSelector({
           <div className="flex shrink-0 items-center gap-3 border-b bg-muted/5 px-4 py-2 sm:px-6 lg:px-8">
             <div
               role="group"
-              aria-label="Filter decks by format"
+              aria-label={i18n._(msg`Filter decks by format`)}
               className="-mx-1 flex min-w-0 flex-1 gap-1.5 overflow-x-auto px-1 py-1 pr-6 no-scrollbar touch-scroll-fade"
             >
-              {[{ id: null, name: "All" }, ...SELECTABLE_GAME_FORMATS].map((format) => (
+              {[{ id: null, name: i18n._(msg`All`) }, ...SELECTABLE_GAME_FORMATS].map((format) => (
                 <button
                   key={format.id ?? "all"}
                   type="button"
@@ -544,16 +551,17 @@ export function DeckVsSelector({
       >
         <div>
           <p className="text-ui-meta uppercase tracking-wider text-muted-foreground font-semibold pt-2 pb-1">
-            Your Decks
+            {i18n._(msg`Your Decks`)}
           </p>
           {filteredUserDecks.length === 0 ? (
             <p className="text-ui-meta text-muted-foreground italic py-2">
-              No decks yet — build one in{""}
+              {i18n._(msg`No decks yet — build one in`)}
+              {""}
               <Link
                 to={ROUTES.DECK_EDITOR}
                 className="touch:inline-flex touch:min-h-11 touch:items-center text-primary underline-offset-2 hover:underline not-italic"
               >
-                My Decks
+                {i18n._(msg`My Decks`)}
               </Link>
               .
             </p>
@@ -607,13 +615,13 @@ export function DeckVsSelector({
             hubDeckEntries.length > 0) && (
             <div>
               <p className="pb-1 text-ui-meta font-semibold uppercase tracking-wider text-muted-foreground">
-                Community
+                {i18n._(msg`Community`)}
               </p>
               {hubDecks.error ? (
                 <div className="flex flex-wrap items-center gap-2 py-2 text-ui-meta text-destructive">
                   <span className="min-w-0 break-words">{hubDecks.error}</span>
                   <Button variant="outline" size="sm" onClick={hubDecks.retry}>
-                    Retry
+                    {i18n._(msg`Retry`)}
                   </Button>
                 </div>
               ) : hubDecks.loading && hubDeckEntries.length === 0 ? (
@@ -635,7 +643,7 @@ export function DeckVsSelector({
                 </div>
               ) : hubDeckEntries.length === 0 ? (
                 <p className="py-2 text-ui-meta italic text-muted-foreground">
-                  No Community decks match this format and search.
+                  {i18n._(msg`No Community decks match this format and search.`)}
                 </p>
               ) : (
                 <div
@@ -690,11 +698,11 @@ export function DeckVsSelector({
 
         <div>
           <p className="text-ui-meta uppercase tracking-wider text-muted-foreground font-semibold pb-1">
-            Starter Decks
+            {i18n._(msg`Starter Decks`)}
           </p>
           {filteredDecks.length === 0 ? (
             <p className="text-ui-meta text-muted-foreground italic py-2">
-              No starter decks for this format.
+              {i18n._(msg`No starter decks for this format.`)}
             </p>
           ) : (
             <div
@@ -774,7 +782,7 @@ export function DeckVsSelector({
           className="min-h-14 w-full shrink-0 gap-2 px-10 text-ui-body font-bold sm:w-auto sm:min-w-48 sm:justify-self-end"
         >
           {starting ? <Loader2 className="size-5 animate-spin" /> : <Swords className="size-5" />}
-          {starting ? `Starting\u2026` : `Fight!`}
+          {starting ? i18n._(msg`Starting…`) : i18n._(msg`Fight!`)}
         </Button>
       </div>
       <TablePickerDialog

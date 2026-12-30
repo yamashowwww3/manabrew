@@ -1,4 +1,6 @@
 import { Container, Text } from "pixi.js";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 import { MarqueeHandler } from "../MarqueeHandler";
 import { hexToNum } from "../colorUtils";
 import { SELECTION_BADGE_STYLE } from "../textStyles";
@@ -40,6 +42,7 @@ export class SelectionController {
   }
 
   refresh(): void {
+    if (this.selected.size === 1 && !this.host.keepsClickedCard()) this.selected.clear();
     this.drawBadge();
     this.refreshRings();
   }
@@ -71,7 +74,7 @@ export class SelectionController {
       this.badge.visible = false;
       return;
     }
-    this.badge.text = `${this.selected.size} selected`;
+    this.badge.text = i18n._(msg`${this.selected.size} selected`);
     this.badge.visible = true;
     const zone = this.host.getPlayZone();
     this.badge.x = Math.max(

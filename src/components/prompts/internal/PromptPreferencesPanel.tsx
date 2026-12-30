@@ -3,6 +3,8 @@ import { Label } from "@/components/ui/label";
 import type { PromptType } from "@/protocol";
 import { usePromptPreferencesStore } from "@/stores/usePromptPreferencesStore";
 import { isPromptLoggingEnabled, setPromptLoggingEnabled } from "@/lib/debugPrompts";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 interface OptionalCostRow {
   promptType: PromptType;
   label: string;
@@ -31,16 +33,16 @@ export function PromptPreferencesPanel() {
   return (
     <section className="space-y-6">
       <header className="space-y-1">
-        <h2 className="text-lg font-semibold">Prompts</h2>
+        <h2 className="text-lg font-semibold">{i18n._(msg`Prompts`)}</h2>
         <p className="text-ui-body text-muted-foreground max-w-prose">
-          The auto-resolver answers prompts that have a single legal answer (target, mode, …) and
-          informational acks (RevealCards, dice rolls). Those are always automatic — no toggle. The
-          list below covers optional costs you may prefer to never be asked about.
+          {i18n._(
+            msg`The auto-resolver answers prompts that have a single legal answer (target, mode, …) and informational acks (RevealCards, dice rolls). Those are always automatic — no toggle. The list below covers optional costs you may prefer to never be asked about.`,
+          )}
         </p>
       </header>
 
       <div className="space-y-3">
-        <h3 className="text-ui-label font-semibold">Priority</h3>
+        <h3 className="text-ui-label font-semibold">{i18n._(msg`Priority`)}</h3>
         <div className="rounded-lg border bg-card/40 p-3 flex items-start gap-3">
           <input
             id="prompt-full-control"
@@ -50,10 +52,11 @@ export function PromptPreferencesPanel() {
             className="mt-1 shrink-0 accent-selection h-4 w-4 touch:h-11 touch:w-11"
           />
           <div className="space-y-1">
-            <Label htmlFor="prompt-full-control">Full control</Label>
+            <Label htmlFor="prompt-full-control">{i18n._(msg`Full control`)}</Label>
             <p className="text-ui-body text-muted-foreground">
-              Stop at every priority window, even when you have no possible response. When off,
-              windows where you can only tap for mana pass automatically after a short delay.
+              {i18n._(
+                msg`Stop at every priority window, even when you have no possible response. When off, windows where you can only tap for mana pass automatically after a short delay.`,
+              )}
             </p>
           </div>
         </div>
@@ -66,17 +69,20 @@ export function PromptPreferencesPanel() {
             className="mt-1 shrink-0 accent-selection h-4 w-4 touch:h-11 touch:w-11"
           />
           <div className="space-y-1">
-            <Label htmlFor="prompt-confirm-pass-with-mana">Confirm passing with unspent mana</Label>
+            <Label htmlFor="prompt-confirm-pass-with-mana">
+              {i18n._(msg`Confirm passing with unspent mana`)}
+            </Label>
             <p className="text-ui-body text-muted-foreground">
-              Ask before passing priority or ending the turn while you have mana in your pool and
-              the stack is empty. Also pauses autopass while mana is floating.
+              {i18n._(
+                msg`Ask before passing priority or ending the turn while you have mana in your pool and the stack is empty. Also pauses autopass while mana is floating.`,
+              )}
             </p>
           </div>
         </div>
       </div>
 
       <div className="space-y-3">
-        <h3 className="text-ui-label font-semibold">Auto-skip optional costs</h3>
+        <h3 className="text-ui-label font-semibold">{i18n._(msg`Auto-skip optional costs`)}</h3>
         <div className="grid gap-3 lg:grid-cols-2">
           {OPTIONAL_COST_ROWS.map((row) => {
             const skipped = showOverrides[row.promptType] === false;
@@ -104,7 +110,7 @@ export function PromptPreferencesPanel() {
       </div>
 
       <div className="space-y-3">
-        <h3 className="text-ui-label font-semibold">Debug</h3>
+        <h3 className="text-ui-label font-semibold">{i18n._(msg`Debug`)}</h3>
         <div className="rounded-lg border bg-card/40 p-3 flex items-start gap-3">
           <input
             id="prompt-debug-log"
@@ -117,10 +123,11 @@ export function PromptPreferencesPanel() {
             className="mt-1 shrink-0 accent-selection h-4 w-4 touch:h-11 touch:w-11"
           />
           <div className="space-y-1">
-            <Label htmlFor="prompt-debug-log">Log prompts to console</Label>
+            <Label htmlFor="prompt-debug-log">{i18n._(msg`Log prompts to console`)}</Label>
             <p className="text-ui-body text-muted-foreground">
-              Print every prompt the UI receives (not state updates) to the dev console, including
-              the full JSON. Useful for reporting prompt issues.
+              {i18n._(
+                msg`Print every prompt the UI receives (not state updates) to the dev console, including the full JSON. Useful for reporting prompt issues.`,
+              )}
             </p>
           </div>
         </div>

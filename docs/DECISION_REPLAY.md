@@ -35,7 +35,10 @@ replays the selected prefix from the original start request and seed, checking
 every prompt, deciding seat, state witness and RNG position. The candidate becomes
 authoritative only after terminal verification and publication of its final views.
 Then the source is terminated. Failure disposes of the candidate and resumes the
-source. There is no idle spare or shadow engine.
+source. There is no shadow engine. The browser supervisor keeps one idle spare,
+booted but without a game, only when the start command sets `spareEngine`; the
+trial board sets it so a rewind does not wait for the engine to boot. A spare that
+is missing or fails to boot falls back to a fresh worker.
 
 - Browser/WebView: `forge-engine.worker.js` supervises the engine and buffers
   candidate SABs until `forge:replay_ready`. Directive lanes and queued directives

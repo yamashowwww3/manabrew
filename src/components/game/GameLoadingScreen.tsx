@@ -86,12 +86,14 @@ export function GameLoadingScreen({ debugInfo, onComplete }: GameLoadingScreenPr
         )}
       >
         <p className={cn("text-2xl font-semibold", compactLandscape && "text-xl")}>
-          Game starting…
+          {i18n._(msg`Game starting…`)}
         </p>
         <p className={cn("text-ui-body text-muted-foreground", compactLandscape && "leading-snug")}>
           {slow
-            ? `This is taking longer than expected. You can keep waiting, or leave and return to the lobby.`
-            : `Setting the table \u2014 this usually takes a few seconds.`}
+            ? i18n._(
+                msg`This is taking longer than expected. You can keep waiting, or leave and return to the lobby.`,
+              )
+            : i18n._(msg`Setting the table — this usually takes a few seconds.`)}
         </p>
       </div>
 
@@ -109,7 +111,7 @@ export function GameLoadingScreen({ debugInfo, onComplete }: GameLoadingScreenPr
             )}
           >
             <p className="text-ui-meta font-medium uppercase tracking-wide text-muted-foreground">
-              Setup progress
+              {i18n._(msg`Setup progress`)}
             </p>
             <Button
               variant="ghost"
@@ -166,7 +168,10 @@ export function GameLoadingScreen({ debugInfo, onComplete }: GameLoadingScreenPr
                     </span>
                   </div>
                   {active && index === LOAD_CARD_IMAGES_STEP && cardPrefetchProgress && (
-                    <CardProgressBar label={i18n._(msg`Card images loaded`)} {...cardPrefetchProgress} />
+                    <CardProgressBar
+                      label={i18n._(msg`Card images loaded`)}
+                      {...cardPrefetchProgress}
+                    />
                   )}
                 </li>
               );
@@ -194,7 +199,7 @@ export function GameLoadingScreen({ debugInfo, onComplete }: GameLoadingScreenPr
         )}
         onClick={() => void endGame()}
       >
-        Leave game
+        {i18n._(msg`Leave game`)}
       </Button>
     </div>
   );

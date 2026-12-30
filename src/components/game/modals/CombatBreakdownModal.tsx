@@ -73,14 +73,14 @@ export function CombatBreakdownModal({
       <Modal.Header onClose={onClose}>
         <h2 className="text-base font-semibold">{i18n._(msg`Combat breakdown`)}</h2>
         <p className="text-ui-meta text-muted-foreground">
-          {summary.attackerCount} attackers · {summary.blockedCount} blocked ·{" "}
-          {summary.unblockedCount} unblocked
+          {summary.attackerCount} {i18n._(msg`attackers ·`)} {summary.blockedCount}{" "}
+          {i18n._(msg`blocked ·`)} {summary.unblockedCount} unblocked
         </p>
       </Modal.Header>
       <Modal.Instructions>
-        Estimated unblocked damage: {summary.estimatedDamage}
-        {defenderLife != null ? ` · Defender life: ${defenderLife}` : ""}. This estimate does not
-        model trample, prevention or replacement effects.
+        {i18n._(msg`Estimated unblocked damage:`)} {summary.estimatedDamage}
+        {defenderLife != null ? i18n._(msg` · Defender life: ${defenderLife}`) : ""}
+        {i18n._(msg`. This estimate does not model trample, prevention or replacement effects.`)}
       </Modal.Instructions>
       <Modal.Body className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0 space-y-3">
@@ -89,7 +89,7 @@ export function CombatBreakdownModal({
             return (
               <article key={id} className="rounded-xl border bg-background/50 p-2">
                 <p className="px-2 text-ui-meta font-semibold uppercase text-muted-foreground">
-                  Attacker
+                  {i18n._(msg`Attacker`)}
                 </p>
                 {inspectButton(id)}
                 <div className="ml-4 border-l border-border pl-2">
@@ -101,7 +101,9 @@ export function CombatBreakdownModal({
               </article>
             );
           })}
-          {!attackerIds.length && <Modal.EmptyState message={i18n._(msg`No current combat assignments.`)} />}
+          {!attackerIds.length && (
+            <Modal.EmptyState message={i18n._(msg`No current combat assignments.`)} />
+          )}
         </div>
         <div>
           {inspected ? (
@@ -112,15 +114,16 @@ export function CombatBreakdownModal({
             />
           ) : (
             <p className="rounded-xl border border-dashed p-6 text-ui-body text-muted-foreground">
-              Select an attacker or blocker to inspect its realistic or rules view. Inspection does
-              not change assignments.
+              {i18n._(
+                msg`Select an attacker or blocker to inspect its realistic or rules view. Inspection does not change assignments.`,
+              )}
             </p>
           )}
         </div>
       </Modal.Body>
       <Modal.Footer>
         <Modal.Close onClose={onClose} variant="ghost">
-          Return to combat
+          {i18n._(msg`Return to combat`)}
         </Modal.Close>
       </Modal.Footer>
     </Modal>

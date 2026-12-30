@@ -4,6 +4,8 @@ import { cn } from "@/lib/utils";
 import type { CheckpointDto } from "@/protocol/game";
 import { stepLabel } from "../game.utils";
 import { checkpointIcon } from "./checkpointsPanel.utils";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 interface CheckpointRowProps {
   checkpoint: CheckpointDto;
@@ -47,7 +49,7 @@ export function CheckpointRow({
             !canRequestRestore && "cursor-default opacity-60",
           )}
           disabled={!canRequestRestore}
-          title={canRequestRestore ? `Rewind to this point` : undefined}
+          title={canRequestRestore ? i18n._(msg`Rewind to this point`) : undefined}
           onClick={() => onRequestRestore(checkpoint)}
         >
           <span
@@ -80,7 +82,7 @@ export function CheckpointRow({
           <button
             type="button"
             aria-expanded={detailsOpen}
-            aria-label={detailsOpen ? `Hide details` : `Show details`}
+            aria-label={detailsOpen ? i18n._(msg`Hide details`) : i18n._(msg`Show details`)}
             className={cn(
               "flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:text-foreground pointer-coarse:h-11 pointer-coarse:w-11",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",

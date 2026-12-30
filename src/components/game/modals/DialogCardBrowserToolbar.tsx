@@ -7,6 +7,8 @@ import { ManaSymbols } from "@/components/game/ManaSymbols";
 import { ANY_COLOR_LETTERS } from "@/components/game/manaUtils";
 import { cn } from "@/lib/utils";
 import type { CardBrowserState } from "./cardBrowser";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 interface Props {
   search: RefObject<HTMLInputElement | null>;
@@ -74,8 +76,8 @@ export function DialogCardBrowserToolbar({
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             ref={search}
-            aria-label="Search cards by name, rules, type or mana"
-            placeholder="Search cards"
+            aria-label={i18n._(msg`Search cards by name, rules, type or mana`)}
+            placeholder={i18n._(msg`Search cards`)}
             value={state.query}
             onChange={(event) => onFilter({ query: event.target.value })}
             className="pl-9 pr-11 focus-visible:ring-card-ring"
@@ -85,7 +87,7 @@ export function DialogCardBrowserToolbar({
               size="icon"
               variant="ghost"
               className="absolute right-0 top-0 h-full w-9 touch:min-h-11 touch:min-w-11"
-              aria-label="Clear search"
+              aria-label={i18n._(msg`Clear search`)}
               onClick={() => {
                 onFilter({ query: "" });
                 search.current?.focus();
@@ -104,7 +106,7 @@ export function DialogCardBrowserToolbar({
             onClick={() => setFiltersOpen((open) => !open)}
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
-            Filters
+            {i18n._(msg`Filters`)}
             {activeFilterCount > 0 && (
               <span className="rounded-full bg-primary px-1.5 text-ui-meta text-primary-foreground">
                 {activeFilterCount}
@@ -117,19 +119,19 @@ export function DialogCardBrowserToolbar({
             aria-live="polite"
           >
             {visibleCount === totalCount
-              ? `${totalCount} card${totalCount === 1 ? "" : "s"}`
-              : `${visibleCount} of ${totalCount} cards`}
+              ? i18n._(msg`${totalCount} cards`)
+              : i18n._(msg`${visibleCount} of ${totalCount} cards`)}
           </span>
         </div>
       </div>
       {filtersOpen && (
         <div className="flex flex-wrap items-center gap-2 pt-1 text-ui-label">
           <FilterSelect
-            label="Card type"
+            label={i18n._(msg`Card type`)}
             value={state.type}
             onChange={(type) => onFilter({ type })}
           >
-            <AppSelectOption value="">All types</AppSelectOption>
+            <AppSelectOption value="">{i18n._(msg`All types`)}</AppSelectOption>
             {types.map((type) => (
               <AppSelectOption key={type} value={type}>
                 {type}
@@ -138,7 +140,7 @@ export function DialogCardBrowserToolbar({
           </FilterSelect>
           <div
             role="group"
-            aria-label="Card color"
+            aria-label={i18n._(msg`Card color`)}
             className="flex min-h-9 flex-wrap items-center gap-1 rounded-md border bg-background px-1 py-0.5 touch:min-h-11"
           >
             {ANY_COLOR_LETTERS.map((color) => {
@@ -148,7 +150,7 @@ export function DialogCardBrowserToolbar({
                   key={color}
                   type="button"
                   title={COLOR_LABELS[color]}
-                  aria-label={`Filter by ${COLOR_LABELS[color]} identity`}
+                  aria-label={i18n._(msg`Filter by ${COLOR_LABELS[color]} identity`)}
                   aria-pressed={active}
                   className={cn(
                     "relative flex h-8 w-8 touch:min-h-11 touch:min-w-11 items-center justify-center rounded opacity-45 transition-opacity hover:opacity-80",
@@ -165,13 +167,13 @@ export function DialogCardBrowserToolbar({
             })}
           </div>
           <FilterSelect
-            label="Card sort order"
+            label={i18n._(msg`Card sort order`)}
             value={state.sort}
             onChange={(sort) => onFilter({ sort: sort as CardBrowserState["sort"] })}
           >
-            <AppSelectOption value="zone">Zone order</AppSelectOption>
-            <AppSelectOption value="name">Name</AppSelectOption>
-            <AppSelectOption value="mana">Mana value</AppSelectOption>
+            <AppSelectOption value="zone">{i18n._(msg`Zone order`)}</AppSelectOption>
+            <AppSelectOption value="name">{i18n._(msg`Name`)}</AppSelectOption>
+            <AppSelectOption value="mana">{i18n._(msg`Mana value`)}</AppSelectOption>
           </FilterSelect>
           <Button
             variant="ghost"
@@ -185,7 +187,7 @@ export function DialogCardBrowserToolbar({
               })
             }
           >
-            Reset
+            {i18n._(msg`Reset`)}
           </Button>
         </div>
       )}
@@ -195,8 +197,10 @@ export function DialogCardBrowserToolbar({
       {(loading || incomplete) && (
         <p className="text-ui-meta text-muted-foreground" role="status">
           {loading
-            ? "Loading card details for search…"
-            : "Some card details are unavailable. Visible names and game rules remain searchable."}
+            ? i18n._(msg`Loading card details for search…`)
+            : i18n._(
+                msg`Some card details are unavailable. Visible names and game rules remain searchable.`,
+              )}
         </p>
       )}
     </div>

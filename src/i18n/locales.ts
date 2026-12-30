@@ -27,8 +27,8 @@ export type ScryfallLanguage =
   | "zht";
 
 export const DEFAULT_LOCALE: AppLocale = "ja";
-export const DEFAULT_SCRYFALL_LANGUAGE: ScryfallLanguage =
-  APP_LOCALES[DEFAULT_LOCALE].scryfallLanguage;
+/** The language Scryfall answers in unless asked otherwise, not the app's default. */
+export const DEFAULT_SCRYFALL_LANGUAGE: ScryfallLanguage = "en";
 const REGISTERED_LOCALES = Object.keys(APP_LOCALES) as AppLocale[];
 
 export function resolveAppLocale(languages: readonly string[]): AppLocale {

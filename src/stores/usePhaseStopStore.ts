@@ -117,21 +117,24 @@ export function getPassStop(
   );
 }
 
-function goToLabel(step: StepKind): string {
-  return i18n._(msg`GO TO ${phaseLabel(step)}`);
+type PhaseNamer = (step: StepKind) => string;
+
+function goToLabel(step: StepKind, nameOf: PhaseNamer): string {
+  return i18n._(msg`GO TO ${nameOf(step)}`);
 }
 
 export function passPriorityLabel(
   gameView: GameViewDto,
   myId: string,
   hasAttackers: boolean,
+  nameOf: PhaseNamer = phaseLabel,
 ): string {
   if (gameView.activePlayerId !== myId || gameView.stack.length > 0) return i18n._(msg`PASS`);
   const combatStep = hasAttackers ? NEXT_COMBAT_STEP[gameView.step] : undefined;
-  if (combatStep) return goToLabel(combatStep);
+  if (combatStep) return goToLabel(combatStep, nameOf);
   const stop = getPassStop(gameView, myId);
   if (!stop) return i18n._(msg`PASS`);
-  return stop.playerId === myId ? goToLabel(stop.phase) : i18n._(msg`END TURN`);
+  return stop.playerId === myId ? goToLabel(stop.phase, nameOf) : i18n._(msg`END TURN`);
 }
 
 /**

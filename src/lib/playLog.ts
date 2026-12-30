@@ -1,6 +1,18 @@
-import type { CheckpointDto, StepKind } from "@/protocol/game";
+import type { CardDto, CheckpointDto, StepKind } from "@/protocol/game";
+import { isAbilitySource } from "@/lib/stackSource";
 import type { ClientGameView } from "@/stores/gameStore.types";
 import type { SideboardDiff } from "@/lib/sideboard";
+
+/** What only the on-screen log needs. Exported records leave it out. */
+export interface PublicEventDetail {
+  activePlayerId: string;
+  cardId?: string;
+  types?: string[];
+  ability?: boolean;
+  lifeFrom?: number;
+  count?: number;
+  screenOnly?: boolean;
+}
 
 export interface PublicEvent {
   seq: number;
@@ -13,6 +25,7 @@ export interface PublicEvent {
     | "attack"
     | "block"
     | "zoneMove"
+    | "draw"
     | "gameOver"
     | "rewind";
   text: string;
@@ -22,6 +35,7 @@ export interface PublicEvent {
   from?: string;
   to?: string;
   life?: Record<string, number>;
+  detail?: PublicEventDetail;
 }
 
 export interface GameLogRecord {
@@ -60,8 +74,8 @@ const PRIVATE_LOG_PATTERNS = [
   /\bdraws?\b.*\bcard/i,
   /\bdrew\b/i,
   /search(es|ed)? (his|her|their|your)? ?library/i,
-  /\bscry\b/i,
-  /\bsurveil\b/i,
+  /\bscr(y|ies)\b/i,
+  /\bsurveils?\b/i,
   /looks? at the top/i,
   /puts? .* into (his|her|their|your) hand/i,
   /(top|bottom) of (his|her|their|your) library/i,
@@ -86,6 +100,16 @@ function checkpointKey(checkpoint: CheckpointDto): string {
   ]);
 }
 
+/** An open checkpoint keeps gathering log lines; that alone is not a rewind. */
+function continues(before: CheckpointDto, after: CheckpointDto): boolean {
+  const lines = before.log ?? [];
+  return (
+    (after.log?.length ?? 0) >= lines.length &&
+    lines.every((line, index) => after.log?.[index] === line) &&
+    checkpointKey({ ...before, log: [] }) === checkpointKey({ ...after, log: [] })
+  );
+}
+
 export function mergeCheckpoints(
   existing: CheckpointDto[],
   incoming: CheckpointDto[],
@@ -102,7 +126,7 @@ export function mergeCheckpoints(
   let truncateFrom = Number.POSITIVE_INFINITY;
   for (const checkpoint of incoming) {
     const before = byId.get(checkpoint.checkpointId);
-    if (before && checkpointKey(before) !== checkpointKey(checkpoint)) {
+    if (before && !continues(before, checkpoint)) {
       rewound = true;
       truncateFrom = Math.min(truncateFrom, checkpoint.checkpointId);
     }
@@ -116,11 +140,7 @@ export function mergeCheckpoints(
   }
   const kept = existing.filter((checkpoint) => checkpoint.checkpointId < truncateFrom);
   const merged = new Map(kept.map((checkpoint) => [checkpoint.checkpointId, checkpoint]));
-  for (const checkpoint of incoming) {
-    if (checkpoint.checkpointId >= truncateFrom || !merged.has(checkpoint.checkpointId)) {
-      merged.set(checkpoint.checkpointId, checkpoint);
-    }
-  }
+  for (const checkpoint of incoming) merged.set(checkpoint.checkpointId, checkpoint);
   return {
     checkpoints: [...merged.values()].sort((a, b) => a.checkpointId - b.checkpointId),
     rewound,
@@ -172,6 +192,14 @@ function visibleCardNames(view: ClientGameView): Map<string, string> {
   return names;
 }
 
+function visibleCards(view: ClientGameView): Map<string, CardDto> {
+  const cards = new Map<string, CardDto>();
+  for (const zone of view.zones) {
+    for (const card of zone.cards) if (card.visibility === "visible") cards.set(card.id, card);
+  }
+  return cards;
+}
+
 function cardLocations(view: ClientGameView): Map<string, string> {
   const locations = new Map<string, string>();
   for (const item of view.stack) locations.set(item.sourceId, "stack");
@@ -179,6 +207,19 @@ function cardLocations(view: ClientGameView): Map<string, string> {
     for (const card of zone.cards) locations.set(card.id, zone.zone);
   }
   return locations;
+}
+
+/** Hidden cards carry no lasting id, so where one came from shows only in the counts. */
+function hiddenSource(
+  previous: ClientGameView,
+  next: ClientGameView,
+  card: CardDto,
+): string | undefined {
+  const before = previous.players.find((player) => player.id === card.ownerId);
+  const after = next.players.find((player) => player.id === card.ownerId);
+  if (!before || !after) return undefined;
+  if (after.handCount < before.handCount) return "hand";
+  return after.libraryCount < before.libraryCount ? "library" : undefined;
 }
 
 const PUBLIC_ZONES = new Set(["battlefield", "graveyard", "exile", "command", "stack"]);
@@ -190,7 +231,11 @@ export function extractPublicEvents(
 ): PublicEvent[] {
   if (!previous || previous.gameId !== next.gameId) return [];
   const events: PublicEvent[] = [];
-  const base = { seq, turn: next.turn, step: next.step };
+  // The next view after a cleanup discard is already in the following turn.
+  const cleanup: PublicEvent[] = [];
+  const endedInCleanup = previous.step === "cleanup" && next.turn !== previous.turn;
+  const activePlayerId = next.activePlayerId;
+  const base = { seq, turn: next.turn, step: next.step, detail: { activePlayerId } };
   const playerName = (id: string) => next.players.find((player) => player.id === id)?.name ?? id;
   const names = visibleCardNames(next);
   const previousNames = visibleCardNames(previous);
@@ -206,6 +251,20 @@ export function extractPublicEvents(
         playerId: player.id,
         text: `ライフ: ${player.name} ${before.life} → ${player.life}`,
         life: Object.fromEntries(next.players.map((candidate) => [candidate.id, candidate.life])),
+        detail: { activePlayerId, lifeFrom: before.life },
+      });
+    }
+    const drawn = Math.min(
+      player.handCount - (before?.handCount ?? player.handCount),
+      (before?.libraryCount ?? 0) - player.libraryCount,
+    );
+    if (drawn > 0 && next.turn > 0) {
+      events.push({
+        ...base,
+        kind: "draw",
+        playerId: player.id,
+        text: `ドロー: ${player.name} ${drawn}枚`,
+        detail: { activePlayerId, count: drawn, screenOnly: true },
       });
     }
   }
@@ -216,7 +275,7 @@ export function extractPublicEvents(
     if (before && !before.isCasting) continue;
     if (item.isCasting) continue;
     const cardName = item.identity?.name ?? item.sourceCard?.identity.name;
-    const isAbility = Boolean(item.sourceAbilityText) || !item.sourceCard;
+    const isAbility = !item.sourceCard || isAbilitySource(item.sourceCard);
     const targets = (item.targets ?? []).map((target) => resolveTarget(target.kind, target.id));
     events.push({
       ...base,
@@ -227,6 +286,7 @@ export function extractPublicEvents(
       text: isAbility
         ? `能力: ${cardName ?? "能力"}${item.text ? ` — ${item.text}` : ""}${targets.length ? `（対象: ${targets.join(", ")}）` : ""}`
         : `呪文: ${cardName ?? item.text}${targets.length ? `（対象: ${targets.join(", ")}）` : ""}`,
+      detail: { activePlayerId, cardId: item.sourceId, ability: isAbility },
     });
   }
   const nextStackIds = new Set(next.stack.map((item) => item.id));
@@ -255,6 +315,7 @@ export function extractPublicEvents(
         cardName: card.identity.name,
         targets: target ? [target] : [],
         text: `攻撃: ${card.identity.name}${target ? `（対象: ${target}）` : ""}`,
+        detail: { activePlayerId, cardId: card.id },
       });
     }
   }
@@ -276,23 +337,51 @@ export function extractPublicEvents(
 
   const previousLocations = cardLocations(previous);
   const nextLocations = cardLocations(next);
+  const cards = visibleCards(next);
   for (const [cardId, to] of nextLocations) {
     const from = previousLocations.get(cardId);
-    if (!from || from === to) continue;
+    if (!from) {
+      const card = cards.get(cardId);
+      if (!card || card.isFaceDown || !PUBLIC_ZONES.has(to) || to === "stack") continue;
+      const source = hiddenSource(previous, next, card);
+      if (!source && !card.identity.isToken) continue;
+      events.push({
+        ...base,
+        kind: "zoneMove",
+        playerId: card.controllerId,
+        cardName: card.identity.name,
+        from: source,
+        to,
+        text: `ゾーン移動: ${card.identity.name}（→ ${ZONE_LABELS[to] ?? to}）`,
+        detail: { activePlayerId, cardId, types: card.types, screenOnly: true },
+      });
+      continue;
+    }
+    if (from === to) continue;
     if (!PUBLIC_ZONES.has(from) && !PUBLIC_ZONES.has(to)) continue;
     if (to === "hand" || to === "library" || to === "sideboard") {
       if (!PUBLIC_ZONES.has(from)) continue;
     }
     const cardName = names.get(cardId) ?? previousNames.get(cardId);
     if (!cardName) continue;
-    if (from === "stack" && to === "battlefield") continue;
-    events.push({
+    const card = cards.get(cardId);
+    const resolvedPermanent = from === "stack" && to === "battlefield";
+    const discarded = from === "hand" && to === "graveyard";
+    (discarded && endedInCleanup ? cleanup : events).push({
       ...base,
+      ...(discarded && endedInCleanup ? { turn: previous.turn, step: previous.step } : {}),
       kind: "zoneMove",
+      playerId: card?.controllerId,
       cardName,
       from,
       to,
       text: `ゾーン移動: ${cardName}（${ZONE_LABELS[from] ?? from} → ${ZONE_LABELS[to] ?? to}）`,
+      detail: {
+        activePlayerId: discarded && endedInCleanup ? previous.activePlayerId : activePlayerId,
+        cardId,
+        types: card?.types,
+        screenOnly: resolvedPermanent,
+      },
     });
   }
 
@@ -301,10 +390,12 @@ export function extractPublicEvents(
       ...base,
       kind: "gameOver",
       playerId: next.winnerId ?? undefined,
-      text: next.winnerId ? `ゲーム終了: ${playerName(next.winnerId)} の勝ち` : "ゲーム終了: 引き分け",
+      text: next.winnerId
+        ? `ゲーム終了: ${playerName(next.winnerId)} の勝ち`
+        : "ゲーム終了: 引き分け",
     });
   }
-  return events;
+  return [...cleanup, ...events];
 }
 
 export function parseSideboardDiff(raw: string | null): SideboardDiff | null {
@@ -351,6 +442,12 @@ function sanitizedCheckpoints(game: GameLogRecord): CheckpointDto[] {
   }));
 }
 
+function exportedEvents(game: GameLogRecord): PublicEvent[] {
+  return game.events
+    .filter((event) => !event.detail?.screenOnly)
+    .map(({ detail: _detail, ...event }) => event);
+}
+
 export function buildMatchLog(input: {
   games: GameLogRecord[];
   matchId?: string;
@@ -361,8 +458,14 @@ export function buildMatchLog(input: {
   exportedAt?: string;
 }): MatchLogRecord {
   const games = [...input.games]
-    .sort((a, b) => (a.gameNumber ?? 0) - (b.gameNumber ?? 0) || a.startedAt.localeCompare(b.startedAt))
-    .map((game) => ({ ...game, checkpoints: sanitizedCheckpoints(game) }));
+    .sort(
+      (a, b) => (a.gameNumber ?? 0) - (b.gameNumber ?? 0) || a.startedAt.localeCompare(b.startedAt),
+    )
+    .map((game) => ({
+      ...game,
+      checkpoints: sanitizedCheckpoints(game),
+      events: exportedEvents(game),
+    }));
   const players = [...new Set(games.flatMap((game) => game.players.map((player) => player.name)))];
   return {
     exportedAt: input.exportedAt ?? new Date().toISOString(),
@@ -396,8 +499,10 @@ export function renderMatchLogMarkdown(record: MatchLogRecord): string {
     const gameNumber = game.gameNumber ?? index + 1;
     const winnerName = game.players.find((player) => player.id === game.winnerId)?.name;
     lines.push(`## Game ${gameNumber}${winnerName ? ` — ${winnerName} の勝ち` : ""}`);
-    if (game.partialFromStart) lines.push("- 注記: 記録開始が対戦途中からのため、序盤が欠けている可能性があります。");
-    if (game.rewinds > 0) lines.push(`- 注記: 巻き戻し ${game.rewinds} 回（破棄された進行は含みません）`);
+    if (game.partialFromStart)
+      lines.push("- 注記: 記録開始が対戦途中からのため、序盤が欠けている可能性があります。");
+    if (game.rewinds > 0)
+      lines.push(`- 注記: 巻き戻し ${game.rewinds} 回（破棄された進行は含みません）`);
     const playerName = (id?: string) =>
       game.players.find((player) => player.id === id)?.name ?? id ?? "";
     let currentTurn = -1;

@@ -432,6 +432,9 @@ function mechanicPaymentIsDescribed(action: HandActionOption, cost: string): boo
   return crew !== null && payment !== null && crew[1] === payment[1];
 }
 
+/** The engine words its costs in English, so a translated line has to show that it states its own. */
+const JAPANESE_COST = /^[^（「]*：/;
+
 export function actionRowText(action: HandActionOption, displayLabel?: string): string {
   const symbols = action.displayManaLetters?.map((letter) => `{${letter}}`).join("") ?? "";
   const baseLabel = action.isManaAbility && symbols ? action.label : (displayLabel ?? action.label);
@@ -440,6 +443,7 @@ export function actionRowText(action: HandActionOption, displayLabel?: string): 
   if (
     !cost ||
     mechanicPaymentIsDescribed(action, cost) ||
+    JAPANESE_COST.test(label) ||
     label
       .replace(/\([^()]*\)/g, "")
       .toLowerCase()

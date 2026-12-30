@@ -5,9 +5,15 @@ import { i18n } from "@/i18n/i18n";
 import { msg } from "@lingui/core/macro";
 
 const PLAYER_STATUS = {
-  get Deciding() { return i18n._(msg`Deciding`); },
-  get ChoosingDeck() { return i18n._(msg`Choosing a deck`); },
-  get Ready() { return i18n._(msg`Ready`); },
+  get Deciding() {
+    return i18n._(msg`Deciding`);
+  },
+  get ChoosingDeck() {
+    return i18n._(msg`Choosing a deck`);
+  },
+  get Ready() {
+    return i18n._(msg`Ready`);
+  },
 } as const;
 
 export function postGameStatus(
@@ -27,7 +33,7 @@ export function postGameStatus(
       !rematch?.cancelled &&
       seat?.connected &&
       name !== username &&
-      choice?.intent === i18n._(msg`Ready`)
+      choice?.intent === "Ready"
     ) {
       rematchRequests.push(`player-${index}`);
     }
@@ -58,7 +64,7 @@ export function postGameStatus(
     };
   }
   const ready =
-    rematch?.players.some((player) => player.username === username && player.intent === i18n._(msg`Ready`)) ??
+    rematch?.players.some((player) => player.username === username && player.intent === "Ready") ??
     false;
   const match = room.match_info;
   if (match?.winner && room.status === "Finished") {
@@ -76,7 +82,13 @@ export function postGameStatus(
     return {
       playerStatuses,
       rematchRequests,
-      statusMessage: left.length ? i18n._(msg`${new Intl.ListFormat("en").format(left)} left the table. Choose another deck to return to table setup and agree on the next game.`) : i18n._(msg`The roster changed. Choose another deck to return to table setup and agree on the next game.`),
+      statusMessage: left.length
+        ? i18n._(
+            msg`${new Intl.ListFormat(i18n.locale).format(left)} left the table. Choose another deck to return to table setup and agree on the next game.`,
+          )
+        : i18n._(
+            msg`The roster changed. Choose another deck to return to table setup and agree on the next game.`,
+          ),
       ready: false,
     };
   }
@@ -87,7 +99,9 @@ export function postGameStatus(
       statusMessage:
         room.status === "InGame"
           ? i18n._(msg`Waiting for the host to finish the game…`)
-          : i18n._(msg`Rematches are unavailable at this table. Update the host and server to play again.`),
+          : i18n._(
+              msg`Rematches are unavailable at this table. Update the host and server to play again.`,
+            ),
       ready: false,
     };
   }
@@ -95,13 +109,13 @@ export function postGameStatus(
   const waiting = others
     .filter((player) => {
       const seat = room.players.find((candidate) => candidate.username === player.username);
-      return player.intent !== i18n._(msg`Ready`) || !seat?.connected;
+      return player.intent !== "Ready" || !seat?.connected;
     })
     .map((player) => player.username);
   for (const seat of room.players) {
     if (seat.is_bot && !seat.connected) waiting.push(seat.username);
   }
-  const waitingNames = new Intl.ListFormat("en").format(waiting.map(stripUsernameTag));
+  const waitingNames = new Intl.ListFormat(i18n.locale).format(waiting.map(stripUsernameTag));
   return {
     playerStatuses,
     rematchRequests,

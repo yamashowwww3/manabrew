@@ -19,6 +19,8 @@ import {
   isActiveGameSessionAtPageLoadCurrent,
 } from "@/lib/activeGameSession";
 import type { SinglePlayerSetup } from "@/game/singlePlayerSetup";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 const consumedMultiplayerLaunches = new Set<string>();
 
@@ -279,8 +281,10 @@ export default function Play() {
     return (
       <div className="flex flex-col items-center justify-center h-full gap-4">
         <div className="text-center space-y-2">
-          <h1 className="text-2xl font-bold">Starting multiplayer game...</h1>
-          <p className="text-muted-foreground">Waiting for game synchronization...</p>
+          <h1 className="text-2xl font-bold">{i18n._(msg`Starting multiplayer game...`)}</h1>
+          <p className="text-muted-foreground">
+            {i18n._(msg`Waiting for game synchronization...`)}
+          </p>
         </div>
       </div>
     );
@@ -305,7 +309,8 @@ export default function Play() {
       <OfflinePlayShell>{(modeToggle) => <Limited leadingControl={modeToggle} />}</OfflinePlayShell>
     );
   }
-  if (pathname !== ROUTES.PLAY_OFFLINE_CONSTRUCTED) {
+  const trial = pathname === ROUTES.PLAY_OFFLINE_TRIAL;
+  if (pathname !== ROUTES.PLAY_OFFLINE_CONSTRUCTED && !trial) {
     return <Navigate to={ROUTES.PLAY} replace />;
   }
   return (
@@ -327,7 +332,7 @@ export default function Play() {
               opponentDecks,
               setup?.engine ?? resolveOfflineEngine(),
               undefined,
-              setup,
+              setup && { ...setup, trial },
             )
           }
         />

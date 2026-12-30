@@ -63,6 +63,7 @@ export interface BoardOverlayPreviewSpec {
   mousePos: { x: number; y: number };
   anchorRect: DOMRect | null;
   viewportRight?: number;
+  viewportBottom?: number;
   slotRect?: DOMRect | null;
   flip?: GamePreviewFlipBinding;
   lighting?: CardLightingMode;
@@ -183,6 +184,7 @@ function toRulesPreviewSpec(
     flip: spec.flip,
     lighting: spec.lighting,
     pose: spec.pose,
+    viewportBottom: spec.viewportBottom == null ? undefined : spec.viewportBottom - canvasRect.top,
     anchor: spec.anchorRect
       ? {
           x: spec.anchorRect.x - canvasRect.left,

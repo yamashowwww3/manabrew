@@ -40,6 +40,8 @@ import { usePreferencesStore } from "@/stores/usePreferencesStore";
 import { RING_ABILITIES, zoneBadgeId } from "@/components/game/game.constants";
 import { intentIsHostile } from "@/types/promptType";
 import { gameCardFaceIndex } from "@/lib/gameCard";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 const BOT_ICON_NAME = "robot-antennas";
 const SKULL_ICON_NAME = "skull-crossed-bones";
@@ -271,7 +273,7 @@ export class PlayerHudCapsule {
     this.initial = new Text({ text: "", style: this.textStyle(16) });
     this.initial.anchor.set(0.5);
     this.heart = new Text({
-      text: "LIFE",
+      text: i18n._(msg`LIFE`),
       style: this.styled(8, "600", theme.gameTheme.textMuted),
     });
     this.heart.anchor.set(0, 0.5);
@@ -289,7 +291,7 @@ export class PlayerHudCapsule {
     this.handCount.anchor.set(0, 0.5);
     this.overflow = new Text({ text: "", style: this.textStyle(11, "600") });
     this.emptyStateText = new Text({
-      text: "No active effects",
+      text: i18n._(msg`No active effects`),
       style: this.styled(9, "500", theme.gameTheme.textGhost),
     });
     this.emptyStateText.anchor.set(0, 0.5);
@@ -915,7 +917,7 @@ export class PlayerHudCapsule {
     const lifeX = pad + avatarDia + 54;
     this.layoutLife(lifeX, 29, false);
     this.heart.visible = true;
-    this.heart.text = "LIFE";
+    this.heart.text = i18n._(msg`LIFE`);
     this.heart.style = this.styled(8, "600", this.theme.gameTheme.textMuted);
     this.heart.anchor.set(1, 0.5);
     this.heart.position.set(lifeX, h - this.heart.height / 2 - 2);
@@ -1004,7 +1006,7 @@ export class PlayerHudCapsule {
     const lifeX = pad + AVATAR_DIAMETER + 54;
     this.layoutLife(lifeX, 29, false);
     this.heart.visible = true;
-    this.heart.text = "LIFE";
+    this.heart.text = i18n._(msg`LIFE`);
     this.heart.style = this.styled(8, "600", this.theme.gameTheme.textMuted);
     this.heart.anchor.set(1, 0.5);
     this.heart.position.set(lifeX, 49);
@@ -1344,7 +1346,7 @@ export class PlayerHudCapsule {
     const labelWidth = width - size - 14 - (chip.count.visible ? chip.count.width + 4 : 0);
     chip.label.visible = showLabel && labelWidth >= 24;
     if (chip.label.visible) {
-      chip.label.text = badge.id.startsWith("cmd-") ? "Cmd dmg" : badge.label;
+      chip.label.text = badge.id.startsWith("cmd-") ? i18n._(msg`Cmd dmg`) : badge.label;
       chip.label.style = this.styled(10, "500", gt.textMuted);
       while (chip.label.width > labelWidth && chip.label.text.length > 2) {
         chip.label.text = `${chip.label.text.replace(/…$/, "").slice(0, -1)}…`;
@@ -1496,7 +1498,11 @@ export class PlayerHudCapsule {
       this.detailsIcon.position.set(rect.x + rect.width / 2, rect.y + rect.height / 2);
     }
     this.overflow.text =
-      hidden > 0 ? (rect.width < 96 ? `+${hidden}` : `+${hidden} states`) : "Details";
+      hidden > 0
+        ? rect.width < 96
+          ? `+${hidden}`
+          : i18n._(msg`+${hidden} states`)
+        : i18n._(msg`Details`);
     this.overflow.style = this.styled(
       Math.max(10, getUiFontFloor("label")),
       danger ? "700" : "500",

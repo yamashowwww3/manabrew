@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { DeckAssignment } from "./deckSelection.types";
 import { PLAYER_SEAT_ID, type OfflineSeat } from "./offlineRoster.state";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 interface OfflineDeckSlotProps {
   seat: OfflineSeat;
@@ -51,7 +53,7 @@ export function OfflineDeckSlot({
         onClick={onSelect}
         disabled={disabled}
         aria-pressed={active}
-        aria-label={`Choose deck for ${assignment.label}`}
+        aria-label={i18n._(msg`Choose deck for ${assignment.label}`)}
         title={seatError ?? seat.deck?.name}
         className="flex min-h-14 min-w-0 flex-1 items-center gap-2 self-stretch rounded-l-lg p-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
       >
@@ -70,14 +72,19 @@ export function OfflineDeckSlot({
               {assignment.label}
             </span>
             {loading ? (
-              <Loader2 className="size-3.5 shrink-0 animate-spin" aria-label="Loading deck" />
+              <Loader2
+                className="size-3.5 shrink-0 animate-spin"
+                aria-label={i18n._(msg`Loading deck`)}
+              />
             ) : seatError ? (
               <span className="flex min-w-0 items-center gap-1 text-ui-meta text-warning">
                 <AlertCircle className="size-3.5 shrink-0" />
                 <span className="truncate">{seatError}</span>
               </span>
             ) : active ? (
-              <span className="truncate text-ui-meta text-selection-foreground">Selecting</span>
+              <span className="truncate text-ui-meta text-selection-foreground">
+                {i18n._(msg`Selecting`)}
+              </span>
             ) : seat.deck ? (
               <Check className="size-3.5 shrink-0" />
             ) : null}
@@ -88,7 +95,7 @@ export function OfflineDeckSlot({
               seat.deck ? "text-foreground" : "italic text-muted-foreground",
             )}
           >
-            {seat.deck?.name ?? "Choose a deck"}
+            {seat.deck?.name ?? i18n._(msg`Choose a deck`)}
           </span>
         </span>
       </button>
@@ -98,8 +105,8 @@ export function OfflineDeckSlot({
           size="icon"
           disabled={disabled}
           onClick={onClear}
-          aria-label={`Clear deck for ${assignment.label}`}
-          title="Clear"
+          aria-label={i18n._(msg`Clear deck for ${assignment.label}`)}
+          title={i18n._(msg`Clear`)}
           className={SLOT_ACTION_CLASS}
         >
           <X className="size-3.5" />
@@ -111,8 +118,8 @@ export function OfflineDeckSlot({
           size="icon"
           disabled={disabled || !randomAvailable}
           onClick={onRandom}
-          aria-label={`Random deck for ${assignment.label}`}
-          title="Random deck"
+          aria-label={i18n._(msg`Random deck for ${assignment.label}`)}
+          title={i18n._(msg`Random deck`)}
           className={SLOT_ACTION_CLASS}
         >
           <Shuffle className="size-3.5" />
@@ -124,8 +131,8 @@ export function OfflineDeckSlot({
           size="icon"
           disabled={disabled}
           onClick={onRemove}
-          aria-label={`Remove ${assignment.label}`}
-          title="Remove bot"
+          aria-label={i18n._(msg`Remove ${assignment.label}`)}
+          title={i18n._(msg`Remove bot`)}
           className={SLOT_ACTION_CLASS}
         >
           <Trash2 className="size-3.5" />

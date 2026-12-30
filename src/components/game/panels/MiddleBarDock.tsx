@@ -109,7 +109,7 @@ export function MiddleBarDock({
       }}
     >
       <Repeat className="mr-2 h-4 w-4" />
-      Replay combo
+      {i18n._(msg`Replay combo`)}
     </DropdownMenuItem>
   );
   return (
@@ -130,23 +130,23 @@ export function MiddleBarDock({
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => onOpenSettings()}>
           <Settings2 className="mr-2 h-4 w-4" />
-          Board settings
+          {i18n._(msg`Board settings`)}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={onOpenSoundSettings}>
           <Volume2 className="mr-2 h-4 w-4" />
-          Sound settings
+          {i18n._(msg`Sound settings`)}
         </DropdownMenuItem>
         {onOpenCombat && (
           <DropdownMenuItem onSelect={onOpenCombat}>
             <Swords className="mr-2 h-4 w-4" />
-            Combat breakdown
+            {i18n._(msg`Combat breakdown`)}
           </DropdownMenuItem>
         )}
         {players.length > 0 && (
           <DropdownMenuSub>
             <DropdownMenuSubTrigger>
               <ImageIcon className="mr-2 h-4 w-4" />
-              Playmats
+              {i18n._(msg`Playmats`)}
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent>
               <DropdownMenuLabel>{i18n._(msg`Hide playmat`)}</DropdownMenuLabel>
@@ -167,7 +167,7 @@ export function MiddleBarDock({
         )}
         <DropdownMenuSeparator />
         <DropdownMenuLabel className="flex items-center gap-1.5">
-          Combo recorder
+          {i18n._(msg`Combo recorder`)}
           <Tooltip>
             <TooltipTrigger asChild>
               <span tabIndex={0} aria-label={i18n._(msg`About the combo recorder`)}>
@@ -175,7 +175,7 @@ export function MiddleBarDock({
               </span>
             </TooltipTrigger>
             <TooltipContent side="left" className="max-w-64">
-              Record your combo once, then replay it as many times as you want.
+              {i18n._(msg`Record your combo once, then replay it as many times as you want.`)}
             </TooltipContent>
           </Tooltip>
         </DropdownMenuLabel>

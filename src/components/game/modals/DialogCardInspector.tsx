@@ -7,6 +7,8 @@ import { isFacelessCard } from "@/lib/gameCard";
 import { isHorizontalGameCard } from "@/lib/horizontalGameCard";
 import { DialogCardCanvas } from "./DialogCardCanvas";
 import type { CardInspectionState } from "./cardInspection";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 interface Props {
   card: CardDto;
@@ -35,15 +37,23 @@ export function DialogCardInspector({ card, state, onChange, highlight, children
     ? "Face-down card"
     : (cardFaces.faces[state.face]?.name ?? card.identity.name);
   return (
-    <section ref={scope} aria-label={`Inspect ${name}`} className="flex min-h-0 flex-col">
+    <section
+      ref={scope}
+      aria-label={i18n._(msg`Inspect ${name}`)}
+      className="flex min-h-0 flex-col"
+    >
       <div className="sr-only">
         <h3>{name}</h3>
         <button type="button" tabIndex={-1} onClick={view} disabled={hidden}>
-          {state.rules ? "Show realistic card" : "Show rules"}
+          {state.rules ? i18n._(msg`Show realistic card`) : i18n._(msg`Show rules`)}
         </button>
         {(flippable || horizontal) && (
           <button type="button" tabIndex={-1} onClick={flip}>
-            {flippable ? (state.face ? "Show front face" : "Show back face") : "Rotate card"}
+            {flippable
+              ? state.face
+                ? i18n._(msg`Show front face`)
+                : i18n._(msg`Show back face`)
+              : i18n._(msg`Rotate card`)}
           </button>
         )}
       </div>

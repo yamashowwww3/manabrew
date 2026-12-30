@@ -22,6 +22,8 @@ import { HAND_ORDER_OPTIONS } from "@/lib/handOrder";
 import { TableSetupTableCard } from "@/components/lobby/TableSetupTableCard";
 import { useServerStore } from "@/stores/useServerStore";
 import { PhaseLayoutChoice } from "./PhaseLayoutChoice";
+import { i18n } from "@/i18n/i18n";
+import { msg } from "@lingui/core/macro";
 
 export type GameSettingsFocusTarget = "confirmPassWithMana";
 
@@ -81,9 +83,9 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
     </section>
   );
 }
-const ON_OFF = [
-  { value: true, label: "On" },
-  { value: false, label: "Off" },
+const onOff = () => [
+  { value: true, label: i18n._(msg`On`) },
+  { value: false, label: i18n._(msg`Off`) },
 ];
 
 export function GameSettingsModal({
@@ -110,93 +112,103 @@ export function GameSettingsModal({
     <Modal onClose={onClose} maxWidth="max-w-xl">
       <Modal.CloseShortcut keybinding="open-settings" onClose={onClose} />
       <Modal.Header onClose={onClose}>
-        <h2 className="text-base font-semibold">Board settings</h2>
+        <h2 className="text-base font-semibold">{i18n._(msg`Board settings`)}</h2>
         <p className="text-ui-meta text-muted-foreground">
-          Changes apply immediately. Card view and front/back face are separate controls.
+          {i18n._(
+            msg`Changes apply immediately. Card view and front/back face are separate controls.`,
+          )}
         </p>
       </Modal.Header>
       <Modal.Body className="space-y-4">
-        <Section title="Cards and previews">
+        <Section title={i18n._(msg`Cards and previews`)}>
           <Choice
-            label="Sort hand"
+            label={i18n._(msg`Sort hand`)}
             value={prefs.handOrderMode}
             options={HAND_ORDER_OPTIONS}
             onChange={prefs.setHandOrderMode}
-            hint="Manual preserves your placement; automatic modes arrange new cards."
+            hint={i18n._(msg`Manual preserves your placement; automatic modes arrange new cards.`)}
           />
           <Choice
-            label="Hand default view"
+            label={i18n._(msg`Hand default view`)}
             value={prefs.handCardStyle}
             options={INLINE_CARD_STYLE_OPTIONS}
             onChange={prefs.setHandCardStyle}
           />
           <Choice
-            label="Stack default view"
+            label={i18n._(msg`Stack default view`)}
             value={prefs.stackCardStyle}
             options={INLINE_CARD_STYLE_OPTIONS}
             onChange={prefs.setStackCardStyle}
           />
           <Choice
-            label="Prompt and dialog default view"
+            label={i18n._(msg`Prompt and dialog default view`)}
             value={prefs.promptCardStyle}
             options={INLINE_CARD_STYLE_OPTIONS}
             onChange={prefs.setPromptCardStyle}
-            hint="Generated cards use Card Glint frames with current game information. Original shows the printed scan. Individual cards can still be switched."
+            hint={i18n._(
+              msg`Generated cards use Card Glint frames with current game information. Original shows the printed scan. Individual cards can still be switched.`,
+            )}
           />
           <Choice
-            label="Board hover preview view"
+            label={i18n._(msg`Board hover preview view`)}
             value={prefs.inGameCardPreviewStyle}
             options={IN_GAME_CARD_PREVIEW_STYLE_OPTIONS}
             onChange={prefs.setInGameCardPreviewStyle}
           />
         </Section>
-        <Section title="Priority and prompts">
+        <Section title={i18n._(msg`Priority and prompts`)}>
           <Choice
-            label="Priority windows"
+            label={i18n._(msg`Priority windows`)}
             value={fullControl}
             options={[
-              { value: false, label: "Autopass" },
-              { value: true, label: "Full control" },
+              { value: false, label: i18n._(msg`Autopass`) },
+              { value: true, label: i18n._(msg`Full control`) },
             ]}
             onChange={setFullControl}
-            hint="Full control stops at every window. Autopass skips windows with only mana abilities after a short delay."
+            hint={i18n._(
+              msg`Full control stops at every window. Autopass skips windows with only mana abilities after a short delay.`,
+            )}
           />
           <Choice
-            label="Confirm passing with unspent mana"
+            label={i18n._(msg`Confirm passing with unspent mana`)}
             value={confirmPassWithMana}
-            options={ON_OFF}
+            options={onOff()}
             onChange={setConfirmPassWithMana}
             fieldsetRef={confirmPassRef}
             highlighted={focusSetting === "confirmPassWithMana"}
             autofocusValue={focusSetting === "confirmPassWithMana" ? false : undefined}
-            hint="Ask before passing with an empty stack while mana is in your pool. Pauses autopass while mana is floating."
+            hint={i18n._(
+              msg`Ask before passing with an empty stack while mana is in your pool. Pauses autopass while mana is floating.`,
+            )}
           />
           <Choice
-            label="Choose simultaneous trigger order"
+            label={i18n._(msg`Choose simultaneous trigger order`)}
             value={prefs.chooseOrderOnMultipleTriggers}
-            options={ON_OFF}
+            options={onOff()}
             onChange={prefs.setChooseOrderOnMultipleTriggers}
-            hint="When off, simultaneous triggers are ordered automatically."
+            hint={i18n._(msg`When off, simultaneous triggers are ordered automatically.`)}
           />
           <Choice
-            label="Touch feedback"
+            label={i18n._(msg`Touch feedback`)}
             value={prefs.hapticFeedback}
-            options={ON_OFF}
+            options={onOff()}
             onChange={prefs.setHapticFeedback}
-            hint="Short vibrations on long-press recognition, placements, and rejected drops. Only takes effect on devices that support it."
+            hint={i18n._(
+              msg`Short vibrations on long-press recognition, placements, and rejected drops. Only takes effect on devices that support it.`,
+            )}
           />
         </Section>
-        <Section title="Board appearance">
+        <Section title={i18n._(msg`Board appearance`)}>
           <PhaseLayoutChoice />
           <Choice
-            label="Turn banner"
+            label={i18n._(msg`Turn banner`)}
             value={prefs.turnBanner}
-            options={ON_OFF}
+            options={onOff()}
             onChange={prefs.setTurnBanner}
           />
           <div className="space-y-2">
             <label htmlFor={`${id}-size`} className="text-ui-label font-medium">
-              Card size · {Math.round(prefs.cardSizeMultiplier * 100)}%
+              {i18n._(msg`Card size ·`)} {Math.round(prefs.cardSizeMultiplier * 100)}%
             </label>
             <input
               id={`${id}-size`}
@@ -210,52 +222,56 @@ export function GameSettingsModal({
             />
           </div>
           <Choice
-            label="Battlefield card style"
+            label={i18n._(msg`Battlefield card style`)}
             value={prefs.battlefieldCardStyle}
             options={BATTLEFIELD_CARD_STYLE_OPTIONS}
             onChange={prefs.setBattlefieldCardStyle}
-            hint="Applies to battlefield cards. Hand, stack and dialog view settings are independent."
+            hint={i18n._(
+              msg`Applies to battlefield cards. Hand, stack and dialog view settings are independent.`,
+            )}
           />
           <Choice
-            label="Battlefield arrangement"
+            label={i18n._(msg`Battlefield arrangement`)}
             value={prefs.battlefieldAutoSort}
             options={[
-              { value: false, label: "Free placement" },
-              { value: true, label: "Auto-arrange" },
+              { value: false, label: i18n._(msg`Free placement`) },
+              { value: true, label: i18n._(msg`Auto-arrange`) },
             ]}
             onChange={prefs.setBattlefieldAutoSort}
           />
           <Choice
-            label="Opponent layout"
+            label={i18n._(msg`Opponent layout`)}
             value={prefs.opponentLayout}
             options={[
-              { value: "focused", label: "Focused" },
-              { value: "overview", label: "Overview" },
+              { value: "focused", label: i18n._(msg`Focused`) },
+              { value: "overview", label: i18n._(msg`Overview`) },
             ]}
             onChange={prefs.setOpponentLayout}
           />
           <Choice
-            label="Show opponent hand fan"
+            label={i18n._(msg`Show opponent hand fan`)}
             value={prefs.opponentHandFan}
             options={[
-              { value: "always", label: "Always" },
-              { value: "revealed", label: "Only when revealed" },
-              { value: "never", label: "Never" },
+              { value: "always", label: i18n._(msg`Always`) },
+              { value: "revealed", label: i18n._(msg`Only when revealed`) },
+              { value: "never", label: i18n._(msg`Never`) },
             ]}
             onChange={prefs.setOpponentHandFan}
           />
           <Choice
-            label="Preferred hand"
+            label={i18n._(msg`Preferred hand`)}
             value={prefs.mobileHandedness}
             options={[
-              { value: "right", label: "Right" },
-              { value: "left", label: "Left" },
+              { value: "right", label: i18n._(msg`Right`) },
+              { value: "left", label: i18n._(msg`Left`) },
             ]}
             onChange={prefs.setMobileHandedness}
-            hint="Pins compact touch controls to the chosen bottom corner. Desktop layout is unaffected."
+            hint={i18n._(
+              msg`Pins compact touch controls to the chosen bottom corner. Desktop layout is unaffected.`,
+            )}
           />
           <div className="space-y-2">
-            <p className="text-ui-label font-medium">Table background</p>
+            <p className="text-ui-label font-medium">{i18n._(msg`Table background`)}</p>
             <TableSetupTableCard
               background={prefs.boardBackgroundId}
               onBackgroundChange={prefs.setBoardBackgroundId}
@@ -265,41 +281,47 @@ export function GameSettingsModal({
             />
             <p className="text-ui-meta text-muted-foreground">
               {tableBackgroundLocked
-                ? "The host picked this table's background when creating it."
-                : "Used when a table does not provide its own background, including offline games."}
+                ? i18n._(msg`The host picked this table's background when creating it.`)
+                : i18n._(
+                    msg`Used when a table does not provide its own background, including offline games.`,
+                  )}
             </p>
           </div>
           <Choice
-            label="Zone piles"
+            label={i18n._(msg`Zone piles`)}
             value={prefs.lockZoneTiles}
             options={[
-              { value: false, label: "Movable" },
-              { value: true, label: "Locked" },
+              { value: false, label: i18n._(msg`Movable`) },
+              { value: true, label: i18n._(msg`Locked`) },
             ]}
             onChange={prefs.setLockZoneTiles}
-            hint="Locking prevents dragging piles; viewing their cards remains available."
+            hint={i18n._(
+              msg`Locking prevents dragging piles; viewing their cards remains available.`,
+            )}
           />
           <Choice
-            label="Decorative animations"
+            label={i18n._(msg`Decorative animations`)}
             value={prefs.inGameAnimations}
-            options={ON_OFF}
+            options={onOff()}
             onChange={prefs.setInGameAnimations}
           />
         </Section>
-        <Section title="Inspection input">
+        <Section title={i18n._(msg`Inspection input`)}>
           <Choice
-            label="Board preview trigger"
+            label={i18n._(msg`Board preview trigger`)}
             value={prefs.cardPreviewMode}
             options={[
-              { value: "hover", label: "Hover" },
-              { value: "right-click", label: "Right click" },
+              { value: "hover", label: i18n._(msg`Hover`) },
+              { value: "right-click", label: i18n._(msg`Right click`) },
             ]}
             onChange={prefs.setCardPreviewMode}
-            hint="Zone explorers support persistent tap and keyboard inspection independently."
+            hint={i18n._(
+              msg`Zone explorers support persistent tap and keyboard inspection independently.`,
+            )}
           />
           <div className="space-y-2">
             <label htmlFor={`${id}-delay`} className="text-ui-label font-medium">
-              Hover delay · {prefs.cardHoverDelayMs}ms
+              {i18n._(msg`Hover delay ·`)} {prefs.cardHoverDelayMs}ms
             </label>
             <input
               id={`${id}-delay`}
@@ -316,7 +338,7 @@ export function GameSettingsModal({
       </Modal.Body>
       <Modal.Footer>
         <Modal.Close onClose={onClose} variant="ghost">
-          Done
+          {i18n._(msg`Done`)}
         </Modal.Close>
       </Modal.Footer>
     </Modal>

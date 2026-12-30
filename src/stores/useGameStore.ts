@@ -1,3 +1,5 @@
+import { choiceLog } from "@/lib/choiceLog";
+import { MOBILE_GAME_QUERY } from "@/lib/responsive";
 import { beginGame, noteAnswerSent } from "@/lib/engineTelemetry";
 import { setErrorReportingEngine } from "@/lib/errorReporting";
 import { relayUsername } from "@/lib/relayUsername";
@@ -328,6 +330,8 @@ async function initializeGame({
       opponentDecks: opponentDecks ?? null,
       engine,
       aiController,
+      spareEngine:
+        get().singlePlayerSetup?.trial === true && !window.matchMedia(MOBILE_GAME_QUERY).matches,
     });
     const result = await (firstPrompt
       ? withForgeStartTimeout(start.then((started) => firstPrompt.signal.then(() => started)))
@@ -843,6 +847,9 @@ export const useGameStore = create<GameState>()(
           ((output.type === "declareAttackers" || output.type === "declareBlockers") &&
             output.assignments.length === 0);
         try {
+          const { gameView, currentPrompt } = get();
+          if (gameView && currentPrompt)
+            choiceLog.note(currentPrompt, output, gameView, get().myPlayerSlot ?? "");
           noteAnswerSent();
           set({
             protocolError: null,
