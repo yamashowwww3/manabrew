@@ -61,6 +61,7 @@ public final class ManaBrewInteractiveControllerTest {
         run("glarbPlaysLandFromTopOfLibrary", ManaBrewInteractiveControllerTest::glarbPlaysLandFromTopOfLibrary, failures);
         run("announcedXCountsImprovise", ManaBrewInteractiveControllerTest::announcedXCountsImprovise, failures);
         run("flavorNamedCommanderIsFoundInTheDeck", ManaBrewInteractiveControllerTest::flavorNamedCommanderIsFoundInTheDeck, failures);
+        run("everyNewStandardLandCanBeNamed", ManaBrewInteractiveControllerTest::everyNewStandardLandCanBeNamed, failures);
 
         if (!failures.isEmpty()) {
             System.err.println("ManaBrewInteractiveControllerTest: " + failures.size() + " failed: " + failures);
@@ -278,6 +279,15 @@ public final class ManaBrewInteractiveControllerTest {
 
         @Override
         public void publishDirective(final int playerIndex, final String directiveJson) {}
+    }
+
+    private static void everyNewStandardLandCanBeNamed() {
+        for (final String name : NewStandardLands.NAMES) {
+            final IPaperCard land = StaticData.instance().getCommonCards().getCard(name);
+            if (land == null || !land.getRules().getMainPart().getType().isLand()) {
+                throw new AssertionError(name + " is not a land the engine knows");
+            }
+        }
     }
 
     private static final class Fixture {

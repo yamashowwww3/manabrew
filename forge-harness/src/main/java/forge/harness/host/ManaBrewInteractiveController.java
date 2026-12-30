@@ -486,6 +486,8 @@ public final class ManaBrewInteractiveController extends PlayerController implem
         return session.awaitDamageAssignmentOrder(me(), blocker, attackers);
     }
 
+    /** The ValidCards filter of an effect that names a land card. */
+    private static final String LAND_CARD = "Land";
     private static final String DIVIDE_COMBAT_DAMAGE_KEYWORD =
             "You may assign CARDNAME's combat damage divided as you choose among "
                     + "defending player and/or any number of creatures they control.";
@@ -1773,6 +1775,9 @@ public final class ManaBrewInteractiveController extends PlayerController implem
 
     @Override
     public String chooseCardName(final SpellAbility sa, final Predicate<ICardFace> cpp, final String valid, final String message) {
+        if (LAND_CARD.equals(valid)) {
+            return chooseLandCardName(sa, cpp, message);
+        }
         while (true) {
             final ICardFace cardFace = chooseSingleCardFace(sa, message, cpp, sa.getHostCard().getName());
             if (cardFace == null) {
@@ -1787,6 +1792,24 @@ public final class ManaBrewInteractiveController extends PlayerController implem
                 return cardFace.getName();
             }
         }
+    }
+
+    /** Offers every New Standard land, so the options neither end at nor give away the lands in the opponent's deck. */
+    private String chooseLandCardName(final SpellAbility sa, final Predicate<ICardFace> cpp, final String message) {
+        final Set<String> names = new TreeSet<>(NewStandardLands.NAMES);
+        for (final ICardFace face : filterCardFaces(cpp)) {
+            names.add(face.getName());
+        }
+        while (!names.isEmpty()) {
+            final String chosen = session.awaitStringChoice(
+                    "choose_card_name", me(), new ArrayList<>(names), sourceCardId(sa), message);
+            final PaperCard land = forge.StaticData.instance().getCommonCards().getCard(chosen);
+            if (land != null && land.getRules().getMainPart().getType().isLand()) {
+                return chosen;
+            }
+            names.remove(chosen);
+        }
+        return "";
     }
 
     @Override
