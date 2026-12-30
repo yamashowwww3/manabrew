@@ -393,13 +393,8 @@ pub fn handle_http(stream: StdTcpStream, peer: SocketAddr) {
                 &[&match_key, &reporter, &is_bot, &payload, &now_secs()],
             ) {
                 Ok(_) => {
-                    if let Ok(records) = load_match_records(&mut client) {
-                        if let Some(record) = records
-                            .into_iter()
-                            .find(|r| str_field(r, "match_key") == match_key)
-                        {
-                            forward_to_sheet(record);
-                        }
+                    if let Ok(Some(record)) = load_match_record(&mut client, &match_key) {
+                        forward_to_sheet(record);
                     }
                     respond(&mut stream, 201, &json!({"ok": true, "match_key": match_key}));
                 }
@@ -407,12 +402,22 @@ pub fn handle_http(stream: StdTcpStream, peer: SocketAddr) {
             }
         }
         ("GET", "/api/match-records") => {
-            if !export_authorized(&mut client, &req) {
-                err(&mut stream, 401, "unauthorized");
-                return;
-            }
+            let viewer = if export_authorized(&req) {
+                None
+            } else {
+                match auth_nickname(&mut client, &req) {
+                    Some(nickname) => Some(nickname),
+                    None => {
+                        err(&mut stream, 401, "unauthorized");
+                        return;
+                    }
+                }
+            };
             match load_match_records(&mut client) {
-                Ok(records) => {
+                Ok(mut records) => {
+                    if let Some(nickname) = &viewer {
+                        records.retain(|record| played_in(record, nickname));
+                    }
                     if req.path.contains("format=tsv") {
                         respond_text(
                             &mut stream,
@@ -687,6 +692,36 @@ pub fn match_records_tsv(records: &[Value]) -> String {
     out
 }
 
+fn played_in(record: &Value, nickname: &str) -> bool {
+    record
+        .get("reporters")
+        .and_then(|v| v.as_array())
+        .is_some_and(|list| list.iter().any(|name| name.as_str() == Some(nickname)))
+}
+
+fn load_match_record(
+    client: &mut postgres::Client,
+    match_key: &str,
+) -> Result<Option<Value>, String> {
+    let rows = client
+        .query(
+            "SELECT payload FROM match_reports WHERE match_key = $1 ORDER BY created_at ASC",
+            &[&match_key],
+        )
+        .map_err(|e| e.to_string())?;
+    let mut reports: Vec<Value> = Vec::new();
+    for row in rows {
+        let payload: String = row.get(0);
+        if let Ok(value) = serde_json::from_str::<Value>(&payload) {
+            reports.push(value);
+        }
+    }
+    if reports.is_empty() {
+        return Ok(None);
+    }
+    Ok(Some(merge_match_reports(&reports)))
+}
+
 fn load_match_records(client: &mut postgres::Client) -> Result<Vec<Value>, String> {
     let rows = client
         .query(
@@ -746,7 +781,7 @@ fn forward_to_sheet(record: Value) {
     });
 }
 
-fn export_authorized(client: &mut postgres::Client, req: &Request) -> bool {
+fn export_authorized(req: &Request) -> bool {
     if let Ok(token) = std::env::var("MATCH_EXPORT_TOKEN") {
         if !token.is_empty() {
             let query_token = req
@@ -767,7 +802,7 @@ fn export_authorized(client: &mut postgres::Client, req: &Request) -> bool {
             return query_token == token || bearer == token;
         }
     }
-    auth_nickname(client, req).is_some()
+    false
 }
 
 fn respond_text(stream: &mut StdTcpStream, status: u16, content_type: &str, text: &str) {
