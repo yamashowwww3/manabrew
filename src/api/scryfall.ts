@@ -8,7 +8,7 @@ import {
   type ScryfallSet,
 } from "@/types/scryfall";
 import { dropReadings } from "@/lib/cardReadings";
-import { enqueueLocalizedPrinting } from "./localizedPrintingBatch";
+import { enqueueLocalizedPrinting, enqueueTranslatedCard } from "./localizedPrintingBatch";
 import { platformFetch } from "@/lib/platformFetch";
 import { getPlatformType } from "@/platform";
 import { loadScryfallImage } from "@/lib/scryfallImageSource";
@@ -39,7 +39,61 @@ const SCRYFALL_DEFAULT_RATE_LIMIT_COOLDOWN_MS = 60_000;
 
 let nextScryfallRequestAt = 0;
 let scryfallCooldownUntil = 0;
-let scryfallQueue = Promise.resolve();
+
+interface ScryfallRequestInit extends RequestInit {
+  /** Goes ahead of the lookups nobody is waiting for. */
+  urgent?: boolean;
+}
+
+interface WaitingRequest {
+  urgent: boolean;
+  start: () => void;
+}
+
+const waitingRequests: WaitingRequest[] = [];
+let scryfallQueueRunning = false;
+
+async function runScryfallQueue(): Promise<void> {
+  if (scryfallQueueRunning) return;
+  scryfallQueueRunning = true;
+  while (waitingRequests.length > 0) {
+    const now = Date.now();
+    const waitMs = Math.max(nextScryfallRequestAt, scryfallCooldownUntil) - now;
+    if (waitMs > 0) {
+      await sleep(waitMs);
+      continue;
+    }
+    nextScryfallRequestAt = now + SCRYFALL_REQUEST_INTERVAL_MS;
+    const urgent = waitingRequests.findIndex((request) => request.urgent);
+    waitingRequests.splice(Math.max(urgent, 0), 1)[0]!.start();
+  }
+  scryfallQueueRunning = false;
+}
+
+/** Resolves when this request may be sent. An aborted one gives up its place. */
+function scryfallTurn(urgent: boolean, signal?: AbortSignal | null): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new DOMException("Aborted", "AbortError"));
+      return;
+    }
+    const abort = () => {
+      const index = waitingRequests.indexOf(request);
+      if (index >= 0) waitingRequests.splice(index, 1);
+      reject(new DOMException("Aborted", "AbortError"));
+    };
+    const request: WaitingRequest = {
+      urgent,
+      start: () => {
+        signal?.removeEventListener("abort", abort);
+        resolve();
+      },
+    };
+    signal?.addEventListener("abort", abort, { once: true });
+    waitingRequests.push(request);
+    void runScryfallQueue();
+  });
+}
 
 function sleep(ms: number, signal?: AbortSignal | null): Promise<void> {
   if (signal?.aborted) return Promise.reject(new DOMException("Aborted", "AbortError"));
@@ -81,32 +135,18 @@ function applyScryfallCooldown(response: Response): number {
   return retryAfterMs;
 }
 
-async function queuedScryfallFetch(url: string, init?: RequestInit): Promise<Response> {
-  const headers = new Headers(init?.headers);
+async function queuedScryfallFetch(url: string, init?: ScryfallRequestInit): Promise<Response> {
+  const { urgent = false, ...request } = init ?? {};
+  const headers = new Headers(request.headers);
   if (!headers.has("Accept")) headers.set("Accept", "application/json;q=0.9,*/*;q=0.8");
-  const scheduled = scryfallQueue.then(async () => {
-    for (;;) {
-      init?.signal?.throwIfAborted();
-      const now = Date.now();
-      const waitMs = Math.max(nextScryfallRequestAt, scryfallCooldownUntil) - now;
-      if (waitMs <= 0) {
-        nextScryfallRequestAt = now + SCRYFALL_REQUEST_INTERVAL_MS;
-        return { response: platformFetch(url, { ...init, headers }) };
-      }
-      await sleep(waitMs, init?.signal);
-    }
-  });
-  scryfallQueue = scheduled.then(
-    () => undefined,
-    () => undefined,
-  );
-  return (await scheduled).response;
+  await scryfallTurn(urgent, request.signal);
+  return platformFetch(url, { ...request, headers });
 }
 
 export async function scryfallFetch<T>(
   url: string,
   errorMsg: string,
-  init?: RequestInit,
+  init?: ScryfallRequestInit,
 ): Promise<T> {
   for (let attempt = 0; attempt < 2; attempt += 1) {
     const response = await queuedScryfallFetch(url, init);
@@ -141,28 +181,58 @@ export async function autocompleteCardNames(query: string, signal: AbortSignal):
   }
 }
 
+function cardSearchUrl(query: string, page: number, order?: string, dir?: string): string {
+  const dirParam = dir && dir !== "auto" ? `&dir=${dir}` : "";
+  return `${SCRYFALL_API}/cards/search?q=${encodeURIComponent(query)}&page=${page}&order=${order || "cmc"}&unique=cards${dirParam}`;
+}
+
 export async function searchCards(
   query: string,
   page: number = 1,
   order?: string,
   dir?: string,
   offlineNameQuery?: string,
+  signal?: AbortSignal,
 ): Promise<ScryfallListResponse> {
-  const orderParam = order || "cmc";
-  const dirParam = dir && dir !== "auto" ? `&dir=${dir}` : "";
-  const scryfallQuery = withAnyScryfallLanguage(query);
   try {
     return await scryfallFetch<ScryfallListResponse>(
-      `${SCRYFALL_API}/cards/search?q=${encodeURIComponent(scryfallQuery)}&page=${page}&order=${orderParam}&unique=cards${dirParam}`,
+      cardSearchUrl(withAnyScryfallLanguage(query), page, order, dir),
       "Failed to fetch cards from Scryfall",
+      { signal, urgent: true },
     );
   } catch (error) {
+    signal?.throwIfAborted();
     if (error instanceof Error && error.message.endsWith("(HTTP 404)")) {
       return { object: "list", total_cards: 0, has_more: false, data: [] };
     }
     const cached = await searchCachedNames(offlineNameQuery ?? query, page);
     if (cached) return cached;
     throw error;
+  }
+}
+
+/**
+ * The same page of the same search in another language, which holds nearly every
+ * card of the original in one request. Empty when Scryfall has none or fails.
+ */
+export async function searchTranslatedCards(
+  query: string,
+  language: ScryfallLanguage,
+  page: number = 1,
+  order?: string,
+  dir?: string,
+  signal?: AbortSignal,
+): Promise<ScryfallCard[]> {
+  try {
+    const response = await scryfallFetch<ScryfallListResponse>(
+      cardSearchUrl(`(${query}) lang:${language}`, page, order, dir),
+      `Failed to fetch ${language} cards from Scryfall`,
+      { signal, urgent: true },
+    );
+    return response.data;
+  } catch {
+    signal?.throwIfAborted();
+    return [];
   }
 }
 
@@ -288,6 +358,14 @@ export async function getLocalizedCardPrinting(
 ): Promise<ScryfallCard> {
   if (language === DEFAULT_SCRYFALL_LANGUAGE || card.lang === language) return card;
   return (await enqueueLocalizedPrinting(card, language)) ?? card;
+}
+/** The card in another language, whichever printing has it. */
+export async function getTranslatedCard(
+  card: ScryfallCard,
+  language: ScryfallLanguage,
+): Promise<ScryfallCard> {
+  if (language === DEFAULT_SCRYFALL_LANGUAGE || card.lang === language) return card;
+  return (await enqueueTranslatedCard(card.oracle_id, language)) ?? card;
 }
 export async function fetchCardCollection(
   cards: { name: string; setCode?: string; collectorNumber?: string }[],

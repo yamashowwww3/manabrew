@@ -35,6 +35,21 @@ describe("enqueueLocalizedPrinting", () => {
     expect(await missing).toBeNull();
   });
 
+  it("remembers that a card has no translation, but asks again after a failure", async () => {
+    scryfallFetch
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockRejectedValueOnce(new Error("No ja printings found (HTTP 404)"));
+    const ask = async () => {
+      const answer = enqueueLocalizedPrinting(printing("m20", "244"), "ja");
+      await vi.runAllTimersAsync();
+      return answer;
+    };
+    expect(await ask()).toBeNull();
+    expect(await ask()).toBeNull();
+    expect(await ask()).toBeNull();
+    expect(scryfallFetch).toHaveBeenCalledTimes(2);
+  });
+
   it("splits a long list and survives a failed part", async () => {
     scryfallFetch
       .mockRejectedValueOnce(new Error("HTTP 404"))

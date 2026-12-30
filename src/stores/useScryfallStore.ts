@@ -13,8 +13,10 @@ import {
   getCardByName,
   getCardBySetAndNumber,
   getLocalizedCardPrinting,
+  getTranslatedCard,
   getRulings,
   searchCards,
+  searchTranslatedCards,
   scryfallCardKey,
 } from "@/api/scryfall";
 import { clearScryfallImageCache } from "@/lib/scryfallImageSource";
@@ -131,6 +133,7 @@ interface ScryfallState {
     dir?: string,
     offlineNameQuery?: string,
     preservePrinting?: boolean,
+    options?: CardSearchOptions,
   ) => Promise<ScryfallListResponse>;
   fetchCardsBySet: (setCode: string) => Promise<ScryfallCard[]>;
   fetchSets: () => Promise<ScryfallSet[]>;
@@ -175,6 +178,12 @@ export function peekCard(
   }
 }
 
+export interface CardSearchOptions {
+  signal?: AbortSignal;
+  /** The page as soon as it can be shown, when a few of its cards still have to be translated. */
+  onPage?: (page: ScryfallListResponse) => void;
+}
+
 type LocalizedPrintingFallback = "same-printing" | "any-printing";
 
 async function localizeScryfallCard(
@@ -191,17 +200,7 @@ async function localizeScryfallCard(
     return matchingPrinting;
   }
 
-  try {
-    const localized = await fetchPrintsByOracleIds(
-      [card.oracle_id],
-      undefined,
-      undefined,
-      language,
-    );
-    return localized.get(card.oracle_id)?.[0] ?? card;
-  } catch {
-    return card;
-  }
+  return getTranslatedCard(card, language);
 }
 
 async function fetchScryfallCard(
@@ -238,31 +237,36 @@ async function fetchScryfallCard(
   return localizeScryfallCard(card, language, fallback);
 }
 
+let searchTranslations = { search: "", cards: new Map<string, ScryfallCard>() };
+
+/**
+ * The translated cards seen on the pages of one search so far. A translated
+ * search is shorter than the original, so its pages run ahead and a card of
+ * one page is often found on the page before.
+ */
+function translationsForSearch(search: string): Map<string, ScryfallCard> {
+  if (searchTranslations.search !== search) searchTranslations = { search, cards: new Map() };
+  return searchTranslations.cards;
+}
+
+function samePrinting(left: ScryfallCard, right: ScryfallCard): boolean {
+  return left.set === right.set && left.collector_number === right.collector_number;
+}
+
+/** A card whose printing matters only turns into that printing, any other into whichever exists. */
 async function localizeScryfallCards(
   cards: ScryfallCard[],
   language: ScryfallLanguage,
   preservePrinting: (card: ScryfallCard, index: number) => boolean,
-  signal?: AbortSignal,
 ): Promise<ScryfallCard[]> {
   if (language === DEFAULT_SCRYFALL_LANGUAGE || cards.length === 0) return cards;
-  try {
-    const localized = await fetchPrintsByOracleIds(
-      cards.map((card) => card.oracle_id),
-      undefined,
-      signal,
-      language,
-    );
-    return cards.map((card, index) => {
-      const candidates = localized.get(card.oracle_id) ?? [];
-      const matchingPrinting = candidates.find(
-        (candidate) =>
-          candidate.set === card.set && candidate.collector_number === card.collector_number,
-      );
-      return matchingPrinting ?? (preservePrinting(card, index) ? card : candidates[0]) ?? card;
-    });
-  } catch {
-    return cards;
-  }
+  return Promise.all(
+    cards.map((card, index) =>
+      preservePrinting(card, index)
+        ? getLocalizedCardPrinting(card, language)
+        : getTranslatedCard(card, language),
+    ),
+  );
 }
 
 function normalizeTokenId(id: string): string {
@@ -606,7 +610,12 @@ export const chooseImageUrisForCard = (
 };
 
 const createTextureFromImage = (img: HTMLImageElement): Texture => {
-  const source = new ImageSource({ resource: img });
+  // Without mipmaps a scan drawn at a fraction of its size comes out jagged.
+  const source = new ImageSource({
+    resource: img,
+    autoGenerateMipmaps: true,
+    mipmapFilter: "linear",
+  });
   const tex = new Texture({ source });
   return tex;
 };
@@ -1051,7 +1060,6 @@ export const useScryfallStore = create<ScryfallState>()(
           entries.map(([, card]) => card),
           locale,
           (_card, index) => requestedPrintingKeys.has(entries[index][0]),
-          signal,
         );
         if (get().locale !== locale) return get().fetchCardCollection(cards, signal);
         return new Map(entries.map(([key], index) => [key, localized[index]]));
@@ -1071,29 +1079,61 @@ export const useScryfallStore = create<ScryfallState>()(
         return get().locale === locale ? localized : get().fetchCardByFuzzyName(name);
       },
       autocompleteCardNames: (query, signal) => autocompleteCardNames(query, signal),
-      searchCards: async (query, page, order, dir, offlineNameQuery, preservePrinting = false) => {
+      searchCards: async (
+        query,
+        page,
+        order,
+        dir,
+        offlineNameQuery,
+        preservePrinting = false,
+        { signal, onPage } = {},
+      ) => {
         const locale = get().locale;
-        const response = await searchCards(query, page, order, dir, offlineNameQuery);
+        const response = await searchCards(query, page, order, dir, offlineNameQuery, signal);
         if (!shouldLocalizeScryfallSearchResults(query)) return response;
-        const localized = await localizeScryfallCards(
-          response.data,
-          locale,
-          () => preservePrinting,
-        );
-        if (get().locale !== locale) {
-          return get().searchCards(query, page, order, dir, offlineNameQuery, preservePrinting);
-        }
-        set((state) => {
-          for (const card of localized) {
-            const uris = chooseImageUrisForCard(card, { frontOnly: true });
-            if (!uris) continue;
-            const wrapper: ScryfallEntry = {
-              card: { info: card, texture: Texture.EMPTY, uris },
-            };
-            for (const k of mirrorCardKeys(wrapper)) state.cards[k] ??= wrapper;
+        const inLocale = (card: ScryfallCard) =>
+          locale === DEFAULT_SCRYFALL_LANGUAGE || card.lang === locale;
+        let cards = response.data;
+        if (!cards.every(inLocale)) {
+          const translated = translationsForSearch([locale, order, dir, query].join("|"));
+          for (const card of await searchTranslatedCards(query, locale, page, order, dir, signal)) {
+            translated.set(card.oracle_id, card);
           }
-        });
-        return { ...response, data: localized };
+          cards = cards.map((card) => {
+            const other = translated.get(card.oracle_id);
+            if (!other || inLocale(card)) return card;
+            return !preservePrinting || samePrinting(other, card) ? other : card;
+          });
+        }
+        // Known before they are shown, or every card on the page looks itself up.
+        const remember = (shown: ScryfallCard[]) =>
+          set((state) => {
+            for (const card of shown) {
+              const uris = chooseImageUrisForCard(card, { frontOnly: true });
+              if (!uris) continue;
+              const wrapper: ScryfallEntry = {
+                card: { info: card, texture: Texture.EMPTY, uris },
+              };
+              for (const k of mirrorCardKeys(wrapper)) state.cards[k] ??= wrapper;
+            }
+          });
+        const missing = cards.filter((card) => !inLocale(card));
+        if (missing.length > 0) {
+          remember(cards.filter(inLocale));
+          onPage?.({ ...response, data: cards });
+          const localized = await localizeScryfallCards(missing, locale, () => preservePrinting);
+          signal?.throwIfAborted();
+          const found = new Map(missing.map((card, index) => [card, localized[index]!]));
+          cards = cards.map((card) => found.get(card) ?? card);
+        }
+        if (get().locale !== locale) {
+          return get().searchCards(query, page, order, dir, offlineNameQuery, preservePrinting, {
+            signal,
+            onPage,
+          });
+        }
+        remember(cards);
+        return { ...response, data: cards };
       },
       fetchCardsBySet: async (setCode) => {
         const locale = get().locale;

@@ -21,13 +21,39 @@ export function useCardSearch(
   const search = useMemo(() => ({ query, order, dir, locale }), [query, order, dir, locale]);
   const [startedSearch, setStartedSearch] = useState(search);
   const requestIdRef = useRef(0);
+  const controllerRef = useRef<AbortController | null>(null);
+  const loadingPageRef = useRef<number | null>(null);
   const [pages, setPages] = useState<ScryfallListResponse[]>([]);
   const [status, setStatus] = useState<CardSearchStatus>("pending");
   const [error, setError] = useState<Error | null>(null);
   const [isFetchingNextPage, setIsFetchingNextPage] = useState(false);
 
+  const startLoading = useCallback((index: number) => {
+    loadingPageRef.current = index;
+    setIsFetchingNextPage(true);
+  }, []);
+
+  const finishLoading = useCallback((requestId: number, index: number) => {
+    if (requestId !== requestIdRef.current || loadingPageRef.current !== index) return;
+    loadingPageRef.current = null;
+    setIsFetchingNextPage(false);
+  }, []);
+
+  /** Shows a page of the current search. It may arrive twice, the second time fully translated. */
+  const showPage = useCallback(
+    (requestId: number, index: number, page: ScryfallListResponse) => {
+      if (requestId !== requestIdRef.current) return;
+      setPages((current) => [...current.slice(0, index), page, ...current.slice(index + 1)]);
+      setStatus("success");
+      finishLoading(requestId, index);
+    },
+    [finishLoading],
+  );
+
   useEffect(() => {
     const requestId = ++requestIdRef.current;
+    const controller = new AbortController();
+    controllerRef.current = controller;
     setStartedSearch(search);
     setPages([]);
     setError(null);
@@ -35,52 +61,62 @@ export function useCardSearch(
     if (search.query.length === 0) {
       setStatus("pending");
       setIsFetchingNextPage(false);
-      return;
+      return () => controller.abort();
     }
 
     setStatus("pending");
-    setIsFetchingNextPage(true);
+    startLoading(0);
     useScryfallStore
       .getState()
-      .searchCards(search.query, 1, search.order, search.dir, offlineNameQuery, preservePrinting)
-      .then((page) => {
-        if (requestId !== requestIdRef.current) return;
-        setPages([page]);
-        setStatus("success");
+      .searchCards(search.query, 1, search.order, search.dir, offlineNameQuery, preservePrinting, {
+        signal: controller.signal,
+        onPage: (page) => showPage(requestId, 0, page),
       })
+      .then((page) => showPage(requestId, 0, page))
       .catch((caught) => {
-        if (requestId !== requestIdRef.current) return;
+        if (requestId !== requestIdRef.current || controller.signal.aborted) return;
         setError(caught instanceof Error ? caught : new Error("Failed to fetch cards"));
         setStatus("error");
       })
-      .finally(() => {
-        if (requestId !== requestIdRef.current) return;
-        setIsFetchingNextPage(false);
-      });
-  }, [search, offlineNameQuery, preservePrinting]);
+      .finally(() => finishLoading(requestId, 0));
+    return () => controller.abort();
+  }, [search, offlineNameQuery, preservePrinting, startLoading, finishLoading, showPage]);
 
   const hasNextPage = pages.at(-1)?.has_more ?? false;
 
   const fetchNextPage = useCallback(async () => {
     if (query.length === 0 || isFetchingNextPage) return;
     const requestId = requestIdRef.current;
-    const nextPage = pages.length + 1;
-    setIsFetchingNextPage(true);
+    const index = pages.length;
+    const signal = controllerRef.current?.signal;
+    startLoading(index);
     try {
       const page = await useScryfallStore
         .getState()
-        .searchCards(query, nextPage, order, dir, offlineNameQuery, preservePrinting);
-      if (requestId !== requestIdRef.current) return;
-      setPages((current) => [...current, page]);
-      setStatus("success");
+        .searchCards(query, index + 1, order, dir, offlineNameQuery, preservePrinting, {
+          signal,
+          onPage: (page) => showPage(requestId, index, page),
+        });
+      showPage(requestId, index, page);
     } catch (caught) {
-      if (requestId !== requestIdRef.current) return;
+      if (requestId !== requestIdRef.current || signal?.aborted) return;
       setError(caught instanceof Error ? caught : new Error("Failed to fetch cards"));
       setStatus("error");
     } finally {
-      if (requestId === requestIdRef.current) setIsFetchingNextPage(false);
+      finishLoading(requestId, index);
     }
-  }, [dir, isFetchingNextPage, offlineNameQuery, order, pages.length, preservePrinting, query]);
+  }, [
+    dir,
+    isFetchingNextPage,
+    offlineNameQuery,
+    order,
+    pages.length,
+    preservePrinting,
+    query,
+    startLoading,
+    finishLoading,
+    showPage,
+  ]);
 
   const data = useMemo<CardSearchData | undefined>(
     () => (pages.length > 0 ? { pages } : undefined),

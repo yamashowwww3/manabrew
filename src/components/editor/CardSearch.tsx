@@ -1195,7 +1195,7 @@ export function CardSearch({
   const enteringSearch = standalone && !!text.trim() && !effectiveQuery;
   const hasClearableFilters = basicCount + advCount > Number(Boolean(advanced.set.trim()));
   useEffect(() => {
-    const handler = setTimeout(() => setDebouncedText(text.replace(/\n/g, " ")), 500);
+    const handler = setTimeout(() => setDebouncedText(text.replace(/\n/g, " ")), 300);
     return () => clearTimeout(handler);
   }, [text]);
   useEffect(() => {
@@ -1477,9 +1477,7 @@ export function CardSearch({
                   <div className="space-y-1">
                     <h1 className="text-2xl font-semibold">{i18n._(msg`Find a card`)}</h1>
                     <p className="text-ui-body text-muted-foreground">
-                      {i18n._(
-                        msg`Look up a name, use a Scryfall query, or narrow with filters.`,
-                      )}
+                      {i18n._(msg`Look up a name, use a Scryfall query, or narrow with filters.`)}
                     </p>
                   </div>
                 </div>
