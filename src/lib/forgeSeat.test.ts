@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import {
   createSeat,
+  concedeSeat,
   deliverSeatDirective,
   pollSeat,
   writeSeatMessage,
@@ -113,6 +114,48 @@ describe("forge seat", () => {
     deliverSeatDirective(local, { type: "concede" });
     expect(local.pendingDirective).toBeNull();
     expect(engineReads(local)).toEqual({ kind: "directive", directive: { type: "concede" } });
+  });
+
+  const roll = { kind: "prompt", prompt: { promptId: 1, input: { type: "diceRolled" } } };
+  const rollAnswer = {
+    kind: "response",
+    promptId: 1,
+    action: { type: "diceRolled", output: { type: "diceRolledAcknowledged" } },
+  };
+
+  it("acknowledges the opening roll a conceding player has open", async () => {
+    const local = seat();
+    pollSeat(local, () => {});
+    engineWrites(local, roll);
+    await tick();
+    await tick();
+
+    concedeSeat(local);
+    expect(engineReads(local)).toEqual(rollAnswer);
+    expect(local.awaitingResponse).toBe(false);
+  });
+
+  it("acknowledges an opening roll that reaches a player who already conceded", async () => {
+    const local = seat();
+    pollSeat(local, () => {});
+    concedeSeat(local);
+    expect(Atomics.load(local.signal, 0)).toBe(SIGNAL_IDLE);
+
+    engineWrites(local, roll);
+    await tick();
+    await tick();
+    expect(engineReads(local)).toEqual(rollAnswer);
+  });
+
+  it("leaves any other prompt of a conceding player to the engine", async () => {
+    const local = seat();
+    pollSeat(local, () => {});
+    engineWrites(local, { kind: "prompt", prompt: { promptId: 2, input: { type: "mulligan" } } });
+    await tick();
+    await tick();
+
+    concedeSeat(local);
+    expect(Atomics.load(local.signal, 0)).toBe(SIGNAL_PROMPT_ACKNOWLEDGED);
   });
 
   it("reports a malformed message instead of ending the poll loop", async () => {

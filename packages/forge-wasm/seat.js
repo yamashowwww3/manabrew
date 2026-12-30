@@ -47,6 +47,8 @@ export function createSeat(buffer) {
     cancelled: false,
     awaitingResponse: false,
     pendingDirective: null,
+    openRollId: null,
+    conceded: false,
     decoder: new TextDecoder(),
     received: "",
   };
@@ -74,6 +76,7 @@ export function writeSeatMessage(seat, message) {
     throw new Error("Forge seat message exceeds the SharedArrayBuffer capacity.");
   }
   seat.awaitingResponse = false;
+  seat.openRollId = null;
   Atomics.store(seat.signal, 1, bytes.length);
   seat.data.set(bytes, 0);
   Atomics.store(seat.signal, 0, SIGNAL_RESPONSE_READY);
@@ -137,10 +140,31 @@ export function deliverSeatDirective(seat, directive) {
 export function noteSeatMessage(seat, message) {
   if (message?.kind !== "prompt") return;
   seat.awaitingResponse = true;
+  seat.openRollId = message.prompt?.input?.type === "diceRolled" ? message.prompt.promptId : null;
+  if (seat.conceded) acknowledgeRoll(seat);
   const directive = seat.pendingDirective;
   if (directive === null) return;
   seat.pendingDirective = null;
   writeSeatMessage(seat, { kind: "directive", directive });
+}
+
+function acknowledgeRoll(seat) {
+  if (seat.openRollId === null) return;
+  writeSeatMessage(seat, {
+    kind: "response",
+    promptId: seat.openRollId,
+    action: { type: "diceRolled", output: { type: "diceRolledAcknowledged" } },
+  });
+}
+
+/**
+ * The opening roll waits for every seat and reads no directive until all have
+ * answered, so a player who concedes has to stop holding it up. Call alongside
+ * the directive when it goes to the seat's lane.
+ */
+export function concedeSeat(seat) {
+  seat.conceded = true;
+  acknowledgeRoll(seat);
 }
 
 /**

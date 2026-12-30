@@ -1,4 +1,5 @@
 import {
+  concedeSeat,
   createDirectiveLane,
   createSeat,
   pollSeat,
@@ -152,6 +153,10 @@ export class ForgeEngine {
     const seatIndex =
       playerSlot === LOCAL_SEAT ? this.localSeatIndex : Number(playerSlot.slice("player-".length));
     writeDirectiveLane(this.directiveLanes[seatIndex], directive);
+    if (directive.type === "concede") {
+      const seat = this.seats.get(playerSlot);
+      if (seat) concedeSeat(seat);
+    }
   }
 
   seat(playerSlot) {

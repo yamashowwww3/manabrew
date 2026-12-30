@@ -101,6 +101,7 @@ import forgeWorkerUrl from "@forge-wasm/forge-engine.worker.js?url";
 import {
   createDirectiveLane,
   createSeat,
+  concedeSeat,
   deliverSeatDirective,
   noteSeatMessage,
   writeDirectiveLane,
@@ -593,6 +594,7 @@ class WorkerBridge {
   ): void {
     if (this.directiveLanes && seatIndex !== undefined) {
       writeDirectiveLane(this.directiveLanes.lanes[seatIndex]!, directive);
+      if (directive.type === "concede") concedeSeat(seat);
     } else {
       deliverSeatDirective(seat, directive);
     }

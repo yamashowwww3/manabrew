@@ -15,6 +15,10 @@ export interface ForgeSeat {
   awaitingResponse: boolean;
   /** Held until the engine blocks on this seat. */
   pendingDirective: unknown;
+  /** The opening roll this seat has been shown and not acknowledged. */
+  openRollId: number | null;
+  /** Its player gave up, so the opening roll is acknowledged for them. */
+  conceded: boolean;
 }
 
 export declare function createSeat(buffer: SharedArrayBuffer): ForgeSeat;
@@ -33,6 +37,7 @@ export interface ForgeDirectiveLane {
 export declare function createDirectiveLane(buffer: SharedArrayBuffer): ForgeDirectiveLane;
 export declare function writeDirectiveLane(lane: ForgeDirectiveLane, directive: unknown): void;
 export declare function noteSeatMessage(seat: ForgeSeat, message: unknown): void;
+export declare function concedeSeat(seat: ForgeSeat): void;
 export declare function pollSeat<T = unknown>(
   seat: ForgeSeat,
   onMessage: (message: T, json: string) => void,
