@@ -1162,13 +1162,17 @@ export abstract class PromptModalLayer extends PromptLayerBase {
     background.on("focusout", () => this.setSelectionFilterFocused(false));
     if (!this.choiceSearchInput) {
       const input = document.createElement("input");
-      input.type = "search";
+      // Chromium moves the caret of a 1px search input to the start after every
+      // committed composition, so the next word would land before the last one.
+      input.type = "text";
+      input.inputMode = "search";
+      input.setAttribute("role", "searchbox");
       input.setAttribute("aria-label", placeholder);
       input.autocomplete = "off";
       input.autocapitalize = "off";
       input.spellcheck = false;
       input.style.cssText =
-        "position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;font-size:16px";
+        "position:fixed;left:0;top:0;width:240px;height:1px;padding:0;border:0;opacity:0;pointer-events:none;font-size:16px";
       input.addEventListener("focus", () => this.setSelectionFilterFocused(true));
       input.addEventListener("input", () => {
         this.selectionFilter = input.value;
