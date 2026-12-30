@@ -588,7 +588,7 @@ msgid "{playerName}: life {from} → {to}"
 msgstr "{playerName}のライフ　{from} → {to}"
 
 #. placeholder {0}: room.players.length
-#: src/components/lobby/TableRoom.tsx:249
+#: src/components/lobby/TableRoom.tsx:254
 msgid "{readyCount}/{0} ready"
 msgstr "{readyCount}/{0} 準備完了"
 
@@ -878,7 +878,7 @@ msgstr "すべてのタイプ"
 msgid "Allow spectators"
 msgstr "観戦を許可"
 
-#: src/components/game/modals/GameSettingsModal.tsx:268
+#: src/components/game/modals/GameSettingsModal.tsx:255
 msgid "Always"
 msgstr "常に"
 
@@ -918,7 +918,7 @@ msgstr "アプリのテーマカラー"
 msgid "Application language"
 msgstr "アプリの言語"
 
-#: src/components/game/modals/GameSettingsModal.tsx:243
+#: src/components/game/modals/GameSettingsModal.tsx:230
 msgid "Applies to battlefield cards. Hand, stack and dialog view settings are independent."
 msgstr "戦場のカードに適用します。手札・スタック・一覧の表示は別に設定できます。"
 
@@ -977,7 +977,7 @@ msgstr "昇順"
 msgid "Ask before passing priority or ending the turn while you have mana in your pool and the stack is empty. Also pauses autopass while mana is floating."
 msgstr "マナが残っていてスタックが空のとき、優先権を渡す前やターンを終える前に確認します。マナが残っている間は自動パスも止まります。"
 
-#: src/components/game/modals/GameSettingsModal.tsx:185
+#: src/components/game/modals/GameSettingsModal.tsx:181
 msgid "Ask before passing with an empty stack while mana is in your pool. Pauses autopass while mana is floating."
 msgstr "マナが残っていてスタックが空のとき、パスの前に確認します。マナが残っている間は自動パスも止まります。"
 
@@ -1093,7 +1093,7 @@ msgstr "自動"
 msgid "AUTO"
 msgstr "自動"
 
-#: src/components/game/modals/GameSettingsModal.tsx:251
+#: src/components/game/modals/GameSettingsModal.tsx:238
 msgid "Auto-arrange"
 msgstr "自動で並べる"
 
@@ -1114,7 +1114,7 @@ msgstr "任意の追加コストを自動で断る"
 msgid "Automatically distribute combat damage"
 msgstr "戦闘ダメージを自動で割り振る"
 
-#: src/components/game/modals/GameSettingsModal.tsx:168
+#: src/components/game/modals/GameSettingsModal.tsx:164
 msgid "Autopass"
 msgstr "自動パス"
 
@@ -1177,11 +1177,11 @@ msgstr "背景"
 msgid "Base ability"
 msgstr "基本能力"
 
-#: src/components/game/modals/GameSettingsModal.tsx:247
+#: src/components/game/modals/GameSettingsModal.tsx:234
 msgid "Battlefield arrangement"
 msgstr "戦場の並べ方"
 
-#: src/components/game/modals/GameSettingsModal.tsx:238
+#: src/components/game/modals/GameSettingsModal.tsx:225
 msgid "Battlefield card style"
 msgstr "戦場のカードの見た目"
 
@@ -1250,19 +1250,19 @@ msgstr "ブロック・クリーチャー宣言"
 msgid "Blue"
 msgstr "青"
 
-#: src/components/game/modals/GameSettingsModal.tsx:205
+#: src/components/game/modals/GameSettingsModal.tsx:201
 msgid "Board appearance"
 msgstr "盤面の見た目"
 
-#: src/components/game/modals/GameSettingsModal.tsx:157
+#: src/components/game/modals/GameSettingsModal.tsx:153
 msgid "Board hover preview view"
 msgstr "場のカードの拡大表示"
 
-#: src/components/game/modals/GameSettingsModal.tsx:324
+#: src/components/game/modals/GameSettingsModal.tsx:311
 msgid "Board preview trigger"
 msgstr "場の拡大表示の出し方"
 
-#: src/components/game/modals/GameSettingsModal.tsx:119
+#: src/components/game/modals/GameSettingsModal.tsx:115
 #: src/components/game/panels/MiddleBarDock.tsx:133
 msgid "Board settings"
 msgstr "盤面の設定"
@@ -1397,7 +1397,7 @@ msgstr "カードの特性"
 msgid "Card Size"
 msgstr "カードサイズ"
 
-#: src/components/game/modals/GameSettingsModal.tsx:224
+#: src/components/game/modals/GameSettingsModal.tsx:211
 msgid "Card size ·"
 msgstr "カードの大きさ・"
 
@@ -1426,7 +1426,7 @@ msgstr "墓地のカード・タイプ・昂揚"
 msgid "Card-play flash duration."
 msgstr "カードプレイ時のフラッシュ表示時間です。"
 
-#: src/components/game/modals/GameSettingsModal.tsx:127
+#: src/components/game/modals/GameSettingsModal.tsx:123
 msgid "Cards and previews"
 msgstr "カードと拡大表示"
 
@@ -1521,7 +1521,7 @@ msgstr "名前を変更"
 msgid "Changeling"
 msgstr "多相"
 
-#: src/components/game/modals/GameSettingsModal.tsx:122
+#: src/components/game/modals/GameSettingsModal.tsx:118
 msgid "Changes apply immediately. Card view and front/back face are separate controls."
 msgstr "変更はすぐに反映されます。カードの見た目と表裏は別々に切り替えられます。"
 
@@ -1614,7 +1614,7 @@ msgstr "統率者スロットを埋めるデッキを選んでください。"
 
 #: src/components/lobby/ChooseFormatDialog.tsx:35
 #: src/components/lobby/FormatPicker.tsx:14
-#: src/components/lobby/TableRoom.tsx:111
+#: src/components/lobby/TableRoom.tsx:112
 msgid "Choose a format"
 msgstr "フォーマットを選択"
 
@@ -1729,7 +1729,7 @@ msgid "Choose creatures to tap"
 msgstr "タップするクリーチャーを選ぶ"
 
 #: src/components/lobby/OpenTableSeats.tsx:110
-#: src/components/lobby/TableRoom.tsx:271
+#: src/components/lobby/TableRoom.tsx:277
 msgid "Choose deck"
 msgstr "デッキを選択"
 
@@ -1754,7 +1754,7 @@ msgstr "支払い方法を選択"
 msgid "Choose permanents to sacrifice"
 msgstr "生け贄に捧げるパーマネントを選ぶ"
 
-#: src/components/game/modals/GameSettingsModal.tsx:189
+#: src/components/game/modals/GameSettingsModal.tsx:185
 msgid "Choose simultaneous trigger order"
 msgstr "同時に誘発した能力の順番を選ぶ"
 
@@ -1850,7 +1850,7 @@ msgstr "Forge対戦でコンピューターを操作するAIを選びます。Ma
 msgid "Choose who plays first"
 msgstr "先手・後手の選択"
 
-#: src/components/lobby/TableRoom.tsx:279
+#: src/components/lobby/TableRoom.tsx:288
 msgid "Choose your deck"
 msgstr "デッキを選んでください"
 
@@ -1984,7 +1984,7 @@ msgid "Click to edit color value"
 msgstr "クリックして色の値を編集"
 
 #: src/components/game/modals/RestoreRequestModal.tsx:87
-#: src/components/game/trial/TrialSidebar.tsx:74
+#: src/components/game/trial/TrialSidebar.tsx:71
 msgid "Close"
 msgstr "閉じる"
 
@@ -2135,7 +2135,7 @@ msgstr "揃っています"
 #: src/components/game/modals/LeaveGameModal.tsx:42
 #: src/components/game/panels/MiddleBarDock.tsx:215
 #: src/components/game/trial/TrialSidebar.tsx:51
-#: src/components/game/trial/TrialSidebar.tsx:80
+#: src/components/game/trial/TrialSidebar.tsx:77
 #: src/views/Game.tsx:3017
 msgid "Concede"
 msgstr "投了"
@@ -2207,7 +2207,7 @@ msgstr "インポートを確定"
 msgid "CONFIRM ORDER"
 msgstr "順序を確定"
 
-#: src/components/game/modals/GameSettingsModal.tsx:177
+#: src/components/game/modals/GameSettingsModal.tsx:173
 #: src/components/prompts/internal/PromptPreferencesPanel.tsx:73
 msgid "Confirm passing with unspent mana"
 msgstr "マナを残したままパスするときに確認する"
@@ -2308,11 +2308,11 @@ msgstr "ログをコピー"
 msgid "Copy password"
 msgstr "パスワードをコピー"
 
-#: src/hooks/usePostGame.ts:195
+#: src/hooks/usePostGame.ts:192
 msgid "Could not cancel deck selection."
 msgstr "デッキの選択を取り消せませんでした。"
 
-#: src/hooks/usePostGame.ts:161
+#: src/hooks/usePostGame.ts:158
 msgid "Could not cancel sideboarding."
 msgstr "サイドボードを取り消せませんでした。"
 
@@ -2632,10 +2632,6 @@ msgstr "デッキ表示"
 msgid "Deck vs AI"
 msgstr "Botと対戦"
 
-#: src/components/play/OfflinePlayShell.tsx:23
-msgid "Deck vs AI on the new board"
-msgstr "新しい盤面でBotと対戦"
-
 #: src/components/game/game.constants.ts:196
 msgid "Declare attackers"
 msgstr "攻撃クリーチャーの宣言"
@@ -2656,7 +2652,7 @@ msgstr "ブロック・クリーチャーの宣言"
 msgid "Decline"
 msgstr "いいえ"
 
-#: src/components/game/modals/GameSettingsModal.tsx:316
+#: src/components/game/modals/GameSettingsModal.tsx:303
 msgid "Decorative animations"
 msgstr "飾りの動き"
 
@@ -2833,7 +2829,7 @@ msgstr "占術を行いますか？"
 msgid "Doctor's companion"
 msgstr "ドクターのコンパニオン"
 
-#: src/components/game/modals/GameSettingsModal.tsx:354
+#: src/components/game/modals/GameSettingsModal.tsx:341
 #: src/components/game/modals/SoundSettingsModal.tsx:20
 #: src/pixi/prompts/PromptLayer.ts:1424
 #: src/pixi/prompts/PromptLayer.ts:1994
@@ -2854,7 +2850,7 @@ msgstr "下書き"
 msgid "Draft \"{0}\" saved"
 msgstr "下書き「{0}」を保存しました"
 
-#: src/components/play/OfflinePlayShell.tsx:29
+#: src/components/play/OfflinePlayShell.tsx:23
 msgid "Draft & sealed"
 msgstr "ドラフト・シールド"
 
@@ -3077,7 +3073,7 @@ msgstr "他の全プレイヤーの承認が必要です。"
 msgid "Every shortcut can be changed in Preferences under Shortcuts."
 msgstr "ショートカットはすべて、設定の「ショートカット」で変えられます。"
 
-#: src/components/lobby/TableRoom.tsx:205
+#: src/components/lobby/TableRoom.tsx:210
 msgid "Everyone at the table needs to be ready."
 msgstr "テーブルの全員が準備完了する必要があります。"
 
@@ -3388,7 +3384,7 @@ msgstr "1人の対戦相手に集中するか、すべての対戦相手の戦�
 msgid "Focus, hover or tap a card to inspect it. Arrow keys browse"
 msgstr "カードを選ぶ・重ねる・押すと内容を見られます。矢印キーで移動"
 
-#: src/components/game/modals/GameSettingsModal.tsx:259
+#: src/components/game/modals/GameSettingsModal.tsx:246
 msgid "Focused"
 msgstr "選択中"
 
@@ -3425,7 +3421,7 @@ msgstr "フォーマット適合性"
 msgid "Frame"
 msgstr "フレーム"
 
-#: src/components/game/modals/GameSettingsModal.tsx:250
+#: src/components/game/modals/GameSettingsModal.tsx:237
 msgid "Free placement"
 msgstr "自由に置く"
 
@@ -3458,7 +3454,7 @@ msgstr "フルアート"
 msgid "Full card support. Other players join from the lobby."
 msgstr "全カード対応。他のプレイヤーはロビーから参加します。"
 
-#: src/components/game/modals/GameSettingsModal.tsx:169
+#: src/components/game/modals/GameSettingsModal.tsx:165
 #: src/components/prompts/internal/PromptPreferencesPanel.tsx:55
 msgid "Full control"
 msgstr "すべて止まる"
@@ -3467,7 +3463,7 @@ msgstr "すべて止まる"
 msgid "Full control — you stop at every priority window{hint}"
 msgstr "すべて止まる：優先権が来るたびに止まります{hint}"
 
-#: src/components/game/modals/GameSettingsModal.tsx:173
+#: src/components/game/modals/GameSettingsModal.tsx:169
 msgid "Full control stops at every window. Autopass skips windows with only mana abilities after a short delay."
 msgstr "「すべて止まる」は優先権が来るたびに止まります。「自動パス」はマナ能力しか使えないときに少し待ってからパスします。"
 
@@ -3514,7 +3510,7 @@ msgstr "対戦が途中で終わりました。部屋をロビーに戻します
 msgid "Game finished. Your Limited session could not be updated."
 msgstr "対戦が終わりました。リミテッドの記録を更新できませんでした。"
 
-#: src/components/lobby/TableRoom.tsx:103
+#: src/components/lobby/TableRoom.tsx:102
 msgid "Game in progress"
 msgstr "ゲーム進行中"
 
@@ -3551,7 +3547,7 @@ msgstr "ゲームのテーマカラー"
 msgid "Game will be aborted in"
 msgstr "ゲームが中止されるまで"
 
-#: src/components/game/modals/GameSettingsModal.tsx:153
+#: src/components/game/modals/GameSettingsModal.tsx:149
 msgid "Generated cards use Card Glint frames with current game information. Original shows the printed scan. Individual cards can still be switched."
 msgstr "生成カードは今の状態を入れた枠で表示します。元のカードは印刷された画像です。1枚ずつ切り替えることもできます。"
 
@@ -3627,7 +3623,7 @@ msgstr "手札"
 msgid "Hand Card Style"
 msgstr "手札カードのスタイル"
 
-#: src/components/game/modals/GameSettingsModal.tsx:136
+#: src/components/game/modals/GameSettingsModal.tsx:132
 msgid "Hand default view"
 msgstr "手札の表示"
 
@@ -3703,11 +3699,11 @@ msgstr "ホスティング"
 msgid "Hosting on your network"
 msgstr "あなたのネットワークでホスト中"
 
-#: src/components/game/modals/GameSettingsModal.tsx:327
+#: src/components/game/modals/GameSettingsModal.tsx:314
 msgid "Hover"
 msgstr "カーソルを合わせる"
 
-#: src/components/game/modals/GameSettingsModal.tsx:337
+#: src/components/game/modals/GameSettingsModal.tsx:324
 msgid "Hover delay ·"
 msgstr "表示までの時間・"
 
@@ -3812,7 +3808,7 @@ msgstr "{name}を見る"
 msgid "Inspect the card, then choose an available action. Viewing another face does not change the action you choose."
 msgstr "カードを確認してから行動を選んでください。別の面を見ても、選ぶ行動は変わりません。"
 
-#: src/components/game/modals/GameSettingsModal.tsx:322
+#: src/components/game/modals/GameSettingsModal.tsx:309
 msgid "Inspection input"
 msgstr "カードの見方"
 
@@ -3997,7 +3993,7 @@ msgid "Leave game"
 msgstr "ゲームを退出"
 
 #: src/components/game/modals/LeaveGameModal.tsx:30
-#: src/components/lobby/TableRoom.tsx:291
+#: src/components/lobby/TableRoom.tsx:299
 msgid "Leave table"
 msgstr "テーブルを離れる"
 
@@ -4022,7 +4018,7 @@ msgstr "保存せずに離れる"
 msgid "Leaving…"
 msgstr "退出中…"
 
-#: src/components/game/modals/GameSettingsModal.tsx:279
+#: src/components/game/modals/GameSettingsModal.tsx:266
 #: src/game/postGameStatus.ts:44
 msgid "Left"
 msgstr "退出"
@@ -4088,7 +4084,7 @@ msgstr "絆魂"
 msgid "Light"
 msgstr "ライト"
 
-#: src/components/play/OfflinePlayShell.tsx:28
+#: src/components/play/OfflinePlayShell.tsx:22
 msgid "Limited"
 msgstr "リミテッド"
 
@@ -4157,12 +4153,12 @@ msgstr "対戦開始前にすべてのデッキのカード画像を読み込み
 msgid "Local checkpoints"
 msgstr "ローカルチェックポイント"
 
-#: src/components/game/modals/GameSettingsModal.tsx:308
+#: src/components/game/modals/GameSettingsModal.tsx:295
 #: src/pixi/cardPreview/previewMechanics.ts:104
 msgid "Locked"
 msgstr "閉鎖"
 
-#: src/components/game/modals/GameSettingsModal.tsx:312
+#: src/components/game/modals/GameSettingsModal.tsx:299
 msgid "Locking prevents dragging piles; viewing their cards remains available."
 msgstr "固定すると山を動かせなくなります。中のカードは見られます。"
 
@@ -4267,7 +4263,7 @@ msgstr "Manabrew表示は現在のルールとゲーム情報、リアル表示�
 msgid "Manage card tags"
 msgstr "カードタグを管理"
 
-#: src/components/game/modals/GameSettingsModal.tsx:133
+#: src/components/game/modals/GameSettingsModal.tsx:129
 msgid "Manual preserves your placement; automatic modes arrange new cards."
 msgstr "手動は置いた場所を保ちます。自動は新しいカードを並べます。"
 
@@ -4366,7 +4362,7 @@ msgstr "その他の対戦方法とツール"
 msgid "Morph"
 msgstr "変異"
 
-#: src/components/game/modals/GameSettingsModal.tsx:307
+#: src/components/game/modals/GameSettingsModal.tsx:294
 msgid "Movable"
 msgstr "動かせる"
 
@@ -4473,7 +4469,7 @@ msgstr "サーバー名"
 msgid "Named card: {label}"
 msgstr "指定したカード名：{label}"
 
-#: src/components/game/modals/GameSettingsModal.tsx:270
+#: src/components/game/modals/GameSettingsModal.tsx:257
 msgid "Never"
 msgstr "出さない"
 
@@ -4705,7 +4701,7 @@ msgstr "やり直す操作はありません"
 msgid "Nothing to undo"
 msgstr "元に戻す操作はありません"
 
-#: src/components/game/modals/GameSettingsModal.tsx:90
+#: src/components/game/modals/GameSettingsModal.tsx:88
 msgid "Off"
 msgstr "切"
 
@@ -4719,11 +4715,11 @@ msgstr "公式プリセット"
 msgid "Official table"
 msgstr "公式テーブル"
 
-#: src/components/play/OfflinePlayShell.tsx:42
+#: src/components/play/OfflinePlayShell.tsx:36
 msgid "Offline play mode"
 msgstr "ひとり用の遊び方"
 
-#: src/components/play/OfflinePlayShell.tsx:111
+#: src/components/play/OfflinePlayShell.tsx:105
 msgid "Offline play type"
 msgstr "ひとり用の種類"
 
@@ -4735,7 +4731,7 @@ msgstr "油"
 msgid "Old"
 msgstr "旧枠"
 
-#: src/components/game/modals/GameSettingsModal.tsx:89
+#: src/components/game/modals/GameSettingsModal.tsx:87
 msgid "On"
 msgstr "入"
 
@@ -4768,14 +4764,9 @@ msgstr "あなたのネットワーク上 · 近くのホスト"
 msgid "One line was not recognized and will be skipped."
 msgstr "認識できない行が1行あり、スキップされます。"
 
-#: src/components/game/modals/GameSettingsModal.tsx:269
+#: src/components/game/modals/GameSettingsModal.tsx:256
 msgid "Only when revealed"
 msgstr "公開されたときだけ"
-
-#: src/components/game/modals/GameSettingsModal.tsx:212
-#: src/components/lobby/TrialBoardToggle.tsx:26
-msgid "Only your side changes. Your opponent can use either board."
-msgstr "変わるのは自分の画面だけです。相手はどちらの画面でも対戦できます。"
 
 #. placeholder {0}: deck.deck.name
 #: src/components/deck/DeckGridCard.tsx:80
@@ -4845,7 +4836,7 @@ msgstr "Moxfieldでデッキを開きます。"
 msgid "Opening the game table..."
 msgstr "ゲームテーブルを開いています..."
 
-#: src/components/game/modals/GameSettingsModal.tsx:256
+#: src/components/game/modals/GameSettingsModal.tsx:243
 #: src/views/Settings.tsx:878
 msgid "Opponent layout"
 msgstr "対戦相手のレイアウト"
@@ -4917,7 +4908,7 @@ msgstr "支払わない場合：{effect}"
 msgid "Our terms have changed. "
 msgstr "規約が変わりました。"
 
-#: src/components/game/modals/GameSettingsModal.tsx:260
+#: src/components/game/modals/GameSettingsModal.tsx:247
 msgid "Overview"
 msgstr "全体"
 
@@ -5117,7 +5108,7 @@ msgstr "ピック制限時間"
 msgid "Picks per pass"
 msgstr "1周のピック数"
 
-#: src/components/game/modals/GameSettingsModal.tsx:283
+#: src/components/game/modals/GameSettingsModal.tsx:270
 msgid "Pins compact touch controls to the chosen bottom corner. Desktop layout is unaffected."
 msgstr "スマホ用のボタンを下の左右どちらに置くかを決めます。PCの配置は変わりません。"
 
@@ -5248,7 +5239,7 @@ msgstr "構築済みのテーマデッキ。常に適法で、メカニズムの
 msgid "Preferences"
 msgstr "設定"
 
-#: src/components/game/modals/GameSettingsModal.tsx:275
+#: src/components/game/modals/GameSettingsModal.tsx:262
 msgid "Preferred hand"
 msgstr "利き手"
 
@@ -5320,11 +5311,11 @@ msgstr "印刷版と入手可否"
 msgid "Priority"
 msgstr "優先権"
 
-#: src/components/game/modals/GameSettingsModal.tsx:163
+#: src/components/game/modals/GameSettingsModal.tsx:159
 msgid "Priority and prompts"
 msgstr "優先権と確認"
 
-#: src/components/game/modals/GameSettingsModal.tsx:165
+#: src/components/game/modals/GameSettingsModal.tsx:161
 msgid "Priority windows"
 msgstr "優先権が来たとき"
 
@@ -5353,7 +5344,7 @@ msgstr "プロモ"
 msgid "PROMPT"
 msgstr "選択"
 
-#: src/components/game/modals/GameSettingsModal.tsx:148
+#: src/components/game/modals/GameSettingsModal.tsx:144
 msgid "Prompt and dialog default view"
 msgstr "確認と一覧での表示"
 
@@ -5492,12 +5483,12 @@ msgstr "準備完了・取り消す"
 msgid "Ready to play?"
 msgstr "対戦の準備はいいですか？"
 
-#: src/components/lobby/TableRoom.tsx:119
-#: src/components/lobby/TableRoom.tsx:132
+#: src/components/lobby/TableRoom.tsx:122
+#: src/components/lobby/TableRoom.tsx:135
 msgid "Ready up"
 msgstr "準備完了"
 
-#: src/components/lobby/TableRoom.tsx:278
+#: src/components/lobby/TableRoom.tsx:287
 msgid "Ready when you are"
 msgstr "準備できたらどうぞ"
 
@@ -5824,11 +5815,11 @@ msgstr "ゲームを巻き戻しますか？"
 msgid "Rewind to this point"
 msgstr "ここまで戻す"
 
-#: src/components/game/modals/GameSettingsModal.tsx:278
+#: src/components/game/modals/GameSettingsModal.tsx:265
 msgid "Right"
 msgstr "右"
 
-#: src/components/game/modals/GameSettingsModal.tsx:328
+#: src/components/game/modals/GameSettingsModal.tsx:315
 msgid "Right click"
 msgstr "右クリック"
 
@@ -6100,11 +6091,11 @@ msgstr "選択"
 msgid "SELECT"
 msgstr "選択"
 
-#: src/components/lobby/TableRoom.tsx:257
+#: src/components/lobby/TableRoom.tsx:262
 msgid "Select a bot to choose its deck. Hover or tap + for seat actions."
 msgstr "Botを選んでデッキを選択できます。席の操作はホバーまたは＋をタップ。"
 
-#: src/components/lobby/TableRoom.tsx:112
+#: src/components/lobby/TableRoom.tsx:114
 msgid "Select a format above to continue."
 msgstr "続けるには上でフォーマットを選んでください。"
 
@@ -6216,7 +6207,7 @@ msgid "Setting the table…"
 msgstr "テーブルを準備しています…"
 
 #: src/components/game/trial/TrialSidebar.tsx:43
-#: src/components/game/trial/TrialSidebar.tsx:77
+#: src/components/game/trial/TrialSidebar.tsx:74
 msgid "Settings"
 msgstr "設定"
 
@@ -6228,7 +6219,7 @@ msgstr "設定セクション"
 msgid "Setup progress"
 msgstr "準備の進み具合"
 
-#: src/components/game/modals/GameSettingsModal.tsx:201
+#: src/components/game/modals/GameSettingsModal.tsx:197
 msgid "Short vibrations on long-press recognition, placements, and rejected drops. Only takes effect on devices that support it."
 msgstr "長押しが効いたとき、置いたとき、置けなかったときに短く振動します。対応している端末だけで働きます。"
 
@@ -6262,7 +6253,7 @@ msgstr "カード文の表示にする"
 msgid "Show Manabrew card (R)"
 msgstr "カード文の表示にする（R）"
 
-#: src/components/game/modals/GameSettingsModal.tsx:265
+#: src/components/game/modals/GameSettingsModal.tsx:252
 msgid "Show opponent hand fan"
 msgstr "相手の手札を並べて見せる"
 
@@ -6418,7 +6409,7 @@ msgstr "デッキを並び替え"
 msgid "Sort direction"
 msgstr "並び順の方向"
 
-#: src/components/game/modals/GameSettingsModal.tsx:129
+#: src/components/game/modals/GameSettingsModal.tsx:125
 msgid "Sort hand"
 msgstr "手札を並べ替える"
 
@@ -6460,7 +6451,7 @@ msgstr "スタック"
 msgid "Stack ({0})"
 msgstr "スタック（{0}）"
 
-#: src/components/game/modals/GameSettingsModal.tsx:142
+#: src/components/game/modals/GameSettingsModal.tsx:138
 msgid "Stack default view"
 msgstr "スタックの表示"
 
@@ -6476,16 +6467,16 @@ msgstr "スタック表示"
 msgid "Start a match your way, or open a deck from your collection."
 msgstr "好きな形式で対戦を始めるか、コレクションからデッキを開いてください。"
 
-#: src/components/lobby/TableRoom.tsx:168
+#: src/components/lobby/TableRoom.tsx:171
 msgid "Start draft"
 msgstr "ドラフト開始"
 
-#: src/components/lobby/TableRoom.tsx:119
-#: src/components/lobby/TableRoom.tsx:193
+#: src/components/lobby/TableRoom.tsx:122
+#: src/components/lobby/TableRoom.tsx:196
 msgid "Start game"
 msgstr "ゲーム開始"
 
-#: src/components/lobby/TableRoom.tsx:181
+#: src/components/lobby/TableRoom.tsx:184
 msgid "Start sealed"
 msgstr "シールド開始"
 
@@ -6510,7 +6501,7 @@ msgstr "スターターデッキ — 読み取り専用"
 msgid "Starter Decks"
 msgstr "スターターデッキ"
 
-#: src/components/lobby/TableRoom.tsx:143
+#: src/components/lobby/TableRoom.tsx:146
 msgid "Starting automatically once the table is full and everyone is ready."
 msgstr "テーブルが満席になり全員準備完了すると自動で開始します。"
 
@@ -6522,9 +6513,9 @@ msgstr "対戦を始めています…"
 msgid "Starting your game"
 msgstr "ゲームを開始しています"
 
-#: src/components/lobby/TableRoom.tsx:168
-#: src/components/lobby/TableRoom.tsx:181
-#: src/components/lobby/TableRoom.tsx:193
+#: src/components/lobby/TableRoom.tsx:171
+#: src/components/lobby/TableRoom.tsx:184
+#: src/components/lobby/TableRoom.tsx:196
 msgid "Starting..."
 msgstr "開始中..."
 
@@ -6621,7 +6612,7 @@ msgstr "同期済み"
 msgid "System"
 msgstr "システム"
 
-#: src/components/game/modals/GameSettingsModal.tsx:287
+#: src/components/game/modals/GameSettingsModal.tsx:274
 msgid "Table background"
 msgstr "テーブルの背景"
 
@@ -6756,7 +6747,7 @@ msgstr "ゲームを開始できませんでした"
 msgid "The game will continue from the same turn and prompt after they reconnect."
 msgstr "再接続後、同じターンと選択画面からゲームが続きます。"
 
-#: src/components/game/modals/GameSettingsModal.tsx:297
+#: src/components/game/modals/GameSettingsModal.tsx:284
 msgid "The host picked this table's background when creating it."
 msgstr "このテーブルの背景は、部屋を作った人が選んだものです。"
 
@@ -6915,7 +6906,7 @@ msgstr "ライブラリーの一番上"
 msgid "Top of your library"
 msgstr "あなたの山札の一番上"
 
-#: src/components/game/modals/GameSettingsModal.tsx:196
+#: src/components/game/modals/GameSettingsModal.tsx:192
 msgid "Touch feedback"
 msgstr "操作の振動"
 
@@ -6947,11 +6938,6 @@ msgstr "変身"
 #: src/lib/cardTerms.ts:45
 msgid "Transformed"
 msgstr "変身"
-
-#: src/components/game/trial/TrialSidebar.tsx:66
-#: src/components/play/OfflinePlayShell.tsx:22
-msgid "Trial version"
-msgstr "テスト版"
 
 #: src/components/lobby/TableSetupHostingCard.tsx:63
 msgid "trusted"
@@ -6985,7 +6971,7 @@ msgstr "ターン{turn}に公開"
 msgid "Turn {turn}: seen in hand"
 msgstr "ターン{turn}に手札で見た"
 
-#: src/components/game/modals/GameSettingsModal.tsx:217
+#: src/components/game/modals/GameSettingsModal.tsx:204
 msgid "Turn banner"
 msgstr "ターンの表示"
 
@@ -7060,7 +7046,7 @@ msgstr "開放"
 msgid "Unofficial fan project, not affiliated with Wizards of the Coast. Built on Manabrew (AGPL-3.0) and the Forge engine; card images and data via Scryfall."
 msgstr "Wizards of the Coastとは無関係の非公式ファンプロジェクトです。Manabrew（AGPL-3.0）とForgeエンジンを土台に構築し、カード画像・データはScryfallを利用しています。"
 
-#: src/components/lobby/TableRoom.tsx:153
+#: src/components/lobby/TableRoom.tsx:156
 msgid "Unready"
 msgstr "準備を取り消す"
 
@@ -7147,11 +7133,6 @@ msgstr "システムの言語を使用"
 msgid "Use the account version"
 msgstr "アカウント版を使う"
 
-#: src/components/game/modals/GameSettingsModal.tsx:208
-#: src/components/lobby/TrialBoardToggle.tsx:23
-msgid "Use the new board (trial version)"
-msgstr "新しい画面で対戦する（テスト版）"
-
 #: src/lib/enginePromptTitle.ts:118
 msgid "Use this triggered ability?"
 msgstr "この誘発型能力を使いますか？"
@@ -7160,7 +7141,7 @@ msgstr "この誘発型能力を使いますか？"
 msgid "Used in games when the deck you're playing has no custom playmat of its own."
 msgstr "使用中のデッキに専用プレイマットがない対戦で使われます。"
 
-#: src/components/game/modals/GameSettingsModal.tsx:299
+#: src/components/game/modals/GameSettingsModal.tsx:286
 msgid "Used when a table does not provide its own background, including offline games."
 msgstr "テーブルに背景が決められていないときに使います。ひとり用でも使います。"
 
@@ -7207,7 +7188,7 @@ msgstr "待機中："
 msgid "Waiting for {0}…"
 msgstr "{0} を待っています…"
 
-#: src/components/lobby/TableRoom.tsx:200
+#: src/components/lobby/TableRoom.tsx:204
 msgid "Waiting for {requiredPlayers} more"
 msgstr "あと{requiredPlayers}人を待っています"
 
@@ -7223,7 +7204,7 @@ msgstr "他のプレイヤーを待っています"
 msgid "Waiting for player…"
 msgstr "プレイヤーを待っています…"
 
-#: src/components/lobby/TableRoom.tsx:200
+#: src/components/lobby/TableRoom.tsx:205
 msgid "Waiting for players"
 msgstr "プレイヤーを待っています"
 
@@ -7240,7 +7221,7 @@ msgstr "対戦の処理を待っています…"
 msgid "Waiting for the host to finish the game…"
 msgstr "ホストがゲームを終えるのを待っています…"
 
-#: src/components/lobby/TableRoom.tsx:144
+#: src/components/lobby/TableRoom.tsx:147
 msgid "Waiting for the host to start."
 msgstr "ホストの開始を待っています。"
 
@@ -7294,7 +7275,7 @@ msgstr "ウォーターベンド（1を支払う）"
 msgid "Website"
 msgstr "ウェブサイト"
 
-#: src/components/game/modals/GameSettingsModal.tsx:193
+#: src/components/game/modals/GameSettingsModal.tsx:189
 msgid "When off, simultaneous triggers are ordered automatically."
 msgstr "切ると、同時に誘発した能力は自動で並べます。"
 
@@ -7428,7 +7409,7 @@ msgstr "席を離れ、この対戦には再参加できなくなります。"
 msgid "You win"
 msgstr "勝ち"
 
-#: src/components/lobby/TableRoom.tsx:140
+#: src/components/lobby/TableRoom.tsx:143
 msgid "You're ready"
 msgstr "準備完了です"
 
@@ -7445,7 +7426,7 @@ msgstr "オンライン対戦にまだ着席しています。"
 msgid "Your choices are paused. We’ll restore the current turn and prompt automatically."
 msgstr "操作は一時停止中です。現在のターンと選択画面は自動で復元されます。"
 
-#: src/components/lobby/TableRoom.tsx:275
+#: src/components/lobby/TableRoom.tsx:283
 msgid "Your deck"
 msgstr "あなたのデッキ"
 
@@ -7473,7 +7454,7 @@ msgstr "接続が切れている間に席を失いました。"
 msgid "Your servers"
 msgstr "あなたのサーバー"
 
-#: src/components/lobby/TableRoom.tsx:204
+#: src/components/lobby/TableRoom.tsx:209
 msgid "Your table is open for others to join."
 msgstr "あなたのテーブルは他の人が参加できます。"
 
@@ -7489,7 +7470,7 @@ msgstr "投票を送信できませんでした：{error}"
 msgid "Zone and stack browsers can search, sort, and filter visible cards."
 msgstr "領域やスタックの一覧は、見えているカードを探す・並べる・絞り込むことができます。"
 
-#: src/components/game/modals/GameSettingsModal.tsx:332
+#: src/components/game/modals/GameSettingsModal.tsx:319
 msgid "Zone explorers support persistent tap and keyboard inspection independently."
 msgstr "領域の一覧では、押すかキーボードで内容を見続けられます。"
 
@@ -7497,7 +7478,7 @@ msgstr "領域の一覧では、押すかキーボードで内容を見続けら
 msgid "Zone order"
 msgstr "領域の順番"
 
-#: src/components/game/modals/GameSettingsModal.tsx:304
+#: src/components/game/modals/GameSettingsModal.tsx:291
 msgid "Zone piles"
 msgstr "領域の山"
 

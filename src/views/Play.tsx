@@ -289,9 +289,6 @@ export default function Play() {
       </div>
     );
   }
-  if (pathname === ROUTES.PLAY_OFFLINE) {
-    return <Navigate to={ROUTES.PLAY_OFFLINE_CONSTRUCTED} replace />;
-  }
   if (deckRoute?.params.localSavedDeckId) {
     let savedDeckId = deckRoute.params.localSavedDeckId;
     try {
@@ -309,9 +306,9 @@ export default function Play() {
       <OfflinePlayShell>{(modeToggle) => <Limited leadingControl={modeToggle} />}</OfflinePlayShell>
     );
   }
-  const trial = pathname === ROUTES.PLAY_OFFLINE_TRIAL;
-  if (pathname !== ROUTES.PLAY_OFFLINE_CONSTRUCTED && !trial) {
-    return <Navigate to={ROUTES.PLAY} replace />;
+  if (pathname !== ROUTES.PLAY_OFFLINE_CONSTRUCTED) {
+    const offline = pathname.startsWith(ROUTES.PLAY_OFFLINE);
+    return <Navigate to={offline ? ROUTES.PLAY_OFFLINE_CONSTRUCTED : ROUTES.PLAY} replace />;
   }
   return (
     <OfflinePlayShell>
@@ -332,7 +329,7 @@ export default function Play() {
               opponentDecks,
               setup?.engine ?? resolveOfflineEngine(),
               undefined,
-              setup && { ...setup, trial },
+              setup,
             )
           }
         />

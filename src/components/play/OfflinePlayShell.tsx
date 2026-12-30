@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Boxes, FlaskConical, Swords } from "lucide-react";
+import { Boxes, Swords } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AppSelect, AppSelectOption } from "@/components/ui/AppSelect";
 import { ROUTES } from "@/lib/constants";
@@ -16,12 +16,6 @@ const tabs = () => [
     label: i18n._(msg`Constructed`),
     hint: i18n._(msg`Deck vs AI`),
     icon: Swords,
-  },
-  {
-    to: ROUTES.PLAY_OFFLINE_TRIAL,
-    label: i18n._(msg`Trial version`),
-    hint: i18n._(msg`Deck vs AI on the new board`),
-    icon: FlaskConical,
   },
   {
     to: ROUTES.PLAY_OFFLINE_LIMITED,
@@ -55,7 +49,7 @@ export function OfflinePlayShell({ children }: OfflinePlayShellProps) {
   const renderTabs = () => (
     <div
       className={cn(
-        "mx-auto grid w-full max-w-2xl grid-cols-3 rounded-2xl border border-border/70 bg-background/80 p-1.5 shadow-xl backdrop-blur-md",
+        "mx-auto grid w-full max-w-2xl grid-cols-2 rounded-2xl border border-border/70 bg-background/80 p-1.5 shadow-xl backdrop-blur-md",
         compact && "rounded-xl p-1",
       )}
     >

@@ -4,7 +4,6 @@ import { LibraryBig, LogOut, Swords } from "lucide-react";
 import { OpenTableSeats } from "@/components/lobby/OpenTableSeats";
 import { tableController, tableStartsAutomatically } from "@/components/lobby/tables.utils";
 import { TableRoomHeader } from "@/components/lobby/TableRoomHeader";
-import { TrialBoardToggle } from "@/components/lobby/TrialBoardToggle";
 import { InvitePlayersDialog } from "@/components/lobby/InvitePlayersDialog";
 import { Button } from "@/components/ui/button";
 import { RELAY_FEATURE, type GameFormat, type RoomInfo } from "@/types/server";
@@ -101,7 +100,9 @@ export function TableRoom({
       return (
         <div className="rounded-lg border border-primary/30 bg-primary/5 px-4 py-2.5 text-center sm:text-right">
           <p className="text-ui-label font-medium text-primary">{i18n._(msg`Game in progress`)}</p>
-          <p className="text-ui-meta text-muted-foreground">{i18n._(msg`Opening the game table...`)}</p>
+          <p className="text-ui-meta text-muted-foreground">
+            {i18n._(msg`Opening the game table...`)}
+          </p>
         </div>
       );
     }
@@ -109,7 +110,9 @@ export function TableRoom({
       return (
         <div className="rounded-lg border border-border/60 bg-muted/30 px-4 py-2.5 text-center sm:text-right">
           <p className="text-ui-label font-medium">{i18n._(msg`Choose a format`)}</p>
-          <p className="text-ui-meta text-muted-foreground">{i18n._(msg`Select a format above to continue.`)}</p>
+          <p className="text-ui-meta text-muted-foreground">
+            {i18n._(msg`Select a format above to continue.`)}
+          </p>
         </div>
       );
     }
@@ -197,7 +200,9 @@ export function TableRoom({
     return (
       <div className="rounded-lg border border-border/60 bg-muted/30 px-4 py-2.5 text-center sm:text-right">
         <p className="text-ui-label font-medium">
-          {requiredPlayers > 0 ? i18n._(msg`Waiting for ${requiredPlayers} more`) : i18n._(msg`Waiting for players`)}
+          {requiredPlayers > 0
+            ? i18n._(msg`Waiting for ${requiredPlayers} more`)
+            : i18n._(msg`Waiting for players`)}
         </p>
         <p className="text-ui-meta text-muted-foreground">
           {requiredPlayers > 0
@@ -268,11 +273,15 @@ export function TableRoom({
               className="w-full min-w-0 sm:w-auto sm:max-w-sm"
             >
               <LibraryBig />
-              <span className="truncate">{myPlayer?.selected_deck_name ?? i18n._(msg`Choose deck`)}</span>
+              <span className="truncate">
+                {myPlayer?.selected_deck_name ?? i18n._(msg`Choose deck`)}
+              </span>
             </Button>
           ) : (
             <div className="min-w-0 sm:flex-1">
-              <span className="block text-ui-meta text-muted-foreground">{i18n._(msg`Your deck`)}</span>
+              <span className="block text-ui-meta text-muted-foreground">
+                {i18n._(msg`Your deck`)}
+              </span>
               <span className="block truncate text-ui-label font-medium">
                 {isOpenFormat
                   ? i18n._(msg`Ready when you are`)
@@ -281,7 +290,6 @@ export function TableRoom({
             </div>
           )}
           <div className="flex flex-wrap items-center justify-end gap-2">
-            {room.max_players === 2 && !isLimitedRoom && <TrialBoardToggle />}
             <Button
               variant="ghost"
               size="sm"

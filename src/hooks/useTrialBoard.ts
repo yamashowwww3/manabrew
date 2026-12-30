@@ -1,20 +1,17 @@
 import { useIsMobileGame } from "@/hooks/useBreakpoints";
-import { useIsTrialGame } from "@/hooks/useIsTrialGame";
 import { useGameStore } from "@/stores/useGameStore";
-import { usePreferencesStore } from "@/stores/usePreferencesStore";
 
-/** Whether this game is a match between two seats, one of which is ours. */
-export function useIsHeadsUpMatch(): boolean {
-  return useGameStore(
-    (s) =>
-      s.isMultiplayer && !s.isSpectator && !s.singlePlayerSetup && s.gameView?.players.length === 2,
-  );
-}
-
+/**
+ * The two-seat board. Phones, spectators, tables of three or more and the manual
+ * tabletop keep the shared desktop and mobile scenes, which it has no layout for.
+ */
 export function useTrialBoard(): boolean {
   const mobile = useIsMobileGame();
-  const trialGame = useIsTrialGame();
-  const headsUpMatch = useIsHeadsUpMatch();
-  const inMatches = usePreferencesStore((s) => s.trialBoardInMatches);
-  return !mobile && (trialGame || (inMatches && headsUpMatch));
+  const headsUp = useGameStore(
+    (s) =>
+      !s.isSpectator &&
+      s.singlePlayerSetup?.runtimeKind !== "manual-tabletop" &&
+      s.gameView?.players.length === 2,
+  );
+  return !mobile && headsUp;
 }

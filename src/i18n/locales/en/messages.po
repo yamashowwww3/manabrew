@@ -588,7 +588,7 @@ msgid "{playerName}: life {from} → {to}"
 msgstr "{playerName}: life {from} → {to}"
 
 #. placeholder {0}: room.players.length
-#: src/components/lobby/TableRoom.tsx:249
+#: src/components/lobby/TableRoom.tsx:254
 msgid "{readyCount}/{0} ready"
 msgstr "{readyCount}/{0} ready"
 
@@ -878,7 +878,7 @@ msgstr "All types"
 msgid "Allow spectators"
 msgstr "Allow spectators"
 
-#: src/components/game/modals/GameSettingsModal.tsx:268
+#: src/components/game/modals/GameSettingsModal.tsx:255
 msgid "Always"
 msgstr "Always"
 
@@ -918,7 +918,7 @@ msgstr "App Theme Colors"
 msgid "Application language"
 msgstr "Application language"
 
-#: src/components/game/modals/GameSettingsModal.tsx:243
+#: src/components/game/modals/GameSettingsModal.tsx:230
 msgid "Applies to battlefield cards. Hand, stack and dialog view settings are independent."
 msgstr "Applies to battlefield cards. Hand, stack and dialog view settings are independent."
 
@@ -977,7 +977,7 @@ msgstr "Ascending"
 msgid "Ask before passing priority or ending the turn while you have mana in your pool and the stack is empty. Also pauses autopass while mana is floating."
 msgstr "Ask before passing priority or ending the turn while you have mana in your pool and the stack is empty. Also pauses autopass while mana is floating."
 
-#: src/components/game/modals/GameSettingsModal.tsx:185
+#: src/components/game/modals/GameSettingsModal.tsx:181
 msgid "Ask before passing with an empty stack while mana is in your pool. Pauses autopass while mana is floating."
 msgstr "Ask before passing with an empty stack while mana is in your pool. Pauses autopass while mana is floating."
 
@@ -1093,7 +1093,7 @@ msgstr "Auto"
 msgid "AUTO"
 msgstr "AUTO"
 
-#: src/components/game/modals/GameSettingsModal.tsx:251
+#: src/components/game/modals/GameSettingsModal.tsx:238
 msgid "Auto-arrange"
 msgstr "Auto-arrange"
 
@@ -1114,7 +1114,7 @@ msgstr "Auto-skip optional costs"
 msgid "Automatically distribute combat damage"
 msgstr "Automatically distribute combat damage"
 
-#: src/components/game/modals/GameSettingsModal.tsx:168
+#: src/components/game/modals/GameSettingsModal.tsx:164
 msgid "Autopass"
 msgstr "Autopass"
 
@@ -1177,11 +1177,11 @@ msgstr "Background"
 msgid "Base ability"
 msgstr "Base ability"
 
-#: src/components/game/modals/GameSettingsModal.tsx:247
+#: src/components/game/modals/GameSettingsModal.tsx:234
 msgid "Battlefield arrangement"
 msgstr "Battlefield arrangement"
 
-#: src/components/game/modals/GameSettingsModal.tsx:238
+#: src/components/game/modals/GameSettingsModal.tsx:225
 msgid "Battlefield card style"
 msgstr "Battlefield card style"
 
@@ -1250,19 +1250,19 @@ msgstr "Blockers"
 msgid "Blue"
 msgstr "Blue"
 
-#: src/components/game/modals/GameSettingsModal.tsx:205
+#: src/components/game/modals/GameSettingsModal.tsx:201
 msgid "Board appearance"
 msgstr "Board appearance"
 
-#: src/components/game/modals/GameSettingsModal.tsx:157
+#: src/components/game/modals/GameSettingsModal.tsx:153
 msgid "Board hover preview view"
 msgstr "Board hover preview view"
 
-#: src/components/game/modals/GameSettingsModal.tsx:324
+#: src/components/game/modals/GameSettingsModal.tsx:311
 msgid "Board preview trigger"
 msgstr "Board preview trigger"
 
-#: src/components/game/modals/GameSettingsModal.tsx:119
+#: src/components/game/modals/GameSettingsModal.tsx:115
 #: src/components/game/panels/MiddleBarDock.tsx:133
 msgid "Board settings"
 msgstr "Board settings"
@@ -1397,7 +1397,7 @@ msgstr "Card Properties"
 msgid "Card Size"
 msgstr "Card Size"
 
-#: src/components/game/modals/GameSettingsModal.tsx:224
+#: src/components/game/modals/GameSettingsModal.tsx:211
 msgid "Card size ·"
 msgstr "Card size ·"
 
@@ -1426,7 +1426,7 @@ msgstr "Card types in graveyard · Delirium"
 msgid "Card-play flash duration."
 msgstr "Card-play flash duration."
 
-#: src/components/game/modals/GameSettingsModal.tsx:127
+#: src/components/game/modals/GameSettingsModal.tsx:123
 msgid "Cards and previews"
 msgstr "Cards and previews"
 
@@ -1521,7 +1521,7 @@ msgstr "Change your name"
 msgid "Changeling"
 msgstr "Changeling"
 
-#: src/components/game/modals/GameSettingsModal.tsx:122
+#: src/components/game/modals/GameSettingsModal.tsx:118
 msgid "Changes apply immediately. Card view and front/back face are separate controls."
 msgstr "Changes apply immediately. Card view and front/back face are separate controls."
 
@@ -1614,7 +1614,7 @@ msgstr "Choose a deck to fill the commander slots."
 
 #: src/components/lobby/ChooseFormatDialog.tsx:35
 #: src/components/lobby/FormatPicker.tsx:14
-#: src/components/lobby/TableRoom.tsx:111
+#: src/components/lobby/TableRoom.tsx:112
 msgid "Choose a format"
 msgstr "Choose a format"
 
@@ -1729,7 +1729,7 @@ msgid "Choose creatures to tap"
 msgstr "Choose creatures to tap"
 
 #: src/components/lobby/OpenTableSeats.tsx:110
-#: src/components/lobby/TableRoom.tsx:271
+#: src/components/lobby/TableRoom.tsx:277
 msgid "Choose deck"
 msgstr "Choose deck"
 
@@ -1754,7 +1754,7 @@ msgstr "CHOOSE HOW TO PAY"
 msgid "Choose permanents to sacrifice"
 msgstr "Choose permanents to sacrifice"
 
-#: src/components/game/modals/GameSettingsModal.tsx:189
+#: src/components/game/modals/GameSettingsModal.tsx:185
 msgid "Choose simultaneous trigger order"
 msgstr "Choose simultaneous trigger order"
 
@@ -1850,7 +1850,7 @@ msgstr "Choose who pilots computer opponents in Forge games. ManaBot is fast. Fo
 msgid "Choose who plays first"
 msgstr "Choose who plays first"
 
-#: src/components/lobby/TableRoom.tsx:279
+#: src/components/lobby/TableRoom.tsx:288
 msgid "Choose your deck"
 msgstr "Choose your deck"
 
@@ -1984,7 +1984,7 @@ msgid "Click to edit color value"
 msgstr "Click to edit color value"
 
 #: src/components/game/modals/RestoreRequestModal.tsx:87
-#: src/components/game/trial/TrialSidebar.tsx:74
+#: src/components/game/trial/TrialSidebar.tsx:71
 msgid "Close"
 msgstr "Close"
 
@@ -2135,7 +2135,7 @@ msgstr "Complete"
 #: src/components/game/modals/LeaveGameModal.tsx:42
 #: src/components/game/panels/MiddleBarDock.tsx:215
 #: src/components/game/trial/TrialSidebar.tsx:51
-#: src/components/game/trial/TrialSidebar.tsx:80
+#: src/components/game/trial/TrialSidebar.tsx:77
 #: src/views/Game.tsx:3017
 msgid "Concede"
 msgstr "Concede"
@@ -2207,7 +2207,7 @@ msgstr "Confirm import"
 msgid "CONFIRM ORDER"
 msgstr "CONFIRM ORDER"
 
-#: src/components/game/modals/GameSettingsModal.tsx:177
+#: src/components/game/modals/GameSettingsModal.tsx:173
 #: src/components/prompts/internal/PromptPreferencesPanel.tsx:73
 msgid "Confirm passing with unspent mana"
 msgstr "Confirm passing with unspent mana"
@@ -2308,11 +2308,11 @@ msgstr "Copy logs"
 msgid "Copy password"
 msgstr "Copy password"
 
-#: src/hooks/usePostGame.ts:195
+#: src/hooks/usePostGame.ts:192
 msgid "Could not cancel deck selection."
 msgstr "Could not cancel deck selection."
 
-#: src/hooks/usePostGame.ts:161
+#: src/hooks/usePostGame.ts:158
 msgid "Could not cancel sideboarding."
 msgstr "Could not cancel sideboarding."
 
@@ -2632,10 +2632,6 @@ msgstr "Deck view"
 msgid "Deck vs AI"
 msgstr "Deck vs AI"
 
-#: src/components/play/OfflinePlayShell.tsx:23
-msgid "Deck vs AI on the new board"
-msgstr "Deck vs AI on the new board"
-
 #: src/components/game/game.constants.ts:196
 msgid "Declare attackers"
 msgstr "Declare attackers"
@@ -2656,7 +2652,7 @@ msgstr "Declare Blockers"
 msgid "Decline"
 msgstr "Decline"
 
-#: src/components/game/modals/GameSettingsModal.tsx:316
+#: src/components/game/modals/GameSettingsModal.tsx:303
 msgid "Decorative animations"
 msgstr "Decorative animations"
 
@@ -2833,7 +2829,7 @@ msgstr "Do you want to scry?"
 msgid "Doctor's companion"
 msgstr "Doctor's companion"
 
-#: src/components/game/modals/GameSettingsModal.tsx:354
+#: src/components/game/modals/GameSettingsModal.tsx:341
 #: src/components/game/modals/SoundSettingsModal.tsx:20
 #: src/pixi/prompts/PromptLayer.ts:1424
 #: src/pixi/prompts/PromptLayer.ts:1994
@@ -2854,7 +2850,7 @@ msgstr "Draft"
 msgid "Draft \"{0}\" saved"
 msgstr "Draft \"{0}\" saved"
 
-#: src/components/play/OfflinePlayShell.tsx:29
+#: src/components/play/OfflinePlayShell.tsx:23
 msgid "Draft & sealed"
 msgstr "Draft & sealed"
 
@@ -3077,7 +3073,7 @@ msgstr "Every other player must accept the repeat."
 msgid "Every shortcut can be changed in Preferences under Shortcuts."
 msgstr "Every shortcut can be changed in Preferences under Shortcuts."
 
-#: src/components/lobby/TableRoom.tsx:205
+#: src/components/lobby/TableRoom.tsx:210
 msgid "Everyone at the table needs to be ready."
 msgstr "Everyone at the table needs to be ready."
 
@@ -3388,7 +3384,7 @@ msgstr "Focus on one opponent, or keep every opponent field equally visible."
 msgid "Focus, hover or tap a card to inspect it. Arrow keys browse"
 msgstr "Focus, hover or tap a card to inspect it. Arrow keys browse"
 
-#: src/components/game/modals/GameSettingsModal.tsx:259
+#: src/components/game/modals/GameSettingsModal.tsx:246
 msgid "Focused"
 msgstr "Focused"
 
@@ -3425,7 +3421,7 @@ msgstr "Format legality"
 msgid "Frame"
 msgstr "Frame"
 
-#: src/components/game/modals/GameSettingsModal.tsx:250
+#: src/components/game/modals/GameSettingsModal.tsx:237
 msgid "Free placement"
 msgstr "Free placement"
 
@@ -3458,7 +3454,7 @@ msgstr "Full Art"
 msgid "Full card support. Other players join from the lobby."
 msgstr "Full card support. Other players join from the lobby."
 
-#: src/components/game/modals/GameSettingsModal.tsx:169
+#: src/components/game/modals/GameSettingsModal.tsx:165
 #: src/components/prompts/internal/PromptPreferencesPanel.tsx:55
 msgid "Full control"
 msgstr "Full control"
@@ -3467,7 +3463,7 @@ msgstr "Full control"
 msgid "Full control — you stop at every priority window{hint}"
 msgstr "Full control — you stop at every priority window{hint}"
 
-#: src/components/game/modals/GameSettingsModal.tsx:173
+#: src/components/game/modals/GameSettingsModal.tsx:169
 msgid "Full control stops at every window. Autopass skips windows with only mana abilities after a short delay."
 msgstr "Full control stops at every window. Autopass skips windows with only mana abilities after a short delay."
 
@@ -3514,7 +3510,7 @@ msgstr "Game ended unexpectedly — returning the room to the lobby."
 msgid "Game finished. Your Limited session could not be updated."
 msgstr "Game finished. Your Limited session could not be updated."
 
-#: src/components/lobby/TableRoom.tsx:103
+#: src/components/lobby/TableRoom.tsx:102
 msgid "Game in progress"
 msgstr "Game in progress"
 
@@ -3551,7 +3547,7 @@ msgstr "Game Theme Colors"
 msgid "Game will be aborted in"
 msgstr "Game will be aborted in"
 
-#: src/components/game/modals/GameSettingsModal.tsx:153
+#: src/components/game/modals/GameSettingsModal.tsx:149
 msgid "Generated cards use Card Glint frames with current game information. Original shows the printed scan. Individual cards can still be switched."
 msgstr "Generated cards use Card Glint frames with current game information. Original shows the printed scan. Individual cards can still be switched."
 
@@ -3627,7 +3623,7 @@ msgstr "HAND"
 msgid "Hand Card Style"
 msgstr "Hand Card Style"
 
-#: src/components/game/modals/GameSettingsModal.tsx:136
+#: src/components/game/modals/GameSettingsModal.tsx:132
 msgid "Hand default view"
 msgstr "Hand default view"
 
@@ -3703,11 +3699,11 @@ msgstr "Hosting"
 msgid "Hosting on your network"
 msgstr "Hosting on your network"
 
-#: src/components/game/modals/GameSettingsModal.tsx:327
+#: src/components/game/modals/GameSettingsModal.tsx:314
 msgid "Hover"
 msgstr "Hover"
 
-#: src/components/game/modals/GameSettingsModal.tsx:337
+#: src/components/game/modals/GameSettingsModal.tsx:324
 msgid "Hover delay ·"
 msgstr "Hover delay ·"
 
@@ -3812,7 +3808,7 @@ msgstr "Inspect {name}"
 msgid "Inspect the card, then choose an available action. Viewing another face does not change the action you choose."
 msgstr "Inspect the card, then choose an available action. Viewing another face does not change the action you choose."
 
-#: src/components/game/modals/GameSettingsModal.tsx:322
+#: src/components/game/modals/GameSettingsModal.tsx:309
 msgid "Inspection input"
 msgstr "Inspection input"
 
@@ -3997,7 +3993,7 @@ msgid "Leave game"
 msgstr "Leave game"
 
 #: src/components/game/modals/LeaveGameModal.tsx:30
-#: src/components/lobby/TableRoom.tsx:291
+#: src/components/lobby/TableRoom.tsx:299
 msgid "Leave table"
 msgstr "Leave table"
 
@@ -4022,7 +4018,7 @@ msgstr "Leave Without Saving"
 msgid "Leaving…"
 msgstr "Leaving…"
 
-#: src/components/game/modals/GameSettingsModal.tsx:279
+#: src/components/game/modals/GameSettingsModal.tsx:266
 #: src/game/postGameStatus.ts:44
 msgid "Left"
 msgstr "Left"
@@ -4088,7 +4084,7 @@ msgstr "Lifelink"
 msgid "Light"
 msgstr "Light"
 
-#: src/components/play/OfflinePlayShell.tsx:28
+#: src/components/play/OfflinePlayShell.tsx:22
 msgid "Limited"
 msgstr "Limited"
 
@@ -4157,12 +4153,12 @@ msgstr "Loads every card image of every deck before the game starts, so cards ne
 msgid "Local checkpoints"
 msgstr "Local checkpoints"
 
-#: src/components/game/modals/GameSettingsModal.tsx:308
+#: src/components/game/modals/GameSettingsModal.tsx:295
 #: src/pixi/cardPreview/previewMechanics.ts:104
 msgid "Locked"
 msgstr "Locked"
 
-#: src/components/game/modals/GameSettingsModal.tsx:312
+#: src/components/game/modals/GameSettingsModal.tsx:299
 msgid "Locking prevents dragging piles; viewing their cards remains available."
 msgstr "Locking prevents dragging piles; viewing their cards remains available."
 
@@ -4267,7 +4263,7 @@ msgstr "Manabrew shows current rules and game information. Realistic shows the p
 msgid "Manage card tags"
 msgstr "Manage card tags"
 
-#: src/components/game/modals/GameSettingsModal.tsx:133
+#: src/components/game/modals/GameSettingsModal.tsx:129
 msgid "Manual preserves your placement; automatic modes arrange new cards."
 msgstr "Manual preserves your placement; automatic modes arrange new cards."
 
@@ -4366,7 +4362,7 @@ msgstr "More ways to play and tools"
 msgid "Morph"
 msgstr "Morph"
 
-#: src/components/game/modals/GameSettingsModal.tsx:307
+#: src/components/game/modals/GameSettingsModal.tsx:294
 msgid "Movable"
 msgstr "Movable"
 
@@ -4473,7 +4469,7 @@ msgstr "Name this server"
 msgid "Named card: {label}"
 msgstr "Named card: {label}"
 
-#: src/components/game/modals/GameSettingsModal.tsx:270
+#: src/components/game/modals/GameSettingsModal.tsx:257
 msgid "Never"
 msgstr "Never"
 
@@ -4705,7 +4701,7 @@ msgstr "Nothing to redo"
 msgid "Nothing to undo"
 msgstr "Nothing to undo"
 
-#: src/components/game/modals/GameSettingsModal.tsx:90
+#: src/components/game/modals/GameSettingsModal.tsx:88
 msgid "Off"
 msgstr "Off"
 
@@ -4719,11 +4715,11 @@ msgstr "Official preset"
 msgid "Official table"
 msgstr "Official table"
 
-#: src/components/play/OfflinePlayShell.tsx:42
+#: src/components/play/OfflinePlayShell.tsx:36
 msgid "Offline play mode"
 msgstr "Offline play mode"
 
-#: src/components/play/OfflinePlayShell.tsx:111
+#: src/components/play/OfflinePlayShell.tsx:105
 msgid "Offline play type"
 msgstr "Offline play type"
 
@@ -4735,7 +4731,7 @@ msgstr "Oil"
 msgid "Old"
 msgstr "Old"
 
-#: src/components/game/modals/GameSettingsModal.tsx:89
+#: src/components/game/modals/GameSettingsModal.tsx:87
 msgid "On"
 msgstr "On"
 
@@ -4768,14 +4764,9 @@ msgstr "On your network · nearby host"
 msgid "One line was not recognized and will be skipped."
 msgstr "One line was not recognized and will be skipped."
 
-#: src/components/game/modals/GameSettingsModal.tsx:269
+#: src/components/game/modals/GameSettingsModal.tsx:256
 msgid "Only when revealed"
 msgstr "Only when revealed"
-
-#: src/components/game/modals/GameSettingsModal.tsx:212
-#: src/components/lobby/TrialBoardToggle.tsx:26
-msgid "Only your side changes. Your opponent can use either board."
-msgstr "Only your side changes. Your opponent can use either board."
 
 #. placeholder {0}: deck.deck.name
 #: src/components/deck/DeckGridCard.tsx:80
@@ -4845,7 +4836,7 @@ msgstr "Open your deck on Moxfield."
 msgid "Opening the game table..."
 msgstr "Opening the game table..."
 
-#: src/components/game/modals/GameSettingsModal.tsx:256
+#: src/components/game/modals/GameSettingsModal.tsx:243
 #: src/views/Settings.tsx:878
 msgid "Opponent layout"
 msgstr "Opponent layout"
@@ -4917,7 +4908,7 @@ msgstr "Otherwise: {effect}"
 msgid "Our terms have changed. "
 msgstr "Our terms have changed. "
 
-#: src/components/game/modals/GameSettingsModal.tsx:260
+#: src/components/game/modals/GameSettingsModal.tsx:247
 msgid "Overview"
 msgstr "Overview"
 
@@ -5117,7 +5108,7 @@ msgstr "Pick clock"
 msgid "Picks per pass"
 msgstr "Picks per pass"
 
-#: src/components/game/modals/GameSettingsModal.tsx:283
+#: src/components/game/modals/GameSettingsModal.tsx:270
 msgid "Pins compact touch controls to the chosen bottom corner. Desktop layout is unaffected."
 msgstr "Pins compact touch controls to the chosen bottom corner. Desktop layout is unaffected."
 
@@ -5248,7 +5239,7 @@ msgstr "Pre-built themed decks — always legal, great for testing mechanics."
 msgid "Preferences"
 msgstr "Preferences"
 
-#: src/components/game/modals/GameSettingsModal.tsx:275
+#: src/components/game/modals/GameSettingsModal.tsx:262
 msgid "Preferred hand"
 msgstr "Preferred hand"
 
@@ -5320,11 +5311,11 @@ msgstr "Printing & Availability"
 msgid "Priority"
 msgstr "Priority"
 
-#: src/components/game/modals/GameSettingsModal.tsx:163
+#: src/components/game/modals/GameSettingsModal.tsx:159
 msgid "Priority and prompts"
 msgstr "Priority and prompts"
 
-#: src/components/game/modals/GameSettingsModal.tsx:165
+#: src/components/game/modals/GameSettingsModal.tsx:161
 msgid "Priority windows"
 msgstr "Priority windows"
 
@@ -5353,7 +5344,7 @@ msgstr "Promo"
 msgid "PROMPT"
 msgstr "PROMPT"
 
-#: src/components/game/modals/GameSettingsModal.tsx:148
+#: src/components/game/modals/GameSettingsModal.tsx:144
 msgid "Prompt and dialog default view"
 msgstr "Prompt and dialog default view"
 
@@ -5492,12 +5483,12 @@ msgstr "Ready · cancel"
 msgid "Ready to play?"
 msgstr "Ready to play?"
 
-#: src/components/lobby/TableRoom.tsx:119
-#: src/components/lobby/TableRoom.tsx:132
+#: src/components/lobby/TableRoom.tsx:122
+#: src/components/lobby/TableRoom.tsx:135
 msgid "Ready up"
 msgstr "Ready up"
 
-#: src/components/lobby/TableRoom.tsx:278
+#: src/components/lobby/TableRoom.tsx:287
 msgid "Ready when you are"
 msgstr "Ready when you are"
 
@@ -5824,11 +5815,11 @@ msgstr "Rewind the game?"
 msgid "Rewind to this point"
 msgstr "Rewind to this point"
 
-#: src/components/game/modals/GameSettingsModal.tsx:278
+#: src/components/game/modals/GameSettingsModal.tsx:265
 msgid "Right"
 msgstr "Right"
 
-#: src/components/game/modals/GameSettingsModal.tsx:328
+#: src/components/game/modals/GameSettingsModal.tsx:315
 msgid "Right click"
 msgstr "Right click"
 
@@ -6100,11 +6091,11 @@ msgstr "Select"
 msgid "SELECT"
 msgstr "SELECT"
 
-#: src/components/lobby/TableRoom.tsx:257
+#: src/components/lobby/TableRoom.tsx:262
 msgid "Select a bot to choose its deck. Hover or tap + for seat actions."
 msgstr "Select a bot to choose its deck. Hover or tap + for seat actions."
 
-#: src/components/lobby/TableRoom.tsx:112
+#: src/components/lobby/TableRoom.tsx:114
 msgid "Select a format above to continue."
 msgstr "Select a format above to continue."
 
@@ -6216,7 +6207,7 @@ msgid "Setting the table…"
 msgstr "Setting the table…"
 
 #: src/components/game/trial/TrialSidebar.tsx:43
-#: src/components/game/trial/TrialSidebar.tsx:77
+#: src/components/game/trial/TrialSidebar.tsx:74
 msgid "Settings"
 msgstr "Settings"
 
@@ -6228,7 +6219,7 @@ msgstr "Settings section"
 msgid "Setup progress"
 msgstr "Setup progress"
 
-#: src/components/game/modals/GameSettingsModal.tsx:201
+#: src/components/game/modals/GameSettingsModal.tsx:197
 msgid "Short vibrations on long-press recognition, placements, and rejected drops. Only takes effect on devices that support it."
 msgstr "Short vibrations on long-press recognition, placements, and rejected drops. Only takes effect on devices that support it."
 
@@ -6262,7 +6253,7 @@ msgstr "Show Manabrew card"
 msgid "Show Manabrew card (R)"
 msgstr "Show Manabrew card (R)"
 
-#: src/components/game/modals/GameSettingsModal.tsx:265
+#: src/components/game/modals/GameSettingsModal.tsx:252
 msgid "Show opponent hand fan"
 msgstr "Show opponent hand fan"
 
@@ -6418,7 +6409,7 @@ msgstr "Sort decks"
 msgid "Sort direction"
 msgstr "Sort direction"
 
-#: src/components/game/modals/GameSettingsModal.tsx:129
+#: src/components/game/modals/GameSettingsModal.tsx:125
 msgid "Sort hand"
 msgstr "Sort hand"
 
@@ -6460,7 +6451,7 @@ msgstr "Stack"
 msgid "Stack ({0})"
 msgstr "Stack ({0})"
 
-#: src/components/game/modals/GameSettingsModal.tsx:142
+#: src/components/game/modals/GameSettingsModal.tsx:138
 msgid "Stack default view"
 msgstr "Stack default view"
 
@@ -6476,16 +6467,16 @@ msgstr "Stacks view"
 msgid "Start a match your way, or open a deck from your collection."
 msgstr "Start a match your way, or open a deck from your collection."
 
-#: src/components/lobby/TableRoom.tsx:168
+#: src/components/lobby/TableRoom.tsx:171
 msgid "Start draft"
 msgstr "Start draft"
 
-#: src/components/lobby/TableRoom.tsx:119
-#: src/components/lobby/TableRoom.tsx:193
+#: src/components/lobby/TableRoom.tsx:122
+#: src/components/lobby/TableRoom.tsx:196
 msgid "Start game"
 msgstr "Start game"
 
-#: src/components/lobby/TableRoom.tsx:181
+#: src/components/lobby/TableRoom.tsx:184
 msgid "Start sealed"
 msgstr "Start sealed"
 
@@ -6510,7 +6501,7 @@ msgstr "Starter deck — read only"
 msgid "Starter Decks"
 msgstr "Starter Decks"
 
-#: src/components/lobby/TableRoom.tsx:143
+#: src/components/lobby/TableRoom.tsx:146
 msgid "Starting automatically once the table is full and everyone is ready."
 msgstr "Starting automatically once the table is full and everyone is ready."
 
@@ -6522,9 +6513,9 @@ msgstr "Starting multiplayer game..."
 msgid "Starting your game"
 msgstr "Starting your game"
 
-#: src/components/lobby/TableRoom.tsx:168
-#: src/components/lobby/TableRoom.tsx:181
-#: src/components/lobby/TableRoom.tsx:193
+#: src/components/lobby/TableRoom.tsx:171
+#: src/components/lobby/TableRoom.tsx:184
+#: src/components/lobby/TableRoom.tsx:196
 msgid "Starting..."
 msgstr "Starting..."
 
@@ -6621,7 +6612,7 @@ msgstr "Synced"
 msgid "System"
 msgstr "System"
 
-#: src/components/game/modals/GameSettingsModal.tsx:287
+#: src/components/game/modals/GameSettingsModal.tsx:274
 msgid "Table background"
 msgstr "Table background"
 
@@ -6756,7 +6747,7 @@ msgstr "The game failed to start"
 msgid "The game will continue from the same turn and prompt after they reconnect."
 msgstr "The game will continue from the same turn and prompt after they reconnect."
 
-#: src/components/game/modals/GameSettingsModal.tsx:297
+#: src/components/game/modals/GameSettingsModal.tsx:284
 msgid "The host picked this table's background when creating it."
 msgstr "The host picked this table's background when creating it."
 
@@ -6915,7 +6906,7 @@ msgstr "TOP OF LIBRARY"
 msgid "Top of your library"
 msgstr "Top of your library"
 
-#: src/components/game/modals/GameSettingsModal.tsx:196
+#: src/components/game/modals/GameSettingsModal.tsx:192
 msgid "Touch feedback"
 msgstr "Touch feedback"
 
@@ -6947,11 +6938,6 @@ msgstr "Transform"
 #: src/lib/cardTerms.ts:45
 msgid "Transformed"
 msgstr "Transformed"
-
-#: src/components/game/trial/TrialSidebar.tsx:66
-#: src/components/play/OfflinePlayShell.tsx:22
-msgid "Trial version"
-msgstr "Trial version"
 
 #: src/components/lobby/TableSetupHostingCard.tsx:63
 msgid "trusted"
@@ -6985,7 +6971,7 @@ msgstr "Turn {turn}: revealed"
 msgid "Turn {turn}: seen in hand"
 msgstr "Turn {turn}: seen in hand"
 
-#: src/components/game/modals/GameSettingsModal.tsx:217
+#: src/components/game/modals/GameSettingsModal.tsx:204
 msgid "Turn banner"
 msgstr "Turn banner"
 
@@ -7060,7 +7046,7 @@ msgstr "Unlocked"
 msgid "Unofficial fan project, not affiliated with Wizards of the Coast. Built on Manabrew (AGPL-3.0) and the Forge engine; card images and data via Scryfall."
 msgstr "Unofficial fan project, not affiliated with Wizards of the Coast. Built on Manabrew (AGPL-3.0) and the Forge engine; card images and data via Scryfall."
 
-#: src/components/lobby/TableRoom.tsx:153
+#: src/components/lobby/TableRoom.tsx:156
 msgid "Unready"
 msgstr "Unready"
 
@@ -7147,11 +7133,6 @@ msgstr "Use system language"
 msgid "Use the account version"
 msgstr "Use the account version"
 
-#: src/components/game/modals/GameSettingsModal.tsx:208
-#: src/components/lobby/TrialBoardToggle.tsx:23
-msgid "Use the new board (trial version)"
-msgstr "Use the new board (trial version)"
-
 #: src/lib/enginePromptTitle.ts:118
 msgid "Use this triggered ability?"
 msgstr "Use this triggered ability?"
@@ -7160,7 +7141,7 @@ msgstr "Use this triggered ability?"
 msgid "Used in games when the deck you're playing has no custom playmat of its own."
 msgstr "Used in games when the deck you're playing has no custom playmat of its own."
 
-#: src/components/game/modals/GameSettingsModal.tsx:299
+#: src/components/game/modals/GameSettingsModal.tsx:286
 msgid "Used when a table does not provide its own background, including offline games."
 msgstr "Used when a table does not provide its own background, including offline games."
 
@@ -7207,7 +7188,7 @@ msgstr "WAITING FOR"
 msgid "Waiting for {0}…"
 msgstr "Waiting for {0}…"
 
-#: src/components/lobby/TableRoom.tsx:200
+#: src/components/lobby/TableRoom.tsx:204
 msgid "Waiting for {requiredPlayers} more"
 msgstr "Waiting for {requiredPlayers} more"
 
@@ -7223,7 +7204,7 @@ msgstr "WAITING FOR OTHERS"
 msgid "Waiting for player…"
 msgstr "Waiting for player…"
 
-#: src/components/lobby/TableRoom.tsx:200
+#: src/components/lobby/TableRoom.tsx:205
 msgid "Waiting for players"
 msgstr "Waiting for players"
 
@@ -7240,7 +7221,7 @@ msgstr "Waiting for the game to respond…"
 msgid "Waiting for the host to finish the game…"
 msgstr "Waiting for the host to finish the game…"
 
-#: src/components/lobby/TableRoom.tsx:144
+#: src/components/lobby/TableRoom.tsx:147
 msgid "Waiting for the host to start."
 msgstr "Waiting for the host to start."
 
@@ -7294,7 +7275,7 @@ msgstr "Waterbend (pays 1)"
 msgid "Website"
 msgstr "Website"
 
-#: src/components/game/modals/GameSettingsModal.tsx:193
+#: src/components/game/modals/GameSettingsModal.tsx:189
 msgid "When off, simultaneous triggers are ordered automatically."
 msgstr "When off, simultaneous triggers are ordered automatically."
 
@@ -7428,7 +7409,7 @@ msgstr "You will leave your seat and will not be able to rejoin this match."
 msgid "You win"
 msgstr "You win"
 
-#: src/components/lobby/TableRoom.tsx:140
+#: src/components/lobby/TableRoom.tsx:143
 msgid "You're ready"
 msgstr "You're ready"
 
@@ -7445,7 +7426,7 @@ msgstr "You're still seated in an online match."
 msgid "Your choices are paused. We’ll restore the current turn and prompt automatically."
 msgstr "Your choices are paused. We’ll restore the current turn and prompt automatically."
 
-#: src/components/lobby/TableRoom.tsx:275
+#: src/components/lobby/TableRoom.tsx:283
 msgid "Your deck"
 msgstr "Your deck"
 
@@ -7473,7 +7454,7 @@ msgstr "Your seat was forfeited while you were disconnected."
 msgid "Your servers"
 msgstr "Your servers"
 
-#: src/components/lobby/TableRoom.tsx:204
+#: src/components/lobby/TableRoom.tsx:209
 msgid "Your table is open for others to join."
 msgstr "Your table is open for others to join."
 
@@ -7489,7 +7470,7 @@ msgstr "Your vote could not be sent: {error}"
 msgid "Zone and stack browsers can search, sort, and filter visible cards."
 msgstr "Zone and stack browsers can search, sort, and filter visible cards."
 
-#: src/components/game/modals/GameSettingsModal.tsx:332
+#: src/components/game/modals/GameSettingsModal.tsx:319
 msgid "Zone explorers support persistent tap and keyboard inspection independently."
 msgstr "Zone explorers support persistent tap and keyboard inspection independently."
 
@@ -7497,7 +7478,7 @@ msgstr "Zone explorers support persistent tap and keyboard inspection independen
 msgid "Zone order"
 msgstr "Zone order"
 
-#: src/components/game/modals/GameSettingsModal.tsx:304
+#: src/components/game/modals/GameSettingsModal.tsx:291
 msgid "Zone piles"
 msgstr "Zone piles"
 

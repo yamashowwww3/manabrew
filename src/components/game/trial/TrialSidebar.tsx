@@ -62,9 +62,6 @@ export function TrialSidebar({
     <aside className="flex w-60 shrink-0 flex-col gap-3 border-r border-border bg-card px-3 pb-3 pt-2.5">
       <header className="flex items-center gap-2 text-ui-body font-bold text-foreground">
         {APP_NAME}
-        <span className="rounded bg-warning px-1.5 py-0.5 text-ui-meta text-background">
-          {i18n._(msg`Trial version`)}
-        </span>
       </header>
       <TrialRevealedCards onHoverCard={onHoverCard} />
       <TrialLog onHoverCard={onHoverCard} />

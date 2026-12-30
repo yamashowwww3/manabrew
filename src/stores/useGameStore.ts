@@ -330,8 +330,7 @@ async function initializeGame({
       opponentDecks: opponentDecks ?? null,
       engine,
       aiController,
-      spareEngine:
-        get().singlePlayerSetup?.trial === true && !window.matchMedia(MOBILE_GAME_QUERY).matches,
+      spareEngine: opponentDecks?.length === 1 && !window.matchMedia(MOBILE_GAME_QUERY).matches,
     });
     const result = await (firstPrompt
       ? withForgeStartTimeout(start.then((started) => firstPrompt.signal.then(() => started)))

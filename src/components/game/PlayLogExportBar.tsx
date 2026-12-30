@@ -12,7 +12,6 @@ import {
 import { recordedGamesForMatch, usePlayLogStore } from "@/stores/usePlayLogStore";
 import { useGameStore } from "@/stores/useGameStore";
 import { useNicknameAccountStore } from "@/stores/useNicknameAccountStore";
-import { useIsTrialGame } from "@/hooks/useIsTrialGame";
 import { useTrialBoard } from "@/hooks/useTrialBoard";
 import { useServerStore } from "@/stores/useServerStore";
 import { stripUsernameTag } from "@/lib/username";
@@ -36,7 +35,7 @@ export function PlayLogExportBar({
   match?: MatchInfo;
   sideboardDiff?: SideboardDiff | null;
 }) {
-  const trial = useIsTrialGame();
+  const singlePlayer = useGameStore((s) => s.singlePlayerSetup !== null);
   const trialBoard = useTrialBoard();
   const gameCount = usePlayLogStore((state) => state.order.length);
   const [busy, setBusy] = useState(false);
@@ -58,7 +57,7 @@ export function PlayLogExportBar({
 
   useEffect(() => {
     try {
-      if (gameCount === 0 || trial) return;
+      if (gameCount === 0) return;
       // Reported after every game and every sideboarding, not only once the match
       // is decided, so a match that is left halfway is still on record.
       if (match && match.games.length === 0) return;
@@ -143,7 +142,7 @@ export function PlayLogExportBar({
     }
     // build reads current stores; run once per step the match has reached
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gameCount, match?.match_id, match?.games.length, match?.winner, sideboardDiff, trial]);
+  }, [gameCount, match?.match_id, match?.games.length, match?.winner, sideboardDiff]);
 
   if (gameCount === 0) return null;
 
@@ -163,7 +162,7 @@ export function PlayLogExportBar({
     <div
       className={cn(
         "absolute z-50 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card p-2 shadow-lg",
-        trial ? "right-40 top-1" : trialBoard ? "right-52 top-1" : "left-4 top-4",
+        !trialBoard ? "left-4 top-4" : singlePlayer ? "right-40 top-1" : "right-52 top-1",
       )}
     >
       <span className="text-ui-label font-semibold">プレイログ</span>
@@ -184,7 +183,6 @@ export function PlayLogExportBar({
       >
         JSON
       </Button>
-      {trial && <span className="text-ui-meta">テスト版の対戦は集計に送りません</span>}
       {reportStatus === "sent" && <span className="text-ui-meta">集計に送信済み</span>}
       {reportStatus === "failed" && (
         <span className="text-ui-meta">集計への送信に失敗（ログ書き出しは使えます）</span>

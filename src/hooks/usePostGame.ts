@@ -124,13 +124,10 @@ export function usePostGame(completed: boolean, managedReturn: boolean, concedin
         run(async () => {
           if (singlePlayerSetup) {
             await useGameStore.getState().endGame();
-            navigate(
-              singlePlayerSetup.trial ? ROUTES.PLAY_OFFLINE_TRIAL : ROUTES.PLAY_OFFLINE_CONSTRUCTED,
-              {
-                replace: true,
-                state: { singlePlayerSetup },
-              },
-            );
+            navigate(ROUTES.PLAY_OFFLINE_CONSTRUCTED, {
+              replace: true,
+              state: { singlePlayerSetup },
+            });
           } else if (room?.rematch?.cancelled || matchDecided) {
             await useServerStore.getState().returnToLobby();
           } else if (match) {

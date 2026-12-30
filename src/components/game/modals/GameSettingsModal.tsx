@@ -20,8 +20,6 @@ import {
 import { usePromptPreferencesStore } from "@/stores/usePromptPreferencesStore";
 import { HAND_ORDER_OPTIONS } from "@/lib/handOrder";
 import { TableSetupTableCard } from "@/components/lobby/TableSetupTableCard";
-import { useIsMobileGame } from "@/hooks/useBreakpoints";
-import { useIsHeadsUpMatch } from "@/hooks/useTrialBoard";
 import { useServerStore } from "@/stores/useServerStore";
 import { PhaseLayoutChoice } from "./PhaseLayoutChoice";
 import { i18n } from "@/i18n/i18n";
@@ -98,8 +96,6 @@ export function GameSettingsModal({
   focusSetting?: GameSettingsFocusTarget;
 }) {
   const prefs = usePreferencesStore();
-  const headsUpMatch = useIsHeadsUpMatch();
-  const mobile = useIsMobileGame();
   const fullControl = usePromptPreferencesStore((s) => s.fullControl);
   const setFullControl = usePromptPreferencesStore((s) => s.setFullControl);
   const confirmPassWithMana = usePromptPreferencesStore((s) => s.confirmPassWithMana);
@@ -203,15 +199,6 @@ export function GameSettingsModal({
           />
         </Section>
         <Section title={i18n._(msg`Board appearance`)}>
-          {headsUpMatch && !mobile && (
-            <Choice
-              label={i18n._(msg`Use the new board (trial version)`)}
-              value={prefs.trialBoardInMatches}
-              options={onOff()}
-              onChange={prefs.setTrialBoardInMatches}
-              hint={i18n._(msg`Only your side changes. Your opponent can use either board.`)}
-            />
-          )}
           <PhaseLayoutChoice />
           <Choice
             label={i18n._(msg`Turn banner`)}
