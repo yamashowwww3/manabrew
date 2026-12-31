@@ -29,7 +29,8 @@ Google Apps Script の Web アプリを Webhook 受け口にする。
 const SECRET = "change-me";
 const HEADERS = ["対戦日時","プレイヤー1","デッキ1","プレイヤー2","デッキ2",
   "スコア","マッチ勝者","Bot戦","各ゲーム勝者","先手","サイドボード1",
-  "サイドボード2","デッキリスト1","デッキリスト2","ゲームログJSON","マッチID"];
+  "サイドボード2","デッキリスト1","デッキリスト2","ゲームログJSON","マッチID",
+  "リプレイ1","リプレイ2"];
 
 function sideboardSummary(record, player) {
   return (record.sideboarding || [])
@@ -60,9 +61,12 @@ function doPost(e) {
     sideboardSummary(r, p[0]?.name), sideboardSummary(r, p[1]?.name),
     p[0]?.decklist || "", p[1]?.decklist || "",
     JSON.stringify(r.log || {}), r.match_key || "",
+    p[0]?.replay_url || "", p[1]?.replay_url || "",
   ];
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-  if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
+  if (sheet.getRange(1, HEADERS.length).getValue() !== HEADERS[HEADERS.length - 1]) {
+    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
+  }
   const ids = sheet.getRange(1, 16, sheet.getLastRow(), 1).getValues().flat();
   const existing = ids.indexOf(r.match_key);
   if (existing >= 0) {
@@ -88,6 +92,13 @@ function doPost(e) {
 `=IMPORTDATA("https://relay--mtg-relay--yv2sxwfhqsgm.code.run/api/match-records?format=tsv&token=<合言葉>")`
 と書けば、定期的に自動で取り込まれる（デッキリストやログのセル内改行は
 TSVでは保持されるが、表示は折り返し設定が必要）。
+
+## リプレイ
+
+2人対戦のマッチが決着すると、各クライアントが自分の視点のリプレイを保存し、
+そのURLを報告に付ける（列「リプレイ1」「リプレイ2」はプレイヤー1・2の視点）。
+URLを開いた人には、その視点のプレイヤーの手札が見える。対戦中に手札が漏れない
+よう、マッチが決着するまで付けない。Bot戦には付けない。
 
 ## 注意
 

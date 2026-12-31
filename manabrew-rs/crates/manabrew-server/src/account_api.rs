@@ -549,7 +549,7 @@ pub fn merge_match_reports(reports: &[Value]) -> Value {
                 }
                 match players.iter_mut().find(|p| str_field(p, "name") == name) {
                     Some(existing) => {
-                        for key in ["deck_name", "decklist", "is_bot"] {
+                        for key in ["deck_name", "decklist", "is_bot", "replay_url"] {
                             let empty = existing
                                 .get(key)
                                 .map(|v| v.is_null() || v.as_str() == Some(""))
@@ -690,6 +690,8 @@ pub fn match_records_tsv(records: &[Value]) -> String {
         "デッキリスト2",
         "ゲームログJSON",
         "マッチID",
+        "リプレイ1",
+        "リプレイ2",
     ];
     let mut out = header.join("\t");
     out.push('\n');
@@ -757,6 +759,8 @@ pub fn match_records_tsv(records: &[Value]) -> String {
             tsv_cell(&player(1)["decklist"]),
             tsv_cell(&record["log"]),
             tsv_cell(&record["match_key"]),
+            tsv_cell(&player(0)["replay_url"]),
+            tsv_cell(&player(1)["replay_url"]),
         ];
         out.push_str(&cells.join("\t"));
         out.push('\n');
@@ -944,12 +948,12 @@ mod tests {
     fn merge_reports_combines_both_players() {
         let a = json!({"match_key":"m1","reporter":"alice","played_at":"2026-12-24T10:00:00Z","best_of":3,
             "score":[{"username":"alice","wins":2},{"username":"bob","wins":1}],"winner":"alice","is_bot":false,
-            "players":[{"name":"alice","deck_name":"Dimir","decklist":"4 Island"},{"name":"bob","deck_name":"MonoR","decklist":""}],
+            "players":[{"name":"alice","deck_name":"Dimir","decklist":"4 Island","replay_url":"https://example.test/replay/a"},{"name":"bob","deck_name":"MonoR","decklist":""}],
             "games":[{"game_number":1,"winner":"alice","first_player":"alice"}],
             "sideboarding":[{"player":"alice","after_game":1,"cards_in":[{"name":"Duress","count":2}],"cards_out":[]}],
             "log":{"games":[1]}});
         let b = json!({"match_key":"m1","reporter":"bob","winner":"alice","is_bot":false,
-            "players":[{"name":"bob","deck_name":"MonoR","decklist":"4 Mountain"},{"name":"alice","deck_name":"Dimir","decklist":""}],
+            "players":[{"name":"bob","deck_name":"MonoR","decklist":"4 Mountain","replay_url":"https://example.test/replay/b"},{"name":"alice","deck_name":"Dimir","decklist":""}],
             "games":[{"game_number":1,"winner":"alice","first_player":""}],
             "sideboarding":[{"player":"bob","after_game":1,"cards_in":[],"cards_out":[{"name":"Shock","count":1}]}],
             "log":{"games":[1,2,3]}});
@@ -964,5 +968,8 @@ mod tests {
         assert!(tsv.contains("alice"));
         assert!(tsv.contains("+2 Duress"));
         assert!(tsv.contains("-1 Shock"));
+        assert!(tsv
+            .trim_end()
+            .ends_with("m1\thttps://example.test/replay/a\thttps://example.test/replay/b"));
     }
 }

@@ -751,7 +751,7 @@ msgid "Action available"
 msgstr "使える行動があります"
 
 #. placeholder {0}: error.code
-#: src/hooks/useGameEventListeners.ts:368
+#: src/hooks/useGameEventListeners.ts:372
 msgid "Action rejected ({0}) — try again"
 msgstr "操作が受け付けられませんでした（{0}）。もう一度お試しください"
 
@@ -3011,7 +3011,7 @@ msgstr "エネルギー・カウンター"
 msgid "Engine"
 msgstr "エンジン"
 
-#: src/hooks/useGameEventListeners.ts:358
+#: src/hooks/useGameEventListeners.ts:362
 msgid "Engine crashed"
 msgstr "対戦の処理が止まりました"
 
@@ -3493,7 +3493,7 @@ msgstr "ゲーム"
 msgid "Game {0}"
 msgstr "ゲーム{0}"
 
-#: src/hooks/useGameEventListeners.ts:496
+#: src/hooks/useGameEventListeners.ts:500
 msgid "Game aborted — a player did not reconnect."
 msgstr "対戦を中止しました。プレイヤーが戻ってきませんでした。"
 
@@ -3511,7 +3511,7 @@ msgstr "対戦を再開できませんでした。部屋が戻りませんでし
 msgid "Game ended in a draw on turn {0}"
 msgstr "ターン{0}に引き分けになりました"
 
-#: src/hooks/useGameEventListeners.ts:535
+#: src/hooks/useGameEventListeners.ts:539
 msgid "Game ended unexpectedly — returning the room to the lobby."
 msgstr "対戦が途中で終わりました。部屋をロビーに戻します。"
 
@@ -5617,7 +5617,7 @@ msgstr "発売日"
 msgid "Rematches are unavailable at this table. Update the host and server to play again."
 msgstr "このテーブルでは再戦できません。ホストとサーバーを更新してください。"
 
-#: src/hooks/useGameEventListeners.ts:317
+#: src/hooks/useGameEventListeners.ts:321
 msgid "Remote engine failed"
 msgstr "相手側の対戦処理が止まりました"
 

@@ -6,6 +6,8 @@ export interface MatchReportPlayer {
   deck_name: string;
   decklist: string;
   is_bot: boolean;
+  /** The match as this player saw it. Only the player's own report carries it. */
+  replay_url?: string;
 }
 
 export interface MatchReportPayload {

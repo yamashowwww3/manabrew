@@ -53,8 +53,11 @@ export function captureReplayState(view: GameViewDto, context: GameContext): voi
     .catch((error: unknown) => console.warn("[replay] could not keep the game", error));
 }
 
-/** Uploads what this device recorded of the match and answers its link. */
-export async function shareReplay(gameId: string, matchId?: string): Promise<string> {
+/** The match's link, and the upload that fills it with what this device recorded. */
+export async function prepareReplay(
+  gameId: string,
+  matchId?: string,
+): Promise<{ url: string; upload: () => Promise<void> }> {
   await saving;
   const games = new Map(finished);
   for (const game of await storedReplayGames().catch(() => [])) games.set(game.gameId, game);
@@ -65,6 +68,39 @@ export async function shareReplay(gameId: string, matchId?: string): Promise<str
   const key = `manabrew:replay:${matchId ?? gameId}`;
   const id = localStorage.getItem(key) ?? crypto.randomUUID().replaceAll("-", "");
   localStorage.setItem(key, id);
-  for (const game of wanted) await uploadReplayGame(id, game.gameNumber, game.payload);
-  return `${window.location.origin}/replay/${id}`;
+  return {
+    url: `${window.location.origin}/replay/${id}`,
+    upload: async () => {
+      for (const game of wanted) await uploadReplayGame(id, game.gameNumber, game.payload);
+    },
+  };
+}
+
+export async function shareReplay(gameId: string, matchId?: string): Promise<string> {
+  const { url, upload } = await prepareReplay(gameId, matchId);
+  await upload();
+  return url;
+}
+
+const UPLOAD_ATTEMPTS = 3;
+const UPLOAD_RETRY_MS = 3_000;
+
+/** Fills the match's link in the background and answers it, or null when nothing was recorded. */
+export async function publishReplay(gameId: string, matchId?: string): Promise<string | null> {
+  const replay = await prepareReplay(gameId, matchId).catch(() => null);
+  if (!replay) return null;
+  void (async () => {
+    for (let attempt = 1; ; attempt += 1) {
+      try {
+        return await replay.upload();
+      } catch (error) {
+        if (attempt === UPLOAD_ATTEMPTS) {
+          console.warn("[replay] could not be uploaded", error);
+          return;
+        }
+        await new Promise((resolve) => setTimeout(resolve, UPLOAD_RETRY_MS));
+      }
+    }
+  })();
+  return replay.url;
 }

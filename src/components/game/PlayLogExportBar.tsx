@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { submitMatchReport } from "@/api/matchReportApi";
 import { buildMatchReport, decklistText, type MatchReportPlayer } from "@/lib/matchReport";
+import { publishReplay } from "@/lib/replayCapture";
 import {
   buildMatchLog,
   readSideboardRecords,
@@ -124,7 +125,18 @@ export function PlayLogExportBar({
         // storage is best-effort
       }
       submittedKey.current = dedupeKey;
-      void submitMatchReport(payload, account.token)
+      // The link shows the reporter's hand, so it waits until the match is decided.
+      const lastGame = recordedGamesForMatch(match?.match_id).at(-1);
+      const replay =
+        !isBot && lastGame && (!match || match.winner)
+          ? publishReplay(lastGame.gameId, match?.match_id)
+          : Promise.resolve(null);
+      void replay
+        .then((url) => {
+          const own = payload.players.find((player) => player.name === payload.reporter);
+          if (url && own) own.replay_url = url;
+          return submitMatchReport(payload, account.token);
+        })
         .then(() => {
           try {
             localStorage.setItem(dedupeKey, new Date().toISOString());
